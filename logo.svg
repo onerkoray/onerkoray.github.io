@@ -1,13 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Koray Öner">
-  <!-- Ö halkası: tools/marka.js üretir, elle düzenleme. Halka, 2026 asgari ücretinde
-       işverenin ödediği her 100 liranın paylaşımı: net %68,7 (yeşil), çalışan primi
-       %12,1 (çivit), işveren primi %19,2 (kiremit). Kaynak: bordro motoru. -->
-  <rect x="1" y="1" width="62" height="62" rx="4" fill="#f7faf8" stroke="#d9e3de" stroke-width="1.5"/>
-  <circle cx="27" cy="12.5" r="3.2" fill="#20332d"/>
-  <circle cx="37" cy="12.5" r="3.2" fill="#20332d"/>
-  <g fill="none" stroke-width="8.5">
-    <path d="M33.22 22.55A15.5 15.5 0 1 1 19.58 47.28" stroke="#0e7c66"/>
-    <path d="M18.29 45.22A15.5 15.5 0 0 1 16.87 34.62" stroke="#4b64ae"/>
-    <path d="M17.59 32.3A15.5 15.5 0 0 1 30.78 22.55" stroke="#ca653c"/>
+  <!-- Yükselen sütunlar: tools/marka.js üretir, elle düzenleme. -->
+  <defs><clipPath id="km-kesim"><path d="M543 626Q860 568 997 383L997 200H500V626Z"/></clipPath></defs>
+  <rect width="64" height="64" rx="14" fill="#17201d"/>
+  <g transform="translate(9 12.141) scale(0.101) translate(-543 -256)">
+    <g fill="#f5f7f6" clip-path="url(#km-kesim)"><path d="M594 508L689 453V700H594Z"/><path d="M722 433L824 376V700H722Z"/><path d="M859 327L997 257V700H859Z"/></g>
+    <path fill="#19a07e" d="M543 648Q800 640 965 598Q997 590 997 560V405Q860 590 543 648Z"/>
   </g>
 </svg>

@@ -1,14 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Koray Öner">
-  <style>
-    .fv-kap { fill: #17201d }
-    .fv-sem { stroke: #f5f7f6 }
-    @media (prefers-color-scheme: dark) {
-      .fv-kap { fill: #e8eceb }
-      .fv-sem { stroke: #14181d }
-    }
-  </style>
-  <rect class="fv-kap" width="32" height="32" rx="2"/>
-  <g class="fv-sem" transform="translate(4 3)" fill="none" stroke-width="2.4"
-     stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3h0" stroke-width="3"/><path d="M14.4 3h0" stroke-width="3"/><g stroke-width="3.6" stroke-linecap="butt"><path d="M12.55 8.22A7 7 0 1 1 6.39 19.39"/><path d="M5.81 18.46A7 7 0 0 1 5.17 13.67"/><path d="M5.49 12.62A7 7 0 0 1 11.45 8.22"/></g></g>
-  <rect class="fv-vurgu" x="4" y="27.5" width="24" height="3" rx="1.5" fill="#0e7c66"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Koray Öner">
+  <!-- Yükselen sütunlar: tools/marka.js üretir, elle düzenleme. -->
+  <defs><clipPath id="km-kesim"><path d="M543 626Q860 568 997 383L997 200H500V626Z"/></clipPath></defs>
+  <rect width="64" height="64" rx="14" fill="#17201d"/>
+  <g transform="translate(9 12.141) scale(0.101) translate(-543 -256)">
+    <g fill="#f5f7f6" clip-path="url(#km-kesim)"><path d="M594 508L689 453V700H594Z"/><path d="M722 433L824 376V700H722Z"/><path d="M859 327L997 257V700H859Z"/></g>
+    <path fill="#19a07e" d="M543 648Q800 640 965 598Q997 590 997 560V405Q860 590 543 648Z"/>
+  </g>
 </svg>

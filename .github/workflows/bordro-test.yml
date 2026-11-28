@@ -1278,7 +1278,7 @@ jobs:
 
       # Ö halkasının yayları 2026 asgari ücretinin bordro motorundaki
       # paylaşımı; logo.svg ve kök favicon motordan sapamaz.
-      - name: Marka işareti bordro motoruyla aynı mı
+      - name: Marka işareti üreteçle aynı mı
         run: node tools/marka.js --check
 
       # Favicon SESSIZ bozulur: sayfa acilir, arac calisir, yalnizca
