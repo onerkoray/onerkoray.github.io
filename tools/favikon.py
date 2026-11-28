@@ -54,6 +54,7 @@ gerekçesi ALT_PROJELER tanımının yanında.
     python tools/favikon.py --check   # kaynakla aynı mı
 """
 import io
+import subprocess
 import json
 import os
 import re
@@ -154,8 +155,7 @@ SABLON = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="im
   <rect class="fv-kap" width="32" height="32" rx="%(r)d"/>
   <g class="fv-sem" transform="translate(4 3)" fill="none" stroke-width="2.4"
      stroke-linecap="round" stroke-linejoin="round">%(sembol)s</g>
-  <rect class="fv-vurgu" x="4" y="27.5" width="24" height="3" rx="1.5" fill="%(vurgu)s"/>
-</svg>
+%(vurgu_cubugu)s</svg>
 """
 
 
@@ -178,9 +178,11 @@ def baslik(slug):
     return re.sub(r"\s*\|\s*Koray Öner\s*$", "", m.group(1).strip())
 
 
-def ciz(ad, ic, vurgu=VARSAYILAN_VURGU):
+def ciz(ad, ic, vurgu=VARSAYILAN_VURGU, cubuk=True):
+    """cubuk=False: vurgu sembolün içinde (class="fv-vurgu"), alt çubuk çizilmez."""
+    vc = ('  <rect class="fv-vurgu" x="4" y="27.5" width="24" height="3" rx="1.5" fill="%s"/>\n' % vurgu) if cubuk else ""
     return SABLON % {
-        "ad": ad, "sembol": ic, "r": YARICAP, "vurgu": vurgu,
+        "ad": ad, "sembol": ic, "r": YARICAP, "vurgu_cubugu": vc,
         "murekkep": MUREKKEP, "kagit": KAGIT,
         "kmurekkep": KOYU_MUREKKEP, "kkagit": KOYU_KAGIT,
     }
@@ -209,9 +211,11 @@ def uret():
             continue
         cikti[slug] = ciz(baslik(slug) or tanim["ad"], tanim["svg"])
     # Kök marka: "Yükselen sütunlar" (28 Kasım 2026; öncesinde "Ö halkası",
-    # "Tavan" ve </>). Kök favicon logo.svg'nin kendisidir: tek kaynak
-    # tools/marka.js, burada yalnız okunur. Elle değiştirme.
-    cikti[""] = io.open(os.path.join(KOK, "logo.svg"), encoding="utf-8").read()
+    # "Tavan" ve </>). Sembol tools/marka.js'ten gelir; vurgu rengi sembolün
+    # içindeki eğridir, alt çubuk yok. Elle değiştirme.
+    sem = subprocess.run(["node", os.path.join(KOK, "tools", "marka.js"), "--sembol"],
+                         capture_output=True, check=True).stdout.decode("utf-8")
+    cikti[""] = ciz("Koray Öner", sem, cubuk=False)
     return cikti
 
 
