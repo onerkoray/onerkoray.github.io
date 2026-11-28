@@ -53,14 +53,44 @@ function sembol(sutunRengi) {
     '<path class="fv-vurgu" d="' + EGRI + '" fill="' + RENK.egri + '" stroke="none"/></g>';
 }
 
-/* logo.svg: favicon'un açık temadaki hali, iki kat ölçekte, vurgu çubuğu yok. */
+/* logo.svg: favicon'un açık temadaki hali, iki kat ölçekte, vurgu çubuğu yok.
+   HAREKET (28 Kasım 2026, site sahibinin isteği: hafif ve sanatsal):
+   - açılışta eğri soldan sağa çekilir, sütunlar sırayla kesim çizgisinin
+     altından yükselir; taşma yok, sütun hiçbir an son boyunu aşmaz;
+   - sonra dokuz saniyede bir eğrinin üzerinden yumuşak bir ışık geçer.
+   Her animasyon yalnız "from" tanımlar: animasyonsuz hal son haldir.
+   "Hareketi azalt" tercihinde hiçbiri oynamaz. Favicon durağandır. */
 function logo() {
+  var olcek = 24 / KUTU.w, ty = (32 - KUTU.h * olcek) / 2 - 3;
+  var sutun = SUTUN.map(function (s, i) {
+    return '<g clip-path="url(#lg-' + i + ')"><path class="lg-s lg-s' + i + '" d="M' + f((s[0] + s[1]) / 2) + " " + (s[3] - 10) +
+      'V700" stroke-width="' + (s[1] - s[0] + 6) + '"/></g>';
+  }).join("");
+  var clip = '<clipPath id="lg-k"><path d="' + KESIM + '"/></clipPath>' + SUTUN.map(function (s, i) {
+    return '<clipPath id="lg-' + i + '"><path d="M' + s[0] + " " + s[2] + "L" + s[1] + " " + s[3] + "V700H" + s[0] + 'Z"/></clipPath>';
+  }).join("");
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Koray Öner">\n' +
     "  <!-- Yükselen sütunlar: tools/marka.js üretir, elle düzenleme. -->\n" +
+    "  <style>\n" +
+    "    .lg-s { animation: lg-yuksel .9s cubic-bezier(.2,.7,.2,1) both }\n" +
+    "    .lg-s0 { animation-delay: .25s } .lg-s1 { animation-delay: .4s } .lg-s2 { animation-delay: .55s }\n" +
+    "    .lg-e { animation: lg-cek 1s cubic-bezier(.4,0,.2,1) both }\n" +
+    "    .lg-isik { animation: lg-gec 9s ease-in-out 2.2s infinite }\n" +
+    "    @keyframes lg-yuksel { from { transform: translateY(300px) } }\n" +
+    "    @keyframes lg-cek { from { clip-path: inset(0 100% 0 0) } }\n" +
+    "    @keyframes lg-gec { 0% { transform: translateX(0) } 22%, 100% { transform: translateX(760px) } }\n" +
+    "    @media (prefers-reduced-motion: reduce) { .lg-s, .lg-e, .lg-isik { animation: none } }\n" +
+    "  </style>\n" +
     '  <g transform="scale(2)">\n' +
     '    <rect width="32" height="32" rx="2" fill="' + RENK.zemin + '"/>\n' +
-    '    <g transform="translate(4 3)" fill="none">' + sembol(RENK.sutun) + "</g>\n" +
-    "  </g>\n</svg>\n";
+    '    <g transform="translate(4 ' + f(3 + ty) + ") scale(" + f(olcek) + ") translate(-" + KUTU.x + " -" + KUTU.y + ')">\n' +
+    "      <defs>" + clip +
+    '<linearGradient id="lg-ig"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+    '<mask id="lg-m" maskUnits="userSpaceOnUse" x="300" y="200" width="1500" height="600"><rect class="lg-isik" x="360" y="300" width="150" height="400" fill="url(#lg-ig)"/></mask></defs>\n' +
+    '      <g clip-path="url(#lg-k)" fill="none" stroke="' + RENK.sutun + '" stroke-linecap="butt">' + sutun + "</g>\n" +
+    '      <path class="lg-e" d="' + EGRI + '" fill="' + RENK.egri + '"/>\n' +
+    '      <path d="' + EGRI + '" fill="#ffffff" fill-opacity=".32" mask="url(#lg-m)"/>\n' +
+    "    </g>\n  </g>\n</svg>\n";
 }
 
 function main() {

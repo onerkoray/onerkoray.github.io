@@ -1,7 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Koray Öner">
   <!-- Yükselen sütunlar: tools/marka.js üretir, elle düzenleme. -->
+  <style>
+    .lg-s { animation: lg-yuksel .9s cubic-bezier(.2,.7,.2,1) both }
+    .lg-s0 { animation-delay: .25s } .lg-s1 { animation-delay: .4s } .lg-s2 { animation-delay: .55s }
+    .lg-e { animation: lg-cek 1s cubic-bezier(.4,0,.2,1) both }
+    .lg-isik { animation: lg-gec 9s ease-in-out 2.2s infinite }
+    @keyframes lg-yuksel { from { transform: translateY(300px) } }
+    @keyframes lg-cek { from { clip-path: inset(0 100% 0 0) } }
+    @keyframes lg-gec { 0% { transform: translateX(0) } 22%, 100% { transform: translateX(760px) } }
+    @media (prefers-reduced-motion: reduce) { .lg-s, .lg-e, .lg-isik { animation: none } }
+  </style>
   <g transform="scale(2)">
     <rect width="32" height="32" rx="2" fill="#17201d"/>
-    <g transform="translate(4 3)" fill="none"><g transform="translate(0 2.639) scale(0.053) translate(-543 -256)"><defs><clipPath id="km-k"><path d="M543 626Q860 568 997 383L997 200H500V626Z"/></clipPath><clipPath id="km-0"><path d="M594 508L689 453V700H594Z"/></clipPath><clipPath id="km-1"><path d="M722 433L824 376V700H722Z"/></clipPath><clipPath id="km-2"><path d="M859 327L997 257V700H859Z"/></clipPath></defs><g clip-path="url(#km-k)" stroke="#f5f7f6"><path d="M641.5 443V700" stroke-width="101" stroke-linecap="butt" clip-path="url(#km-0)"/><path d="M773 366V700" stroke-width="108" stroke-linecap="butt" clip-path="url(#km-1)"/><path d="M928 247V700" stroke-width="144" stroke-linecap="butt" clip-path="url(#km-2)"/></g><path class="fv-vurgu" d="M543 648Q800 640 965 598Q997 590 997 560V405Q860 590 543 648Z" fill="#0e7c66" stroke="none"/></g></g>
+    <g transform="translate(4 5.639) scale(0.053) translate(-543 -256)">
+      <defs><clipPath id="lg-k"><path d="M543 626Q860 568 997 383L997 200H500V626Z"/></clipPath><clipPath id="lg-0"><path d="M594 508L689 453V700H594Z"/></clipPath><clipPath id="lg-1"><path d="M722 433L824 376V700H722Z"/></clipPath><clipPath id="lg-2"><path d="M859 327L997 257V700H859Z"/></clipPath><linearGradient id="lg-ig"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="lg-m" maskUnits="userSpaceOnUse" x="300" y="200" width="1500" height="600"><rect class="lg-isik" x="360" y="300" width="150" height="400" fill="url(#lg-ig)"/></mask></defs>
+      <g clip-path="url(#lg-k)" fill="none" stroke="#f5f7f6" stroke-linecap="butt"><g clip-path="url(#lg-0)"><path class="lg-s lg-s0" d="M641.5 443V700" stroke-width="101"/></g><g clip-path="url(#lg-1)"><path class="lg-s lg-s1" d="M773 366V700" stroke-width="108"/></g><g clip-path="url(#lg-2)"><path class="lg-s lg-s2" d="M928 247V700" stroke-width="144"/></g></g>
+      <path class="lg-e" d="M543 648Q800 640 965 598Q997 590 997 560V405Q860 590 543 648Z" fill="#0e7c66"/>
+      <path d="M543 648Q800 640 965 598Q997 590 997 560V405Q860 590 543 648Z" fill="#ffffff" fill-opacity=".32" mask="url(#lg-m)"/>
+    </g>
   </g>
 </svg>
