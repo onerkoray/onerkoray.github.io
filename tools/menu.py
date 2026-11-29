@@ -163,8 +163,13 @@ def donustur(html, gyol):
     footer = re.search(r'<ul class="footer-links"[^>]*>.*?</ul>', html, re.S)
     if footer and 'href="https://veri.korayoner.dev/"' not in footer.group(0):
         ad = "Türkiye Data Research" if gyol == "en/index.html" else "Türkiye Veri Araştırmaları"
-        yer = html.rfind("\n", footer.start(), footer.end()) + 1
-        html = html[:yer] + '        <li><a href="https://veri.korayoner.dev/">%s</a></li>\n' % ad + html[yer:]
+        link = '<li><a href="https://veri.korayoner.dev/">%s</a></li>' % ad
+        kapanis = footer.end() - len("</ul>")
+        satir = html.rfind("\n", footer.start(), kapanis)
+        if satir >= 0 and not html[satir + 1:kapanis].strip():
+            html = html[:satir + 1] + "        " + link + "\n" + html[satir + 1:]
+        else:
+            html = html[:kapanis] + link + html[kapanis:]
     if yerel:
         i = html.find("</header>")
         if i < 0:
