@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://korayoner.dev/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/koray-oner-kapak.png</image:loc>
       <image:title>Koray Öner — Maaş, Vergi ve Finans Hesaplama Araçları</image:title>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/en/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/en-koray-oner.png</image:loc>
       <image:title>Koray Öner — Turkish Payroll, Tax and Pension Tools</image:title>
@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/hakkimda/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/hakkimda-koray-oner.jpg</image:loc>
       <image:title>Koray Öner Kimdir? — Yazılım Geliştirici | Hakkımda</image:title>
@@ -59,7 +59,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/koray-oner/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/hakkimda-koray-oner.jpg</image:loc>
       <image:title>Çalışma Dizini: Araçlar, Yazılar ve Yayınlar — Koray Öner</image:title>
@@ -103,7 +103,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/yayinlar/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-24</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/koray-oner-kapak.png</image:loc>
       <image:title>Yayımlanmış Çalışmalar (DOI) — Koray Öner</image:title>
@@ -351,7 +351,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/isten-ayrilma-hesaplama/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/isten-ayrilma-hesaplama-koray-oner.png</image:loc>
       <image:title>İşten Ayrılma Hesaplama 2026 — Çıkış Paketi — Koray Öner</image:title>
@@ -431,7 +431,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/maas-hesaplama/</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/maas-hesaplama-koray-oner.png</image:loc>
       <image:title>Brüt Net Maaş Hesaplama 2026 — 12 Aylık Bordro — Koray Öner</image:title>
@@ -719,7 +719,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/grafikler/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/grafikler-koray-oner.png</image:loc>
       <image:title>Ekonomi Grafikleri: Enflasyon, Faiz, Kur — Koray Öner</image:title>

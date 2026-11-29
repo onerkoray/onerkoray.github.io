@@ -183,6 +183,10 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [Metodoloji](https://korayoner.dev/ucret-kar-payi-optimizasyonu/metodoloji/): Şirket ortağı için optimum ücret nasıl bulunur? Beyan eşiği uçurumu, ikiye bölmeyle çözüm, çekirdek tutarlılığı ve 34 test.
 - [Metodoloji](https://korayoner.dev/vergi-kamasi-hesaplama/metodoloji/): Vergi kaması nasıl ölçüldü? OECD tanımı, marjinal oranın kapalı formdan türetilmesi, SGK tavanı zirvesi ve 39 test.
 - [Metodoloji](https://korayoner.dev/zam-hesaplama/metodoloji/): Brüt zam oranı neden nete aynen yansımaz? Kümülatif matrah, SGK tavanı ve üç bölge. Pazarlık için geriye çözüm ve 40 test.
+- [Türkiye Veri Araştırmaları](https://veri.korayoner.dev/): Makroekonomi serileri, veri kataloğu ve açık API.
+- [hesap-cekirdegi](https://www.npmjs.com/package/hesap-cekirdegi): npm üzerindeki bordro ve finans hesaplama paketi.
+- [Ocak 2027 panosu](https://korayoner.dev/ocak-2027/): Açıklanan mevzuat, henüz açıklanmayan kalemler ve senaryo bağlantıları.
+- [RSS](https://korayoner.dev/feed.xml): Yayın ve içerik güncellemeleri.
 
 ## Optional
 
