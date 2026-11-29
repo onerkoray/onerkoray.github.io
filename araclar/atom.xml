@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/araclar/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/araclar/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/araclar/atom.xml</id>
-  <updated>2026-11-29T14:33:32+03:00</updated>
+  <updated>2026-11-29T14:59:34+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -604,7 +604,7 @@
     <link href="https://korayoner.dev/kredi-hesaplama/"/>
     <id>https://korayoner.dev/kredi-hesaplama/</id>
     <published>2026-07-17T23:08:46+03:00</published>
-    <updated>2026-09-14T08:49:31+03:00</updated>
+    <updated>2026-11-29T14:59:34+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>Bankanın ilan ettiği faiz ödeyeceğiniz maliyet değildir. KKDF, BSMV ve masraflarla yıllık maliyet oranı, ödeme planı, erken kapama ve ek ödeme senaryoları.</summary>
   </entry>
@@ -624,7 +624,7 @@
     <link href="https://korayoner.dev/kira-artisi-hesaplama/"/>
     <id>https://korayoner.dev/kira-artisi-hesaplama/</id>
     <published>2026-07-17T22:21:49+03:00</published>
-    <updated>2026-11-06T05:29:18+03:00</updated>
+    <updated>2026-11-29T14:59:34+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>Kasım 2026'da yenilenen kiralarda yasal azami artış %31,23. Yeni kiranızı, sözleşmeden bugüne yasal kiranızı ve 2022'den beri her ayın oranını görün.</summary>
   </entry>
@@ -644,7 +644,7 @@
     <link href="https://korayoner.dev/maas-hesaplama/"/>
     <id>https://korayoner.dev/maas-hesaplama/</id>
     <published>2026-07-16T13:16:17+03:00</published>
-    <updated>2026-11-29T14:33:32+03:00</updated>
+    <updated>2026-11-29T14:59:34+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>2026 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2026 geçmiş yıllar ve netten brüte dahil.</summary>
   </entry>

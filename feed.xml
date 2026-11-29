@@ -6,7 +6,52 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 77 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 29 Nov 2026 11:33:32 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 11:59:34 GMT</lastBuildDate>
+    <item>
+      <title>Bordro Motoru — Metodoloji ve Parametreler</title>
+      <link>https://korayoner.dev/bordro/</link>
+      <guid>https://korayoner.dev/bordro/</guid>
+      <pubDate>Sun, 06 Sep 2026 21:00:00 GMT</pubDate>
+      <dcterms:modified>2026-11-29T14:59:34+03:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>Koray Öner'in maaş araçlarını çalıştıran açık bordro motoru: 2020-2026 vergi dilimleri, asgari ücret, SGK tavanı, istisnalar, hesap adımları ve değişiklik günlüğü.</description>
+    </item>
+    <item>
+      <title>Ekonomi Grafikleri: Enflasyon, Faiz, Kur</title>
+      <link>https://korayoner.dev/grafikler/</link>
+      <guid>https://korayoner.dev/grafikler/</guid>
+      <pubDate>Sat, 26 Sep 2026 09:57:20 GMT</pubDate>
+      <dcterms:modified>2026-11-29T14:59:34+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Türkiye'de fiyatlar, enflasyon, faiz, kur, altın, asgari ücret ve büyüme 2005'ten bugüne, G20 ile. TCMB, TÜİK, BIS ve Dünya Bankası verisi.</description>
+    </item>
+    <item>
+      <title>Kira Artışı Hesaplama — Kasım 2026: %31,23</title>
+      <link>https://korayoner.dev/kira-artisi-hesaplama/</link>
+      <guid>https://korayoner.dev/kira-artisi-hesaplama/</guid>
+      <pubDate>Fri, 17 Jul 2026 19:21:49 GMT</pubDate>
+      <dcterms:modified>2026-11-29T14:59:34+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Kasım 2026'da yenilenen kiralarda yasal azami artış %31,23. Yeni kiranızı, sözleşmeden bugüne yasal kiranızı ve 2022'den beri her ayın oranını görün.</description>
+    </item>
+    <item>
+      <title>Kredi Hesaplama ve Gerçek Maliyet</title>
+      <link>https://korayoner.dev/kredi-hesaplama/</link>
+      <guid>https://korayoner.dev/kredi-hesaplama/</guid>
+      <pubDate>Fri, 17 Jul 2026 20:08:46 GMT</pubDate>
+      <dcterms:modified>2026-11-29T14:59:34+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Bankanın ilan ettiği faiz ödeyeceğiniz maliyet değildir. KKDF, BSMV ve masraflarla yıllık maliyet oranı, ödeme planı, erken kapama ve ek ödeme senaryoları.</description>
+    </item>
+    <item>
+      <title>Brüt Net Maaş Hesaplama 2026 — 12 Aylık Bordro</title>
+      <link>https://korayoner.dev/maas-hesaplama/</link>
+      <guid>https://korayoner.dev/maas-hesaplama/</guid>
+      <pubDate>Thu, 16 Jul 2026 10:16:17 GMT</pubDate>
+      <dcterms:modified>2026-11-29T14:59:34+03:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>2026 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2026 geçmiş yıllar ve netten brüte dahil.</description>
+    </item>
     <item>
       <title>İşten Ayrılma Hesaplama 2026 — Çıkış Paketi</title>
       <link>https://korayoner.dev/isten-ayrilma-hesaplama/</link>
@@ -15,24 +60,6 @@
       <dcterms:modified>2026-11-29T14:33:32+03:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>İşten ayrılınca eline ne zaman ne geçer? Fesih türüne göre kıdem, ihbar, yıllık izin, son ay ücreti ve işsizlik maaşı — tek ekranda, ödeme takvimiyle.</description>
-    </item>
-    <item>
-      <title>Brüt Net Maaş Hesaplama 2026 — 12 Aylık Bordro</title>
-      <link>https://korayoner.dev/maas-hesaplama/</link>
-      <guid>https://korayoner.dev/maas-hesaplama/</guid>
-      <pubDate>Thu, 16 Jul 2026 10:16:17 GMT</pubDate>
-      <dcterms:modified>2026-11-29T14:33:32+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>2026 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2026 geçmiş yıllar ve netten brüte dahil.</description>
-    </item>
-    <item>
-      <title>Ekonomi Grafikleri: Enflasyon, Faiz, Kur</title>
-      <link>https://korayoner.dev/grafikler/</link>
-      <guid>https://korayoner.dev/grafikler/</guid>
-      <pubDate>Sat, 26 Sep 2026 09:57:20 GMT</pubDate>
-      <dcterms:modified>2026-11-29T14:17:09+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Türkiye'de fiyatlar, enflasyon, faiz, kur, altın, asgari ücret ve büyüme 2005'ten bugüne, G20 ile. TCMB, TÜİK, BIS ve Dünya Bankası verisi.</description>
     </item>
     <item>
       <title>TCMB Döviz Kurları — 27 Kasım 2026</title>
@@ -152,15 +179,6 @@
       <description>Sayıştay'ın raporlarıyla hesap: harcama ödeneğin %0,1 altında, net borçlanma limiti ise yıl içinde 1,94 trilyondan 2,73 trilyon TL'ye çıktı. 2027 için ne söyler?</description>
     </item>
     <item>
-      <title>Bordro Motoru — Metodoloji ve Parametreler</title>
-      <link>https://korayoner.dev/bordro/</link>
-      <guid>https://korayoner.dev/bordro/</guid>
-      <pubDate>Sun, 06 Sep 2026 21:00:00 GMT</pubDate>
-      <dcterms:modified>2026-11-06T06:13:07+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Koray Öner'in maaş araçlarını çalıştıran açık bordro motoru: 2020-2026 vergi dilimleri, asgari ücret, SGK tavanı, istisnalar, hesap adımları ve değişiklik günlüğü.</description>
-    </item>
-    <item>
       <title>2027'de Maaşım Ne Olur? Asgari Ücret Senaryosu</title>
       <link>https://korayoner.dev/asgari-ucret-zam-senaryosu/</link>
       <guid>https://korayoner.dev/asgari-ucret-zam-senaryosu/</guid>
@@ -195,15 +213,6 @@
       <dcterms:modified>2026-11-06T05:29:18+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>İşsiz kalırsanız birikim, kıdem, ihbar ve işsizlik ödeneğiyle kaç ay dayanırsınız? Enflasyonla artan giderleri ay ay yürütür, eksik acil durum fonunu hesaplar.</description>
-    </item>
-    <item>
-      <title>Kira Artışı Hesaplama — Kasım 2026: %31,23</title>
-      <link>https://korayoner.dev/kira-artisi-hesaplama/</link>
-      <guid>https://korayoner.dev/kira-artisi-hesaplama/</guid>
-      <pubDate>Fri, 17 Jul 2026 19:21:49 GMT</pubDate>
-      <dcterms:modified>2026-11-06T05:29:18+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Kasım 2026'da yenilenen kiralarda yasal azami artış %31,23. Yeni kiranızı, sözleşmeden bugüne yasal kiranızı ve 2022'den beri her ayın oranını görün.</description>
     </item>
     <item>
       <title>Ocak 2027 Memur Zammı Hesaplama</title>
@@ -1293,15 +1302,6 @@
       <dcterms:modified>2026-09-14T08:49:31+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Kendi harcamanızdan kişisel enflasyonunuzu hesaplayın: hangi kalem kaç puan ekledi, zammınız yetti mi? Resmî oran bir sepet ortalamasıdır, sizinki değil.</description>
-    </item>
-    <item>
-      <title>Kredi Hesaplama ve Gerçek Maliyet</title>
-      <link>https://korayoner.dev/kredi-hesaplama/</link>
-      <guid>https://korayoner.dev/kredi-hesaplama/</guid>
-      <pubDate>Fri, 17 Jul 2026 20:08:46 GMT</pubDate>
-      <dcterms:modified>2026-09-14T08:49:31+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Bankanın ilan ettiği faiz ödeyeceğiniz maliyet değildir. KKDF, BSMV ve masraflarla yıllık maliyet oranı, ödeme planı, erken kapama ve ek ödeme senaryoları.</description>
     </item>
     <item>
       <title>Ücret mi Kâr Payı mı? Optimum Dağılım</title>
