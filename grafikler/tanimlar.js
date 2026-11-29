@@ -28,8 +28,7 @@
   function enKucuk(a, f) { return Math.min.apply(null, a.map(f)); }
 
   var paraPolitikasiOlaylari = [
-    { ay: "2023-05", sira: 1, aciklama: "28 Mayıs 2023 · Cumhurbaşkanı seçimi ikinci oylaması" },
-    { ay: "2023-06", sira: 2, aciklama: "22 Haziran 2023 · TCMB politika faizini %8,5’ten %15’e çıkardı" }
+    { ay: "2023-06", sira: 1, aciklama: "22 Haziran 2023 · TCMB politika faizini %8,5’ten %15’e çıkardı" }
   ];
 
   var TANIM = {

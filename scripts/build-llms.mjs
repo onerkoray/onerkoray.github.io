@@ -37,7 +37,7 @@ export function llms() {
   const out = [
     "# Koray Öner — korayoner.dev",
     "",
-    "> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için ücretsiz hesaplama araçları ve bu hesapların kuralını anlatan yazılar. " +
+    "> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. " +
       n.arac + " araç, " + n.makale + " yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.",
     "",
     "Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değiştikçe sayfalar güncellenir; her sayfanın güncelleme tarihi site haritasında (" + M.site + "/sitemap.xml) ve akışlarda aynıdır. Yazar ve sorumlu: Koray Öner.",
