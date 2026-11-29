@@ -122,15 +122,28 @@
     });
   }
 
-  /* Türkçe para alanlarında basamaklar gruplanır; hesaplayıcıya aynı sayı iletilir. */
+  /* Türkçe para alanlarında basamaklar gruplanır; noktalı ondalık girdi korunur. */
+  var paraGruplari = new WeakSet();
+  var turkcePara = /^-?(?:\d+|\d{1,3}(?:\.\d{3})+)(?:,\d*)?$/;
+  document.querySelectorAll("input[data-tl-girdi]").forEach(function (input) {
+    if (input.value.includes(".") && turkcePara.test(input.value)) paraGruplari.add(input);
+  });
   document.addEventListener("input", function (event) {
     var input = event.target;
     if (event.isComposing || !input.matches?.("input[data-tl-girdi]")) return;
     var value = input.value;
-    if (!/^-?(?:\d+|\d{1,3}(?:\.\d{0,3})+)(?:,\d*)?$/.test(value)) return;
+    var rakamDuzenlemesi = (event.inputType === "insertText" && /^\d+$/.test(event.data || "")) ||
+      (event.inputType || "").startsWith("delete");
+    var eskiAyrac = paraGruplari.has(input) && rakamDuzenlemesi && /^-?[\d.]+(?:,\d*)?$/.test(value);
+    if (!turkcePara.test(value) && !eskiAyrac) {
+      paraGruplari.delete(input);
+      return;
+    }
     var parts = value.replace(/\./g, "").split(",");
     parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
     var formatted = parts.join(",");
+    if (formatted.includes(".")) paraGruplari.add(input);
+    else paraGruplari.delete(input);
     if (formatted === value) return;
     function yeniKonum(old) {
       var remaining = value.slice(0, old).replace(/\./g, "").length;
