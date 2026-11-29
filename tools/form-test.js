@@ -247,8 +247,8 @@ async function main() {
     await js("document.getElementById('tumu-goster').click()");
     ok("düğme bütün araçları açar", await js("document.querySelectorAll('.project-card[data-tags]:not(.is-hidden)').length") === await js("document.querySelectorAll('.project-card[data-tags]').length"));
     ok("gündem araçlardan önce", await js("document.getElementById('makaleler').compareDocumentPosition(document.getElementById('projects')) & 4") === 4);
-    ok("sıradaki tarihler görünüyor", await js("document.querySelectorAll('#gn-tarih li:not([hidden])').length") === 4);
-    ok("geçmiş tarih gösterilmiyor", await js("Array.prototype.every.call(document.querySelectorAll('#gn-tarih li:not([hidden])'),function(l){return l.getAttribute('data-tarih')>=new Date().toISOString().slice(0,10)})") === true);
+    const takvim = await js("(function(){var today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});var rows=[...document.querySelectorAll('#gn-tarih li[data-tarih]')];return {expected: rows.filter(l=>l.dataset.tarih>=today).slice(0,5).map(l=>l.dataset.tarih),shown: rows.filter(l=>!l.hidden).map(l=>l.dataset.tarih)};})()");
+    ok("İstanbul tarihine göre sıradaki en çok beş olay görünüyor", JSON.stringify(takvim.expected) === JSON.stringify(takvim.shown));
     ok("son veri TÜFE'yle aynı", (await js("document.querySelector('.gn-sayi').firstChild.textContent.trim()")) === "%" + T.aylar[T.sonAy].yillik.toFixed(2).replace(".", ","));
 
     await gonder("Emulation.setDeviceMetricsOverride", { width: 390, height: 800, deviceScaleFactor: 1, mobile: true });

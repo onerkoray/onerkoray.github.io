@@ -20,8 +20,8 @@
  *   1. <header class="site-header" role="banner">
  *   2. marka bağlantısı aria-label="Koray Öner ana sayfa" taşıyor, ad
  *      <span class="brand-name"> içinde
- *   3. gezinme aria-label="Birincil"
- *   4. menü her sayfada aynı yedi öğe, aynı sırada ve gerçekten oraya
+ *   3. gezinme diline uygun Birincil/Primary etiketi
+ *   4. diline uygun yedi menü öğesi aynı sırada ve gerçekten oraya
  *      gidiyor: Araçlar · Makaleler · Grafikler · Bordro Motoru ·
  *      Yayınlar · Hakkımda · Ara (7 Ekim 2026; önceden yalnız ilk üç öğe
  *      sabitti, 170 sayfada ~90 farklı menü vardı)
@@ -72,11 +72,13 @@ dosyalar(KOK).forEach(function (tam) {
   var h = (s.match(/<header class="site-header"[^>]*>[\s\S]*?<\/header>/) || [])[0];
   if (!h) return;
   sayfa++;
+  var en = p === "en/index.html";
 
   if (h.indexOf('<header class="site-header" role="banner">') !== 0) hata("header role=banner", p);
-  if (!/<a class="brand" href="[^"]+" aria-label="Koray Öner ana sayfa">/.test(h)) hata("marka aria-label", p);
+  var marka = en ? "Koray Öner home" : "Koray Öner ana sayfa";
+  if (!new RegExp('<a class="brand" href="[^"]+" aria-label="' + marka + '">').test(h)) hata("marka aria-label", p);
   if (h.indexOf('<span class="brand-name">Koray Öner</span>') < 0) hata("marka adı .brand-name", p);
-  if (h.indexOf('<nav class="site-nav" aria-label="Birincil">') < 0) hata("gezinme aria-label Birincil", p);
+  if (!h.includes('<nav class="site-nav" aria-label="' + (en ? "Primary" : "Birincil") + '">')) hata("gezinme aria-label", p);
 
   {
     var ogeler = [];
@@ -84,6 +86,10 @@ dosyalar(KOK).forEach(function (tam) {
     while ((m = re.exec(h))) ogeler.push([m[2].replace(/<[^>]+>/g, "").trim(), cozumle(m[1], p)]);
     var beklenen = [["Araçlar", "/araclar/"], ["Makaleler", "/makaleler/"], ["Grafikler", "/grafikler/"],
       ["Bordro Motoru", "/bordro/"], ["Yayınlar", "/yayinlar/"], ["Hakkımda", "/hakkimda/"], ["Ara", "/ara/"]];
+    if (en) {
+      var adlar = ["Calculators", "Articles", "Charts", "Payroll engine", "Publications", "Türkçe", "Search"];
+      beklenen = beklenen.map(function (o, i) { return [adlar[i], o[1]]; });
+    }
     var ilk = ogeler.map(function (o) { return o.join(" "); }).join(" · ");
     var ist = beklenen.map(function (o) { return o.join(" "); }).join(" · ");
     if (ilk !== ist) hata("menü her sayfada aynı yedi öğe", p, ilk);
@@ -112,7 +118,7 @@ dosyalar(KOK).forEach(function (tam) {
 });
 
 console.log("Site başlığı tek standartta\n\n  taranan sayfa: " + sayfa + "\n");
-var IDDIALAR = ["header role=banner", "marka aria-label", "marka adı .brand-name", "gezinme aria-label Birincil",
+var IDDIALAR = ["header role=banner", "marka aria-label", "marka adı .brand-name", "gezinme aria-label",
   "menü her sayfada aynı yedi öğe", "tema-erken.js <head> içinde", "tema-erken.js ertelenmemeli",
   "sitenin script.js'i yükleniyor", "tema düğmesini yalnız script.js dinliyor", "menü tek satıra sığıyor"];
 var kalan = 0;
