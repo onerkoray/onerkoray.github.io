@@ -64,6 +64,7 @@ jobs:
           mkdir "$RUNNER_TEMP/site"
           git archive HEAD | tar -x -C "$RUNNER_TEMP/site"
           cp index.html "$RUNNER_TEMP/site/index.html"
+          node "$RUNNER_TEMP/site/scripts/build-offline.mjs"
           rm -rf "$RUNNER_TEMP/site/.github"
           # Site içi arama dizini (Vercel derlemesindekiyle aynı betik).
           node scripts/build-search.mjs --output "$RUNNER_TEMP/site/pagefind"

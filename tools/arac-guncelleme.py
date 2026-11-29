@@ -464,7 +464,11 @@ def main():
         return 0
 
     mevcut = io.open(SAYFA, encoding="utf-8", newline="").read()
+    ek_yol = os.path.join(KOK, "tools", "diger-arac-kartlari.txt")
+    ek = io.open(ek_yol, encoding="utf-8", newline="").read()
     yeni, kayit = sayfayi_uret(mevcut)
+    ek_yeni, ek_kayit = sayfayi_uret(ek)
+    kayit += ek_kayit
 
     if args.liste:
         for yol, iso in sorted(kayit, key=lambda k: k[1], reverse=True):
@@ -473,17 +477,20 @@ def main():
         return 0
 
     if args.check:
-        if yeni != mevcut:
+        if yeni != mevcut or ek_yeni != ek:
             print("Arac kartlarindaki guncelleme tarihleri bayat. "
                   "Calistir: python tools/arac-guncelleme.py", file=sys.stderr)
             return 1
         print("Arac kartlari guncel.")
         return 0
 
-    if yeni == mevcut:
+    if yeni == mevcut and ek_yeni == ek:
         print("Arac kartlari zaten guncel.")
         return 0
-    io.open(SAYFA, "w", encoding="utf-8", newline="").write(yeni)
+    if yeni != mevcut:
+        io.open(SAYFA, "w", encoding="utf-8", newline="").write(yeni)
+    if ek_yeni != ek:
+        io.open(ek_yol, "w", encoding="utf-8", newline="").write(ek_yeni)
     print("%d arac kartina guncelleme tarihi yazildi." % len(kayit))
     return 0
 

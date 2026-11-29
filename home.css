@@ -325,7 +325,7 @@
 .gn-birim { font-size: 1rem; font-weight: 500; color: var(--text-muted); }
 .gn-alt { margin-top: .6rem !important; font-size: var(--type-metadata, .85rem); color: var(--text-muted); }
 .tumu-satir { margin: 1.5rem 0 0; text-align: center; }
-.tumu-satir:has(> [hidden]) { display: none; }
+.tumu-satir > :not([hidden]) + a { margin-inline-start: .8rem; }
 @media (max-width: 760px) {
   .gn-serit { grid-template-columns: 1fr; }
   .gn-olaylar li { grid-template-columns: 3.6rem minmax(0, 1fr); }

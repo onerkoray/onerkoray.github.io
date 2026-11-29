@@ -60,6 +60,21 @@
         ['Asgari brüt · yılın son dönemi',fmt(d.asgariBrut)+' TL'],['Asgari net · yılın son dönemi',fmt(d.asgariNet)+' TL']])+'</details>';
   }
 
+  function yilKarsilastir(brut) {
+    var alan = el("maas-yil-karsilastirma");
+    if (!alan || !B.yillar().includes(2027)) return;
+    var yillar = [2026, 2027];
+    var veri = yillar.map(function (yil) {
+      var alt = B.parametre(yil).donemler[0].asgariBrut;
+      if (brut < alt) return [String(yil), "Brüt tutar o yılın asgari ücretinin altında"];
+      var sonuc = B.hesaplaYil(brut, yil);
+      return [String(yil), "Ocak neti " + fmt(sonuc.aylar[0].net) + " TL · Yıllık net " + fmt(sonuc.toplam.net) + " TL"];
+    });
+    alan.innerHTML = '<h3>2026 ve 2027 karşılaştırması</h3><p class="rs-note">Aynı aylık brüt (' +
+      fmt(brut) + ' TL) ve tam yıl çalışma varsayımı.</p>' + R.facts(veri);
+    alan.hidden = false;
+  }
+
   function tabloCiz(hedef, sonuc) {
     var P = sonuc.parametre;
     var html = '<h3>12 aylık bordro</h3><p class="rs-note">Tutarlar TL. Dar ekranda tabloyu yatay kaydırabilirsiniz.</p><div class="rs-scroll" tabindex="0" role="region" aria-label="12 aylık bordro tablosu"><table class="rs-table maas-aylik-tablo">' +
@@ -103,6 +118,7 @@
     if(!el('rs-month').options.length) el('rs-month').innerHTML=sonuc.aylar.map(function(a,i){return '<option value="'+i+'">'+R.esc(a.ayAdi)+'</option>';}).join('');
     ozetCiz(el("summary"), sonuc);
     tabloCiz(el("table"), sonuc);
+    yilKarsilastir(sonuc.aylar[0].brut);
     el("results").hidden = false;
   }
 

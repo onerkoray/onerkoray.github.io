@@ -460,22 +460,69 @@
 
   /* ---- kurulum ------------------------------------------------------------------ */
   var kaplar = [].slice.call(document.querySelectorAll(".gr-sekil[data-kap]"));
+  var avifIsleniyor = false;
+
+  function indir(icerik, dosya, kap) {
+    var nesne = URL.createObjectURL(icerik);
+    var link = document.createElement("a");
+    link.href = nesne;
+    link.download = dosya;
+    kap.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(nesne); }, 1000);
+  }
+
+  async function avifKodla(svg) {
+    var resim = new Image();
+    resim.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    await resim.decode();
+    var gen = resim.naturalWidth, yuk = resim.naturalHeight;
+    if (!gen || !yuk) throw new Error("Grafik boyutları okunamadı.");
+    var olcek = Math.min(2, 1600 / Math.max(gen, yuk));
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(gen * olcek));
+    canvas.height = Math.max(1, Math.round(yuk * olcek));
+    var ctx = canvas.getContext("2d");
+    ctx.drawImage(resim, 0, 0, canvas.width, canvas.height);
+    var piksel = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    var isci = new Worker("/grafikler/avif-worker.mjs", { type: "module" });
+    var sayac;
+    try {
+      return await new Promise(function (resolve, reject) {
+        isci.onmessage = function (e) {
+          if (e.data instanceof ArrayBuffer) resolve(new Blob([e.data], { type: "image/avif" }));
+          else reject(new Error("AVIF çıktısı alınamadı."));
+        };
+        isci.onerror = reject;
+        sayac = window.setTimeout(function () { reject(new Error("AVIF kodlaması zaman aşımına uğradı.")); }, 120000);
+        isci.postMessage({ width: piksel.width, height: piksel.height, rgba: piksel.data.buffer }, [piksel.data.buffer]);
+      });
+    } finally {
+      window.clearTimeout(sayac);
+      isci.terminate();
+    }
+  }
+
   kaplar.forEach(function (kap) {
     var araclar = document.createElement("div");
     araclar.className = "gr-paylasim";
-    var bag = document.createElement("button"), svgDugme = document.createElement("button");
+    var bag = document.createElement("button"), svgDugme = document.createElement("button"), avifDugme = document.createElement("button");
     var elle = document.createElement("input"), mesaj = document.createElement("span");
     var ad = kap.querySelector(".gr-sekil-ad").textContent.trim();
-    bag.type = svgDugme.type = "button";
+    bag.type = svgDugme.type = avifDugme.type = "button";
     bag.textContent = "Bağlantıyı kopyala";
     svgDugme.textContent = "SVG indir";
+    avifDugme.textContent = "AVIF indir";
     bag.setAttribute("aria-label", ad + " grafik bağlantısını kopyala");
     svgDugme.setAttribute("aria-label", ad + " grafiğini SVG olarak indir");
+    avifDugme.setAttribute("aria-label", ad + " grafiğini AVIF olarak indir");
+    avifDugme.hidden = typeof Worker !== "function" || typeof WebAssembly !== "object" || typeof Image.prototype.decode !== "function";
     elle.readOnly = true;
     elle.hidden = true;
     elle.setAttribute("aria-label", "Grafik bağlantısı");
     mesaj.setAttribute("role", "status");
-    araclar.append(bag, svgDugme, elle, mesaj);
+    araclar.append(bag, svgDugme, avifDugme, elle, mesaj);
     var kaynakNotu = kap.querySelector("figcaption");
     kap.appendChild(araclar);
 
@@ -493,7 +540,7 @@
       });
     });
 
-    svgDugme.addEventListener("click", function () {
+    function grafikSvg() {
       var kaynak = kap.querySelector(".gr-tuval svg");
       if (!kaynak) return;
       var kopya = kaynak.cloneNode(true);
@@ -518,15 +565,33 @@
       var aciklama = document.createElementNS(SVGNS, "desc");
       aciklama.textContent = kaynakNotu ? kaynakNotu.textContent.trim() : kaynak.getAttribute("aria-label") || ad;
       kopya.prepend(baslik, aciklama, zemin);
-      var icerik = new XMLSerializer().serializeToString(kopya);
-      var nesne = URL.createObjectURL(new Blob([icerik], { type: "image/svg+xml;charset=utf-8" }));
-      var link = document.createElement("a");
-      link.href = nesne;
-      link.download = kap.id + ".svg";
-      araclar.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(function () { URL.revokeObjectURL(nesne); }, 1000);
+      return new XMLSerializer().serializeToString(kopya);
+    }
+
+    svgDugme.addEventListener("click", function () {
+      var svg = grafikSvg();
+      if (svg) indir(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }), kap.id + ".svg", araclar);
+    });
+
+    avifDugme.addEventListener("click", async function () {
+      if (avifIsleniyor) {
+        mesaj.textContent = "Önceki AVIF hazırlanıyor.";
+        return;
+      }
+      var svg = grafikSvg();
+      if (!svg) return;
+      avifIsleniyor = true;
+      avifDugme.disabled = true;
+      mesaj.textContent = "AVIF hazırlanıyor…";
+      try {
+        indir(await avifKodla(svg), kap.id + ".avif", araclar);
+        mesaj.textContent = "AVIF hazır.";
+      } catch {
+        mesaj.textContent = "AVIF hazırlanamadı. SVG seçeneğini kullanabilirsiniz.";
+      } finally {
+        avifIsleniyor = false;
+        avifDugme.disabled = false;
+      }
     });
   });
   kaplar.forEach(ciz);

@@ -45,7 +45,8 @@ def main():
     # yalnız tutarlılık bekçisi: ikisi ayrışırsa ya kart ya manifest eksik.
     import json
     n = json.load(io.open(os.path.join(KOK, "content.json"), encoding="utf-8"))["sayaclar"]["arac"]
-    kart = kart_sayisi(s)
+    ek = io.open(os.path.join(KOK, "tools", "diger-arac-kartlari.txt"), encoding="utf-8").read()
+    kart = kart_sayisi(s + ek)
     if kart != n:
         print("Manifestte %d araç, ana sayfada %d kart: biri eksik." % (n, kart), file=sys.stderr)
         return 1

@@ -2317,3 +2317,11 @@ html.ara-acik { overflow: hidden; }
 .op-tablo tbody tr:nth-child(4n+3), .op-tablo tbody tr:nth-child(4n+4) { background: color-mix(in srgb, var(--text) 4%, transparent); }
 .op-tablo tbody tr:nth-child(4n+1), .op-tablo tbody tr:nth-child(4n+2) { background: transparent; }
 .op-aciklama { font-size: var(--step--1); color: var(--text-muted); margin-top: 1rem; line-height: 2; }
+
+.offline-notice {
+  padding: .55rem max(1rem, calc((100% - 72rem) / 2));
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  font-size: .875rem;
+}

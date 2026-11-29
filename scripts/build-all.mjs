@@ -33,7 +33,8 @@ const ZINCIR = [
   ["python", "tools/en-sayfa.py"],
   ["python", "tools/metodoloji-blogu.py"],
   ["python", "tools/menu.py"],
-  ["python", "tools/stil-damgasi.py"]
+  ["python", "tools/stil-damgasi.py"],
+  ["node", "scripts/build-offline.mjs"]
 ];
 const env = { ...process.env, PYTHONIOENCODING: "utf-8" };
 const git = (...a) => execFileSync("git", a, { cwd: KOK, encoding: "utf8", maxBuffer: 1e9 });

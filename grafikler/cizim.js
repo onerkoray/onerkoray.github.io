@@ -112,6 +112,18 @@
       p.push('<text class="gr-eksen gr-eksen-x" x="' + xx + '" y="' + (H - kenar.alt + 18) + '">' + yil + "</text>");
     }
 
+    // Olaylar ay koordinatına yerleştirilir; kesin gün açıklamada korunur.
+    (o.olaylar || []).forEach(function (olay, i) {
+      var ay = xDeger(olay.ay);
+      if (ay < xDeger(o.x.min) || ay > xDeger(o.x.max)) return;
+      var xx = r1(x(ay));
+      var yaziSagda = xx < W - kenar.sag - 14;
+      p.push('<g class="gr-olay" data-olay="' + olay.sira + '"><title>' + kacis(olay.aciklama) + '</title>' +
+        '<line x1="' + xx + '" x2="' + xx + '" y1="' + kenar.ust + '" y2="' + (H - kenar.alt) + '"/>' +
+        '<text x="' + (xx + (yaziSagda ? 4 : -4)) + '" y="' + (kenar.ust + 11 + i * 14) +
+        '" text-anchor="' + (yaziSagda ? 'start' : 'end') + '">' + olay.sira + '</text></g>');
+    });
+
     // seriler
     o.seriler.forEach(function (s, si) {
       var d = "", onceki = null, alanYol = "";

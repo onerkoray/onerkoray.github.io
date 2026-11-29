@@ -44,7 +44,7 @@
   <meta name="twitter:description" content="Bankanın ilan ettiği faiz ödeyeceğiniz maliyet değildir. KKDF, BSMV ve masraflarla gerçek yıllık maliyet.">
   <meta name="twitter:image" content="https://korayoner.dev/images/kredi-hesaplama-koray-oner.png">
 
-  <link rel="stylesheet" href="../style.css?v=2db5cabe">
+  <link rel="stylesheet" href="../style.css?v=77f8bfff">
   <link rel="stylesheet" href="style.css?v=ee4b5855">
 
   <script type="application/ld+json">
@@ -188,7 +188,7 @@
             </p>
             <p class="alan">
               <label for="in-anapara">Kredi tutarı</label>
-              <span class="girdi-son"><input type="text" id="in-anapara" inputmode="decimal" value="250.000"><span>TL</span></span>
+              <span class="girdi-son"><input type="text" id="in-anapara" inputmode="decimal" data-tl-girdi value="250.000"><span>TL</span></span>
             </p>
             <p class="alan">
               <label for="in-faiz">Aylık faiz oranı</label>
@@ -234,15 +234,15 @@
                 </p>
                 <p class="alan">
                   <label for="in-sigorta-pesin">Peşin sigorta / ekspertiz</label>
-                  <span class="girdi-son"><input type="text" id="in-sigorta-pesin" inputmode="decimal" value="0"><span>TL</span></span>
+                  <span class="girdi-son"><input type="text" id="in-sigorta-pesin" inputmode="decimal" data-tl-girdi value="0"><span>TL</span></span>
                 </p>
                 <p class="alan">
                   <label for="in-sigorta-aylik">Aylık sigorta</label>
-                  <span class="girdi-son"><input type="text" id="in-sigorta-aylik" inputmode="decimal" value="0"><span>TL</span></span>
+                  <span class="girdi-son"><input type="text" id="in-sigorta-aylik" inputmode="decimal" data-tl-girdi value="0"><span>TL</span></span>
                 </p>
                 <p class="alan">
                   <label for="in-diger">Diğer peşin masraf</label>
-                  <span class="girdi-son"><input type="text" id="in-diger" inputmode="decimal" value="0"><span>TL</span></span>
+                  <span class="girdi-son"><input type="text" id="in-diger" inputmode="decimal" data-tl-girdi value="0"><span>TL</span></span>
                 </p>
               </div>
               <p class="alan-not">
@@ -301,7 +301,7 @@
         <div class="sekme-govde" id="p-ek" role="tabpanel" hidden>
           <p class="alan alan-tek">
             <label for="in-ek">Her ay taksite ek ödeme</label>
-            <span class="girdi-son"><input type="text" id="in-ek" inputmode="decimal" value="2.000"><span>TL</span></span>
+            <span class="girdi-son"><input type="text" id="in-ek" inputmode="decimal" data-tl-girdi value="2.000"><span>TL</span></span>
             <span class="alan-not">Ek ödeme doğrudan anaparadan düşer.</span>
           </p>
           <div id="ek-sonuc"></div>
@@ -327,7 +327,7 @@
             </p>
             <p class="alan">
               <label for="in-b-sigorta">B: peşin sigorta</label>
-              <span class="girdi-son"><input type="text" id="in-b-sigorta" inputmode="decimal" value="0"><span>TL</span></span>
+              <span class="girdi-son"><input type="text" id="in-b-sigorta" inputmode="decimal" data-tl-girdi value="0"><span>TL</span></span>
             </p>
           </div>
           <div id="kiyas-sonuc"></div>
@@ -558,6 +558,6 @@
 
   <script src="hesap.js?v=15e5fae2" defer></script>
   <script src="script.js?v=01bc16a8" defer></script>
-  <script src="../script.js?v=758618fb" defer></script>
+  <script src="../script.js?v=e31dfb16" defer></script>
 </body>
 </html>

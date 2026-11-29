@@ -122,6 +122,30 @@
     });
   }
 
+  /* Türkçe para alanlarında basamaklar gruplanır; hesaplayıcıya aynı sayı iletilir. */
+  document.addEventListener("input", function (event) {
+    var input = event.target;
+    if (event.isComposing || !input.matches?.("input[data-tl-girdi]")) return;
+    var value = input.value;
+    if (!/^-?(?:\d+|\d{1,3}(?:\.\d{0,3})+)(?:,\d*)?$/.test(value)) return;
+    var parts = value.replace(/\./g, "").split(",");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    var formatted = parts.join(",");
+    if (formatted === value) return;
+    function yeniKonum(old) {
+      var remaining = value.slice(0, old).replace(/\./g, "").length;
+      var p = 0;
+      while (remaining > 0 && p < formatted.length) {
+        if (formatted.charAt(p++) !== ".") remaining--;
+      }
+      return p;
+    }
+    var start = yeniKonum(input.selectionStart), end = yeniKonum(input.selectionEnd);
+    var direction = input.selectionDirection;
+    input.value = formatted;
+    input.setSelectionRange(start, end, direction);
+  }, true);
+
   /* ---- Araç dizini: arama + kategori filtresi (ana sayfa) ---- */
   var search = document.getElementById("tool-search-input");
   var searchClear = document.getElementById("tool-search-clear");
@@ -129,15 +153,49 @@
   var cards = Array.prototype.slice.call(document.querySelectorAll(".project-card[data-tags]"));
   if (cards.length && (search || chips.length)) {
     var activeCat = "hepsi";
-    /* Ana sayfa öne çıkan araçlarla açılır; arama, kategori ya da düğme bütün listeyi gösterir.
-       Kartların hepsi sayfada durur: iç bağlantılar ve arama dizini bundan etkilenmez. */
+    /* Ana sayfa önce seçkiyi açar. Katalog filtreleri kalan kartları isteğe göre yükler. */
     var tumu = document.getElementById("tumu-goster");
     var oneCikan = cards.filter(function (c) { return c.hasAttribute("data-one"); }).length;
-    var acik = !tumu || !oneCikan;
+    var toplamCipi = chips.find(function (c) { return c.dataset.filter === "hepsi"; });
+    var toplam = Number(toplamCipi && toplamCipi.dataset.adet) || cards.length;
+    var acik = !tumu || !oneCikan, yukleniyor = null;
+    var durum = document.getElementById("directory-status");
+
+    function kataloguGetir() {
+      if (cards.length === toplam) return Promise.resolve(true);
+      if (yukleniyor) return yukleniyor;
+      if (durum) durum.textContent = "Araçlar yükleniyor…";
+      yukleniyor = fetch("/ana-araclar.json").then(function (r) {
+        if (!r.ok) throw new Error("Katalog yüklenemedi.");
+        return r.json();
+      }).then(function (ek) {
+        var sablon = document.createElement("template");
+        sablon.innerHTML = ek.join("");
+        var yeniler = [].slice.call(sablon.content.querySelectorAll(".project-card[data-tags]"));
+        if (yeniler.length + cards.length !== toplam) throw new Error("Araç sayısı uyuşmuyor.");
+        var liste = cards[0].parentElement;
+        var son = liste.querySelector(".project-card--soon");
+        liste.insertBefore(sablon.content, son);
+        cards = cards.concat(yeniler);
+        return true;
+      }).catch(function () {
+        if (durum) durum.textContent = "Liste yüklenemedi. Araç kataloğunu kullanabilirsiniz.";
+        return false;
+      }).finally(function () {
+        yukleniyor = null;
+      });
+      return yukleniyor;
+    }
+
+    async function suz() {
+      if ((activeCat !== "hepsi" || (search && search.value.trim())) && !(await kataloguGetir())) return;
+      applyFilter();
+    }
     if (tumu && oneCikan) {
       tumu.hidden = false;
-      tumu.textContent = "Tüm araçları göster (" + cards.length + ")";
-      tumu.addEventListener("click", function () {
+      tumu.textContent = "Tüm araçları göster (" + toplam + ")";
+      tumu.addEventListener("click", async function () {
+        if (!(await kataloguGetir())) return;
         acik = true;
         applyFilter();
         var ilk = cards.filter(function (c) { return !c.hasAttribute("data-one"); })[0];
@@ -166,7 +224,7 @@
       var empty = document.getElementById("no-results");
       if (empty) empty.hidden = visible > 0;
       var status = document.getElementById("directory-status");
-      if (status) status.textContent = visible + " / " + cards.length + " araç gösteriliyor";
+      if (status) status.textContent = visible + " / " + toplam + " araç gösteriliyor";
       var soon = document.querySelector(".project-card--soon");
       if (soon) soon.hidden = !!q || activeCat !== "hepsi";
       /* Grafik kartları araç değil: arama ya da kategori seçiliyken
@@ -177,7 +235,7 @@
       if (searchClear) searchClear.hidden = !search || !search.value;
     }
     applyFilter();
-    if (search) search.addEventListener("input", applyFilter);
+    if (search) search.addEventListener("input", suz);
     if (searchClear) searchClear.addEventListener("click", function () {
       if (!search) return;
       search.value = "";
@@ -188,7 +246,7 @@
       chip.addEventListener("click", function () {
         activeCat = chip.getAttribute("data-filter");
         chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
-        applyFilter();
+        suz();
       });
     });
   }
@@ -214,7 +272,7 @@
     calcWrap.insertBefore(inputsDiv, head.nextSibling);
     var bar = document.createElement("p");
     bar.className = "report-actions no-print";
-    bar.innerHTML = '<button type="button" id="printBtn" class="btn btn-primary">🖨 Raporu yazdır / PDF kaydet</button>';
+    bar.innerHTML = '<button type="button" id="printBtn" class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM6 12h1"/></svg> Raporu yazdır / PDF kaydet</button>';
     calcWrap.appendChild(bar);
     var foot = document.createElement("div");
     foot.className = "report-foot";

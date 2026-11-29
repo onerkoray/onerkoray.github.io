@@ -32,7 +32,7 @@ const KAT_ACIKLAMA = {
 
 /* Ana sayfadaki kart, kendi klasörüne göre. */
 function kartlar() {
-  const ana = oku("index.html"), harita = {};
+  const ana = oku("index.html") + oku("tools/diger-arac-kartlari.txt"), harita = {};
   for (const m of ana.matchAll(/<li class="project-card[^"]*"[^>]*>[\s\S]*?<\/li>/g)) {
     const h = m[0].match(/<h3><a href="([^"]+)"/);
     if (h) harita[h[1].replace(/^\.?\//, "").replace(/\/$/, "")] = m[0];
@@ -362,7 +362,19 @@ export function sayfalar() {
   let h = oku("araclar/index.html");
   h = blok(h, "KATALOG", a.govde);
   h = blok(h, "KATALOG-LD", a.ld);
-  const out = { "araclar/index.html": h };
+  const kart = Object.values(kartlar()).filter((html) => /\bdata-tags=/.test(html.split(">")[0]));
+  const sayilar = { hepsi: kart.length };
+  for (const k of kart) {
+    const cat = k.match(/\bdata-cat="([^"]+)"/)[1];
+    sayilar[cat] = (sayilar[cat] || 0) + 1;
+  }
+  const home = oku("index.html").replace(/<button\b[^>]* data-filter="([^"]+)"[^>]*>/g,
+    (tag, cat) => tag.replace(/ data-adet="\d+"/, "").replace(/>$/, ' data-adet="' + (sayilar[cat] || 0) + '">'));
+  const out = {
+    "index.html": home,
+    "araclar/index.html": h,
+    "ana-araclar.json": JSON.stringify(kart.filter((html) => !/\bdata-one\b/.test(html.split(">")[0]))) + "\n"
+  };
   const iz = izler(out);
   Object.assign(out, iz.out);
   Object.assign(out, ilgililer(out, iz.adlar));

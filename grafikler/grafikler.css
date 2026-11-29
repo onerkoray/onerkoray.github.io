@@ -413,3 +413,9 @@ text.gr-isi-4, text.gr-isi-5, text.gr-isi-6 { fill: #fff; }
 .gr-paylasim [role="status"] { font-size: .85rem; color: var(--text-muted); }
 .gr-veri-tablo { font-variant-numeric: tabular-nums lining-nums; }
 .gr-veri-tablo :is(th, td):not(:first-child) { text-align: right; }
+
+.gr-olay line { stroke: var(--text-muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; }
+.gr-olay text { fill: var(--text); font: 600 10px var(--font-mono); }
+.gr-olay-kunye { font-size: .875rem; padding-block: .3rem .8rem; }
+.gr-olay-kunye ol { padding-inline-start: 1.35rem; margin: .4rem 0; }
+.gr-olay-kunye time { font-variant-numeric: tabular-nums; }

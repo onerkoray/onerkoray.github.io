@@ -240,12 +240,13 @@ async function main() {
     ok("gündem grafiği son ayı okur", (await js("__m('gn-okuma')")).indexOf("%" + T.aylar[T.sonAy].yillik.toFixed(2).replace(".", ",")) >= 0, await js("__m('gn-okuma')"));
     var gorunen = await js("document.querySelectorAll('.project-card[data-tags]:not(.is-hidden)').length");
     ok("öne çıkan 12 araç görünüyor", gorunen === 12, gorunen);
-    ok("bütün kartlar sayfada", await js("document.querySelectorAll('.project-card[data-tags]').length") >= 60);
+    ok("ilk yüklemede yalnızca seçki var", await js("document.querySelectorAll('.project-card[data-tags]').length") === 12);
     await js("__y('tool-search-input','beyanname')");
-    ok("arama gizli araçları da bulur", /Beyanname/i.test(await js("Array.prototype.map.call(document.querySelectorAll('.project-card[data-tags]:not(.is-hidden) h3'),function(h){return h.textContent}).join('|')")));
+    for (var tur = 0; tur < 30 && !await js("document.querySelectorAll('.project-card[data-tags]').length > 12"); tur++) await new Promise(r => setTimeout(r, 100));
+    ok("arama tam katalogda sonuç bulur", /Beyanname/i.test(await js("Array.prototype.map.call(document.querySelectorAll('.project-card[data-tags]:not(.is-hidden) h3'),function(h){return h.textContent}).join('|')")));
     await js("__y('tool-search-input','')");
     await js("document.getElementById('tumu-goster').click()");
-    ok("düğme bütün araçları açar", await js("document.querySelectorAll('.project-card[data-tags]:not(.is-hidden)').length") === await js("document.querySelectorAll('.project-card[data-tags]').length"));
+    ok("düğme bütün araçları açar", await js("document.querySelectorAll('.project-card[data-tags]:not(.is-hidden)').length") === 64);
     ok("gündem araçlardan önce", await js("document.getElementById('makaleler').compareDocumentPosition(document.getElementById('projects')) & 4") === 4);
     const takvim = await js("(function(){var today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});var rows=[...document.querySelectorAll('#gn-tarih li[data-tarih]')];return {expected: rows.filter(l=>l.dataset.tarih>=today).slice(0,5).map(l=>l.dataset.tarih),shown: rows.filter(l=>!l.hidden).map(l=>l.dataset.tarih)};})()");
     ok("İstanbul tarihine göre sıradaki en çok beş olay görünüyor", JSON.stringify(takvim.expected) === JSON.stringify(takvim.shown));

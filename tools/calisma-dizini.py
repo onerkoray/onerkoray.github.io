@@ -87,7 +87,7 @@ M = manifest()
 def araclar():
     """Ana sayfada kartı olan araçlar; ad ve kısa açıklama karttan, alan ve
     tarih content.json'dan (kategori anahtarı, ilk yayın günü)."""
-    s = oku("index.html")
+    s = oku("index.html") + oku("tools/diger-arac-kartlari.txt")
     kart = {}
     for g in re.findall(r'<li class="project-card(?![^"]*--(?:soon|grafik))[^"]*"[^>]*>([\s\S]*?)</li>', s):
         m = re.search(r'<h3><a href="([^"#]+)">([^<]+)</a></h3>', g)
@@ -289,29 +289,23 @@ def govde():
       <div class="wrap kd-iki">
         <div>
           <h2 id="ak-title">Açık kaynak</h2>
-          <p>Bordro, tazminat, emeklilik, kira geliri, vergi ve kredi hesaplarının çekirdeği <strong>%s</strong> adıyla npm'de yayında. Bağımlılığı yok; tarayıcıda ve Node.js'te aynı kodla çalışıyor ve sitedeki araçlar da onu kullanıyor. Her değişiklikte %d otomatik kontrol koşuyor.</p>
+          <p><strong>%s</strong> · Bordro ve finans hesaplama kütüphanesi.</p>
           <p><a href="https://www.npmjs.com/package/%s" rel="noopener">npm</a> · <a href="https://github.com/onerkoray/hesap-cekirdegi" rel="noopener">GitHub</a></p>
         </div>
         <div>
           <h2 id="veri-title">Resmî veri hatları</h2>
-          <p>Kur, enflasyon, faiz, altın ve mevduat serileri her gece resmî kaynaklardan çekilip birbirine karşı doğrulanıyor: TCMB, TÜİK, BIS ve Dünya Bankası. Tutmayan veri yayına girmiyor. Bu serilerden üretilen sayfalar: <a href="../grafikler/">ekonomi grafikleri</a>, <a href="../kira-artisi-hesaplama/">kira artışı</a>, <a href="../altin-mi-dolar-mi-mevduat-mi/">altın mı, dolar mı, mevduat mı</a>, <a href="../doviz-kurlari/">döviz kurları</a>.</p>
+          <p><a href="../grafikler/">Ekonomi grafikleri ve kaynakları</a> · <a href="https://veri.korayoner.dev/">Veri kataloğu ve açık API</a></p>
         </div>
       </div>
-    </section>''' % (ad_c, n_ci, ad_c))
+    </section>''' % (ad_c, ad_c))
 
     p.append(harita())
 
     p.append('''
     <section class="content kd-bolum" id="kanallar" aria-labelledby="kanal-title">
       <div class="wrap">
-        <h2 id="kanal-title">Başka yerlerde</h2>
-        <ul class="kd-kanallar">
-          <li><a href="https://github.com/onerkoray" rel="noopener me">GitHub</a><span>kaynak kod ve hesap çekirdeği</span></li>
-          <li><a href="https://orcid.org/0009-0005-8730-3577" rel="noopener me">ORCID</a><span>akademik kimlik</span></li>
-          <li><a href="https://ssrn.com/author=13261728" rel="noopener me">SSRN</a><span>ön baskılar</span></li>
-          <li><a href="https://www.linkedin.com/in/korayoner/" rel="noopener me">LinkedIn</a><span>iş birliği</span></li>
-          <li><a href="../hakkimda/#profiller">Tüm profiller</a><span>araştırma ve açık kaynak</span></li>
-        </ul>
+        <h2 id="kanal-title">Yazar</h2>
+        <p><a href="../hakkimda/#profiller">Koray Öner’in profilleri</a> · <a href="../iletisim/">İletişim</a></p>
       </div>
     </section>''')
     return "\n".join(p), ar, yz, yy, n_arac, n_yazi, n_yayin

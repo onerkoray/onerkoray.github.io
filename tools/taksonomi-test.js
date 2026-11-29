@@ -35,7 +35,7 @@ var fs = require("fs");
 var path = require("path");
 
 var KOK = path.join(__dirname, "..");
-var ana = fs.readFileSync(path.join(KOK, "index.html"), "utf8");
+var ana = fs.readFileSync(path.join(KOK, "index.html"), "utf8") + fs.readFileSync(path.join(KOK, "tools", "diger-arac-kartlari.txt"), "utf8");
 var css = fs.readFileSync(path.join(KOK, "style.css"), "utf8");
 var ikonlar = JSON.parse(fs.readFileSync(path.join(KOK, "tools", "card-icons.json"), "utf8"));
 var makaleler = JSON.parse(fs.readFileSync(path.join(KOK, "tools", "makaleler.json"), "utf8"));

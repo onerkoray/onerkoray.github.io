@@ -27,6 +27,11 @@
   function enBuyuk(a, f) { return Math.max.apply(null, a.map(f)); }
   function enKucuk(a, f) { return Math.min.apply(null, a.map(f)); }
 
+  var paraPolitikasiOlaylari = [
+    { ay: "2023-05", sira: 1, aciklama: "28 Mayıs 2023 · Cumhurbaşkanı seçimi ikinci oylaması" },
+    { ay: "2023-06", sira: 2, aciklama: "22 Haziran 2023 · TCMB politika faizini %8,5’ten %15’e çıkardı" }
+  ];
+
   var TANIM = {
     /* I. Fiyat seviyesi, Aralık 2004 = 100 */
     fiyat: function (r, W, s) {
@@ -78,6 +83,7 @@
       return {
         tur: "cizgi",
         id: "faiz", genislik: W, yukseklik: W < 560 ? 260 : 320,
+        olaylar: paraPolitikasiOlaylari,
         etiket: "TCMB politika faizi ve yıllık TÜFE, " + ayEtiket(f[0].ay) + "–" + ayEtiket(son.ay) + ".",
         notBicim: function (v) { return "%" + sayi(v, 2); },
         x: { tip: "ay", min: f[0].ay, max: son.ay },
@@ -117,6 +123,7 @@
       return {
         tur: "cizgi",
         id: "kur", genislik: W, yukseklik: W < 560 ? 300 : 380,
+        olaylar: paraPolitikasiOlaylari,
         etiket: "Dolar kuru ve tüketici fiyatları, Ocak 2005 = 100, logaritmik ölçek.",
         baz: true,
         x: { tip: "ay", min: k[0].ay, max: son.ay },
@@ -145,6 +152,7 @@
       return {
         tur: "cizgi",
         id: "reelKur", genislik: W, yukseklik: W < 560 ? 240 : 280,
+        olaylar: paraPolitikasiOlaylari,
         etiket: "Fiyatlara göre dolar, Ocak 2005 = 100. En düşük " + ayEtiket(mn.x) + ", en yüksek " + ayEtiket(mx.x) + ".",
         baz: true, notBicim: function (v) { return sayi(v, 1); },
         x: { tip: "ay", min: k[0].ay, max: k[k.length - 1].ay },

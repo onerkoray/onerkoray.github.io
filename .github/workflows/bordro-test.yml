@@ -1291,6 +1291,9 @@ jobs:
       - name: Stil damgaları güncel mi
         run: python tools/stil-damgasi.py --check
 
+      - name: Çevrimdışı dosya listesi güncel mi
+        run: node scripts/build-offline.mjs --check
+
       # Vurgu rengi kullanici tercihi (bes palet). Bir grafik serisi
       # var(--brand) kullanirsa verinin ANLAMI temayla degisiyor —
       # olculdu: emniyet testinde yesil temada CVD DeltaE 5,0.

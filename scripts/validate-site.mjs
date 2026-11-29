@@ -87,7 +87,7 @@ kirmizi("kırık iç bağlantı yok", [...new Set(kirik)]);
 
 /* 4. Tarih eşitliği. */
 const M = JSON.parse(oku("content.json"));
-const ana = oku("index.html"), kart = {};
+const ana = oku("index.html") + oku("tools/diger-arac-kartlari.txt"), kart = {};
 for (const m of ana.matchAll(/<li class="project-card[^"]*"[^>]*>[\s\S]*?<h3><a href="([^"]+)"[\s\S]*?card-updated">[^<]*<time datetime="([\d-]+)"/g)) kart[SITE + "/" + m[1].replace(/^\.?\//, "")] = m[2];
 const liste = {};
 for (const m of oku("makaleler/index.html").matchAll(/href="([a-z0-9-]+\/)"[\s\S]{0,1500}?(?:Güncelleme|Yayın)[^<]*<time datetime="([\d-]+)"/g)) if (!liste[SITE + "/makaleler/" + m[1]]) liste[SITE + "/makaleler/" + m[1]] = m[2];
