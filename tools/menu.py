@@ -69,8 +69,8 @@ BOLUM = {
     "ara": "ara",
 }
 
-NAV = re.compile(r'(?P<girinti>[ \t]*)<nav class="site-nav" aria-label="Birincil">.*?</nav>', re.S)
-YEREL = re.compile(r'\n[ \t]*<nav class="yerel-menu" aria-label="Bu sayfada">.*?</nav>\n', re.S)
+NAV = re.compile(r'(?P<girinti>[ \t]*)<nav class="site-nav" aria-label="(?:Birincil|Primary)">.*?</nav>', re.S)
+YEREL = re.compile(r'\n[ \t]*<nav class="yerel-menu" aria-label="(?:Bu sayfada|On this page)">.*?</nav>\n', re.S)
 LINK = re.compile(r'<a\b([^>]*)>(.*?)</a>', re.S)
 
 
@@ -104,14 +104,21 @@ def onek(gyol):
 
 def menu_html(gyol, girinti):
     on, aktif = onek(gyol), bolum(gyol)
-    satirlar = [girinti + '<nav class="site-nav" aria-label="Birincil">', girinti + "  <ul>"]
-    for etiket, yol, anahtar in MENU:
+    ingilizce = gyol == "en/index.html"
+    ad = "Primary" if ingilizce else "Birincil"
+    satirlar = [girinti + '<nav class="site-nav" aria-label="%s">' % ad, girinti + "  <ul>"]
+    en = ("Calculators", "Articles", "Charts", "Payroll engine", "Publications", "Türkçe", "Search")
+    for i, (etiket, yol, anahtar) in enumerate(MENU):
+        if ingilizce:
+            etiket = en[i]
         if yol.startswith("#"):
             href = yol if gyol == "index.html" else on + yol      # ../#projects, 404'te /#projects
         else:
             href = on + yol
         isaret = ""
-        if anahtar == aktif:
+        if ingilizce and anahtar == "hakkimda":
+            isaret = ' lang="tr" hreflang="tr" aria-label="Türkçe sürüm"'
+        elif anahtar == aktif:
             kendisi = gyol == yol + "index.html"
             isaret = ' aria-current="%s"' % ("page" if kendisi else "true")
         satirlar.append(girinti + '    <li><a href="%s"%s>%s</a></li>' % (href, isaret, etiket))
@@ -119,14 +126,15 @@ def menu_html(gyol, girinti):
     return "\n".join(satirlar)
 
 
-def yerel_html(ogeler):
+def yerel_html(ogeler, gyol):
     if not ogeler:
         return ""
     lis = "".join('<li><a href="%s">%s</a></li>' % (h, e) for h, e in ogeler)
-    return ('\n  <nav class="yerel-menu" aria-label="Bu sayfada">\n'
-            '    <div class="wrap"><span class="yerel-menu__baslik">Bu sayfada</span>'
-            "<ul>" + lis + "</ul></div>\n"
-            "  </nav>\n")
+    etiket = "On this page" if gyol == "en/index.html" else "Bu sayfada"
+    return ('\n  <nav class="yerel-menu" aria-label="%s">\n'
+            '    <div class="wrap"><span class="yerel-menu__baslik">%s</span>'
+            "<ul>%s</ul></div>\n"
+            "  </nav>\n") % (etiket, etiket, lis)
 
 
 def yerel_ogeler(html):
@@ -152,15 +160,20 @@ def donustur(html, gyol):
     yerel = yerel_ogeler(html)
     html = YEREL.sub("\n", html)
     html = NAV.sub(lambda x: menu_html(gyol, x.group("girinti")), html, count=1)
+    footer = re.search(r'<ul class="footer-links"[^>]*>.*?</ul>', html, re.S)
+    if footer and 'href="https://veri.korayoner.dev/"' not in footer.group(0):
+        ad = "Türkiye Data Research" if gyol == "en/index.html" else "Türkiye Veri Araştırmaları"
+        yer = html.rfind("\n", footer.start(), footer.end()) + 1
+        html = html[:yer] + '        <li><a href="https://veri.korayoner.dev/">%s</a></li>\n' % ad + html[yer:]
     if yerel:
         i = html.find("</header>")
         if i < 0:
             raise SystemExit("Başlık sonu bulunamadı: " + gyol)
         j = i + len("</header>")
         if html.startswith("\n", j):          # çoğu sayfa: </header> satır sonuyla biter
-            html = html[:j + 1] + yerel_html(yerel).lstrip("\n") + html[j + 1:]
+            html = html[:j + 1] + yerel_html(yerel, gyol).lstrip("\n") + html[j + 1:]
         else:                                  # sıkışık yazılmış sayfa: </header><main>
-            html = html[:j] + yerel_html(yerel).rstrip("\n") + "\n  " + html[j:]
+            html = html[:j] + yerel_html(yerel, gyol).rstrip("\n") + "\n  " + html[j:]
     return html
 
 

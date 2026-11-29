@@ -460,6 +460,74 @@
 
   /* ---- kurulum ------------------------------------------------------------------ */
   var kaplar = [].slice.call(document.querySelectorAll(".gr-sekil[data-kap]"));
+  kaplar.forEach(function (kap) {
+    var araclar = document.createElement("div");
+    araclar.className = "gr-paylasim";
+    var bag = document.createElement("button"), svgDugme = document.createElement("button");
+    var elle = document.createElement("input"), mesaj = document.createElement("span");
+    var ad = kap.querySelector(".gr-sekil-ad").textContent.trim();
+    bag.type = svgDugme.type = "button";
+    bag.textContent = "Bağlantıyı kopyala";
+    svgDugme.textContent = "SVG indir";
+    bag.setAttribute("aria-label", ad + " grafik bağlantısını kopyala");
+    svgDugme.setAttribute("aria-label", ad + " grafiğini SVG olarak indir");
+    elle.readOnly = true;
+    elle.hidden = true;
+    elle.setAttribute("aria-label", "Grafik bağlantısı");
+    mesaj.setAttribute("role", "status");
+    araclar.append(bag, svgDugme, elle, mesaj);
+    kap.querySelector("figcaption").after(araclar);
+
+    bag.addEventListener("click", function () {
+      var link = new URL(window.location.pathname + "#" + kap.id, window.location.origin).href;
+      Promise.resolve().then(function () { return navigator.clipboard.writeText(link); }).then(function () {
+        elle.hidden = true;
+        mesaj.textContent = "Bağlantı kopyalandı.";
+      }).catch(function () {
+        elle.hidden = false;
+        elle.value = link;
+        elle.focus();
+        elle.select();
+        mesaj.textContent = "Bağlantıyı seçili alandan kopyalayabilirsiniz.";
+      });
+    });
+
+    svgDugme.addEventListener("click", function () {
+      var kaynak = kap.querySelector(".gr-tuval svg");
+      if (!kaynak) return;
+      var kopya = kaynak.cloneNode(true);
+      var ozellikler = ["fill", "fill-opacity", "stroke", "stroke-opacity", "stroke-width", "stroke-dasharray",
+        "stroke-linecap", "stroke-linejoin", "font-family", "font-size", "font-weight", "text-anchor",
+        "paint-order", "opacity"];
+      var hedefler = kopya.querySelectorAll("*");
+      kaynak.querySelectorAll("*").forEach(function (el, i) {
+        var stil = getComputedStyle(el);
+        ozellikler.forEach(function (ad) { hedefler[i].style.setProperty(ad, stil.getPropertyValue(ad)); });
+      });
+      kopya.querySelectorAll(".gr-imlec, [tabindex]").forEach(function (el) {
+        if (el.matches(".gr-imlec")) el.remove();
+        else el.removeAttribute("tabindex");
+      });
+      var zemin = document.createElementNS(SVGNS, "rect");
+      zemin.setAttribute("width", "100%");
+      zemin.setAttribute("height", "100%");
+      zemin.setAttribute("fill", getComputedStyle(kaynak).getPropertyValue("--bg").trim());
+      var baslik = document.createElementNS(SVGNS, "title");
+      baslik.textContent = ad;
+      var aciklama = document.createElementNS(SVGNS, "desc");
+      aciklama.textContent = kap.querySelector("figcaption").textContent.trim();
+      kopya.prepend(baslik, aciklama, zemin);
+      var icerik = new XMLSerializer().serializeToString(kopya);
+      var nesne = URL.createObjectURL(new Blob([icerik], { type: "image/svg+xml;charset=utf-8" }));
+      var link = document.createElement("a");
+      link.href = nesne;
+      link.download = kap.id + ".svg";
+      araclar.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(function () { URL.revokeObjectURL(nesne); }, 1000);
+    });
+  });
   kaplar.forEach(ciz);
   if (zamanGirdi) zamanGuncelle();
 

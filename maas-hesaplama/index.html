@@ -194,6 +194,12 @@
             <label for="in-gross">Aylık brüt maaş</label>
             <input type="text" id="in-gross" inputmode="decimal" value="50000" aria-label="Aylık brüt maaş"> TL
           </p>
+          <div class="maas-ornekleri" aria-label="Örnek brüt tutarlar">
+            <button type="button" class="chip" data-brut-ornek="asgari">Asgari ücret</button>
+            <button type="button" class="chip" data-brut-ornek="50000">50.000 TL</button>
+            <button type="button" class="chip" data-brut-ornek="100000">100.000 TL</button>
+            <button type="button" class="chip" data-brut-ornek="tavan">SGK tavanı</button>
+          </div>
         </form></div>
 
         <div id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden><form class="panel">
@@ -224,12 +230,23 @@
           <span class="year-note">2022'de kaldırılan AGİ, yalnızca 2020-2021 bordrolarında uygulanır.</span>
         </div>
 
+        <p class="rs-note"><a href="../ocak-2027/">Ocak 2027 panosu</a> · <a href="../asgari-ucret-zam-senaryosu/">Asgari ücret zam senaryosu</a></p>
         <div id="pk-alan"></div>
         <p id="rs-status" class="rs-note" role="status" aria-live="polite"></p>
         <div id="results" class="rs-surface" hidden>
           <div class="year-row"><label for="rs-month">Kırılımını görmek istediğiniz ay</label><select id="rs-month"></select></div>
           <div id="summary"></div>
           <div id="table"></div>
+          <p class="rs-actions">
+            <button class="btn btn-secondary" type="button" id="maas-paylas">Hesabı bağlantı olarak kopyala</button>
+            <button class="btn btn-secondary" type="button" id="printBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6zM6 12h1"/></svg>
+              Raporu yazdır / PDF kaydet
+            </button>
+          </p>
+          <p class="rs-note">Bağlantıyı alan kişi girdiğiniz tutarı ve hesap seçeneklerini görebilir.</p>
+          <p class="rs-note" id="maas-paylas-durum" role="status"></p>
+          <input id="maas-paylas-adres" class="hesap-baglanti" type="text" aria-label="Hesap bağlantısı" readonly hidden>
         </div>
       </div>
     </section>
@@ -440,6 +457,7 @@
   <script src="../bordro/motor.js?v=2de19617" defer></script>
   <script src="../finans/profil.js?v=6c4b3529" defer></script>
   <script src="../finans/profil-kopru.js?v=b7e6ab34" defer></script>
+  <script src="../durum.js" defer></script>
   <script src="../sonuc-yuzeyi.js?v=85e4b0fb" defer></script>
   <script src="script.js?v=8b4afd8e" defer></script>
   <script src="../script.js?v=26caacf0" defer></script>

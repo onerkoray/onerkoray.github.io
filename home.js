@@ -55,22 +55,26 @@
   });
 })();
 
-/* Gündem şeridi: geçen tarihleri gizler, sıradaki üç tarihe kalan günü yazar (tools/gundem.js). */
+/* Gündem şeridi Türkiye takvim gününü ve sıradaki beş tarihi gösterir. */
 (function () {
   "use strict";
   var kap = document.getElementById("gn-tarih");
   if (!kap) return;
-  function iki(n) { return (n < 10 ? "0" : "") + n; }
-  var d = new Date(), bugun = d.getFullYear() + "-" + iki(d.getMonth() + 1) + "-" + iki(d.getDate());
+  var parcalar = new Intl.DateTimeFormat("tr-TR", {
+    timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit"
+  }).formatToParts(new Date());
+  var tarih = Object.fromEntries(parcalar.map(function (p) { return [p.type, p.value]; }));
+  var bugun = tarih.year + "-" + tarih.month + "-" + tarih.day;
   var gelen = Array.prototype.filter.call(kap.querySelectorAll("li[data-tarih]"), function (l) {
     return l.getAttribute("data-tarih") >= bugun;
-  }).slice(0, 4);
+  }).slice(0, 5);
   gelen.forEach(function (l) {
     var g = Math.round((Date.parse(l.getAttribute("data-tarih")) - Date.parse(bugun)) / 864e5);
     l.querySelector(".gn-gun").textContent = g === 0 ? "Bugün" : g === 1 ? "Yarın" : g + " gün";
     l.hidden = false;
   });
   if (gelen.length) kap.classList.add("gn-hazir");
+  else kap.querySelector(".gn-bos").hidden = false;
 })();
 
 /* Net maaş aleti: brüt değiştikçe bordro motoru yılı yeniden hesaplar; çizgi
@@ -86,7 +90,11 @@
   function tl(v) { return nf.format(Math.round(v)); }
   var NS = "http://www.w3.org/2000/svg", cizim = $("na-cizim"), girdi = $("na-brut"), kay = $("na-kaydirac");
   var W = 360, H = 132, SOL = 8, SAG = 352, UST = 22, ALT = 104, sonuc = null, etkin = -1;
+  var ornek = Number(kay.defaultValue);
   kay.min = String(Math.ceil(asgari / 500) * 500);
+  cizim.parentElement.hidden = false;
+  $("na-serit").hidden = false;
+  girdi.disabled = kay.disabled = false;
   $("na-yil").textContent = "· " + yil;
 
   function el(ad, oz) {
@@ -175,9 +183,16 @@
     kay.value = String(Math.min(+kay.max, Math.max(+kay.min, v)));
     hesapla(v);
   });
-  girdi.addEventListener("blur", function () { var v = sayi(girdi.value); girdi.value = tl(v > 0 ? Math.max(asgari, v) : 60000); if (!(v > 0)) hesapla(60000); });
+  girdi.addEventListener("blur", function () {
+    var v = sayi(girdi.value);
+    girdi.value = tl(v > 0 ? Math.max(asgari, Math.min(2000000, v)) : ornek);
+    if (!(v > 0)) {
+      kay.value = String(ornek);
+      hesapla(ornek);
+    }
+  });
   kay.addEventListener("input", function () { girdi.value = tl(+kay.value); hesapla(+kay.value); });
-  hesapla(sayi(girdi.value) || 60000);
+  hesapla(sayi(girdi.value) || ornek);
 })();
 
 /* Gündem grafiği: aya gelince o ayın yıllık enflasyonu okunur (tools/gundem.js çizer). */

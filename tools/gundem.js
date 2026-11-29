@@ -17,6 +17,7 @@ var fs = require("fs");
 var path = require("path");
 var KOK = path.dirname(__dirname);
 var M = require(path.join(KOK, "finans", "mali-takvim.js"));
+var B = require(path.join(KOK, "bordro", "motor.js"));
 var T = require(path.join(KOK, "finans", "tufe-serisi.js"));
 var KT = require(path.join(KOK, "finans", "kira-tufe.js"));
 var Z = require(path.join(KOK, "finans", "emekli-zammi-motoru.js"));
@@ -62,6 +63,7 @@ function blok() {
     '            <ol class="gn-olaylar">',
     tarihler.join("\n"),
     "            </ol>",
+    '            <p class="gn-bos" hidden>Takvimde ileri tarihli kayıt kalmadı.</p>',
     '            <p class="gn-alt"><a href="mali-takvim/">Mali takvimin tamamı</a></p>',
     "          </div>",
     '          <div class="gn-kart">',
@@ -69,17 +71,34 @@ function blok() {
     '            <p class="gn-sayi">' + son.yillik + ' <span class="gn-birim">yıllık enflasyon</span></p>',
     '            <div class="gn-grafik">' + gr.svg + "</div>",
     '            <p class="gn-okuma" id="gn-okuma">' + "İki yıl önce " + gr.ilkDeger + " idi. Ayların üzerine gelin.</p>",
-    '            <p class="gn-alt">' + son.alt + ' · <a href="enflasyon-hesaplama/">Enflasyon hesaplama</a></p>',
+    '            <p class="gn-alt">' + son.alt + ' · <a href="enflasyon-hesaplama/">Enflasyon hesaplama</a> · <a href="https://veri.korayoner.dev/">Veri serileri ve API</a></p>',
     "          </div>",
     "        </div>",
     "        " + BIT
   ].join("\n");
 }
 
+/* Brüt örneği formun varsayılanıyla aynı kaynaktan, sonuçlar bordro motorundan. */
+function maasOrnegi(s) {
+  var brut = Number(s.match(/id="na-kaydirac"[^>]* value="(\d+)"/)[1]);
+  var yil = B.sonYil(), hesap = B.hesaplaYil(brut, yil), t = hesap.toplam;
+  var nf = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
+  var tl = function (n) { return nf.format(Math.round(n)) + " TL"; };
+  var alanlar = {
+    "na-yil": "· " + yil, "na-net": nf.format(Math.round(hesap.aylar[0].net)),
+    "na-yillik": tl(t.net), "na-sgk": tl(t.sgk + t.issizlik), "na-vergi": tl(t.gelirVergisi + t.damga)
+  };
+  var sonuc = s.replace(/(<(?:dd|span) id="(na-[\w-]+)">)[^<]*(<\/(?:dd|span)>)/g, function (m, bas, id, bit) {
+    return Object.hasOwn(alanlar, id) ? bas + alanlar[id] + bit : m;
+  });
+  return sonuc.replace(/(<p class="na-okuma" id="na-okuma" aria-live="polite">).*?(<\/p>)/,
+    "$1Örnek bordro: aylık " + tl(brut) + " brüt. Aralık neti " + tl(hesap.aylar[11].net) + ".$2");
+}
+
 function main() {
   var s = fs.readFileSync(SAYFA, "utf8"), i = s.indexOf(BAS), j = s.indexOf(BIT);
   if (i < 0 || j < 0) throw new Error("İşaretçi yok: ANA-GUNDEM");
-  var yeni = s.slice(0, i) + blok() + s.slice(j + BIT.length);
+  var yeni = maasOrnegi(s.slice(0, i) + blok() + s.slice(j + BIT.length));
   if (process.argv.indexOf("--check") >= 0) {
     if (yeni !== s) { console.log("Gündem şeridi güncel değil: node tools/gundem.js"); return 1; }
     console.log("Gündem şeridi güncel.");

@@ -5,7 +5,9 @@
   var order = ["auto", "light", "dark"];
   /* Görünen etiket Türkçe; saklanan değer (auto/light/dark) aynı kalıyor ki
      tema-erken.js ve eski tercihler bozulmasın. */
-  var ETIKET = { auto: "Sistem", light: "Açık", dark: "Koyu" };
+  var en = document.documentElement.lang === "en";
+  var ETIKET = en ? { auto: "System", light: "Light", dark: "Dark" }
+    : { auto: "Sistem", light: "Açık", dark: "Koyu" };
   var btn = document.getElementById("themeToggle");
 
   function apply(mode) {
@@ -14,7 +16,7 @@
     if (btn) {
       var label = btn.querySelector(".theme-toggle-label");
       if (label) label.textContent = ETIKET[mode];
-      btn.title = "Tema: " + ETIKET[mode];
+      btn.title = (en ? "Theme: " : "Tema: ") + ETIKET[mode];
     }
   }
 
@@ -56,6 +58,7 @@
     ["lacivert", "#1f4e8c", "Lacivert"],
     ["bordo", "#8e2b3d", "Bordo"]
   ];
+  var accentLabelsEn = { grafit: "Graphite", yesil: "Green", lacivert: "Navy", bordo: "Burgundy" };
   var ESKI_ACCENT = { mavi: "lacivert", gul: "bordo" };
   function kayitliAccent() {
     var r = localStorage.getItem(ACCENT_KEY) || VARSAYILAN_ACCENT;
@@ -80,12 +83,15 @@
   if (headerInner && !headerInner.querySelector(".palette")) {
     var pal = document.createElement("div");
     pal.className = "palette";
+    var renk = en ? "Color" : "Renk";
+    var palet = en ? "Choose a color palette" : "Renk paleti seç";
     pal.innerHTML =
-      '<button class="theme-toggle palette-toggle" type="button" aria-expanded="false" aria-label="Renk paleti seç" title="Renk paleti">' +
-      '<span class="palette-dot" aria-hidden="true"></span><span class="theme-toggle-label">Renk</span></button>' +
+      '<button class="theme-toggle palette-toggle" type="button" aria-expanded="false" aria-label="' + palet + '" title="' + palet + '">' +
+      '<span class="palette-dot" aria-hidden="true"></span><span class="theme-toggle-label">' + renk + '</span></button>' +
       '<div class="palette-pop" hidden>' +
       ACCENTS.map(function (a) {
-        return '<button type="button" data-accent="' + a[0] + '" style="--sw:' + a[1] + '" aria-label="' + a[2] + ' renk" title="' + a[2] + '"></button>';
+        var ad = en ? accentLabelsEn[a[0]] : a[2];
+        return '<button type="button" data-accent="' + a[0] + '" style="--sw:' + a[1] + '" aria-label="' + ad + '" title="' + ad + '"></button>';
       }).join("") +
       "</div>";
     var themeBtn = headerInner.querySelector("#themeToggle");

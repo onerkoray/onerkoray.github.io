@@ -191,6 +191,8 @@ def govde():
     ad_c = cekirdek()
     n_arac, n_yazi, n_ci = H.arac_sayisi(), H.makale_sayisi(), H.ci_komut_sayisi()
     n_yayin = len(yy)
+    n_makale = sum(c.get("schemaTur", "ScholarlyArticle") == "ScholarlyArticle" for c in yy)
+    n_yazilim = sum(c.get("schemaTur") == "SoftwareSourceCode" for c in yy)
     son_ar = sorted([a for a in ar if a["tarih"]], key=lambda a: (a["tarih"], a["ad"]), reverse=True)[:6]
 
     p = []
@@ -199,20 +201,7 @@ def govde():
       <div class="wrap hero-inner">
         <p class="eyebrow">Koray Öner</p>
         <h1 id="hero-title">Çalışma dizini</h1>
-        <figure class="portre portre--kucuk kd-portre">
-          <div class="portre-cerceve">
-            <picture>
-              <source srcset="../images/koray-oner-portre-360.webp" type="image/webp">
-              <img src="../images/koray-oner-portre.jpg" width="160" height="160"
-                   alt="Koray Öner — yazılım geliştirici" decoding="async">
-            </picture>
-          </div>
-          <figcaption class="portre-etiket">
-            <span class="portre-ad">Koray Öner</span>
-            <span class="portre-rol">Yazılım geliştirici</span>
-          </figcaption>
-        </figure>
-        <p class="lede">Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesap araçları geliştiriyor; hesabın arkasındaki kuralı anlatan, her rakamı testle sabitlenmiş yazılar ve DOI ile kalıcı kaydı olan çalışmalar yayımlıyor. Bu sayfa hepsinin dizini: ne yapıldı, ne zaman, hangi alanda.</p>
+        <p class="lede">Hesaplama araçları, teknik yazılar, DOI kayıtları ve yazılım arşivleri.</p>
         <p class="kd-yonlendir">Kim olduğu için <a href="../hakkimda/">hakkımda</a>, ulaşmak için <a href="../iletisim/">iletişim</a> sayfası.</p>
         <dl class="kd-sayilar">
           <div><dt>Hesaplama aracı</dt><dd>%d</dd></div>
@@ -220,8 +209,9 @@ def govde():
           <div><dt>DOI'li çalışma</dt><dd>%d</dd></div>
           <div><dt>Otomatik kontrol</dt><dd>%d</dd></div>
         </dl>
+        <p class="kd-yonlendir">%d araştırma makalesi ve %d yazılım arşivi. Ekonomi serileri ve API için <a href="https://veri.korayoner.dev/">Türkiye Veri Araştırmaları</a>.</p>
       </div>
-    </section>''' % (n_arac, n_yazi, n_yayin, n_ci))
+    </section>''' % (n_arac, n_yazi, n_yayin, n_ci, n_makale, n_yazilim))
 
     p.append('''
     <section class="content kd-bolum" id="buyume" aria-labelledby="buyume-title">

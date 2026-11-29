@@ -1380,24 +1380,24 @@
         </div>
 
         <section class="net-alet" id="net-alet" aria-labelledby="na-baslik">
-          <p class="na-etiket" id="na-baslik">Net maaş <span id="na-yil"></span></p>
+          <p class="na-etiket" id="na-baslik">Net maaş <span id="na-yil">· 2026</span></p>
           <div class="na-girdi">
             <label for="na-brut">Aylık brüt maaş</label>
-            <span class="na-kutu"><input id="na-brut" type="text" inputmode="numeric" autocomplete="off" value="60.000"><span aria-hidden="true">TL</span></span>
+            <span class="na-kutu"><input id="na-brut" type="text" inputmode="numeric" autocomplete="off" value="60.000" disabled><span aria-hidden="true">TL</span></span>
           </div>
-          <input id="na-kaydirac" type="range" min="33000" max="400000" step="500" value="60000" aria-label="Brüt maaşı kaydırarak değiştir">
-          <p class="na-sonuc"><span id="na-net">—</span> <span class="na-birim">TL net, Ocak</span></p>
-          <div class="na-grafik">
+          <input id="na-kaydirac" type="range" min="33000" max="400000" step="500" value="60000" aria-label="Brüt maaşı kaydırarak değiştir" disabled>
+          <p class="na-sonuc"><span id="na-net">47.357</span> <span class="na-birim">TL net, Ocak</span></p>
+          <div class="na-grafik" hidden>
             <svg id="na-cizim" viewBox="0 0 360 132" role="img" aria-labelledby="na-cizim-ad"><title id="na-cizim-ad">Net maaşın 12 ay boyunca seyri</title></svg>
           </div>
-          <p class="na-okuma" id="na-okuma" aria-live="polite">&nbsp;</p>
-          <div class="na-serit" id="na-serit" aria-hidden="true"><i class="na-p na-p-net"></i><i class="na-p na-p-sgk"></i><i class="na-p na-p-vergi"></i></div>
+          <p class="na-okuma" id="na-okuma" aria-live="polite">Örnek bordro: aylık 60.000 TL brüt. Aralık neti 42.640 TL.</p>
+          <div class="na-serit" id="na-serit" aria-hidden="true" hidden><i class="na-p na-p-net"></i><i class="na-p na-p-sgk"></i><i class="na-p na-p-vergi"></i></div>
           <dl class="na-dokum">
-            <div><dt><i class="na-nokta na-p-net"></i>Yıllık net</dt><dd id="na-yillik">—</dd></div>
-            <div><dt><i class="na-nokta na-p-sgk"></i>SGK ve işsizlik</dt><dd id="na-sgk">—</dd></div>
-            <div><dt><i class="na-nokta na-p-vergi"></i>Gelir ve damga vergisi</dt><dd id="na-vergi">—</dd></div>
+            <div><dt><i class="na-nokta na-p-net"></i>Yıllık net</dt><dd id="na-yillik">539.685 TL</dd></div>
+            <div><dt><i class="na-nokta na-p-sgk"></i>SGK ve işsizlik</dt><dd id="na-sgk">108.000 TL</dd></div>
+            <div><dt><i class="na-nokta na-p-vergi"></i>Gelir ve damga vergisi</dt><dd id="na-vergi">72.315 TL</dd></div>
           </dl>
-          <p class="na-alt"><a href="maas-hesaplama/">12 aylık bordro dökümü</a> · <a href="asgari-ucret-zam-senaryosu/">2027'de ne olur?</a></p>
+          <p class="na-alt"><a href="maas-hesaplama/">12 aylık bordro dökümü</a> · <a href="ocak-2027/">Ocak 2027 panosu</a></p>
         </section>
 
         <nav class="hero-latest" aria-labelledby="latest-title">
@@ -1450,6 +1450,7 @@
               <li data-tarih="2027-11-30" hidden><span class="gn-gun"></span><a href="mali-takvim/">Emlak vergisi 2. taksit son günü</a><time datetime="2027-11-30">30 Kasım 2027</time></li>
               <li data-tarih="2027-12-03" hidden><span class="gn-gun"></span><a href="kira-artisi-hesaplama/">Kasım 2027 enflasyonu (TÜİK)</a><time datetime="2027-12-03">3 Aralık 2027</time></li>
             </ol>
+            <p class="gn-bos" hidden>Takvimde ileri tarihli kayıt kalmadı.</p>
             <p class="gn-alt"><a href="mali-takvim/">Mali takvimin tamamı</a></p>
           </div>
           <div class="gn-kart">

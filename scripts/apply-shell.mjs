@@ -36,7 +36,9 @@ function akislar(p) {
 }
 function akisBlogu(p) {
   return "  " + BAS + "\n" + akislar(p).map((a) =>
-    '  <link rel="alternate" type="application/atom+xml" title="' + a.baslik + '" href="/' + a.dosya + '">').join("\n") + "\n  " + BIT;
+    '  <link rel="alternate" type="application/atom+xml" title="' + a.baslik + '" href="/' + a.dosya + '">').join("\n") +
+    (p.url === M.site + "/" ? '\n  <link rel="alternate" type="application/rss+xml" title="Koray Öner — RSS" href="/feed.xml">' : "") +
+    "\n  " + BIT;
 }
 /* Önbellek damgası (?v=, tools/stil-damgasi.py) korunur: damgayı o araç yazar. */
 const aramaBlogu = (damga) => "  " + ABAS + '\n  <script type="module" src="/arama.js' + damga + '"></script>\n  ' + ABIT;

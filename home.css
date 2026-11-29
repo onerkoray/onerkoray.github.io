@@ -316,7 +316,7 @@
 .gn-olaylar { list-style: none; margin: .7rem 0 0; padding: 0; }
 #gn-tarih:not(.gn-hazir) .gn-olaylar { display: none; }
 .gn-olaylar li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) auto; gap: .75rem; align-items: baseline; padding: .45rem 0; border-top: 1px solid var(--border); }
-.gn-olaylar li[hidden] { display: none; }
+.gn-olaylar li[hidden], .na-grafik[hidden], .na-serit[hidden] { display: none; }
 .gn-olaylar li:first-child { border-top: 0; }
 .gn-gun { font: 650 1.05rem/1.2 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text); }
 .gn-olaylar li:first-child .gn-gun { color: var(--brand-strong); }

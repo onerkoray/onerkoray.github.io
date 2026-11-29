@@ -62,7 +62,7 @@
 
   function tabloCiz(hedef, sonuc) {
     var P = sonuc.parametre;
-    var html = '<h3>12 aylık bordro</h3><p class="rs-note">Tutarlar TL. Dar ekranda tabloyu yatay kaydırabilirsiniz.</p><div class="rs-scroll" tabindex="0" role="region" aria-label="12 aylık bordro tablosu"><table class="rs-table">' +
+    var html = '<h3>12 aylık bordro</h3><p class="rs-note">Tutarlar TL. Dar ekranda tabloyu yatay kaydırabilirsiniz.</p><div class="rs-scroll" tabindex="0" role="region" aria-label="12 aylık bordro tablosu"><table class="rs-table maas-aylik-tablo">' +
       '<caption>' + sonuc.yil + " yılı 12 aylık bordro dökümü</caption>" +
       "<thead><tr><th scope='col'>Ay</th><th scope='col'>Brüt</th><th scope='col'>SGK %14</th><th scope='col'>İşsizlik %1</th>" +
       "<th scope='col'>Gelir vergisi</th><th scope='col'>İstisna</th><th scope='col'>Damga</th><th scope='col'>Dilim</th><th scope='col'>Net maaş</th></tr></thead><tbody>";
@@ -201,5 +201,50 @@
   });
 
   document.querySelectorAll("form.panel").forEach(function(f){f.addEventListener("submit",function(e){e.preventDefault();aktifSekme()();});});
-  brutHesapla();
+  document.querySelectorAll("[data-brut-ornek]").forEach(function (dugme) {
+    dugme.addEventListener("click", function () {
+      var donem = B.parametre(seciliYil()).donemler[0], kod = dugme.dataset.brutOrnek;
+      var tutar = kod === "asgari" ? donem.asgariBrut : kod === "tavan" ? donem.sgkTavan : +kod;
+      elGross.value = fmt(tutar);
+      brutHesapla();
+    });
+  });
+
+  var paylasim = el("maas-paylas-adres"), paylasimDurumu = el("maas-paylas-durum");
+  function paylasimiTemizle() {
+    paylasim.hidden = true;
+    paylasim.value = "";
+    paylasimDurumu.textContent = "";
+  }
+  el("hesapla").addEventListener("input", function (e) {
+    if (e.target !== paylasim) paylasimiTemizle();
+  });
+  tabs.forEach(function (tab) { tab.addEventListener("click", paylasimiTemizle); });
+  var D = window.Durum;
+  if (D) {
+    var durum = D.ayristir("", window.location.hash).durum;
+    var yon = durum.get("yon"), tutar = durum.get("tutar"), yil = durum.get("yil"), agi = durum.get("agi");
+    if ((yon === "brut" || yon === "net") && /^\d{1,12}(?:\.\d{1,2})?$/.test(tutar || "") &&
+        +tutar > 0 && B.yillar().includes(+yil)) {
+      elYear.value = yil;
+      if (agi && Array.from(elAgi.options).some(function (s) { return s.value === agi; })) elAgi.value = agi;
+      (yon === "net" ? elNet : elGross).value = fmt(+tutar);
+      sekmeSec(el(yon === "net" ? "tab-2" : "tab-1"));
+    } else brutHesapla();
+
+    el("maas-paylas").addEventListener("click", function () {
+      var netMi = el("tab-2").getAttribute("aria-selected") === "true";
+      var tutar = num(netMi ? "in-net" : "in-gross");
+      if (!Number.isFinite(tutar) || tutar <= 0 || tutar >= 1e12) {
+        paylasimDurumu.textContent = "Geçerli bir maaş tutarı girin.";
+        return;
+      }
+      var d = new URLSearchParams({ yon: netMi ? "net" : "brut", tutar: tutar.toFixed(2), yil: String(seciliYil()) });
+      if (!agiSarma.hidden) d.set("agi", elAgi.value);
+      D.baglantiKopyala(d, paylasim, paylasimDurumu);
+    });
+  } else {
+    el("maas-paylas").hidden = true;
+    brutHesapla();
+  }
 })();

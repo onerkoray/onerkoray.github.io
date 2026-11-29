@@ -239,14 +239,24 @@ def uygula(icerik, bas, bit, yeni):
 
 def main():
     kayitlar = json.loads(oku(MANIFEST))
-    yazilar = [yazi_bilgisi(k) for k in kayitlar]
-    # En yeni güncelleme önce; eşitlikte manifest sırası korunur
-    yazilar.sort(key=lambda y: y["guncelleme"], reverse=True)
-    # Kategori ve yayın yılı tek kaynaktan: content.json
     icerik = json.loads(oku("content.json"))
-    sayfa = {s["dosya"]: s for s in icerik["sayfalar"]}
+    sayfa = {s["dosya"].split("/")[1]: s for s in icerik["sayfalar"]
+             if s["type"] == "makale" and not s["noindex"]}
+    slugs = [k["slug"] for k in kayitlar]
+    if len(slugs) != len(set(slugs)):
+        raise SystemExit("Makale kartı kayıtlarında yinelenen adres var.")
+    eksik = sorted(set(sayfa) - set(slugs))
+    gecersiz = sorted(set(slugs) - {s["dosya"].split("/")[1] for s in icerik["sayfalar"] if s["type"] == "makale"})
+    if eksik or gecersiz or len(sayfa) != icerik["sayaclar"]["makale"]:
+        raise SystemExit("Makale dizini manifestle uyuşmuyor. Kartı eksik: %s. Sayfası eksik: %s."
+                         % (", ".join(eksik) or "—", ", ".join(gecersiz) or "—"))
+    yazilar = [yazi_bilgisi(k) for k in kayitlar if k["slug"] in sayfa]
+    # En yeni güncelleme önce; eşitlikte manifest sırası korunur.
+    yazilar.sort(key=lambda y: y["guncelleme"], reverse=True)
     for y in yazilar:
-        s = sayfa["makaleler/%s/index.html" % y["slug"]]
+        s = sayfa[y["slug"]]
+        if s["category"] not in icerik["kategoriler"]:
+            raise SystemExit("Makale kategorisi eksik: " + y["slug"])
         y["kategori"], y["yil"] = s["category"], s["published"][:4]
 
     isler = [

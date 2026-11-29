@@ -57,7 +57,7 @@ function xmlHatalari(ad) {
 }
 const AKISLAR = ["atom.xml", "makaleler/atom.xml", "araclar/atom.xml"];
 console.log("Site doğrulaması\n");
-kirmizi("XML iyi biçimli (sitemap + 3 akış)", ["sitemap.xml", ...AKISLAR].flatMap((a) => existsSync(join(KOK, a)) ? xmlHatalari(a) : [a + ": yok"]));
+kirmizi("XML iyi biçimli (sitemap, Atom ve RSS)", ["sitemap.xml", "feed.xml", ...AKISLAR].flatMap((a) => existsSync(join(KOK, a)) ? xmlHatalari(a) : [a + ": yok"]));
 
 /* 2. Sitemap = bağımsız tarama. */
 const indeks = new Set(sayfalar.filter((d) => d !== "404.html" && !/<meta\s+name="robots"\s+content="[^"]*noindex/.test(oku(d))).map(urlOf));

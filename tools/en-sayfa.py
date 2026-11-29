@@ -316,14 +316,15 @@ def govde():
       <div class="wrap">
         <header class="hk-bas">
           <p class="hk-etiket">Research</p>
-          <h2 id="research-title">Papers with a DOI</h2>
+          <h2 id="research-title">DOI records</h2>
+          <p>%d research papers and %d software archive%s (%d DOI records). The software archive is linked in the Payroll engine section above.</p>
           <p>Deposited on Zenodo with a permanent DOI, all linked to ORCID 0009-0005-8730-3577. The papers are written in Turkish; titles are given as published.</p>
         </header>
         <ol class="kd-yayinlar">%s</ol>
       </div>
-    </section>''' % "".join(
+    </section>''' % (len(yy), len(yazilim), "" if len(yazilim) == 1 else "s", len(tum),  "".join(
         '<li><time datetime="%s">%s</time><a href="https://doi.org/%s" rel="noopener" lang="tr">%s</a></li>' % (
-            c["tarih"], tarih_en(c["tarih"]), c["doi"], kacis(c["baslik"])) for c in yy))
+            c["tarih"], tarih_en(c["tarih"]), c["doi"], kacis(c["baslik"])) for c in yy)))
 
     p.append('''
     <section id="elsewhere" class="hk-bolum" aria-labelledby="elsewhere-title">

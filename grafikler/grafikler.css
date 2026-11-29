@@ -405,3 +405,11 @@ text.gr-isi-4, text.gr-isi-5, text.gr-isi-6 { fill: #fff; }
   .gr-hud-donem { padding: 0 .6rem; }
 }
 @media print { .gr-donem, .gr-ulkeler { display: none !important; } }
+
+.gr-sekil[id] { scroll-margin-top: 7rem; }
+.gr-paylasim { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .85rem; margin-top: .6rem; }
+.gr-paylasim button { color: var(--text); background: transparent; border: 0; padding: .2rem 0; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.gr-paylasim input { max-width: 100%; }
+.gr-paylasim [role="status"] { font-size: .85rem; color: var(--text-muted); }
+.gr-veri-tablo { font-variant-numeric: tabular-nums lining-nums; }
+.gr-veri-tablo :is(th, td):not(:first-child) { text-align: right; }

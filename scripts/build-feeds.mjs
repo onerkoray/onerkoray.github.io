@@ -104,6 +104,29 @@ function atom(a) {
   return out.join("\n") + "\n";
 }
 
+function rss() {
+  const a = AKISLAR[0];
+  const liste = indeks.filter((s) => a.turler.includes(s.type))
+    .sort((x, y) => zamanSirasi(guncelZaman(y), guncelZaman(x)) || x.url.localeCompare(y.url));
+  const tarih = (s) => new Date(s).toUTCString();
+  const out = ['<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dcterms="http://purl.org/dc/terms/">',
+    '  <channel>', '    <title>' + xml(a.baslik) + '</title>', '    <link>' + SITE + '/</link>',
+    '    <description>' + xml(a.alt) + '</description>', '    <language>tr</language>',
+    '    <atom:link href="' + SITE + '/feed.xml" rel="self" type="application/rss+xml"/>'];
+  if (liste.length) out.push("    <lastBuildDate>" + tarih(guncelZaman(liste[0])) + "</lastBuildDate>");
+  for (const s of liste) {
+    const url = xml(s.url);
+    out.push("    <item>", "      <title>" + xml(s.title) + "</title>", "      <link>" + url + "</link>",
+      "      <guid>" + url + "</guid>", "      <pubDate>" + tarih(yayinZaman(s)) + "</pubDate>",
+      "      <dcterms:modified>" + guncelZaman(s) + "</dcterms:modified>");
+    if (s.category) out.push("      <category>" + xml(M.kategoriler[s.category]) + "</category>");
+    if (s.description) out.push("      <description>" + xml(s.description) + "</description>");
+    out.push("    </item>");
+  }
+  return out.concat("  </channel>", "</rss>", "").join("\n");
+}
+
 /* Arama paletinin boş sorgu listesi: manifestteki öne çıkanlar. */
 const TUR_ADI = { arac: "Araç", makale: "Makale", metodoloji: "Metodoloji", grafik: "Grafik", sayfa: "Sayfa" };
 function oneriler() {
@@ -118,7 +141,7 @@ function robots() {
 }
 
 export function dosyalar() {
-  const d = { "sitemap.xml": sitemap(), "robots.txt": robots(), "arama-oneriler.json": oneriler() };
+  const d = { "sitemap.xml": sitemap(), "feed.xml": rss(), "robots.txt": robots(), "arama-oneriler.json": oneriler() };
   for (const a of AKISLAR) d[a.dosya] = atom(a);
   return d;
 }

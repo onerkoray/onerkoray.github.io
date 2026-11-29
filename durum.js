@@ -49,7 +49,23 @@
     if (hedef !== l.pathname + l.search + l.hash) root.history.replaceState(null, "", hedef);
   }
 
-  var Durum = { oku: oku, yaz: yaz, ayristir: ayristir, adres: adres };
+  async function baglantiKopyala(durum, alan, mesaj) {
+    var url = new URL(adres(root.location.pathname, durum, ""), root.location.origin).href;
+    try {
+      await root.navigator.clipboard.writeText(url);
+      alan.hidden = true;
+      alan.value = "";
+      mesaj.textContent = "Bağlantı kopyalandı.";
+    } catch (e) {
+      alan.hidden = false;
+      alan.value = url;
+      alan.focus();
+      alan.select();
+      mesaj.textContent = "Bağlantıyı seçili alandan kopyalayabilirsiniz.";
+    }
+  }
+
+  var Durum = { oku: oku, yaz: yaz, ayristir: ayristir, adres: adres, baglantiKopyala: baglantiKopyala };
   if (typeof module === "object" && module.exports) module.exports = Durum;
   else root.Durum = Durum;
 })(typeof window !== "undefined" ? window : this);

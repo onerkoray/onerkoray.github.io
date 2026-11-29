@@ -50,7 +50,11 @@ export function llms() {
     if (yz.length) out.push("## Yazılar: " + adi, "", ...yz.map(satir), "");
   }
   const yontem = acik.filter((s) => s.type === "metodoloji" || s.type === "grafik");
-  out.push("## Yöntem, veri ve grafikler", "", ...yontem.map(satir), "");
+  out.push("## Yöntem, veri ve grafikler", "", ...yontem.map(satir),
+    "- [Türkiye Veri Araştırmaları](https://veri.korayoner.dev/): Makroekonomi serileri, veri kataloğu ve açık API.",
+    "- [hesap-cekirdegi](https://www.npmjs.com/package/hesap-cekirdegi): npm üzerindeki bordro ve finans hesaplama paketi.",
+    "- [Ocak 2027 panosu](" + M.site + "/ocak-2027/): Açıklanan mevzuat, henüz açıklanmayan kalemler ve senaryo bağlantıları.",
+    "- [RSS](" + M.site + "/feed.xml): Yayın ve içerik güncellemeleri.", "");
   const ops = acik.filter((s) => s.type === "sayfa" || (s.type === "arac" && s.parent));
   out.push("## Optional", "", ...ops.map(satir), "");
   return out.join("\n");
