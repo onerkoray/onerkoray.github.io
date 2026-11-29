@@ -6,7 +6,25 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 77 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 29 Nov 2026 11:59:34 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 14:45:31 GMT</lastBuildDate>
+    <item>
+      <title>Torba Yasa Beklentileri Tuttu mu? (2023–2026)</title>
+      <link>https://korayoner.dev/makaleler/torba-yasa-beklenti-tutuyor-mu/</link>
+      <guid>https://korayoner.dev/makaleler/torba-yasa-beklenti-tutuyor-mu/</guid>
+      <pubDate>Mon, 21 Sep 2026 04:45:40 GMT</pubDate>
+      <dcterms:modified>2026-11-29T17:45:31+03:00</dcterms:modified>
+      <category>Mevzuat</category>
+      <description>Tekrarlayan torba yasa beklentilerinin kaçı yasalaştı? Sekiz torba kanun Resmî Gazete künyeleriyle tarandı: gelen maddelerin tamamı tek bir yıla düşüyor.</description>
+    </item>
+    <item>
+      <title>Torba Yasa 2026-2027: Ne Var, Ne Yok</title>
+      <link>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</link>
+      <guid>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</guid>
+      <pubDate>Fri, 04 Sep 2026 23:57:58 GMT</pubDate>
+      <dcterms:modified>2026-11-29T17:45:31+03:00</dcterms:modified>
+      <category>Mevzuat</category>
+      <description>Yeni torba yasada ne var? TBMM'nin 20 Ekim 2026'da taranan teklif listesinde yeni bir çok konulu torba kanun yok. Yürürlükteki kanunlar ve Ekim-Aralık takvimi.</description>
+    </item>
     <item>
       <title>Bordro Motoru — Metodoloji ve Parametreler</title>
       <link>https://korayoner.dev/bordro/</link>
@@ -296,15 +314,6 @@
       <description>Memur ve memur emeklisinin Ocak 2027 zammı: toplu sözleşmedeki %5 ve enflasyon farkı. Fark doğdu; üç senaryoda zam ve maaşa etkisi.</description>
     </item>
     <item>
-      <title>Torba Yasa 2026-2027: Ne Var, Ne Yok</title>
-      <link>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</link>
-      <guid>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</guid>
-      <pubDate>Fri, 04 Sep 2026 23:57:58 GMT</pubDate>
-      <dcterms:modified>2026-11-04T14:46:17+03:00</dcterms:modified>
-      <category>Mevzuat</category>
-      <description>Yeni torba yasada ne var? TBMM'nin 20 Ekim 2026'da taranan teklif listesinde yeni bir çok konulu torba kanun yok. Yürürlükteki kanunlar ve Ekim-Aralık takvimi.</description>
-    </item>
-    <item>
       <title>2027 Yıllık Programı: Emekli, Maaş ve SGK</title>
       <link>https://korayoner.dev/makaleler/yillik-program-2027/</link>
       <guid>https://korayoner.dev/makaleler/yillik-program-2027/</guid>
@@ -456,15 +465,6 @@
       <dcterms:modified>2026-10-03T20:34:52+03:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>SGK rapor parası (geçici iş göremezlik ödeneği) ne kadar? Hastalık, iş kazası ve doğum raporu; son 12 ayın kazancından günlük ödenek ve raporlu ayda elinize geçen.</description>
-    </item>
-    <item>
-      <title>Torba Yasa Beklentileri Tuttu mu? (2023–2026)</title>
-      <link>https://korayoner.dev/makaleler/torba-yasa-beklenti-tutuyor-mu/</link>
-      <guid>https://korayoner.dev/makaleler/torba-yasa-beklenti-tutuyor-mu/</guid>
-      <pubDate>Mon, 21 Sep 2026 04:45:40 GMT</pubDate>
-      <dcterms:modified>2026-10-03T16:29:45+03:00</dcterms:modified>
-      <category>Mevzuat</category>
-      <description>Tekrarlayan torba yasa beklentilerinin kaçı yasalaştı? Sekiz torba kanun Resmî Gazete künyeleriyle tarandı: gelen maddelerin tamamı tek bir yıla düşüyor.</description>
     </item>
     <item>
       <title>Emekli Çalışan Maaş Hesaplama 2026 (SGDP)</title>
