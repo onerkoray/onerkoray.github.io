@@ -186,6 +186,7 @@
       var p = document.getElementById(t.getAttribute("aria-controls"));
       if (p) p.hidden = !sec;
     });
+    paylasimiTemizle();
     if (tab.id === "tab-1") brutHesapla(); else netHesapla();
   }
   tabs.forEach(function (tab, i) {
@@ -219,7 +220,6 @@
   el("hesapla").addEventListener("input", function (e) {
     if (e.target !== paylasim) paylasimiTemizle();
   });
-  tabs.forEach(function (tab) { tab.addEventListener("click", paylasimiTemizle); });
   var D = window.Durum;
   if (D) {
     var durum = D.ayristir("", window.location.hash).durum;
