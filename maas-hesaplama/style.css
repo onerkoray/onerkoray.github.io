@@ -128,23 +128,3 @@ table.makale-istisna, table.makale-istisna-yillar { min-width: 0; }
   .maas-profil { grid-template-columns: 1fr; gap: 0.1rem 0; }
   .maas-profil dd { margin-bottom: 0.5rem; }
 }
-
-.maas-ornekleri, .rs-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
-.rs-actions svg { vertical-align: -3px; margin-inline-end: .25rem; }
-.hesap-baglanti { width: min(100%, 42rem); }
-.maas-aylik-tablo { font-variant-numeric: tabular-nums lining-nums; }
-.rs-tool .maas-aylik-tablo :is(th, td):not(:first-child) { text-align: right; }
-@media (max-width: 700px) {
-  .rs-tool .maas-aylik-tablo th:first-child {
-    position: sticky;
-    inset-inline-start: 0;
-    z-index: 1;
-    background: var(--surface);
-    border-inline-end: 1px solid var(--border);
-    text-align: left;
-  }
-  .rs-tool #table .rs-scroll { border-inline-end: 2px solid var(--border); }
-}
-@media print {
-  .rs-actions, #maas-paylas-durum, #maas-paylas-adres { display: none; }
-}

@@ -20,7 +20,7 @@
   <link rel="alternate" type="application/atom+xml" title="Koray Öner — Hesaplama Araçları" href="/araclar/atom.xml">
   <!-- AKIS:BITIS -->
   <!-- ARAMA:BASLANGIC -->
-  <script type="module" src="/arama.js?v=d7bbdd1c"></script>
+  <script type="module" src="/arama.js?v=7c165b51"></script>
   <!-- ARAMA:BITIS -->
 
   <link rel="icon" href="../favicon.ico?v=26b47b65" sizes="32x32">
@@ -369,6 +369,10 @@
           <div id="summary" aria-live="polite"></div>
           <p class="sonraki-adim">
             <a class="btn btn-primary" id="btn-dayanma" href="../finansal-emniyet-testi/">Bu parayla kaç ay dayanırım?</a>
+          <p><button type="button" class="btn btn-secondary" id="cikis-paylas">Hesabı bağlantı olarak kopyala</button></p>
+          <p class="muted-note">Bağlantıyı alan kişi hesap tutarlarını ve girdiğiniz tarihleri görebilir.</p>
+          <p class="muted-note" id="cikis-paylas-durum" role="status"></p>
+          <input id="cikis-paylas-adres" type="text" aria-label="Hesap bağlantısı" readonly hidden>
           </p>
           <div id="rights"></div>
           <div id="detail"></div>
@@ -611,6 +615,7 @@
         <li><a href="../gizlilik/">Gizlilik Politikası &amp; KVKK</a></li>
         <li><a href="../kullanim-kosullari/">Kullanım Koşulları</a></li>
       <li><a href="/yayin-ilkeleri/">Yayın ilkeleri ve kaynaklar</a></li>
+        <li><a href="https://veri.korayoner.dev/">Türkiye Veri Araştırmaları</a></li>
         </ul>
     </div>
   </footer>
@@ -619,7 +624,8 @@
   <script src="../bordro/motor.js?v=2de19617" defer></script>
   <script src="../bordro/cikis.js?v=8f58aabf" defer></script>
   <script src="../finans/cikis-aktarim.js?v=8c49c0fd" defer></script>
-  <script src="script.js?v=865143ec" defer></script>
-  <script src="../script.js?v=26caacf0" defer></script>
+  <script src="../durum.js?v=931c2a31" defer></script>
+  <script src="script.js?v=1ce30bef" defer></script>
+  <script src="../script.js?v=758618fb" defer></script>
 </body>
 </html>

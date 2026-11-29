@@ -183,6 +183,11 @@
     var cikis = el("in-cikis").value;
     var brut = num("in-brut");
     var msg = el("msg");
+    sonGirdi = null;
+    var paylasim = el("cikis-paylas-adres");
+    paylasim.hidden = true;
+    paylasim.value = "";
+    el("cikis-paylas-durum").textContent = "";
 
     function hata(metin) {
       el("results").hidden = true;
@@ -238,6 +243,40 @@
   el("btn-dayanma").addEventListener("click", function () {
     try { window.CikisAktarim.yaz(window.sessionStorage, sonGirdi); } catch (e) { /* yoksay */ }
   });
+
+  /* Yalnız kopyalama eylemi bağlantı üretir; form yazarken veya açılırken adres değişmez. */
+  var D = window.Durum, paylas = el("cikis-paylas");
+  if (D) {
+    var erisim = D.ayristir("", window.location.hash).durum;
+    var alanlar = [
+      ["giris", "in-giris", "iseGiris"], ["cikis", "in-cikis", "cikis"],
+      ["brut", "in-brut", "ciplakBrut"], ["ekler", "in-ekler", "giydirmeEkleri"],
+      ["izin", "in-izin", "kullanilmayanIzinGunu"], ["ortalama", "in-ortalama", "son4AyBrutOrtalama"],
+      ["prim", "in-prim", "son3YilPrimGunu"], ["sigorta", "in-sigorta", "sigortaBaslangici"]
+    ];
+    var tarih = /^\d{4}-\d{2}-\d{2}$/, tutar = /^\d{1,12}(?:\.\d{1,2})?$/;
+    var fesih = erisim.get("fesih");
+    if (tarih.test(erisim.get("giris") || "") && tarih.test(erisim.get("cikis") || "") &&
+        tutar.test(erisim.get("brut") || "") && C.FESIH_TURLERI.some(function (t) { return t.kod === fesih; })) {
+      elFesih.value = fesih;
+      el("in-ihbar-calisildi").checked = erisim.get("ihbar") === "1";
+      alanlar.forEach(function (a) {
+        var e = el(a[1]), v = erisim.get(a[0]);
+        if (e.type === "date" && tarih.test(v || "")) e.value = v;
+        if (e.type !== "date" && tutar.test(v || "")) e.value = v.replace(".", ",");
+      });
+    }
+    paylas.addEventListener("click", function () {
+      if (!sonGirdi) return;
+      var p = new URLSearchParams({ fesih: sonGirdi.fesihTuru, ihbar: sonGirdi.ihbarSuresiCalisildi ? "1" : "0" });
+      alanlar.forEach(function (a) {
+        var v = sonGirdi[a[2]];
+        if (typeof v === "number") p.set(a[0], v.toFixed(2));
+        else if (v && (a[0] !== "sigorta" || sonGirdi.fesihTuru === "yasHaric")) p.set(a[0], v);
+      });
+      D.baglantiKopyala(p, el("cikis-paylas-adres"), el("cikis-paylas-durum"));
+    });
+  } else paylas.hidden = true;
 
   hesapla();
 })();

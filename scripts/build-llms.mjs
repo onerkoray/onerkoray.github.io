@@ -11,8 +11,10 @@
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
 
 const KOK = join(fileURLToPath(new URL(".", import.meta.url)), "..");
+const B = createRequire(import.meta.url)("../bordro/motor.js");
 const M = JSON.parse(readFileSync(join(KOK, "content.json"), "utf8"));
 
 /* Sayfa adı: izdeki ad (BreadcrumbList'in son öğesi), yoksa başlık. */
@@ -60,13 +62,40 @@ export function llms() {
   return out.join("\n");
 }
 
+function llmsTam() {
+  const yil = B.sonYil();
+  const donemler = B.parametre(yil).donemler;
+  const tl = new Intl.NumberFormat("tr-TR", { style: "currency", currency: "TRY" });
+  const referans = [
+    "## Bordro motorundaki son doğrulanmış yıl",
+    "",
+    "Bordro yılı: " + yil + ". Her satır ilgili ayda yürürlüğe giren dönemi gösterir.",
+    "",
+    "| Dönem başlangıcı | Aylık brüt asgari ücret | Aylık net asgari ücret | Aylık SGK tavanı |",
+    "| --- | ---: | ---: | ---: |",
+    ...donemler.map((d) => "| " + B.AY_ADLARI[d.ay - 1] + " | " + tl.format(d.asgariBrut) +
+      " | " + tl.format(d.asgariNet) + " | " + tl.format(d.sgkTavan) + " |"),
+    "",
+    "- [Bordro motoru ve resmi dayanaklar](" + M.site + "/bordro/)",
+    "- [Vergi dilimleri](" + M.site + "/bordro/#bm-parametreler)",
+    "- [Kıdem tazminatı tavanı](" + M.site + "/kidem-tazminati-hesaplama/)",
+    "- [Ocak 2027 durum panosu](" + M.site + "/ocak-2027/)",
+    ""
+  ];
+  return llms() + "\n" + referans.join("\n");
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const yol = join(KOK, "llms.txt"), yeni = llms(), eski = existsSync(yol) ? readFileSync(yol, "utf8") : "";
-  if (process.argv.includes("--check")) {
-    if (yeni !== eski) { console.error("llms.txt bayat — 'node scripts/build-llms.mjs' çalıştırın."); process.exit(1); }
-    console.log("llms.txt manifestle aynı.");
-  } else {
-    if (yeni !== eski) writeFileSync(yol, yeni);
-    console.log("llms.txt " + (yeni !== eski ? "yazıldı" : "güncel") + " (" + yeni.split("\n").filter((l) => l.startsWith("- ")).length + " bağlantı).");
+  const kontrol = process.argv.includes("--check"), bayat = [];
+  for (const [ad, yeni] of [["llms.txt", llms()], ["llms-full.txt", llmsTam()]]) {
+    const yol = join(KOK, ad), eski = existsSync(yol) ? readFileSync(yol, "utf8") : "";
+    if (yeni === eski) continue;
+    if (kontrol) bayat.push(ad);
+    else writeFileSync(yol, yeni);
   }
+  if (bayat.length) {
+    console.error(bayat.join(", ") + " güncel değil. node scripts/build-llms.mjs çalıştırın.");
+    process.exit(1);
+  }
+  console.log("llms.txt ve llms-full.txt güncel.");
 }

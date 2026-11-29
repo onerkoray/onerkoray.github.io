@@ -476,7 +476,8 @@
     elle.setAttribute("aria-label", "Grafik bağlantısı");
     mesaj.setAttribute("role", "status");
     araclar.append(bag, svgDugme, elle, mesaj);
-    kap.querySelector("figcaption").after(araclar);
+    var kaynakNotu = kap.querySelector("figcaption");
+    kap.appendChild(araclar);
 
     bag.addEventListener("click", function () {
       var link = new URL(window.location.pathname + "#" + kap.id, window.location.origin).href;
@@ -515,7 +516,7 @@
       var baslik = document.createElementNS(SVGNS, "title");
       baslik.textContent = ad;
       var aciklama = document.createElementNS(SVGNS, "desc");
-      aciklama.textContent = kap.querySelector("figcaption").textContent.trim();
+      aciklama.textContent = kaynakNotu ? kaynakNotu.textContent.trim() : kaynak.getAttribute("aria-label") || ad;
       kopya.prepend(baslik, aciklama, zemin);
       var icerik = new XMLSerializer().serializeToString(kopya);
       var nesne = URL.createObjectURL(new Blob([icerik], { type: "image/svg+xml;charset=utf-8" }));

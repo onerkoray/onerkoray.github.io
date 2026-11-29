@@ -240,9 +240,10 @@ async function aramaSayfasi(kok) {
 
 /* ------------------------------------------------------------ başlangıç */
 function baslat() {
+  const en = document.documentElement.lang === "en";
   document.querySelectorAll('.site-nav a[href$="ara/"]').forEach((a) => {
     a.setAttribute("aria-haspopup", "dialog");
-    a.setAttribute("aria-keyshortcuts", "Control+K");
+    a.setAttribute("aria-keyshortcuts", "Control+K Meta+K /");
     a.addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       if (location.pathname === "/ara/") return;
@@ -260,10 +261,10 @@ function baslat() {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "theme-toggle ara-dugme";
-    b.setAttribute("aria-label", "Sitede ara");
+    b.setAttribute("aria-label", en ? "Search the site" : "Sitede ara");
     b.setAttribute("aria-haspopup", "dialog");
-    b.setAttribute("aria-keyshortcuts", "Control+K");
-    b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="theme-toggle-label">Ara</span>';
+    b.setAttribute("aria-keyshortcuts", "Control+K Meta+K /");
+    b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="theme-toggle-label">' + (en ? "Search" : "Ara") + '</span>';
     b.addEventListener("click", () => ac(b));
     ust.insertBefore(b, ust.querySelector(".palette") || tema);
   }
