@@ -207,6 +207,7 @@
       var donem = B.parametre(seciliYil()).donemler[0], kod = dugme.dataset.brutOrnek;
       var tutar = kod === "asgari" ? donem.asgariBrut : kod === "tavan" ? donem.sgkTavan : +kod;
       elGross.value = fmt(tutar);
+      paylasimiTemizle();
       brutHesapla();
     });
   });
@@ -224,22 +225,26 @@
   if (D) {
     var durum = D.ayristir("", window.location.hash).durum;
     var yon = durum.get("yon"), tutar = durum.get("tutar"), yil = durum.get("yil"), agi = durum.get("agi");
-    if ((yon === "brut" || yon === "net") && /^\d{1,12}(?:\.\d{1,2})?$/.test(tutar || "") &&
+    if ((yon === "brut" || yon === "net") && /^\d+(?:\.\d+)?$/.test(tutar || "") && Number.isFinite(+tutar) &&
         +tutar > 0 && B.yillar().includes(+yil)) {
       elYear.value = yil;
       if (agi && Array.from(elAgi.options).some(function (s) { return s.value === agi; })) elAgi.value = agi;
-      (yon === "net" ? elNet : elGross).value = fmt(+tutar);
+      var parcalar = tutar.split(".");
+      parcalar[0] = parcalar[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+      (yon === "net" ? elNet : elGross).value = parcalar.join(",");
+      agiGorunurlugu();
       sekmeSec(el(yon === "net" ? "tab-2" : "tab-1"));
     } else brutHesapla();
 
     el("maas-paylas").addEventListener("click", function () {
       var netMi = el("tab-2").getAttribute("aria-selected") === "true";
       var tutar = num(netMi ? "in-net" : "in-gross");
-      if (!Number.isFinite(tutar) || tutar <= 0 || tutar >= 1e12) {
+      if (!Number.isFinite(tutar) || tutar <= 0) {
         paylasimDurumu.textContent = "Geçerli bir maaş tutarı girin.";
         return;
       }
-      var d = new URLSearchParams({ yon: netMi ? "net" : "brut", tutar: tutar.toFixed(2), yil: String(seciliYil()) });
+      var ham = (netMi ? elNet : elGross).value.trim().replace(/\./g, "").replace(",", ".");
+      var d = new URLSearchParams({ yon: netMi ? "net" : "brut", tutar: ham, yil: String(seciliYil()) });
       if (!agiSarma.hidden) d.set("agi", elAgi.value);
       D.baglantiKopyala(d, paylasim, paylasimDurumu);
     });

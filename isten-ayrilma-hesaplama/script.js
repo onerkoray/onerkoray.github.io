@@ -254,16 +254,16 @@
       ["izin", "in-izin", "kullanilmayanIzinGunu"], ["ortalama", "in-ortalama", "son4AyBrutOrtalama"],
       ["prim", "in-prim", "son3YilPrimGunu"], ["sigorta", "in-sigorta", "sigortaBaslangici"]
     ];
-    var tarih = /^\d{4}-\d{2}-\d{2}$/, tutar = /^\d{1,12}(?:\.\d{1,2})?$/;
+    var tarih = /^\d{4}-\d{2}-\d{2}$/, tutar = /^-?\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i;
     var fesih = erisim.get("fesih");
     if (tarih.test(erisim.get("giris") || "") && tarih.test(erisim.get("cikis") || "") &&
-        tutar.test(erisim.get("brut") || "") && C.FESIH_TURLERI.some(function (t) { return t.kod === fesih; })) {
+        tutar.test(erisim.get("brut") || "") && +erisim.get("brut") > 0 && C.FESIH_TURLERI.some(function (t) { return t.kod === fesih; })) {
       elFesih.value = fesih;
       el("in-ihbar-calisildi").checked = erisim.get("ihbar") === "1";
       alanlar.forEach(function (a) {
         var e = el(a[1]), v = erisim.get(a[0]);
         if (e.type === "date" && tarih.test(v || "")) e.value = v;
-        if (e.type !== "date" && tutar.test(v || "")) e.value = v.replace(".", ",");
+        if (e.type !== "date" && tutar.test(v || "") && Number.isFinite(+v)) e.value = v.replace(".", ",");
       });
     }
     paylas.addEventListener("click", function () {
@@ -271,8 +271,8 @@
       var p = new URLSearchParams({ fesih: sonGirdi.fesihTuru, ihbar: sonGirdi.ihbarSuresiCalisildi ? "1" : "0" });
       alanlar.forEach(function (a) {
         var v = sonGirdi[a[2]];
-        if (typeof v === "number") p.set(a[0], v.toFixed(2));
-        else if (v && (a[0] !== "sigorta" || sonGirdi.fesihTuru === "yasHaric")) p.set(a[0], v);
+        if (typeof v === "number" && Number.isFinite(v)) p.set(a[0], String(v));
+        if (typeof v === "string" && (a[0] !== "sigorta" || sonGirdi.fesihTuru === "yasHaric")) p.set(a[0], v);
       });
       D.baglantiKopyala(p, el("cikis-paylas-adres"), el("cikis-paylas-durum"));
     });
