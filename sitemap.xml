@@ -5,7 +5,7 @@
     <loc>https://korayoner.dev/</loc>
     <lastmod>2026-11-29</lastmod>
     <image:image>
-      <image:loc>https://korayoner.dev/images/og/koray-oner-kapak.webp</image:loc>
+      <image:loc>https://korayoner.dev/images/koray-oner-kapak.png</image:loc>
       <image:title>Koray Öner — Maaş, Vergi ve Finans Hesaplama Araçları</image:title>
     </image:image>
     <image:image>
@@ -25,7 +25,7 @@
     <loc>https://korayoner.dev/en/</loc>
     <lastmod>2026-11-29</lastmod>
     <image:image>
-      <image:loc>https://korayoner.dev/images/og/en-koray-oner.webp</image:loc>
+      <image:loc>https://korayoner.dev/images/en-koray-oner.png</image:loc>
       <image:title>Koray Öner — Turkish Payroll, Tax and Pension Tools</image:title>
     </image:image>
   </url>
@@ -41,7 +41,7 @@
     <loc>https://korayoner.dev/hakkimda/</loc>
     <lastmod>2026-11-29</lastmod>
     <image:image>
-      <image:loc>https://korayoner.dev/images/og/hakkimda-koray-oner.webp</image:loc>
+      <image:loc>https://korayoner.dev/images/hakkimda-koray-oner.jpg</image:loc>
       <image:title>Koray Öner Kimdir? — Yazılım Geliştirici | Hakkımda</image:title>
     </image:image>
     <image:image>
@@ -61,7 +61,7 @@
     <loc>https://korayoner.dev/koray-oner/</loc>
     <lastmod>2026-11-29</lastmod>
     <image:image>
-      <image:loc>https://korayoner.dev/images/og/hakkimda-koray-oner.webp</image:loc>
+      <image:loc>https://korayoner.dev/images/hakkimda-koray-oner.jpg</image:loc>
       <image:title>Çalışma Dizini: Araçlar, Yazılar ve Yayınlar — Koray Öner</image:title>
     </image:image>
     <image:image>
@@ -81,7 +81,7 @@
     <loc>https://korayoner.dev/makaleler/</loc>
     <lastmod>2026-11-29</lastmod>
     <image:image>
-      <image:loc>https://korayoner.dev/images/og/makaleler-koray-oner.webp</image:loc>
+      <image:loc>https://korayoner.dev/images/makaleler-koray-oner.png</image:loc>
       <image:title>Makaleler — Emeklilik, Bordro ve Vergi — Koray Öner</image:title>
     </image:image>
   </url>
@@ -433,7 +433,7 @@
     <loc>https://korayoner.dev/maas-hesaplama/</loc>
     <lastmod>2026-11-29</lastmod>
     <image:image>
-      <image:loc>https://korayoner.dev/images/og/maas-hesaplama-koray-oner.webp</image:loc>
+      <image:loc>https://korayoner.dev/images/maas-hesaplama-koray-oner.png</image:loc>
       <image:title>Brüt Net Maaş Hesaplama 2026 — 12 Aylık Bordro — Koray Öner</image:title>
     </image:image>
   </url>
@@ -641,7 +641,7 @@
     <loc>https://korayoner.dev/bordro/</loc>
     <lastmod>2026-11-29</lastmod>
     <image:image>
-      <image:loc>https://korayoner.dev/images/og/bordro-koray-oner.webp</image:loc>
+      <image:loc>https://korayoner.dev/images/bordro-koray-oner.png</image:loc>
       <image:title>Bordro Motoru — Metodoloji ve Parametreler — Koray Öner</image:title>
     </image:image>
   </url>
@@ -721,7 +721,7 @@
     <loc>https://korayoner.dev/grafikler/</loc>
     <lastmod>2026-11-29</lastmod>
     <image:image>
-      <image:loc>https://korayoner.dev/images/og/grafikler-koray-oner.webp</image:loc>
+      <image:loc>https://korayoner.dev/images/grafikler-koray-oner.png</image:loc>
       <image:title>Ekonomi Grafikleri: Enflasyon, Faiz, Kur — Koray Öner</image:title>
     </image:image>
   </url>
