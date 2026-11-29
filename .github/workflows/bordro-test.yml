@@ -1038,6 +1038,9 @@ jobs:
         # ("Konum") denetler.
         run: node tools/iz-test.js
 
+      - name: Siyasi içerik kapısı
+        run: node tools/siyasi-icerik-test.js
+
       - name: Ayak izi kapısı
         # Site sahibinin kuralı (20 Ekim 2026): ziyaretçide ve içerikte iz yok.
         # Araç girdisi adreste yalnız # ile (durum.js; sorgu dizesi sunucuya ve

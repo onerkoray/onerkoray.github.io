@@ -161,7 +161,7 @@
 
   /* Karşılaştırma için bilinen bir büyük torba teklif: 2/3560 (Bazı
      Kanunlarda Değişiklik Yapılmasına Dair Kanun Teklifi, 2 Mart 2026),
-     "Hüseyin Altınsoy ve Ejder Açıkkapı ile 46 Milletvekili": 48 imza.
+     2 ilk imza ve 46 ek imza: 48 imza.
      Kaynak: TBMM Sıra Sayısı 259. */
   var ORNEK_TORBA = { esas: "2/3560", tarih: "2026-03-02", imza: 2 + 46 };
 

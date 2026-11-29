@@ -264,6 +264,12 @@ ve ana sayfadaki saat, selam ve dünya saatleri şeridi bu yüzden 7 Ekim
   konmaz; olay yazıları kendi kurgusuyla yazılır, yalnız rakam motordan gelir.
 - Kimlikte: iletisim@korayoner.dev dışında kişisel bilgi ya da yeni hesap yok.
 
+**Siyasi içerik yok.** Site sahibinin kuralı (29 Kasım 2026). Site bağımsız ve
+akademik: finansal veri, hesap ve bilimsel çıkarım. Parti, siyasetçi ya da
+makam sahibi adı, seçim olayı ve siyasi nitelendirme geçmez; grafiklerde olay
+işareti yalnız kurum kararıdır (TCMB, Resmî Gazete). Yasal dayanak ve kurum adı
+serbesttir. [CI: Siyasi içerik kapısı]
+
 [CI: Ayak izi kapısı]
 
 **Bitti demeden.** "Tamam" demek, workflow'daki CI komutlarının tamamının
