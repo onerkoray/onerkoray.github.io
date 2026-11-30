@@ -3,10 +3,28 @@
   <channel>
     <title>Koray Öner — Araçlar ve Yazılar</title>
     <link>https://korayoner.dev/</link>
-    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 81 yazı.</description>
+    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 83 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 30 Nov 2026 18:49:50 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 19:10:52 GMT</lastBuildDate>
+    <item>
+      <title>TMS 29 Borç Oranını Nasıl Değiştirir?</title>
+      <link>https://korayoner.dev/makaleler/tms-29-borc-oranini-nasil-degistirir/</link>
+      <guid>https://korayoner.dev/makaleler/tms-29-borc-oranini-nasil-degistirir/</guid>
+      <pubDate>Mon, 30 Nov 2026 19:10:52 GMT</pubDate>
+      <dcterms:modified>2026-11-30T22:10:52+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Enflasyon düzeltmesi borcu değil varlığı büyütür: örnekte borç/varlık 0,50'den 0,26'ya iniyor. Varlık 2013'te alınmışsa TÜFE katsayısı 8,12, oran 0,09.</description>
+    </item>
+    <item>
+      <title>Bir Stratejiyi Sınamak Kaç Yıl Sürer?</title>
+      <link>https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/</link>
+      <guid>https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/</guid>
+      <pubDate>Mon, 30 Nov 2026 19:10:52 GMT</pubDate>
+      <dcterms:modified>2026-11-30T22:10:52+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Aylık oynaklık %4 iken yılda %6'lık gerçek bir üstünlüğü %80 olasılıkla görmek için 503 ay (42 yıl) veri gerekir. 10 yıllık geçmiş bunu %27,8 ihtimalle görür.</description>
+    </item>
     <item>
       <title>Faiz Artınca Bankayı Mevduat mı Korur?</title>
       <link>https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/</link>

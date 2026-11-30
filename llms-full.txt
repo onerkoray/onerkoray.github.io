@@ -1,6 +1,6 @@
 # Koray Öner — korayoner.dev
 
-> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. 64 araç, 81 yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.
+> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. 64 araç, 83 yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.
 
 Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değiştikçe sayfalar güncellenir; her sayfanın güncelleme tarihi site haritasında (https://korayoner.dev/sitemap.xml) ve akışlarda aynıdır. Yazar ve sorumlu: Koray Öner.
 
@@ -122,6 +122,8 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Yazılar: Kredi & Finans
 
+- [Bir yatırım stratejisini sınamak kaç yıl sürer? İstatistiksel güç hesabı](https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/): Aylık oynaklık %4 iken yılda %6'lık gerçek bir üstünlüğü %80 olasılıkla görmek için 503 ay (42 yıl) veri gerekir. 10 yıllık geçmiş bunu %27,8 ihtimalle görür.
+- [TMS 29 enflasyon düzeltmesi borç oranını nasıl değiştirir? Varlığın yaşına göre hesap](https://korayoner.dev/makaleler/tms-29-borc-oranini-nasil-degistirir/): Enflasyon düzeltmesi borcu değil varlığı büyütür: örnekte borç/varlık 0,50'den 0,26'ya iniyor. Varlık 2013'te alınmışsa TÜFE katsayısı 8,12, oran 0,09.
 - [Faiz artınca bankayı mevduat mı korur? Mevduat imtiyazı hesabı](https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/): Faiz 3 puan artınca varsayımsal bankanın özkaynağı piyasa değeriyle −4,9'a iniyor; mevduat kalırsa imtiyaz onu 4,3'te tutuyor. Koruma mevduat betasına bağlı.
 - [Konut pahalanınca kimin sepeti ağırlaşır? Gelir gruplarına göre hesap](https://korayoner.dev/makaleler/konut-pahalaninca-kimin-sepeti-agirlasir/): En düşük gelirli %20 tüketiminin %38,7'sini konuta ayırıyor. %10'luk konut fiyat artışı onların sepetini %3,87, en yüksek gelirlininkini %2,57 artırır.
 - [Faiz %36, 2027 tahmini %21: TCMB'nin yeni yolu reel faiz için ne diyor?](https://korayoner.dev/makaleler/enflasyon-raporu-2026-iv-reel-faiz/): TCMB 2027 sonu enflasyon tahmini %21, politika faizi %36: ileriye dönük reel faiz %12,4, geçmişe göre %4,8. Ara hedef yükselişi 2028 fiyat düzeyini %9,6 artırıyor.
@@ -196,11 +198,11 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 - [Koray Öner — Maaş, Vergi ve Finans Hesaplama Araçları](https://korayoner.dev/): Koray Öner'in sitesi: maaş, vergi, SGK, kira ve kredi için testli hesaplama araçları; mevzuat yazıları, yayımlanmış çalışmalar ve sosyal hesaplar.
 - [Araçlar](https://korayoner.dev/araclar/): Maaş ve tazminat, vergi ve belge, kredi ve finans için hesaplama araçları; kategoriye göre, güncelleme tarihi ve metodolojisiyle.
-- [Koray Öner — Turkish Payroll, Tax and Pension Tools](https://korayoner.dev/en/): Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 81 tested articles and 11 papers with a DOI.
+- [Koray Öner — Turkish Payroll, Tax and Pension Tools](https://korayoner.dev/en/): Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 83 tested articles and 11 papers with a DOI.
 - [Gizlilik Politikası](https://korayoner.dev/gizlilik/): Bu sitede hangi veriler işleniyor, hangi çerezler kullanılıyor ve haklarınız neler? Hesaplama verileriniz cihazınızdan çıkmaz.
 - [Hakkımda](https://korayoner.dev/hakkimda/): Koray Öner kimdir? Serbest çalışan yazılım geliştirici. Bordro ve vergi araçlarındaki her sayıyı yasal parametreden türetip her değişiklikte yeniden doğruluyor.
 - [İletişim](https://korayoner.dev/iletisim/): Koray Öner ile iletişim: hata bildirimi, yeni araç önerisi, işbirliği ve KVKK başvuruları için doğru kanallar.
-- [Çalışma dizini](https://korayoner.dev/koray-oner/): Koray Öner'in çalışmaları tek yerde: 64 hesaplama aracı, 81 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.
+- [Çalışma dizini](https://korayoner.dev/koray-oner/): Koray Öner'in çalışmaları tek yerde: 64 hesaplama aracı, 83 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.
 - [Kullanım Koşulları](https://korayoner.dev/kullanim-kosullari/): Hesaplama araçlarının kapsamı, doğruluk taahhüdü, sorumluluk sınırları ve lisans bilgileri. Araçlar bilgilendirme amaçlıdır.
 - [2026 Brüt–Net Tablosu](https://korayoner.dev/maas-hesaplama/brut-net-tablosu/): 2026 brüt net maaş tablosu: 35.000 TL'den 500.000 TL'ye kadar brüt maaşların net karşılıkları ve her tutar için ay ay bordro dökümü.
 - [Makaleler](https://korayoner.dev/makaleler/): Emeklilik, bordro, tazminat ve vergi konularında kaynağı gösterilen, güncel tutulan rehberler. Mevzuat değiştikçe güncellenir.

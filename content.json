@@ -16,11 +16,11 @@
  ],
  "sayaclar": {
   "arac": 64,
-  "makale": 81,
+  "makale": 83,
   "metodoloji": 10,
   "grafik": 2,
   "sayfa": 12,
-  "indekslenebilir": 170
+  "indekslenebilir": 172
  },
  "sayfalar": [
   {
@@ -503,7 +503,7 @@
    "type": "sayfa",
    "parent": null,
    "title": "Koray Öner — Turkish Payroll, Tax and Pension Tools",
-   "description": "Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 81 tested articles and 11 papers with a DOI.",
+   "description": "Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 83 tested articles and 11 papers with a DOI.",
    "category": null,
    "published": "2026-10-20T07:35:08+03:00",
    "updated": "2026-11-30",
@@ -1185,7 +1185,7 @@
    "type": "sayfa",
    "parent": null,
    "title": "Çalışma Dizini: Araçlar, Yazılar ve Yayınlar",
-   "description": "Koray Öner'in çalışmaları tek yerde: 64 hesaplama aracı, 81 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
+   "description": "Koray Öner'in çalışmaları tek yerde: 64 hesaplama aracı, 83 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
    "category": null,
    "published": "2026-09-29T17:59:13+03:00",
    "updated": "2026-11-30",
@@ -3003,6 +3003,22 @@
    "noindex": false
   },
   {
+   "url": "https://korayoner.dev/makaleler/tms-29-borc-oranini-nasil-degistirir/",
+   "dosya": "makaleler/tms-29-borc-oranini-nasil-degistirir/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "TMS 29 Borç Oranını Nasıl Değiştirir?",
+   "description": "Enflasyon düzeltmesi borcu değil varlığı büyütür: örnekte borç/varlık 0,50'den 0,26'ya iniyor. Varlık 2013'te alınmışsa TÜFE katsayısı 8,12, oran 0,09.",
+   "category": "kredi-finans",
+   "published": "2026-11-30T22:10:52+03:00",
+   "updated": "2026-11-30",
+   "updatedAt": "2026-11-30T22:10:52+03:00",
+   "image": "https://korayoner.dev/images/makale/tms-29-borc-oranini-nasil-degistirir.png",
+   "imageTitle": "TMS 29 Borç Oranını Nasıl Değiştirir? — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
    "url": "https://korayoner.dev/makaleler/torba-teklif-gss-borcu-istihdam-tesviki/",
    "dosya": "makaleler/torba-teklif-gss-borcu-istihdam-tesviki/index.html",
    "type": "makale",
@@ -3173,6 +3189,22 @@
     "https://korayoner.dev/bordro/",
     "https://korayoner.dev/makaleler/"
    ],
+   "noindex": false
+  },
+  {
+   "url": "https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/",
+   "dosya": "makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "Bir Stratejiyi Sınamak Kaç Yıl Sürer?",
+   "description": "Aylık oynaklık %4 iken yılda %6'lık gerçek bir üstünlüğü %80 olasılıkla görmek için 503 ay (42 yıl) veri gerekir. 10 yıllık geçmiş bunu %27,8 ihtimalle görür.",
+   "category": "kredi-finans",
+   "published": "2026-11-30T22:10:52+03:00",
+   "updated": "2026-11-30",
+   "updatedAt": "2026-11-30T22:10:52+03:00",
+   "image": "https://korayoner.dev/images/makale/yatirim-stratejisini-sinamak-kac-yil-surer.png",
+   "imageTitle": "Bir Stratejiyi Sınamak Kaç Yıl Sürer? — Koray Öner",
+   "related": [],
    "noindex": false
   },
   {
@@ -3841,7 +3873,7 @@
    "category": null,
    "published": "2026-09-21T08:39:36+03:00",
    "updated": "2026-11-30",
-   "updatedAt": "2026-11-30T21:49:50+03:00",
+   "updatedAt": "2026-11-30T22:10:52+03:00",
    "image": "https://korayoner.dev/images/koray-oner-kapak.png",
    "imageTitle": "Araştırma: DOI'li Çalışmalar, Veri ve Kod — Koray Öner",
    "related": [

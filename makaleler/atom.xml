@@ -1,13 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="tr">
   <title>Koray Öner — Yazılar</title>
-  <subtitle>Bordro, vergi, sosyal güvenlik ve kişisel finans üzerine, hesabı ve kaynağı verilen 81 yazı.</subtitle>
+  <subtitle>Bordro, vergi, sosyal güvenlik ve kişisel finans üzerine, hesabı ve kaynağı verilen 83 yazı.</subtitle>
   <link href="https://korayoner.dev/makaleler/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/makaleler/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/makaleler/atom.xml</id>
-  <updated>2026-11-30T21:49:50+03:00</updated>
+  <updated>2026-11-30T22:10:52+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
+
+  <entry>
+    <title>TMS 29 Borç Oranını Nasıl Değiştirir?</title>
+    <link href="https://korayoner.dev/makaleler/tms-29-borc-oranini-nasil-degistirir/"/>
+    <id>https://korayoner.dev/makaleler/tms-29-borc-oranini-nasil-degistirir/</id>
+    <published>2026-11-30T22:10:52+03:00</published>
+    <updated>2026-11-30T22:10:52+03:00</updated>
+    <category term="kredi-finans" label="Kredi &amp; Finans"/>
+    <summary>Enflasyon düzeltmesi borcu değil varlığı büyütür: örnekte borç/varlık 0,50'den 0,26'ya iniyor. Varlık 2013'te alınmışsa TÜFE katsayısı 8,12, oran 0,09.</summary>
+  </entry>
+
+  <entry>
+    <title>Bir Stratejiyi Sınamak Kaç Yıl Sürer?</title>
+    <link href="https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/"/>
+    <id>https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/</id>
+    <published>2026-11-30T22:10:52+03:00</published>
+    <updated>2026-11-30T22:10:52+03:00</updated>
+    <category term="kredi-finans" label="Kredi &amp; Finans"/>
+    <summary>Aylık oynaklık %4 iken yılda %6'lık gerçek bir üstünlüğü %80 olasılıkla görmek için 503 ay (42 yıl) veri gerekir. 10 yıllık geçmiş bunu %27,8 ihtimalle görür.</summary>
+  </entry>
 
   <entry>
     <title>Faiz Artınca Bankayı Mevduat mı Korur?</title>
