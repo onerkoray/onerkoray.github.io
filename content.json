@@ -16,11 +16,11 @@
  ],
  "sayaclar": {
   "arac": 64,
-  "makale": 79,
+  "makale": 80,
   "metodoloji": 10,
   "grafik": 2,
   "sayfa": 12,
-  "indekslenebilir": 168
+  "indekslenebilir": 169
  },
  "sayfalar": [
   {
@@ -503,7 +503,7 @@
    "type": "sayfa",
    "parent": null,
    "title": "Koray Öner — Turkish Payroll, Tax and Pension Tools",
-   "description": "Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 79 tested articles and 11 papers with a DOI.",
+   "description": "Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 80 tested articles and 11 papers with a DOI.",
    "category": null,
    "published": "2026-10-20T07:35:08+03:00",
    "updated": "2026-11-30",
@@ -1185,7 +1185,7 @@
    "type": "sayfa",
    "parent": null,
    "title": "Çalışma Dizini: Araçlar, Yazılar ve Yayınlar",
-   "description": "Koray Öner'in çalışmaları tek yerde: 64 hesaplama aracı, 79 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
+   "description": "Koray Öner'in çalışmaları tek yerde: 64 hesaplama aracı, 80 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
    "category": null,
    "published": "2026-09-29T17:59:13+03:00",
    "updated": "2026-11-30",
@@ -2450,6 +2450,22 @@
    "updatedAt": "2026-09-26T00:20:37+03:00",
    "image": "https://korayoner.dev/images/makale/kiraya-vermek-icin-ev-almak-mantikli-mi.png",
    "imageTitle": "Kiraya Vermek İçin Ev Almak Mantıklı mı? — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
+   "url": "https://korayoner.dev/makaleler/konut-pahalaninca-kimin-sepeti-agirlasir/",
+   "dosya": "makaleler/konut-pahalaninca-kimin-sepeti-agirlasir/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "Konut Pahalanınca Kimin Sepeti Ağırlaşır?",
+   "description": "En düşük gelirli %20 tüketiminin %38,7'sini konuta ayırıyor. %10'luk konut fiyat artışı onların sepetini %3,87, en yüksek gelirlininkini %2,57 artırır.",
+   "category": "kredi-finans",
+   "published": "2026-11-30T21:21:40+03:00",
+   "updated": "2026-11-30",
+   "updatedAt": "2026-11-30T21:21:40+03:00",
+   "image": "https://korayoner.dev/images/makale/konut-pahalaninca-kimin-sepeti-agirlasir.png",
+   "imageTitle": "Konut Pahalanınca Kimin Sepeti Ağırlaşır? — Koray Öner",
    "related": [],
    "noindex": false
   },
@@ -3809,7 +3825,7 @@
    "category": null,
    "published": "2026-09-21T08:39:36+03:00",
    "updated": "2026-11-30",
-   "updatedAt": "2026-11-30T12:21:42+03:00",
+   "updatedAt": "2026-11-30T21:21:40+03:00",
    "image": "https://korayoner.dev/images/koray-oner-kapak.png",
    "imageTitle": "Araştırma: DOI'li Çalışmalar, Veri ve Kod — Koray Öner",
    "related": [

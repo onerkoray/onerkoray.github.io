@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="tr">
   <title>Koray Öner — Araçlar ve Yazılar</title>
-  <subtitle>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 79 yazı.</subtitle>
+  <subtitle>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 80 yazı.</subtitle>
   <link href="https://korayoner.dev/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/atom.xml</id>
-  <updated>2026-11-30T08:35:44+03:00</updated>
+  <updated>2026-11-30T21:21:40+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
+
+  <entry>
+    <title>Konut Pahalanınca Kimin Sepeti Ağırlaşır?</title>
+    <link href="https://korayoner.dev/makaleler/konut-pahalaninca-kimin-sepeti-agirlasir/"/>
+    <id>https://korayoner.dev/makaleler/konut-pahalaninca-kimin-sepeti-agirlasir/</id>
+    <published>2026-11-30T21:21:40+03:00</published>
+    <updated>2026-11-30T21:21:40+03:00</updated>
+    <category term="kredi-finans" label="Kredi &amp; Finans"/>
+    <summary>En düşük gelirli %20 tüketiminin %38,7'sini konuta ayırıyor. %10'luk konut fiyat artışı onların sepetini %3,87, en yüksek gelirlininkini %2,57 artırır.</summary>
+  </entry>
 
   <entry>
     <title>Bağ-Kur Primi Düşük Gelirde Ne Kadar Ağır?</title>
