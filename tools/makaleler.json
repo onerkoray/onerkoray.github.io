@@ -476,5 +476,17 @@
     "kicker": "Finans",
     "alt": "Varsayımsal bankada 3 puanlık faiz artışında mevduat betasına göre ekonomik özkaynak: beta 0'da 14,8, 0,2'de 9,6, 0,4'te 4,3, 0,6'da −1,0, 0,8'de −6,2, 1'de −11,5 birim.",
     "altyazi": "Mevduat çekilmediği varsayıldı; beta mevduat faizinin piyasa faizindeki artışı yansıtma oranı. Banka ve parametreler varsayımsal; model ve sayısal örnek ön baskıdan (zenodo.24446986), hesap bu yazının modülünde."
+  },
+  {
+    "slug": "yatirim-stratejisini-sinamak-kac-yil-surer",
+    "kicker": "Finans",
+    "alt": "Yıllık yüzde 6 gerçek primi ayırt etme olasılığı, aylık oynaklık %4 ve %5 anlamlılıkla: 5 yılda %16,2, 10 yılda %27,8, 20 yılda %49,1, 30 yılda %66,0; %80'e 503 ayda ulaşılıyor.",
+    "altyazi": "Bağımsız normal aylık getiri ve bilinen oynaklık varsayıldı; prim ve oynaklık örnek değer, hiçbir fon ya da stratejinin ölçümü değil. Model ön baskıdan (zenodo.24446973), hesap bu yazının modülünde."
+  },
+  {
+    "slug": "tms-29-borc-oranini-nasil-degistirir",
+    "kicker": "Finans",
+    "alt": "TMS 29 sonrası borç/varlık oranı, maddi duran varlığın alındığı yıla göre (Aralık ayı, TÜFE ile Aralık 2023'e): 2013 alımında 0,09, 2018'de 0,15, 2020'de 0,19, 2021'de 0,25, 2022'de 0,36; tarihî maliyetle 0,50.",
+    "altyazi": "Varsayımsal firma: 600 birim maddi duran varlık, 400 parasal varlık, 500 borç; amortisman ve ertelenmiş vergi yok sayıldı. Örnek çalışma metninden (zenodo.22972368), katsayılar sitenin TÜFE serisinden."
   }
 ]

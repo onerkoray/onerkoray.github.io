@@ -145,7 +145,7 @@
         "Finansal Kaldıracın Ölçümü: TMS 29 Uygulamasının Kuramsal ve " +
         "Yöntemsel Sonuçları",
       zenodoBaslik: null,
-      sayfa: null,
+      sayfa: "makaleler/tms-29-borc-oranini-nasil-degistirir",
       kendiDoi: false,
       ozetSorunlu: false,
       ozetDiliFarkli: false
@@ -216,7 +216,7 @@
         "Hisse Senedi Getiri Anomalilerinin Güvenilirliği ve Küçük " +
         "Piyasalar İçin Çıkarımlar",
       zenodoBaslik: null,
-      sayfa: null,
+      sayfa: "makaleler/yatirim-stratejisini-sinamak-kac-yil-surer",
       kendiDoi: false,
       ozetSorunlu: false,
       ozetDiliFarkli: false

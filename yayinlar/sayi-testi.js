@@ -221,9 +221,11 @@ gecsin("atıf dışa aktarımı erişilebilir", 'href="koray-oner.bib"');
 
   /* KONTROL: eşitliğin boş yere (ikisi de sıfır) geçmediği: 2026-11-23
      itibarıyla beş çalışmanın yazısı yoktu; 2026-11-30'da hanehalkı
-     bütçesi ve mevduat imtiyazı yazıları çıktı, not üç kez görünmeli.
-     Yazıları çıkınca bu sayı düşer ve test bunu söyler. */
-  gecer("KONTROL: sayfasız üç çalışma notla gösteriliyor", sayfasiz === 3 && not === 3,
+     bütçesi, mevduat imtiyazı, sınama gücü ve TMS 29 yazıları çıktı; not
+     bir kez görünmeli. Kalan çalışma (yatırımcı duyarlılığı) kuramsal: site
+     sahibinin 30 Kasım 2026 kararıyla yazısı yok, listede özetiyle duruyor.
+     Yazısı çıkarsa bu sayı düşer ve test bunu söyler. */
+  gecer("KONTROL: sayfasız bir çalışma notla gösteriliyor", sayfasiz === 1 && not === 1,
     sayfasiz + " / " + not);
   gecer("KONTROL: her çalışmanın bağlantı satırı sayfada",
     kacKez("ed-yayin-baglanti") === Y.CALISMALAR.length,

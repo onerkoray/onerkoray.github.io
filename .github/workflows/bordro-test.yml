@@ -720,6 +720,10 @@ jobs:
         run: node makaleler/konut-pahalaninca-kimin-sepeti-agirlasir/sayi-testi.js
       - name: Mevduat imtiyazı yazısının sayıları
         run: node makaleler/faiz-artinca-bankayi-mevduat-mi-korur/sayi-testi.js
+      - name: Sınama gücü yazısının sayıları
+        run: node makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/sayi-testi.js
+      - name: TMS 29 kaldıraç yazısının sayıları
+        run: node makaleler/tms-29-borc-oranini-nasil-degistirir/sayi-testi.js
 
       # En düşük emekli aylığı ve Ocak 2027 zammı: zam oranları emekli zammı
       # motorundan (Eylül 2026'ya kesilmiş TÜFE serisi), taban tutarları 5510

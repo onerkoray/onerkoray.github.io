@@ -2860,7 +2860,69 @@ function mevduatBetaCubuk() {
   return s + "</svg>";
 }
 
+/* Gerçek primi ayırt etme olasılığı, geçmiş süreye göre (yazının guc.js'inden). */
+var GUC = require(path.join(KOK, "makaleler", "yatirim-stratejisini-sinamak-kac-yil-surer", "guc.js"));
+function gucGecmisCubuk() {
+  var mu = 0.005, tb = GUC.gecmisTablosu(), t80 = GUC.ay80(mu);
+  if (t80 !== 503 || Math.round(tb[1][mu] * 1000) !== 278) throw new Error("güç kapağı yazıyla ayrıştı");
+  var SOL = 64, SAG = 576, UST = 100, ALT = 296;
+  function y(o) { return ALT - (ALT - UST) * o; }
+  function p1(o) { return "%" + (Math.round(o * 1000) / 10).toFixed(1).replace(".", ","); }
+  var s = baslikSatirlari("Kısa geçmiş gerçek üstünlüğü çoğu zaman göremez",
+    "Yıllık %6 gerçek primi ayırt etme olasılığı · aylık oynaklık %4, %5 anlamlılık",
+    "Yıllık yüzde 6 gerçek primi ayırt etme olasılığı: " + tb.map(function (r) { return r.yil + " yılda " + p1(r[mu]); }).join(", ") +
+      "; yüzde 80'e " + t80 + " ayda ulaşılıyor");
+  s += anahtarKutu(24, R.marka, "sınama gücü") + anahtarKutu(150, R.ikincil, "%80 hedef (" + t80 + " ay)", true);
+  s += izgaraY(SOL, SAG, y, [0, 0.25, 0.5, 0.75, 1], function (o) { return "%" + nf0.format(o * 100); });
+  var genis = (SAG - SOL) / tb.length, c = 56;
+  tb.forEach(function (r, i) {
+    var mx = SOL + genis * (i + 0.5);
+    s += '<rect x="' + (mx - c / 2).toFixed(1) + '" y="' + y(r[mu]).toFixed(1) + '" width="' + c + '" height="' + (y(0) - y(r[mu])).toFixed(1) + '" rx="2" fill="' + R.marka + '"/>';
+    s += cubukEtiket(mx, y(r[mu]) - 8, p1(r[mu]), 12);
+    s += altYazi(mx, ALT + 18, r.yil + " yıl");
+  });
+  s += '<path d="M' + SOL + " " + y(0.8).toFixed(1) + " H" + SAG + '" stroke="' + R.ikincil + '" stroke-width="2" stroke-dasharray="5 4"/>';
+  return s + "</svg>";
+}
+
+/* TMS 29 sonrası borç/varlık, alım yılına göre (yazının kaldirac.js'inden). */
+var KLD = require(path.join(KOK, "makaleler", "tms-29-borc-oranini-nasil-degistirir", "kaldirac.js"));
+function tmsKaldiracCubuk() {
+  var tb = KLD.yilTablosu(), tar = KLD.ornek().tarihi;
+  if (Math.round(tb[0].katsayi * 100) !== 812 || Math.round(tb[4].borcVarlik * 100) !== 36) throw new Error("TMS 29 kapağı yazıyla ayrıştı");
+  var SOL = 64, SAG = 576, UST = 100, ALT = 296, TAVAN = 0.6;
+  function y(o) { return ALT - (ALT - UST) * o / TAVAN; }
+  function v2(x) { return x.toFixed(2).replace(".", ","); }
+  var s = baslikSatirlari("Varlık ne kadar eskiyse borç o kadar küçük görünür",
+    "TMS 29 sonrası borç/varlık, maddi duran varlığın alım yılına göre · TÜFE, Aralık 2023",
+    "TMS 29 sonrası borç/varlık oranı, alım yılına göre: " + tb.map(function (r) { return r.yil + " alımında " + v2(r.borcVarlik); }).join(", ") +
+      "; tarihî maliyetle " + v2(tar.borcVarlik));
+  s += anahtarKutu(24, R.s1, "düzeltilmiş") + anahtarKutu(140, R.s2, "tarihî maliyet, " + v2(tar.borcVarlik), true);
+  s += izgaraY(SOL, SAG, y, [0, 0.2, 0.4, 0.6], function (o) { return v2(o).replace(/0$/, ""); });
+  var genis = (SAG - SOL) / tb.length, c = 48;
+  tb.forEach(function (r, i) {
+    var mx = SOL + genis * (i + 0.5);
+    s += '<rect x="' + (mx - c / 2).toFixed(1) + '" y="' + y(r.borcVarlik).toFixed(1) + '" width="' + c + '" height="' + (y(0) - y(r.borcVarlik)).toFixed(1) + '" rx="2" fill="' + R.s1 + '"/>';
+    s += cubukEtiket(mx, y(r.borcVarlik) - 8, v2(r.borcVarlik), 12);
+    s += altYazi(mx, ALT + 18, String(r.yil));
+  });
+  s += '<path d="M' + SOL + " " + y(tar.borcVarlik).toFixed(1) + " H" + SAG + '" stroke="' + R.s2 + '" stroke-width="2" stroke-dasharray="5 4"/>';
+  return s + "</svg>";
+}
+
 var KAPAKLAR = {
+  "yatirim-stratejisini-sinamak-kac-yil-surer": {
+    kicker: "Yatırım · İstatistik",
+    baslik: "Bir yatırım stratejisini sınamak kaç yıl sürer?",
+    alt: "Yılda %6 üstünlük için 503 ay; 10 yıllık geçmiş onu %27,8 olasılıkla görür",
+    cizim: gucGecmisCubuk
+  },
+  "tms-29-borc-oranini-nasil-degistirir": {
+    kicker: "İşletme finansı · Muhasebe",
+    baslik: "TMS 29 borç oranını nasıl değiştirir?",
+    alt: "Borç/varlık 0,50; varlık 2013'te alındıysa düzeltme sonrası 0,09",
+    cizim: tmsKaldiracCubuk
+  },
   "faiz-artinca-bankayi-mevduat-mi-korur": {
     kicker: "Bankacılık · Faiz riski",
     baslik: "Faiz artınca bankayı mevduat mı korur?",

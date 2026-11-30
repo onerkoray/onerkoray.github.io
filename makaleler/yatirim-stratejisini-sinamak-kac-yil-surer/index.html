@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="auto">
+<head>
+  <!-- Ölçüm onay kapısı: onay gelmeden analitik yüklenmez -->
+  <script src="../../onay.js?v=efa24a36" defer></script>
+  <meta charset="UTF-8">
+  <script src="../../tema-erken.js?v=a2f32851"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bir Stratejiyi Sınamak Kaç Yıl Sürer? | Koray Öner</title>
+  <meta name="description" content="Aylık oynaklık %4 iken yılda %6'lık gerçek bir üstünlüğü %80 olasılıkla görmek için 503 ay (42 yıl) veri gerekir. 10 yıllık geçmiş bunu %27,8 ihtimalle görür.">
+  <meta name="author" content="Koray Öner">
+  <link rel="author" href="https://github.com/onerkoray">
+  <meta name="theme-color" content="#0e7c66" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/">
+  <!-- AKIS:BASLANGIC -->
+  <link rel="alternate" type="application/atom+xml" title="Koray Öner — Araçlar ve Yazılar" href="/atom.xml">
+  <link rel="alternate" type="application/atom+xml" title="Koray Öner — Yazılar" href="/makaleler/atom.xml">
+  <!-- AKIS:BITIS -->
+  <!-- ARAMA:BASLANGIC -->
+  <script type="module" src="/arama.js?v=7c165b51"></script>
+  <!-- ARAMA:BITIS -->
+
+  <link rel="icon" href="../../favicon.ico?v=26b47b65" sizes="32x32">
+  <link rel="icon" href="../favicon.svg?v=76f0fde1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2802f877">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Koray Öner">
+  <meta property="og:title" content="Bir yatırım stratejisini sınamak kaç yıl sürer? İstatistiksel güç hesabı">
+  <meta property="og:description" content="Yılda %6'lık gerçek bir üstünlüğü görmek için 503 ay veri gerekiyor. 10 yıllık geçmiş onu yalnız %27,8, 5 yıllık geçmiş %16,2 olasılıkla ayırt ediyor; 100 deneme yapılırsa en az bir sahte keşif olasılığı %99,4.">
+  <meta property="og:url" content="https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://korayoner.dev/images/makale/yatirim-stratejisini-sinamak-kac-yil-surer.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gerçek bir primi ayırt etme olasılığı, aylık oynaklık %4: yıllık %6 prim için 5 yılda %16,2, 10 yılda %27,8, 20 yılda %49,1, 30 yılda %66,0">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@korayonerdev">
+  <meta name="twitter:creator" content="@korayonerdev">
+  <meta name="twitter:title" content="Bir yatırım stratejisini sınamak kaç yıl sürer? İstatistiksel güç hesabı">
+  <meta name="twitter:description" content="Yılda %6'lık gerçek bir üstünlüğü görmek için 503 ay veri gerekiyor. 10 yıllık geçmiş onu yalnız %27,8, 5 yıllık geçmiş %16,2 olasılıkla ayırt ediyor; 100 deneme yapılırsa en az bir sahte keşif olasılığı %99,4.">
+  <meta name="twitter:image" content="https://korayoner.dev/images/makale/yatirim-stratejisini-sinamak-kac-yil-surer.png">
+
+  <link rel="stylesheet" href="../../style.css?v=77f8bfff">
+  <link rel="stylesheet" href="../editoryal.css?v=d71c7379">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://korayoner.dev/#website",
+        "url": "https://korayoner.dev/",
+        "name": "Koray Öner",
+        "alternateName": "korayoner.dev",
+        "inLanguage": "tr",
+        "publisher": {
+          "@id": "https://korayoner.dev/#oner-koray"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/",
+        "url": "https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/",
+        "name": "Bir yatırım stratejisini sınamak kaç yıl sürer? İstatistiksel güç hesabı",
+        "isPartOf": {
+          "@id": "https://korayoner.dev/#website"
+        },
+        "inLanguage": "tr",
+        "primaryImageOfPage": "https://korayoner.dev/images/makale/yatirim-stratejisini-sinamak-kac-yil-surer.png"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/#article",
+        "headline": "Bir yatırım stratejisini sınamak kaç yıl sürer? İstatistiksel güç hesabı",
+        "description": "Bağımsız normal getiri varsayımıyla sınama gücü: bir getiri priminin ayırt edilmesi için gereken ay sayısı, belirli bir geçmiş sürenin gücü ve çoklu sınamada yanlış pozitif olasılığı. Ön baskının tabloları yeniden üretilir.",
+        "inLanguage": "tr",
+        "datePublished": "2026-11-30",
+        "dateModified": "2026-11-30",
+        "author": {
+          "@id": "https://korayoner.dev/#oner-koray"
+        },
+        "publisher": {
+          "@id": "https://korayoner.dev/#oner-koray"
+        },
+        "mainEntityOfPage": "https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/",
+        "image": "https://korayoner.dev/images/makale/yatirim-stratejisini-sinamak-kac-yil-surer.png",
+        "isPartOf": {
+          "@id": "https://korayoner.dev/#website"
+        },
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "İstatistiksel güç"
+          },
+          {
+            "@type": "Thing",
+            "name": "Getiri anomalileri"
+          },
+          {
+            "@type": "Thing",
+            "name": "Çoklu sınama"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "ScholarlyArticle",
+            "name": "Öner, K. (2026). Faktör Hayvanat Bahçesi ve Tekrarlanabilirlik Tartışması: Hisse Senedi Getiri Anomalilerinin Güvenilirliği ve Küçük Piyasalar İçin Çıkarımlar. Zenodo.",
+            "identifier": "https://doi.org/10.5281/zenodo.24446973"
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "name": "Harvey, C. R., Liu, Y., & Zhu, H. (2016). … and the cross-section of expected returns. The Review of Financial Studies, 29(1), 5–68."
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "name": "McLean, R. D., & Pontiff, J. (2016). Does academic research destroy stock return predictability? The Journal of Finance, 71(1), 5–32.",
+            "identifier": "https://doi.org/10.1111/jofi.12365"
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "name": "Hou, K., Xue, C., & Zhang, L. (2020). Replicating anomalies. The Review of Financial Studies, 33(5), 2019–2133.",
+            "identifier": "https://doi.org/10.1093/rfs/hhy131"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/#sss",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Bir stratejinin işe yaradığını görmek için kaç yıllık veri gerekir?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prime ve oynaklığa bağlı. Aylık oynaklık %4 iken yıllık %6'lık bir üstünlüğü %80 olasılıkla ayırt etmek için 503 ay, yaklaşık 42 yıl. Yıllık %12 için 126 ay, yaklaşık 10,5 yıl."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "10 yıllık geçmiş getiri bir şey kanıtlar mı?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Çoğu zaman hayır. Gerçekte yıllık %6 üstünlüğü olan bir stratejiyi 10 yıllık veri yalnız %27,8 olasılıkla istatistiksel olarak ayırt ediyor (aylık oynaklık %4, %5 anlamlılık)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Neden çok sayıda strateji denemek sorun?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "İlişkisiz 100 değişken %5 düzeyinde sınanırsa en az birinin anlamlı çıkma olasılığı %99,4, beklenen yanlış pozitif sayısı 5. Hatayı %5'te tutmak için eşik 3,48'e çıkmalı."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Sınama gücü nedir?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Gerçek bir etki varken sınamanın onu anlamlı bulma olasılığı. Etki küçük, oynaklık yüksek ya da veri kısa oldukça güç düşer; düşük güçte anlamlı çıkan sonuçlar etkiyi büyütme eğilimindedir."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://korayoner.dev/#oner-koray",
+        "mainEntityOfPage": {
+          "@id": "https://korayoner.dev/hakkimda/#profilepage"
+        },
+        "name": "Koray Öner",
+        "alternateName": "Koray Oner",
+        "url": "https://korayoner.dev/",
+        "sameAs": [
+          "https://orcid.org/0009-0005-8730-3577",
+          "https://ssrn.com/author=13261728",
+          "https://ideas.repec.org/f/pko1242.html",
+          "https://figshare.com/authors/Koray_ner/26062677",
+          "https://independent.academia.edu/Koray%C3%96ner3",
+          "https://github.com/onerkoray",
+          "https://www.linkedin.com/in/korayoner/",
+          "https://www.xing.com/profile/Koray_Oener015108",
+          "https://osf.io/7y3tn/",
+          "https://www.webofscience.com/wos/author/record/RJD-0222-2026",
+          "https://growkudos.com/profile/Koray_%C3%96ner",
+          "https://www.scienceopen.com/user?vid=db6f9024-218f-4037-983c-3adfa915a742"
+        ]
+      }
+    ]
+  }
+  </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://korayoner.dev/"}, {"@type": "ListItem", "position": 2, "name": "Makaleler", "item": "https://korayoner.dev/makaleler/"}, {"@type": "ListItem", "position": 3, "name": "Kredi & Finans", "item": "https://korayoner.dev/makaleler/#kredi-finans"}, {"@type": "ListItem", "position": 4, "name": "Bir yatırım stratejisini sınamak kaç yıl sürer? İstatistiksel güç hesabı", "item": "https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/"}]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="Koray Öner ana sayfa">
+        <img class="brand-mark" src="../../logo.svg?v=e99cbe2f" width="32" height="32" alt="" aria-hidden="true">
+        <span class="brand-name">Koray Öner</span>
+      </a>
+      <nav class="site-nav" aria-label="Birincil">
+        <ul>
+          <li><a href="../../araclar/">Araçlar</a></li>
+          <li><a href="../../makaleler/" aria-current="true">Makaleler</a></li>
+          <li><a href="../../grafikler/">Grafikler</a></li>
+          <li><a href="../../bordro/">Bordro Motoru</a></li>
+          <li><a href="../../yayinlar/">Araştırma</a></li>
+          <li><a href="../../hakkimda/">Hakkımda</a></li>
+          <li><a href="../../ara/">Ara</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Temayı değiştir">
+        <span class="theme-toggle-icon" aria-hidden="true"></span>
+        <span class="theme-toggle-label">Sistem</span>
+      </button>
+    </div>
+  </header>
+
+    <main id="main">
+    <nav class="breadcrumb wrap" aria-label="Konum">
+      <a href="../../">Ana Sayfa</a> <span aria-hidden="true">›</span>
+      <a href="../../makaleler/">Makaleler</a> <span aria-hidden="true">›</span>
+      <a href="../../makaleler/#kredi-finans">Kredi &amp; Finans</a> <span aria-hidden="true">›</span> Bir yatırım stratejisini sınamak kaç yıl sürer? İstatistiksel güç hesabı
+    </nav>
+
+    <section class="ed-article-hero" aria-labelledby="hero-title">
+      <div class="wrap prose">
+        <p class="ed-kicker">Yatırım · İstatistik</p>
+        <h1 id="hero-title">Bir yatırım stratejisini sınamak kaç yıl sürer? İstatistiksel güç hesabı</h1>
+        <p class="ed-standfirst">Aylık getiri oynaklığı %4 olan bir portföyde yılda %6'lık gerçek bir üstünlüğü, geleneksel %5 anlamlılık sınamasıyla %80 olasılıkla görebilmek için <strong>503 ay</strong>, yani yaklaşık 42 yıllık veri gerekiyor. Aynı üstünlük gerçekten varken 10 yıllık bir geçmiş onu yalnız %27,8, 5 yıllık geçmiş %16,2 olasılıkla ayırt ediyor. Kısa bir geçmişte "anlamlı" çıkan sonuç da, çıkmayan sonuç da az şey söylüyor.</p>
+        <p class="ed-meta">
+          <span class="ed-author"><img src="../../images/koray-oner-portre-360.webp" width="24" height="24" alt="" loading="lazy" decoding="async"><a href="../../hakkimda/">Koray Öner</a></span>
+          <span class="ed-sep" aria-hidden="true">·</span>
+          <time datetime="2026-11-30">30 Kasım 2026</time>
+        </p>
+      </div>
+    </section>
+
+    <section class="content"><div class="wrap prose ed-body">
+          <!-- LEAD-GORSEL:BASLANGIC -->
+          <figure class="ed-veri-gorseli">
+            <img src="../../images/makale/yatirim-stratejisini-sinamak-kac-yil-surer-kart.svg"
+                 width="800" height="500" decoding="async"
+                 alt="Yıllık yüzde 6 gerçek primi ayırt etme olasılığı, aylık oynaklık %4 ve %5 anlamlılıkla: 5 yılda %16,2, 10 yılda %27,8, 20 yılda %49,1, 30 yılda %66,0; %80'e 503 ayda ulaşılıyor.">
+            <figcaption>Bağımsız normal aylık getiri ve bilinen oynaklık varsayıldı; prim ve oynaklık örnek değer, hiçbir fon ya da stratejinin ölçümü değil. Model ön baskıdan (zenodo.24446973), hesap bu yazının modülünde.</figcaption>
+          </figure>
+          <!-- LEAD-GORSEL:BITIS -->
+      <div class="legal-note verdict">
+        <h2 id="kisa-cevap">Kısa cevap</h2>
+        <p><strong>Ne kadar veri?</strong> Aylık oynaklık %4 iken yıllık %6'lık bir prim için %80 güce 503 ayda ulaşılıyor. Prim yıllık %12 ise 126 ay, %3 ise 2.010 ay.</p>
+        <p><strong>Kısa geçmiş ne söyler?</strong> Gerçekte yıllık %6 üstünlüğü olan bir stratejiyi 5 yıllık veri %16,2, 10 yıllık veri %27,8, 20 yıllık veri %49,1 olasılıkla ayırt ediyor.</p>
+        <p><strong>Çok sayıda deneme:</strong> Getiriyle ilgisi olmayan 100 değişken sınanırsa en az birinin "anlamlı" çıkma olasılığı %99,4. Bunu %5'te tutmak için eşik 1,96'dan 3,48'e çıkıyor.</p>
+        <p class="ed-kaynak-notu">Bu yazı, aynı konudaki ön baskının sınama gücü ve çoklu sınama hesaplarını özetler ve yeniden üretir; geçmiş performans süresinin gücü yazıya özgüdür: <a href="https://doi.org/10.5281/zenodo.24446973" rel="noopener">doi.org/10.5281/zenodo.24446973</a>.</p>
+      </div>
+
+      <h2 id="neden">Neden bu kadar uzun?</h2>
+      <p>Bir stratejinin aylık ortalama getiri farkını ölçmek, gürültünün içinden bir sinyal ayıklamaktır. Örnekteki portföyün aylık getirisi ortalamadan tipik olarak 4 puan sapıyor; aranan sinyal ise ayda 0,5 puan. Sinyal gürültünün sekizde biri.</p>
+      <p>Ortalamanın belirsizliği veri uzadıkça ay sayısının kareköküyle küçülür. Sinyalin standart hatası cinsinden büyüklüğü λ = μ·√T / σ: aylık prim μ, ay sayısı T, aylık oynaklık σ. Sınama, λ kritik değeri aşınca "anlamlı" der; geleneksel eşik 1,96. Gerçek bir prim varken bu eşiğin aşılma olasılığına sınamanın gücü denir. Getiriler bağımsız ve normal, σ biliniyor varsayıldığında güç tam hesaplanabilir.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>Aylık prime ve hedef güce göre gereken örneklem (ay), aylık oynaklık %4</caption>
+          <thead><tr><th scope="col">Aylık prim</th><th scope="col">Yıllık prim</th><th scope="col">Eşik 1,96, ~%50 güç</th><th scope="col">Eşik 3, ~%50 güç</th><th scope="col">Eşik 1,96, %80 güç</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">%0,25</th><td>%3</td><td>984</td><td>2.304</td><td>2.010</td></tr>
+            <tr><th scope="row">%0,50</th><td>%6</td><td>246</td><td>576</td><td>503</td></tr>
+            <tr><th scope="row">%1,00</th><td>%12</td><td>62</td><td>144</td><td>126</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Yıllık %6'lık prim için yazı-tura düzeyindeki %50 güce bile 246 ayda, yani 20 yılın biraz üstünde ulaşılıyor. %80 güç için gereken 503 ay yaklaşık 41,9 yıl. Primi yarıya indirmek gereken veriyi dört katına çıkarıyor: aylık %0,25 için %80 güç 2.010 ay, 167 yılı aşıyor.</p>
+
+      <h2 id="gecmis">Geçmiş performans ne kadar bilgi taşır?</h2>
+      <p>Aynı hesap ters yönden de sorulabilir: elimizde belirli bir süre veri varsa, gerçek bir üstünlüğü görme olasılığımız nedir? Tablo, gerçekte var olan bir primin farklı geçmiş sürelerde 1,96 eşiğiyle ayırt edilme olasılığını gösteriyor. Oynaklık yine aylık %4.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>Gerçek primi ayırt etme olasılığı (sınama gücü), geçmiş süreye göre</caption>
+          <thead><tr><th scope="col">Geçmiş süre</th><th scope="col">Yıllık %3 prim</th><th scope="col">Yıllık %6 prim</th><th scope="col">Yıllık %12 prim</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">5 yıl</th><td>%7,7</td><td>%16,2</td><td>%49,1</td></tr>
+            <tr><th scope="row">10 yıl</th><td>%10,5</td><td>%27,8</td><td>%78,2</td></tr>
+            <tr><th scope="row">20 yıl</th><td>%16,2</td><td>%49,1</td><td>%97,2</td></tr>
+            <tr><th scope="row">30 yıl</th><td>%22,0</td><td>%66,0</td><td>%99,7</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Yıllık %6 üstünlüğü olan bir strateji 10 yıllık geçmişte her dört denemenin yaklaşık üçünde "anlamsız" görünür. Bunun tersi de geçerli: kısa bir geçmişte anlamlı çıkan sonuç, çoğu zaman gerçek primden büyük ölçülmüş bir şanstır. Güç düşükken eşiği aşanlar, yukarı yönlü örneklem hatası büyük olanlardır. Bu yüzden ön baskı, kısa örneklemli çalışmalarda tek bir "anlamlı / anlamsız" hükmü yerine güven aralığının ve sınama gücünün birlikte raporlanmasını öneriyor.</p>
+      <p>Hesap bir fona ya da hisseye ilişkin bir tahmin değil, ne kadar bilgi beklenebileceğine ilişkin bir sınır. Aynı mantık, geçmiş getirisi karşılaştırılan herhangi iki portföy için geçerli: aradaki fark küçük ve getiriler oynaksa, birkaç yıllık sıralama çoğunlukla gürültüyü sıralar.</p>
+
+      <h2 id="coklu">Yüzlerce deneme, kaçınılmaz "keşifler"</h2>
+      <p>İkinci sorun, kaç şeyin denendiği. Getiriyle hiçbir ilişkisi olmayan bir değişken %5 düzeyinde sınandığında %5 olasılıkla anlamlı çıkar. Bağımsız n değişken denendiğinde en az birinin anlamlı çıkma olasılığı 1 − 0,95ⁿ. Bonferroni düzeltmesi tek tek sınamaların düzeyini n'ye bölerek bu hatayı %5'te tutar; eşik yükselir.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>Sınama sayısına göre yanlış pozitif olasılığı ve düzeltilmiş eşik (ilişkisiz değişkenler, %5 iki yönlü)</caption>
+          <thead><tr><th scope="col">Bağımsız sınama</th><th scope="col">En az bir yanlış pozitif</th><th scope="col">Beklenen yanlış pozitif</th><th scope="col">Bonferroni eşiği (z)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1</th><td>%5,0</td><td>0,05</td><td>1,96</td></tr>
+            <tr><th scope="row">10</th><td>%40,1</td><td>0,5</td><td>2,81</td></tr>
+            <tr><th scope="row">50</th><td>%92,3</td><td>2,5</td><td>3,29</td></tr>
+            <tr><th scope="row">100</th><td>%99,4</td><td>5</td><td>3,48</td></tr>
+            <tr><th scope="row">300</th><td>%99,9'un üstü</td><td>15</td><td>3,76</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Finans literatürü yüzlerce aday değişken biriktirdi. Harvey, Liu ve Zhu (2016) 316 faktörü derledi ve yeni bir faktör için t istatistiğinin 3'ü aşmasını önerdi. Tekrar çalışmaları da tabloyu doğruluyor: McLean ve Pontiff (2016) 97 getiri öngörücüsünün getirisinin örneklem dışında %26, yayından sonra %58 düştüğünü buldu. Hou, Xue ve Zhang (2020) 452 anomaliyi büyük hisselerin ağırlığını gözeten bir yöntemle yeniden sınadığında %65'i geleneksel eşiği aşamadı.</p>
+      <p>Küçük bir piyasada iki sorun üst üste biniyor. Eşik çoklu deneme yüzünden yükselmesi gerekirken, kısa veri zaten 1,96'yı bile aşmayı zorlaştırıyor: eşik 3'e çıkınca yıllık %6'lık prim için ~%50 güç 576 ay, 48 yıl istiyor.</p>
+
+      <h2 id="varsayim">Varsayımlar ve sınırlar</h2>
+      <ul>
+        <li>Aylık getiriler bağımsız ve normal dağılımlı, oynaklık biliniyor. Gerçek getirilerde kalın kuyruk, oynaklık kümelenmesi ve seri bağımlılık gücü değiştirebilir; genellikle düşürür.</li>
+        <li>Aylık %4 oynaklık bir uzun-kısa portföy için örnek değer; bir piyasa, fon ya da stratejinin ölçülmüş oynaklığı değil. Oynaklık iki katına çıkarsa gereken veri dört katına çıkar.</li>
+        <li>Yanlış pozitif tablosu sınamaların birbirinden bağımsız olduğunu varsayar. Bağımlı sınamalarda Bonferroni düzeltmesi tutucu kalır.</li>
+        <li>Bu bir istatistik hesabıdır, yatırım önerisi değildir. Hiçbir varlık, fon ya da strateji için getiri tahmini içermez.</li>
+      </ul>
+
+      <h2 id="kaynaklar">Kaynaklar</h2>
+      <ul>
+        <li><strong>Ön baskı:</strong> Öner, K. (2026). <em>Faktör Hayvanat Bahçesi ve Tekrarlanabilirlik Tartışması: Hisse Senedi Getiri Anomalilerinin Güvenilirliği ve Küçük Piyasalar İçin Çıkarımlar</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.24446973" rel="noopener">doi.org/10.5281/zenodo.24446973</a> (CC BY 4.0)</li>
+        <li>Harvey, C. R., Liu, Y., &amp; Zhu, H. (2016). … and the cross-section of expected returns. <em>The Review of Financial Studies</em>, 29(1), 5–68.</li>
+        <li>McLean, R. D., &amp; Pontiff, J. (2016). Does academic research destroy stock return predictability? <em>The Journal of Finance</em>, 71(1), 5–32. <a href="https://doi.org/10.1111/jofi.12365" rel="noopener">doi.org/10.1111/jofi.12365</a></li>
+        <li>Hou, K., Xue, C., &amp; Zhang, L. (2020). Replicating anomalies. <em>The Review of Financial Studies</em>, 33(5), 2019–2133. <a href="https://doi.org/10.1093/rfs/hhy131" rel="noopener">doi.org/10.1093/rfs/hhy131</a></li>
+      </ul>
+      <p>Rakamlar yazının modülünden (<code>guc.js</code>) gelir; normal dağılım fonksiyonu modülün içinde hesaplanır ve çalışmanın iki tablosu otomatik testle her seferinde yeniden üretilir.</p>
+
+      <h2>Sık sorulan sorular</h2>
+      <details><summary>Bir stratejinin işe yaradığını görmek için kaç yıllık veri gerekir?</summary><p>Prime ve oynaklığa bağlı. Aylık oynaklık %4 iken yıllık %6'lık bir üstünlüğü %80 olasılıkla ayırt etmek için 503 ay, yaklaşık 42 yıl. Yıllık %12 için 126 ay, yaklaşık 10,5 yıl.</p></details>
+      <details><summary>10 yıllık geçmiş getiri bir şey kanıtlar mı?</summary><p>Çoğu zaman hayır. Gerçekte yıllık %6 üstünlüğü olan bir stratejiyi 10 yıllık veri yalnız %27,8 olasılıkla istatistiksel olarak ayırt ediyor (aylık oynaklık %4, %5 anlamlılık).</p></details>
+      <details><summary>Neden çok sayıda strateji denemek sorun?</summary><p>İlişkisiz 100 değişken %5 düzeyinde sınanırsa en az birinin anlamlı çıkma olasılığı %99,4, beklenen yanlış pozitif sayısı 5. Hatayı %5'te tutmak için eşik 3,48'e çıkmalı.</p></details>
+      <details><summary>Sınama gücü nedir?</summary><p>Gerçek bir etki varken sınamanın onu anlamlı bulma olasılığı. Etki küçük, oynaklık yüksek ya da veri kısa oldukça güç düşer; düşük güçte anlamlı çıkan sonuçlar etkiyi büyütme eğilimindedir.</p></details>
+    </div></section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-legal">
+      <p class="muted">© <span id="year">2026</span> Koray Öner · Açık kaynak.</p>
+      <ul class="footer-links" aria-label="Yasal ve kurumsal bağlantılar">
+        <li><a href="../../hakkimda/">Hakkımda</a></li>
+        <li><a href="../">Makaleler</a></li>
+        <li><a href="../../yayinlar/">Araştırma</a></li>
+        <li><a href="../../koray-oner/">Çalışma dizini</a></li>
+        <li><a href="../../iletisim/">İletişim</a></li>
+        <li><a href="../../gizlilik/">Gizlilik Politikası &amp; KVKK</a></li>
+        <li><a href="../../kullanim-kosullari/">Kullanım Koşulları</a></li>
+        <li><a href="/yayin-ilkeleri/">Yayın ilkeleri ve kaynaklar</a></li>
+        <li><a href="https://veri.korayoner.dev/">Türkiye Veri Araştırmaları</a></li>
+      </ul>
+    </div>
+  </footer>
+<script src="../tablo.js?v=bc4525cb" defer></script>
+<script src="../../script.js?v=0e422d26" defer></script>
+</body>
+</html>
