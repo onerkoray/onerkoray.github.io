@@ -99,7 +99,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 ## Yazılar: Vergi & Belge
 
 - [2025 kesin hesabı: Meclis'in onayladığı bütçe ne kadar tuttu?](https://korayoner.dev/makaleler/kesin-hesap-2025-sayistay/): Sayıştay'ın raporlarıyla hesap: harcama ödeneğin %0,1 altında, net borçlanma limiti ise yıl içinde 1,94 trilyondan 2,73 trilyon TL'ye çıktı. 2027 için ne söyler?
-- [2026 yeniden değerleme oranı: Ekim verisiyle hesap %27,83](https://korayoner.dev/makaleler/yeniden-degerleme-orani-2026/): TÜİK Ekim verisiyle 2026 yeniden değerleme oranının hesabı %27,83; resmî tebliğ bekleniyor. 2027 vergi dilimleri ve MTV'ye etkisi, Ekim gelmeden yapılan aralık.
+- [2026 yeniden değerleme oranı: Ekim verisiyle hesap %27,83](https://korayoner.dev/makaleler/yeniden-degerleme-orani-2026/): 2026 yeniden değerleme oranı %27,83: Ekim verisiyle hesap ve 24 Kasım tebliği aynı. 2027 vergi dilimleri ve MTV'ye etkisi, Ekim gelmeden kurulan aralık.
 - [2027 bütçesinde faiz: her 100 TL verginin kaçı faize gidiyor?](https://korayoner.dev/makaleler/butce-2027-faiz-vergi/): 2027 bütçe teklifine göre faiz ödeneği 3.975 milyar TL: her 100 TL verginin 19,97 TL'si. Rakamlar OVP ile aynı; açık 3.868 milyar TL, tamamına yakını faiz.
 - [2027 vergi dilimleri asgari ücretten az artarsa maaşınızdan ne gider?](https://korayoner.dev/makaleler/vergi-dilimleri-2027-asgari-ucret/): Dilimler asgari ücretten her 10 puan geride kaldığında ikinci eşiği aşan ücretli yılda 2.800 TL, üçüncüyü aşan 14.800 TL fazla vergi öder. Asgari ücretli etkilenmez.
 - [Vergi borcunu geciktirmek kârlı mı?](https://korayoner.dev/makaleler/vergi-borcunu-geciktirmek-karli-mi/): Gecikme zammı aylık %3,7, yıllık basit %44,4; enflasyon %31,5. Mart vadeli 100.000 TL vergiyi bir yıl geç ödemenin reel bedeli 2019'dan bu yana nasıl değişti?
@@ -143,7 +143,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Yazılar: Emeklilik & Sosyal Güvenlik
 
-- [Mevsimlik çalışan ne zaman emekli olur? Yılda kaç gün prim yeter](https://korayoner.dev/makaleler/mevsimlik-calisan-ne-zaman-emekli-olur/): Bugün 25 yaşında ilk kez sigortalı olan biri yılda 136 gün prim öderse 65'te emekli olur; 120 günde 70'e, 90 günde 85'e kayar. Bir ay isteğe bağlı prim farkı kapatıyor.
+- [Mevsimlik çalışan ne zaman emekli olur? Yılda kaç gün prim yeter](https://korayoner.dev/makaleler/mevsimlik-calisan-ne-zaman-emekli-olur/): 25 yaşında ilk kez sigortalı olan biri yılda 136 gün prim öderse 65'te emekli olur; 120 günde 70'e, 90 günde 85'e kayar. Bir ay isteğe bağlı prim farkı kapatır.
 - [Bağ-Kur primi düşük gelirli esnafa ne kadar ağır? 2026 hesabı](https://korayoner.dev/makaleler/bagkur-primi-dusuk-gelirde-ne-kadar-agir/): 2026'da Bağ-Kur primi en az 11.808,23 TL. Ayda 15.000 TL kazanan esnaf için bu, kazancın %78,7'si; aynı tutarı ücretle kazananın primi %36,75. Hesap ve tablo.
 - [Sosyal güvenlik kapsamı 1,5 milyon azaldı mı? SGK'nın Ağustos 2026 tablosu](https://korayoner.dev/makaleler/sgk-kapsami-agustos-2026/): SGK'nın Ağustos 2026 tablosunda kapsam bir yılda 1,52 milyon kişi azaldı; düşüşün tamamı yöntemi değişen bağımlı sayısında. Ücretli sigortalı 295 bin arttı.
 - [Torba teklifte SGK: 2017 öncesi GSS borcu siliniyor, istihdam teşviki 2028'e uzuyor](https://korayoner.dev/makaleler/torba-teklif-gss-borcu-istihdam-tesviki/): 2/4042 sayılı teklif: 2017 öncesi 60/g GSS borcu silinecek, kadın ve genç istihdamı teşviki 2028'e uzayacak. Teşvik asgari ücrette ayda 6.523,43 TL.
