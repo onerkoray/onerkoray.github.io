@@ -15,7 +15,7 @@ ulaşamıyordu.
 KURAL
 -----
   * Genel menü her sayfada aynı yedi öğe, aynı sırada:
-        Araçlar · Makaleler · Grafikler · Bordro Motoru · Yayınlar · Hakkımda · Ara
+        Araçlar · Makaleler · Grafikler · Bordro Motoru · Araştırma · Hakkımda · Ara
     Ana sayfaya logo götürür; alt sayfalardaki konum izi "Ana Sayfa" ile
     başlar.
   * Sayfanın ait olduğu bölüm işaretlenir: sayfanın kendisiyse
@@ -50,7 +50,7 @@ MENU = [
     ("Makaleler", "makaleler/", "makaleler"),
     ("Grafikler", "grafikler/", "grafikler"),
     ("Bordro Motoru", "bordro/", "bordro"),
-    ("Yayınlar", "yayinlar/", "yayinlar"),
+    ("Araştırma", "yayinlar/", "yayinlar"),
     ("Hakkımda", "hakkimda/", "hakkimda"),
     # Ara: JS ile arama paletini açar (Ctrl/Cmd+K, "/"); JS yoksa /ara/.
     ("Ara", "ara/", "ara"),
@@ -107,7 +107,7 @@ def menu_html(gyol, girinti):
     ingilizce = gyol == "en/index.html"
     ad = "Primary" if ingilizce else "Birincil"
     satirlar = [girinti + '<nav class="site-nav" aria-label="%s">' % ad, girinti + "  <ul>"]
-    en = ("Calculators", "Articles", "Charts", "Payroll engine", "Publications", "Türkçe", "Search")
+    en = ("Calculators", "Articles", "Charts", "Payroll engine", "Research", "Türkçe", "Search")
     for i, (etiket, yol, anahtar) in enumerate(MENU):
         if ingilizce:
             etiket = en[i]

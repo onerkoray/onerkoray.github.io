@@ -365,7 +365,7 @@ def govde():
             <h3>Professional</h3>
             <ul>
               <li><a href="https://www.linkedin.com/in/korayoner/" rel="noopener me">LinkedIn</a><span>professional profile</span></li>
-              <li><a href="../yayinlar/">All publications</a><span>with DOI links (in Turkish)</span></li>
+              <li><a href="../yayinlar/">Research</a><span>papers with DOI, data and code (in Turkish)</span></li>
             </ul>
           </div>
         </div>

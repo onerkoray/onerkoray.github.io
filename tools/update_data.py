@@ -512,7 +512,7 @@ PAGE = """<!DOCTYPE html>
           <li><a href="../makaleler/">Makaleler</a></li>
           <li><a href="../grafikler/">Grafikler</a></li>
           <li><a href="../bordro/">Bordro Motoru</a></li>
-          <li><a href="../yayinlar/">Yayınlar</a></li>
+          <li><a href="../yayinlar/">Araştırma</a></li>
           <li><a href="../hakkimda/">Hakkımda</a></li>
         </ul>
       </nav>
@@ -701,7 +701,7 @@ PAGE = """<!DOCTYPE html>
       <ul class="footer-links" aria-label="Yasal ve kurumsal bağlantılar">
         <li><a href="../hakkimda/">Hakkımda</a></li>
         <li><a href="../makaleler/">Makaleler</a></li>
-        <li><a href="../yayinlar/">Yayımlanmış çalışmalar</a></li>
+        <li><a href="../yayinlar/">Araştırma</a></li>
         <li><a href="../koray-oner/">Çalışma dizini</a></li>
         <li><a href="../iletisim/">İletişim</a></li>
         <li><a href="../gizlilik/">Gizlilik Politikası &amp; KVKK</a></li>

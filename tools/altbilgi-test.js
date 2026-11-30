@@ -35,7 +35,7 @@ var KOK = path.join(__dirname, "..");
 var ZORUNLU = {
   "hakkimda/": "Hakkımda",
   "makaleler/": "Makaleler",
-  "yayinlar/": "Yayımlanmış çalışmalar",
+  "yayinlar/": "Araştırma",
   "iletisim/": "İletişim",
   "gizlilik/": "Gizlilik"
 };

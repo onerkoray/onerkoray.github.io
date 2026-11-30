@@ -23,7 +23,7 @@
  *   3. gezinme diline uygun Birincil/Primary etiketi
  *   4. diline uygun yedi menü öğesi aynı sırada ve gerçekten oraya
  *      gidiyor: Araçlar · Makaleler · Grafikler · Bordro Motoru ·
- *      Yayınlar · Hakkımda · Ara (7 Ekim 2026; önceden yalnız ilk üç öğe
+ *      Araştırma · Hakkımda · Ara (7 Ekim 2026; önceden yalnız ilk üç öğe
  *      sabitti, 170 sayfada ~90 farklı menü vardı)
  *   5. <head> içinde, ertelenmeden tema-erken.js (tema ilk boyamadan
  *      önce uygulanır, sayfa geçişinde açık/koyu yanıp sönmez)
@@ -85,9 +85,9 @@ dosyalar(KOK).forEach(function (tam) {
     var re = /<li><a [^>]*?href="([^"]*)"[^>]*>([\s\S]*?)<\/a><\/li>/g, m;
     while ((m = re.exec(h))) ogeler.push([m[2].replace(/<[^>]+>/g, "").trim(), cozumle(m[1], p)]);
     var beklenen = [["Araçlar", "/araclar/"], ["Makaleler", "/makaleler/"], ["Grafikler", "/grafikler/"],
-      ["Bordro Motoru", "/bordro/"], ["Yayınlar", "/yayinlar/"], ["Hakkımda", "/hakkimda/"], ["Ara", "/ara/"]];
+      ["Bordro Motoru", "/bordro/"], ["Araştırma", "/yayinlar/"], ["Hakkımda", "/hakkimda/"], ["Ara", "/ara/"]];
     if (en) {
-      var adlar = ["Calculators", "Articles", "Charts", "Payroll engine", "Publications", "Türkçe", "Search"];
+      var adlar = ["Calculators", "Articles", "Charts", "Payroll engine", "Research", "Türkçe", "Search"];
       beklenen = beklenen.map(function (o, i) { return [adlar[i], o[1]]; });
     }
     var ilk = ogeler.map(function (o) { return o.join(" "); }).join(" · ");
