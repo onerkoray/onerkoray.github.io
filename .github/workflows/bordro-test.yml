@@ -710,6 +710,11 @@ jobs:
       # 26 Kasım 2026: SGK Ağustos 2026 bülteni, kapsam ve aktif/pasif.
       - name: SGK kapsamı Ağustos 2026 yazısının sayıları
         run: node makaleler/sgk-kapsami-agustos-2026/sayi-testi.js
+      # 30 Kasım 2026: düşük gelirli bağımsız çalışan ve mevsimlik çalışan yazıları.
+      - name: Bağ-Kur primi düşük gelir yazısının sayıları
+        run: node makaleler/bagkur-primi-dusuk-gelirde-ne-kadar-agir/sayi-testi.js
+      - name: Mevsimlik çalışan emeklilik yazısının sayıları
+        run: node makaleler/mevsimlik-calisan-ne-zaman-emekli-olur/sayi-testi.js
 
       # En düşük emekli aylığı ve Ocak 2027 zammı: zam oranları emekli zammı
       # motorundan (Eylül 2026'ya kesilmiş TÜFE serisi), taban tutarları 5510

@@ -2762,7 +2762,65 @@ function sgkKapsamKoprusu() {
   return s + "</svg>";
 }
 
+/* Bağ-Kur priminin kazanca oranı, 2026 (yazının bagkur.js'inden). */
+var BKY = require(path.join(KOK, "makaleler", "bagkur-primi-dusuk-gelirde-ne-kadar-agir", "bagkur.js"));
+function bagkurYukCubuk() {
+  var T = BKY.temel(), tb = BKY.tablo();
+  if (Math.round(T.prim * 100) !== 1180823 || Math.round(tb[1].yuk * 1000) !== 787) throw new Error("Bağ-Kur kapağı yazıyla ayrıştı");
+  var SOL = 64, SAG = 576, UST = 100, ALT = 296, TAVAN = 1.2;
+  function y(o) { return ALT - (ALT - UST) * Math.min(o, TAVAN) / TAVAN; }
+  var s = baslikSatirlari("Düşük kazançta prim kazancı aşıyor",
+    "Bağ-Kur priminin aylık kazanca oranı, 2026 · en düşük prim " + nf0.format(Math.round(T.prim)) + " TL",
+    "Bağ-Kur priminin aylık kazanca oranı, 2026: " + tb.map(function (r) { return nf0.format(r.gelir) + " TL'de %" + nf1.format(r.yuk * 100); }).join(", ") +
+      "; ücretlide çalışan ve işveren primi toplamı kazancın %" + nf1.format(T.ucretliOran * 100) + "'i");
+  s += anahtarKutu(24, R.s2, "Bağ-Kur (en düşük basamak)") + anahtarKutu(250, R.s1, "ücretli, %36,75", true);
+  s += izgaraY(SOL, SAG, y, [0, 0.4, 0.8, 1.2], function (o) { return "%" + nf0.format(o * 100); });
+  var genis = (SAG - SOL) / tb.length, c = 44;
+  tb.forEach(function (r, i) {
+    var mx = SOL + genis * (i + 0.5);
+    s += '<rect x="' + (mx - c / 2).toFixed(1) + '" y="' + y(r.yuk).toFixed(1) + '" width="' + c + '" height="' + (y(0) - y(r.yuk)).toFixed(1) + '" rx="2" fill="' + R.s2 + '"/>';
+    s += cubukEtiket(mx, y(r.yuk) - 8, "%" + nf1.format(r.yuk * 100), 12);
+    s += altYazi(mx, ALT + 18, r.asgariMi ? "asgari" : nf0.format(r.gelir / 1000) + " bin");
+  });
+  s += '<path d="M' + SOL + " " + y(T.ucretliOran).toFixed(1) + " H" + SAG + '" stroke="' + R.s1 + '" stroke-width="2" stroke-dasharray="5 4"/>';
+  return s + "</svg>";
+}
+
+/* Yılda ödenen prim gününe göre emeklilik yaşı (yazının mevsim.js'inden). */
+var MVS = require(path.join(KOK, "makaleler", "mevsimlik-calisan-ne-zaman-emekli-olur", "mevsim.js"));
+function mevsimEmeklilikYasi() {
+  var tb = MVS.tablo(), e = MVS.esik("erkek");
+  if (e !== 136 || tb[4].yas.yil !== 70 || tb[6].yas.yil !== 85) throw new Error("mevsimlik kapağı yazıyla ayrıştı");
+  var SOL = 64, SAG = 576, UST = 100, ALT = 296, Y0 = 0, Y1 = 90;
+  function y(a) { return ALT - (ALT - UST) * (a - Y0) / (Y1 - Y0); }
+  var s = baslikSatirlari("Yılda " + e + " günün altında emeklilik kayıyor",
+    "Yılda ödenen prim gününe göre emeklilik yaşı · 2026'da 25 yaşında ilk giriş",
+    "Yılda ödenen prim gününe göre emeklilik yaşı: " + tb.map(function (r) { return r.yillikGun + " günde " + r.yas.yil; }).join(", ") + "; eşik yılda " + e + " gün");
+  s += anahtarKutu(24, R.marka, "65'te emekli") + anahtarKutu(170, R.s2, "yaş sınırını aşan bekleme");
+  s += izgaraY(SOL, SAG, y, [0, 30, 60, 90], function (a) { return nf0.format(a); });
+  var genis = (SAG - SOL) / tb.length, c = 44;
+  tb.forEach(function (r, i) {
+    var mx = SOL + genis * (i + 0.5), a = r.yas.yil, renk = a > 65 ? R.s2 : R.marka;
+    s += '<rect x="' + (mx - c / 2).toFixed(1) + '" y="' + y(a).toFixed(1) + '" width="' + c + '" height="' + (y(Y0) - y(a)).toFixed(1) + '" rx="2" fill="' + renk + '"/>';
+    s += cubukEtiket(mx, y(a) - 8, String(a), 13);
+    s += altYazi(mx, ALT + 18, r.yillikGun + " gün");
+  });
+  return s + "</svg>";
+}
+
 var KAPAKLAR = {
+  "bagkur-primi-dusuk-gelirde-ne-kadar-agir": {
+    kicker: "Sosyal güvenlik · Bağ-Kur",
+    baslik: "Bağ-Kur primi düşük gelirde ne kadar ağır?",
+    alt: "15 bin TL kazananda prim kazancın %78,7'si; ücretlide %36,75",
+    cizim: bagkurYukCubuk
+  },
+  "mevsimlik-calisan-ne-zaman-emekli-olur": {
+    kicker: "Sosyal güvenlik · Emeklilik",
+    baslik: "Mevsimlik çalışan ne zaman emekli olur?",
+    alt: "Eşik yılda 136 gün; 120 günde 70, 90 günde 85 yaş",
+    cizim: mevsimEmeklilikYasi
+  },
   "sgk-kapsami-agustos-2026": {
     kicker: "Sosyal güvenlik · SGK",
     baslik: "Kapsam 1,5 milyon azaldı mı?",
