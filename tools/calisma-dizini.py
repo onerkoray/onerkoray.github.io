@@ -275,7 +275,7 @@ def govde():
     <section class="content kd-bolum" id="yayinlar" aria-labelledby="yayin-title">
       <div class="wrap">
         <h2 id="yayin-title">DOI ile kayıtlı çalışmalar</h2>
-        <p class="kd-aciklama">Zenodo'da kalıcı kaydı olan çalışmalar; hepsi ORCID <a href="https://orcid.org/0009-0005-8730-3577" rel="noopener me">0009-0005-8730-3577</a> kimliğine bağlı. Ayrıntı ve özetler <a href="../yayinlar/">yayımlanmış çalışmalar</a> sayfasında.</p>
+        <p class="kd-aciklama">Zenodo'da kalıcı kaydı olan çalışmalar; hepsi ORCID <a href="https://orcid.org/0009-0005-8730-3577" rel="noopener me">0009-0005-8730-3577</a> kimliğine bağlı. Ayrıntı ve özetler <a href="../yayinlar/">Araştırma</a> sayfasında.</p>
         <ol class="kd-yayinlar">%s</ol>
       </div>
     </section>''' % "".join(
