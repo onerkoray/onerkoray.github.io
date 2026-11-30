@@ -48,6 +48,7 @@
   var CALISMALAR = [
     {
       doi: "10.5281/zenodo.22819021",
+      ozet: "Ücret üzerindeki toplam zorunlu yükü 2026 mevzuatıyla gelir düzeyine göre ölçer ve kapalı formla doğrular: ortalama yük prim tavanında en yüksek noktasına çıkar, tavanın iki yanında marjinal yük kesintili biçimde düşer.",
       pdf: "yayinlar/dosyalar/22819021.pdf",
       tarih: "2026-09-09",
       baslik: "Ücret Üzerindeki Zorunlu Yükün Biçimi: Türkiye'de Vergi " +
@@ -62,6 +63,7 @@
     },
     {
       doi: "10.5281/zenodo.22819842",
+      ozet: "Tasarruf kapasitesi ile yatırım finansmanına erişimi hanehalkı, firma ve dış finansman düzeyinde birlikte inceler. OECD, TÜİK ve TCMB verisine dayanır; betimseldir, nedensel etki tahmin etmez.",
       pdf: "yayinlar/dosyalar/22819842.pdf",
       tarih: "2026-09-10",
       baslik: "OECD Verileriyle Türkiye Ekonomisinin Finansal Haritası: " +
@@ -74,6 +76,7 @@
     },
     {
       doi: "10.5281/zenodo.22819909",
+      ozet: "Nüfus yaşlanması, çalışma hayatı, emeklilik geliri ve tasarrufu ortak bir finansal çerçevede ele alır; sıkça karıştırılan göstergeleri (demografik bağımlılık oranı ile sigortadaki aktif/pasif oranı gibi) birbirinden ayırır ve deterministik senaryolar kurar.",
       pdf: "yayinlar/dosyalar/22819909.pdf",
       tarih: "2026-09-13",
       baslik: "Türkiye'de Emekliliğin Finansal Matematiği: Nüfus " +
@@ -86,6 +89,7 @@
     },
     {
       doi: "10.5281/zenodo.22818390",
+      ozet: "2022–2026 ücret vergisi tarifesinin endekslenmesini tam bordro benzetimiyle ölçer: dönemin bütününde sistematik dilim kayması yoktur, 2024'ten sonra yön tersine döner. Asgari ücret matrahının altındaki eşiklerin değişmesinin, asgari ücretin üstünde kazananın vergisini etkilemediğini gösterir.",
       pdf: "yayinlar/dosyalar/22818390.pdf",
       tarih: "2026-09-15",
       baslik: "Endekslemenin Aritmetiği: Türkiye'de Ücret Vergisi " +
@@ -101,6 +105,7 @@
     },
     {
       doi: "10.5281/zenodo.22852165",
+      ozet: "BES devlet katkısının efektif getirisini hak ediş, stopaj ve fon giderleriyle birlikte ölçer. Katkı yeni ödemeye, gider birikime bağlı olduğundan belli bir ufukta gider katkıyı geçer; 2026 oran indirimi bu ufku öne çeker.",
       pdf: "yayinlar/dosyalar/22852165.pdf",
       tarih: "2026-09-20",
       baslik: "Akış ve Stok: BES Devlet Katkısının Efektif Getirisi ve " +
@@ -115,6 +120,7 @@
     },
     {
       doi: "10.5281/zenodo.22852342",
+      ozet: "2021–2026'da politika faizi ile kredi büyümesine bağlı miktar araçlarının banka kârlılığına ve kredi büyümesine etkisini kamuya açık toplu verilerle inceler; nominal ve reel kârlılık arasındaki ayrışmanın kalıcı olduğunu bulur.",
       pdf: "yayinlar/dosyalar/22852342.pdf",
       tarih: "2026-09-20",
       baslik: "Faiz Oranı Değişimlerinin Banka Kârlılığı ve Kredi " +
@@ -132,6 +138,7 @@
        söylüyor. */
     {
       doi: "10.5281/zenodo.22972368",
+      ozet: "Yüksek enflasyonun sermaye yapısı kararlarını ve bu kararları ölçen finansal tabloları nasıl etkilediğini inceler; TMS 29 geçişinin defter değerine dayalı kaldıraç oranlarında yarattığı süreksizliği tartışır.",
       pdf: "yayinlar/dosyalar/22972368.pdf",
       tarih: "2026-09-26",
       baslik: "Yüksek Enflasyon Ortamında Sermaye Yapısı Kararları ve " +
@@ -145,6 +152,7 @@
     },
     {
       doi: "10.5281/zenodo.22972569",
+      ozet: "Borsa İstanbul için yatırımcı duyarlılığı ve arbitraj sınırları üzerine kuramsal bir çerçeve önerir; duyarlılığın değerlemesi zor ve arbitrajı maliyetli hisselerde daha güçlü fiyat etkisi yaratacağı yönünde sınanabilir önermeler geliştirir.",
       pdf: "yayinlar/dosyalar/22972569.pdf",
       tarih: "2026-09-26",
       baslik: "Gelişmekte Olan Hisse Senedi Piyasalarında Yatırımcı " +
@@ -160,6 +168,7 @@
        arşivi. Lisansı, dili ve şema türü çalışma metinlerinden farklı. */
     {
       doi: "10.5281/zenodo.23718278",
+      ozet: "Sitedeki araçların kullandığı bağımlılıksız JavaScript hesap kütüphanesinin npm dağıtımının değişmemiş arşivi: bordro, gelir vergisi, tazminat, kira geliri, kredi ve paranın zaman değeri modülleri.",
       pdf: null,
       pdfYok: "yazılım kaydı; Zenodo'daki dosya npm paketinin değişmemiş arşivi",
       tarih: "2026-10-20",
@@ -183,6 +192,7 @@
     /* 29 Ekim 2026, Zenodo türü Working paper (sürüm 1.1). */
     {
       doi: "10.5281/zenodo.23771234",
+      ozet: "Hanehalkı Bütçe Araştırması sonuçlarıyla düşük ve yüksek gelirli hanelerin gıda, konut ve ulaştırma fiyatlarına duyarlılığını karşılaştırır; iki grup arasındaki konut payı farkının genişlediğini gösterir.",
       pdf: null,
       pdfYok: "tam metin Zenodo kaydında; yerel kopya tutulmuyor, DOI bağlantısı yeterli",
       tarih: "2026-10-29",
@@ -197,6 +207,7 @@
     /* 22 Kasım 2026, Zenodo türü Preprint. */
     {
       doi: "10.5281/zenodo.24446973",
+      ozet: "Hisse getiri anomalilerinin risk primi, kalıcı fiyatlama hatası ya da veri taraması olarak okunmasını destekleyen kanıtları değerlendirir; kısa örneklemli küçük piyasalarda sınama gücü sorununa dikkat çeker.",
       pdf: null,
       pdfYok: "tam metin Zenodo kaydında; yerel kopya tutulmuyor, DOI bağlantısı yeterli",
       tarih: "2026-11-22",
@@ -212,6 +223,7 @@
     },
     {
       doi: "10.5281/zenodo.24446986",
+      ozet: "Faiz yükseldiğinde mevduat imtiyazının banka özkaynağını ne ölçüde koruduğunu varsayımsal bir bilançoyla inceler; korunmanın sigortasız mevduat çıkışına duyarlı olduğunu gösterir.",
       pdf: null,
       pdfYok: "tam metin Zenodo kaydında; yerel kopya tutulmuyor, DOI bağlantısı yeterli",
       tarih: "2026-11-22",
@@ -240,6 +252,21 @@
   function lisans(c) { return c.lisans || LISANS; }
   function dil(c) { return c.dil || "tr"; }
   function schemaTur(c) { return c.schemaTur || "ScholarlyArticle"; }
+
+  /* Yayın durumu, okurun dilinde. Zenodo türünden türetilir; ayrı
+     saklanmaz. Çalışma metni ve ön baskı hakem değerlendirmesinden
+     geçmemiştir; bunu her satırda söylemek, sayfanın başındaki uyarıyı
+     listeyi okuyup geçen okura da ulaştırır. */
+  var DURUM = {
+    "Working paper": "Çalışma metni · hakemsiz",
+    "Preprint": "Ön baskı · hakemsiz",
+    "Software": "Yazılım"
+  };
+  function durum(c) {
+    var d = DURUM[tur(c)];
+    if (!d) throw new Error("Bilinmeyen tür: " + tur(c));
+    return c.surum ? d + " · sürüm " + c.surum : d;
+  }
 
   /* Yeniden eskiye. Kaynak dizi tarih sırasında; kopyalanıp ters
      çevriliyor ki çağıran diziyi bozmasın. */
@@ -301,6 +328,7 @@
     lisans: lisans,
     dil: dil,
     schemaTur: schemaTur,
+    durum: durum,
     yeniden: yeniden,
     yillar: yillar,
     yilinCalismalari: yilinCalismalari,

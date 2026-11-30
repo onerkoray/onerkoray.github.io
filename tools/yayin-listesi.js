@@ -68,6 +68,12 @@ function liste() {
         (Y.dil(c) !== "tr" ? " lang=\"" + Y.dil(c) + "\"" : "") + "><a href=\"" +
         Y.adres(c) + "\" rel=\"noopener\">" + esc(c.baslik) + "</a></p>");
 
+      /* Yayın durumu ve tek cümlelik özet. Özet Zenodo kaydındaki
+         özetten Türkçe yazıldı; rakam taşımaz, rakam çalışmanın kendisinde. */
+      if (!c.ozet) throw new Error("Özet eksik: " + c.doi);
+      satir.push("            <p class=\"ed-yayin-ozet\"><span class=\"ed-yayin-durum\">" +
+        esc(Y.durum(c)) + "</span> " + esc(c.ozet) + "</p>");
+
       var kunye = "Öner, K. (" + Y.yil(c) + "). " + Y.tur(c) + ". Zenodo. " +
         c.doi;
       satir.push("            <p class=\"ed-yayin-kunye\">" + esc(kunye) +
@@ -148,6 +154,7 @@ function ldjson() {
       "@id": Y.adres(c),
       "name": c.baslik,
       "headline": c.baslik,
+      "description": c.ozet,
       "datePublished": c.tarih,
       "inLanguage": Y.dil(c),
       "author": { "@id": KISI },

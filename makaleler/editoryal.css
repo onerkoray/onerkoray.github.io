@@ -275,6 +275,22 @@
   text-wrap: balance;
 }
 
+/* Özet: çalışmanın tek cümlesi. Durum etiketi (çalışma metni, ön baskı,
+   yazılım) cümlenin başında, künyeden önce okunur. */
+.ed-yayin-ozet {
+  margin: 0 0 0.4rem;
+  max-width: 68ch;
+  line-height: 1.55;
+}
+
+.ed-yayin-durum {
+  font-size: var(--step--1);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  margin-right: 0.35rem;
+}
+
 /* Künye tabular rakamla: DOI ve tarihler sütun gibi okunuyor. */
 .ed-yayin-kunye {
   margin: 0 0 0.3rem;
