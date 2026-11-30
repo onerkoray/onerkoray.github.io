@@ -715,6 +715,9 @@ jobs:
         run: node makaleler/bagkur-primi-dusuk-gelirde-ne-kadar-agir/sayi-testi.js
       - name: Mevsimlik çalışan emeklilik yazısının sayıları
         run: node makaleler/mevsimlik-calisan-ne-zaman-emekli-olur/sayi-testi.js
+      # 30 Kasım 2026: hanehalkı bütçesi çalışmasını anlatan yazı (TÜİK HBA + TÜFE).
+      - name: Konut sepeti yazısının sayıları
+        run: node makaleler/konut-pahalaninca-kimin-sepeti-agirlasir/sayi-testi.js
 
       # En düşük emekli aylığı ve Ocak 2027 zammı: zam oranları emekli zammı
       # motorundan (Eylül 2026'ya kesilmiş TÜFE serisi), taban tutarları 5510

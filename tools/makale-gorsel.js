@@ -2808,7 +2808,40 @@ function mevsimEmeklilikYasi() {
   return s + "</svg>";
 }
 
+/* %10 fiyat artışının sepete etkisi, gelir grubuna göre (yazının sepet.js'inden). */
+var KSP = require(path.join(KOK, "makaleler", "konut-pahalaninca-kimin-sepeti-agirlasir", "sepet.js"));
+function konutSepetCubuk() {
+  var tb = KSP.sokTablosu().slice(0, 3);
+  if (Math.round(tb[1].y2025.alt * 100) !== 387 || Math.round(tb[1].y2025.fark * 100) !== 130) throw new Error("konut sepeti kapağı yazıyla ayrıştı");
+  var SOL = 64, SAG = 576, UST = 100, ALT = 296, TAVAN = 4;
+  function y(o) { return ALT - (ALT - UST) * o / TAVAN; }
+  function f2(x) { return x.toFixed(2).replace(".", ","); }
+  var s = baslikSatirlari("Aynı %10'luk artış, farklı sepet",
+    "Seçili kalemde %10 fiyat artışının sepet maliyetine etkisi · 2025 harcama payları",
+    "Yüzde 10'luk fiyat artışının sepet maliyetine etkisi, 2025 payları: " + tb.map(function (r) {
+      return r.ad.toLocaleLowerCase("tr") + "da en düşük gelirli %20 için %" + f2(r.y2025.alt) + ", en yüksek gelirli %20 için %" + f2(r.y2025.ust);
+    }).join("; "));
+  s += anahtarKutu(24, R.s2, "en düşük gelirli %20") + anahtarKutu(190, R.s1, "en yüksek gelirli %20");
+  s += izgaraY(SOL, SAG, y, [0, 1, 2, 3, 4], function (o) { return "%" + nf0.format(o); });
+  var genis = (SAG - SOL) / tb.length, c = 48, ara = 4;
+  tb.forEach(function (r, i) {
+    var mx = SOL + genis * (i + 0.5);
+    [[r.y2025.alt, R.s2, mx - c - ara / 2], [r.y2025.ust, R.s1, mx + ara / 2]].forEach(function (d) {
+      s += '<rect x="' + d[2].toFixed(1) + '" y="' + y(d[0]).toFixed(1) + '" width="' + c + '" height="' + (y(0) - y(d[0])).toFixed(1) + '" rx="2" fill="' + d[1] + '"/>';
+      s += cubukEtiket(d[2] + c / 2, y(d[0]) - 8, "%" + f2(d[0]), 12);
+    });
+    s += altYazi(mx, ALT + 18, r.ad);
+  });
+  return s + "</svg>";
+}
+
 var KAPAKLAR = {
+  "konut-pahalaninca-kimin-sepeti-agirlasir": {
+    kicker: "Hane bütçesi · Enflasyon",
+    baslik: "Konut pahalanınca kimin sepeti ağırlaşır?",
+    alt: "%10'luk konut artışı alt %20'nin sepetini %3,87, üst %20'ninkini %2,57 artırır",
+    cizim: konutSepetCubuk
+  },
   "bagkur-primi-dusuk-gelirde-ne-kadar-agir": {
     kicker: "Sosyal güvenlik · Bağ-Kur",
     baslik: "Bağ-Kur primi düşük gelirde ne kadar ağır?",

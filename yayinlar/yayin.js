@@ -199,7 +199,7 @@
       baslik: "Türkiye'de Hanehalkı Bütçesinin Konuta Kayışı ve Fiyat " +
         "Şoklarına Duyarlılık",
       zenodoBaslik: null,
-      sayfa: null,
+      sayfa: "makaleler/konut-pahalaninca-kimin-sepeti-agirlasir",
       kendiDoi: false,
       ozetSorunlu: false,
       ozetDiliFarkli: false

@@ -464,5 +464,11 @@
     "kicker": "Emeklilik ve sosyal güvenlik",
     "alt": "Yılda ödenen prim gününe göre emeklilik yaşı, 1 Aralık 2026'da 25 yaşında ilk kez sigortalı olan biri için: 360, 240, 180 ve 150 günde 65; 120 günde 70; 100 günde 79; 90 günde 85.",
     "altyazi": "Her yıl aynı sayıda gün prim ödendiği varsayıldı; tarihler sitenin emeklilik motorundan. Kaynak: 5510 sayılı Kanun m.28 ve Geçici m.6."
+  },
+  {
+    "slug": "konut-pahalaninca-kimin-sepeti-agirlasir",
+    "kicker": "Finans",
+    "alt": "Seçili kalemde yüzde 10'luk fiyat artışının sepet maliyetine etkisi, 2025 harcama paylarıyla: gıdada en düşük gelirli %20 için %2,92, en yüksek gelirli %20 için %1,24; konutta %3,87 ve %2,57; ulaştırmada %0,86 ve %2,50.",
+    "altyazi": "Tüketilen miktarlar ve diğer fiyatlar sabit; etki = kalemin payı × artış. Kaynak: TÜİK Hanehalkı Tüketim Harcaması 2025 (bülten 58010); hesap bu yazının modülünde."
   }
 ]

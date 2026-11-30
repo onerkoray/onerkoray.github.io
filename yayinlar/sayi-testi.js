@@ -220,9 +220,10 @@ gecsin("atıf dışa aktarımı erişilebilir", 'href="koray-oner.bib"');
     sayfasiz === not, sayfasiz + " çalışma vs " + not + " not");
 
   /* KONTROL: eşitliğin boş yere (ikisi de sıfır) geçmediği: 2026-11-23
-     itibarıyla beş çalışmanın yazısı yok, not beş kez görünmeli.
-     Yazıları çıkınca bu sayı düşer ve test bunu söyler. */
-  gecer("KONTROL: sayfasız beş çalışma notla gösteriliyor", sayfasiz === 5 && not === 5,
+     itibarıyla beş çalışmanın yazısı yoktu; 2026-11-30'da hanehalkı
+     bütçesi yazısı çıktı, not dört kez görünmeli. Yazıları çıkınca bu
+     sayı düşer ve test bunu söyler. */
+  gecer("KONTROL: sayfasız dört çalışma notla gösteriliyor", sayfasiz === 4 && not === 4,
     sayfasiz + " / " + not);
   gecer("KONTROL: her çalışmanın bağlantı satırı sayfada",
     kacKez("ed-yayin-baglanti") === Y.CALISMALAR.length,
