@@ -16,11 +16,11 @@
  ],
  "sayaclar": {
   "arac": 64,
-  "makale": 80,
+  "makale": 81,
   "metodoloji": 10,
   "grafik": 2,
   "sayfa": 12,
-  "indekslenebilir": 169
+  "indekslenebilir": 170
  },
  "sayfalar": [
   {
@@ -503,7 +503,7 @@
    "type": "sayfa",
    "parent": null,
    "title": "Koray Öner — Turkish Payroll, Tax and Pension Tools",
-   "description": "Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 80 tested articles and 11 papers with a DOI.",
+   "description": "Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 81 tested articles and 11 papers with a DOI.",
    "category": null,
    "published": "2026-10-20T07:35:08+03:00",
    "updated": "2026-11-30",
@@ -1185,7 +1185,7 @@
    "type": "sayfa",
    "parent": null,
    "title": "Çalışma Dizini: Araçlar, Yazılar ve Yayınlar",
-   "description": "Koray Öner'in çalışmaları tek yerde: 64 hesaplama aracı, 80 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
+   "description": "Koray Öner'in çalışmaları tek yerde: 64 hesaplama aracı, 81 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
    "category": null,
    "published": "2026-09-29T17:59:13+03:00",
    "updated": "2026-11-30",
@@ -2153,6 +2153,22 @@
    "updatedAt": "2026-11-23T10:48:22+03:00",
    "image": "https://korayoner.dev/images/makale/enflasyon-raporu-2026-iv-reel-faiz.png",
    "imageTitle": "Enflasyon Raporu 2026-IV: Reel Faiz Ne Diyor? — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
+   "url": "https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/",
+   "dosya": "makaleler/faiz-artinca-bankayi-mevduat-mi-korur/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "Faiz Artınca Bankayı Mevduat mı Korur?",
+   "description": "Faiz 3 puan artınca varsayımsal bankanın özkaynağı piyasa değeriyle −4,9'a iniyor; mevduat kalırsa imtiyaz onu 4,3'te tutuyor. Koruma mevduat betasına bağlı.",
+   "category": "kredi-finans",
+   "published": "2026-11-30T21:49:50+03:00",
+   "updated": "2026-11-30",
+   "updatedAt": "2026-11-30T21:49:50+03:00",
+   "image": "https://korayoner.dev/images/makale/faiz-artinca-bankayi-mevduat-mi-korur.png",
+   "imageTitle": "Faiz Artınca Bankayı Mevduat mı Korur? — Koray Öner",
    "related": [],
    "noindex": false
   },
@@ -3825,7 +3841,7 @@
    "category": null,
    "published": "2026-09-21T08:39:36+03:00",
    "updated": "2026-11-30",
-   "updatedAt": "2026-11-30T21:21:40+03:00",
+   "updatedAt": "2026-11-30T21:49:50+03:00",
    "image": "https://korayoner.dev/images/koray-oner-kapak.png",
    "imageTitle": "Araştırma: DOI'li Çalışmalar, Veri ve Kod — Koray Öner",
    "related": [

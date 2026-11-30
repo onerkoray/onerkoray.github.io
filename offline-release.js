@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "21952d0acd2446d8",
+  "version": "c93ebc736f140fa0",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -27,7 +27,7 @@ self.offlineRelease = {
     "/images/makale/bagkur-primi-dusuk-gelirde-ne-kadar-agir-kart.svg",
     "/images/makale/mevsimlik-calisan-ne-zaman-emekli-olur-kart.svg",
     "/images/makale/konut-pahalaninca-kimin-sepeti-agirlasir-kart.svg",
-    "/images/makale/torba-yasa-ne-var-ne-yok-kart.svg",
+    "/images/makale/faiz-artinca-bankayi-mevduat-mi-korur-kart.svg",
     "/images/koray-oner-portre.jpg",
     "/script.js?v=0e422d26",
     "/live.js?v=5740cf9e",

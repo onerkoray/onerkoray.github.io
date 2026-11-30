@@ -3,10 +3,19 @@
   <channel>
     <title>Koray Öner — Araçlar ve Yazılar</title>
     <link>https://korayoner.dev/</link>
-    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 80 yazı.</description>
+    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 81 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 30 Nov 2026 18:21:40 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 18:49:50 GMT</lastBuildDate>
+    <item>
+      <title>Faiz Artınca Bankayı Mevduat mı Korur?</title>
+      <link>https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/</link>
+      <guid>https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/</guid>
+      <pubDate>Mon, 30 Nov 2026 18:49:50 GMT</pubDate>
+      <dcterms:modified>2026-11-30T21:49:50+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Faiz 3 puan artınca varsayımsal bankanın özkaynağı piyasa değeriyle −4,9'a iniyor; mevduat kalırsa imtiyaz onu 4,3'te tutuyor. Koruma mevduat betasına bağlı.</description>
+    </item>
     <item>
       <title>Konut Pahalanınca Kimin Sepeti Ağırlaşır?</title>
       <link>https://korayoner.dev/makaleler/konut-pahalaninca-kimin-sepeti-agirlasir/</link>
