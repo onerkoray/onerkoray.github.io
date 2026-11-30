@@ -2835,7 +2835,38 @@ function konutSepetCubuk() {
   return s + "</svg>";
 }
 
+/* 3 puanlık faiz artışında mevduat betasına göre ekonomik özkaynak (yazının imtiyaz.js'inden). */
+var MIM = require(path.join(KOK, "makaleler", "faiz-artinca-bankayi-mevduat-mi-korur", "imtiyaz.js"));
+function mevduatBetaCubuk() {
+  var tb = MIM.betaTablosu(3);
+  if (Math.round(tb[2].ekonomik * 10) !== 43 || Math.round(MIM.sifirOzkaynakBeta(3) * 1000) !== 564) throw new Error("mevduat kapağı yazıyla ayrıştı");
+  var SOL = 64, SAG = 576, UST = 100, ALT = 296, Y0 = -16, Y1 = 16;
+  function y(v) { return ALT - (ALT - UST) * (v - Y0) / (Y1 - Y0); }
+  function f1(x) { return (Math.round(x * 10) / 10).toFixed(1).replace(".", ",").replace(/^-/, "−"); }
+  var s = baslikSatirlari("Mevduat faizi hızlı izlerse koruma eriyor",
+    "Varsayımsal banka, faiz +3 puan · mevduat betasına göre ekonomik özkaynak (birim)",
+    "Varsayımsal bankada 3 puanlık faiz artışında mevduat betasına göre ekonomik özkaynak: " + tb.map(function (r) {
+      return "beta " + String(r.beta).replace(".", ",") + "'da " + f1(r.ekonomik);
+    }).join(", ") + " birim");
+  s += anahtarKutu(24, R.marka, "özkaynak artı") + anahtarKutu(140, R.s2, "özkaynak eksi");
+  s += izgaraY(SOL, SAG, y, [0, -10, 10], function (v) { return nf0.format(v); });
+  var genis = (SAG - SOL) / tb.length, c = 44;
+  tb.forEach(function (r, i) {
+    var mx = SOL + genis * (i + 0.5), v = r.ekonomik, ust = Math.min(y(v), y(0)), boy = Math.abs(y(v) - y(0));
+    s += '<rect x="' + (mx - c / 2).toFixed(1) + '" y="' + ust.toFixed(1) + '" width="' + c + '" height="' + boy.toFixed(1) + '" rx="2" fill="' + (v >= 0 ? R.marka : R.s2) + '"/>';
+    s += cubukEtiket(mx, v >= 0 ? y(v) - 8 : y(v) + 18, f1(v), 12);
+    s += altYazi(mx, ALT + 18, "β " + String(r.beta).replace(".", ","));
+  });
+  return s + "</svg>";
+}
+
 var KAPAKLAR = {
+  "faiz-artinca-bankayi-mevduat-mi-korur": {
+    kicker: "Bankacılık · Faiz riski",
+    baslik: "Faiz artınca bankayı mevduat mı korur?",
+    alt: "Mevduat kalırsa özkaynak 4,3; beta 0,564'ü geçince koruma yetmiyor",
+    cizim: mevduatBetaCubuk
+  },
   "konut-pahalaninca-kimin-sepeti-agirlasir": {
     kicker: "Hane bütçesi · Enflasyon",
     baslik: "Konut pahalanınca kimin sepeti ağırlaşır?",

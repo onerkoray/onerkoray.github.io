@@ -470,5 +470,11 @@
     "kicker": "Finans",
     "alt": "Seçili kalemde yüzde 10'luk fiyat artışının sepet maliyetine etkisi, 2025 harcama paylarıyla: gıdada en düşük gelirli %20 için %2,92, en yüksek gelirli %20 için %1,24; konutta %3,87 ve %2,57; ulaştırmada %0,86 ve %2,50.",
     "altyazi": "Tüketilen miktarlar ve diğer fiyatlar sabit; etki = kalemin payı × artış. Kaynak: TÜİK Hanehalkı Tüketim Harcaması 2025 (bülten 58010); hesap bu yazının modülünde."
+  },
+  {
+    "slug": "faiz-artinca-bankayi-mevduat-mi-korur",
+    "kicker": "Finans",
+    "alt": "Varsayımsal bankada 3 puanlık faiz artışında mevduat betasına göre ekonomik özkaynak: beta 0'da 14,8, 0,2'de 9,6, 0,4'te 4,3, 0,6'da −1,0, 0,8'de −6,2, 1'de −11,5 birim.",
+    "altyazi": "Mevduat çekilmediği varsayıldı; beta mevduat faizinin piyasa faizindeki artışı yansıtma oranı. Banka ve parametreler varsayımsal; model ve sayısal örnek ön baskıdan (zenodo.24446986), hesap bu yazının modülünde."
   }
 ]

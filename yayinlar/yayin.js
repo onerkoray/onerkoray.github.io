@@ -231,7 +231,7 @@
       baslik: "Faiz Oranı Riski, Mevduat İmtiyazı ve Banka Kırılganlığı: " +
         "Vade Dönüşümünün Ekonomisi Üzerine Analitik Bir İnceleme",
       zenodoBaslik: null,
-      sayfa: null,
+      sayfa: "makaleler/faiz-artinca-bankayi-mevduat-mi-korur",
       kendiDoi: false,
       ozetSorunlu: false,
       ozetDiliFarkli: false

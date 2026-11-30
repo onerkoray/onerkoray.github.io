@@ -718,6 +718,8 @@ jobs:
       # 30 Kasım 2026: hanehalkı bütçesi çalışmasını anlatan yazı (TÜİK HBA + TÜFE).
       - name: Konut sepeti yazısının sayıları
         run: node makaleler/konut-pahalaninca-kimin-sepeti-agirlasir/sayi-testi.js
+      - name: Mevduat imtiyazı yazısının sayıları
+        run: node makaleler/faiz-artinca-bankayi-mevduat-mi-korur/sayi-testi.js
 
       # En düşük emekli aylığı ve Ocak 2027 zammı: zam oranları emekli zammı
       # motorundan (Eylül 2026'ya kesilmiş TÜFE serisi), taban tutarları 5510

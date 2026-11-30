@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="auto">
+<head>
+  <!-- Ölçüm onay kapısı: onay gelmeden analitik yüklenmez -->
+  <script src="../../onay.js?v=efa24a36" defer></script>
+  <meta charset="UTF-8">
+  <script src="../../tema-erken.js?v=a2f32851"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faiz Artınca Bankayı Mevduat mı Korur? | Koray Öner</title>
+  <meta name="description" content="Faiz 3 puan artınca varsayımsal bankanın özkaynağı piyasa değeriyle −4,9'a iniyor; mevduat kalırsa imtiyaz onu 4,3'te tutuyor. Koruma mevduat betasına bağlı.">
+  <meta name="gecerlilik" content="2027-11-30 | TMSF mevduat sigortası sınırı (1.200.000 TL, 30 Kasım 2026'da okundu) değişti mi? tmsf.org.tr'den yeniden oku; değiştiyse imtiyaz.js TMSF_SINIR, metin ve sayi-testi birlikte güncellenmeli">
+  <meta name="author" content="Koray Öner">
+  <link rel="author" href="https://github.com/onerkoray">
+  <meta name="theme-color" content="#0e7c66" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/">
+  <!-- AKIS:BASLANGIC -->
+  <link rel="alternate" type="application/atom+xml" title="Koray Öner — Araçlar ve Yazılar" href="/atom.xml">
+  <link rel="alternate" type="application/atom+xml" title="Koray Öner — Yazılar" href="/makaleler/atom.xml">
+  <!-- AKIS:BITIS -->
+  <!-- ARAMA:BASLANGIC -->
+  <script type="module" src="/arama.js?v=7c165b51"></script>
+  <!-- ARAMA:BITIS -->
+
+  <link rel="icon" href="../../favicon.ico?v=26b47b65" sizes="32x32">
+  <link rel="icon" href="../favicon.svg?v=76f0fde1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=2802f877">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Koray Öner">
+  <meta property="og:title" content="Faiz artınca bankayı mevduat mı korur? Mevduat imtiyazı hesabı">
+  <meta property="og:description" content="Varsayımsal bir bankada 3 puanlık faiz artışı varlıkları 12,9 birim değersizleştiriyor. Mevduat kalırsa imtiyaz özkaynağı 4,3 birimde tutuyor; sigortasız mevduat çekilirse −0,7. Mevduat betası 0,564'ü geçince koruma yetmiyor.">
+  <meta property="og:url" content="https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://korayoner.dev/images/makale/faiz-artinca-bankayi-mevduat-mi-korur.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Varsayımsal bankada 3 puanlık faiz artışında mevduat betasına göre ekonomik özkaynak: beta 0'da 14,8, 0,2'de 9,6, 0,4'te 4,3, 0,6'da −1,0, 0,8'de −6,2, 1'de −11,5 birim">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@korayonerdev">
+  <meta name="twitter:creator" content="@korayonerdev">
+  <meta name="twitter:title" content="Faiz artınca bankayı mevduat mı korur? Mevduat imtiyazı hesabı">
+  <meta name="twitter:description" content="Varsayımsal bir bankada 3 puanlık faiz artışı varlıkları 12,9 birim değersizleştiriyor. Mevduat kalırsa imtiyaz özkaynağı 4,3 birimde tutuyor; sigortasız mevduat çekilirse −0,7. Mevduat betası 0,564'ü geçince koruma yetmiyor.">
+  <meta name="twitter:image" content="https://korayoner.dev/images/makale/faiz-artinca-bankayi-mevduat-mi-korur.png">
+
+  <link rel="stylesheet" href="../../style.css?v=77f8bfff">
+  <link rel="stylesheet" href="../editoryal.css?v=d71c7379">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://korayoner.dev/#website",
+        "url": "https://korayoner.dev/",
+        "name": "Koray Öner",
+        "alternateName": "korayoner.dev",
+        "inLanguage": "tr",
+        "publisher": {
+          "@id": "https://korayoner.dev/#oner-koray"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/",
+        "url": "https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/",
+        "name": "Faiz artınca bankayı mevduat mı korur? Mevduat imtiyazı hesabı",
+        "isPartOf": {
+          "@id": "https://korayoner.dev/#website"
+        },
+        "inLanguage": "tr",
+        "primaryImageOfPage": "https://korayoner.dev/images/makale/faiz-artinca-bankayi-mevduat-mi-korur.png"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/#article",
+        "headline": "Faiz artınca bankayı mevduat mı korur? Mevduat imtiyazı hesabı",
+        "description": "Varsayımsal bir banka bilançosunda faiz artışının varlık değerine, mevduat imtiyazına ve ekonomik özkaynağa etkisi; sigortasız mevduat çekilişinin eşiği ve mevduat betasına duyarlılık. Ön baskının sayısal örneği yeniden üretilir.",
+        "inLanguage": "tr",
+        "datePublished": "2026-11-30",
+        "dateModified": "2026-11-30",
+        "author": {
+          "@id": "https://korayoner.dev/#oner-koray"
+        },
+        "publisher": {
+          "@id": "https://korayoner.dev/#oner-koray"
+        },
+        "mainEntityOfPage": "https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/",
+        "image": "https://korayoner.dev/images/makale/faiz-artinca-bankayi-mevduat-mi-korur.png",
+        "isPartOf": {
+          "@id": "https://korayoner.dev/#website"
+        },
+        "about": [
+          {
+            "@type": "Thing",
+            "name": "Faiz oranı riski"
+          },
+          {
+            "@type": "Thing",
+            "name": "Mevduat"
+          },
+          {
+            "@type": "Thing",
+            "name": "Mevduat sigortası"
+          }
+        ],
+        "citation": [
+          {
+            "@type": "ScholarlyArticle",
+            "name": "Öner, K. (2026). Faiz Oranı Riski, Mevduat İmtiyazı ve Banka Kırılganlığı: Vade Dönüşümünün Ekonomisi Üzerine Analitik Bir İnceleme. Zenodo.",
+            "identifier": "https://doi.org/10.5281/zenodo.24446986"
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "name": "Drechsler, I., Savov, A., & Schnabl, P. (2021). Banking on deposits: Maturity transformation without interest rate risk. The Journal of Finance, 76(3), 1091–1143.",
+            "identifier": "https://doi.org/10.1111/jofi.13013"
+          },
+          {
+            "@type": "ScholarlyArticle",
+            "name": "Jiang, E. X., Matvos, G., Piskorski, T., & Seru, A. (2024). Monetary tightening and U.S. bank fragility in 2023. Journal of Financial Economics, 159, 103899.",
+            "identifier": "https://doi.org/10.1016/j.jfineco.2024.103899"
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Tasarruf Mevduatı Sigorta Fonu, mevduat ve katılım fonu sigorta sınırı"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/#sss",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Mevduat imtiyazı nedir?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Bankanın mevduattan beklediği net faiz farkının, mevduat bankada kaldıkça kazanılacak bugünkü değeri. Mevduat faizi piyasa faizini tam izlemediği için faiz yükseldikçe değeri artar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Faiz artınca banka neden zarar eder?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Uzun vadeli sabit getirili tahvil ve kredilerin piyasa değeri düşer. Örnekteki bankada ortalama süre 4,3 yıl; 3 puanlık faiz artışı varlıkları 12,9 birim değersizleştiriyor ve imtiyaz hariç özkaynağı −4,9 birime indiriyor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Mevduat sigortası ne kadar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "TMSF'ye göre her bir kredi kuruluşunda her bir kişiye ait mevduat ve katılım fonu hesaplarının 1.200.000 TL'ye kadar olan kısmı güvence altında (30 Kasım 2026). Aşan kısım sigortasızdır."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Mevduat faizi piyasayı hızlı izlerse ne olur?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Koruma zayıflar. Örnekte 3 puanlık şokta mevduat betası 0,564'ü geçince mevduat hiç çıkmasa bile ekonomik özkaynak eksiye düşüyor; 0,75'in üstünde imtiyazın kendisi eksi."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://korayoner.dev/#oner-koray",
+        "mainEntityOfPage": {
+          "@id": "https://korayoner.dev/hakkimda/#profilepage"
+        },
+        "name": "Koray Öner",
+        "alternateName": "Koray Oner",
+        "url": "https://korayoner.dev/",
+        "sameAs": [
+          "https://orcid.org/0009-0005-8730-3577",
+          "https://ssrn.com/author=13261728",
+          "https://ideas.repec.org/f/pko1242.html",
+          "https://figshare.com/authors/Koray_ner/26062677",
+          "https://independent.academia.edu/Koray%C3%96ner3",
+          "https://github.com/onerkoray",
+          "https://www.linkedin.com/in/korayoner/",
+          "https://www.xing.com/profile/Koray_Oener015108",
+          "https://osf.io/7y3tn/",
+          "https://www.webofscience.com/wos/author/record/RJD-0222-2026",
+          "https://growkudos.com/profile/Koray_%C3%96ner",
+          "https://www.scienceopen.com/user?vid=db6f9024-218f-4037-983c-3adfa915a742"
+        ]
+      }
+    ]
+  }
+  </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://korayoner.dev/" }, { "@type": "ListItem", "position": 2, "name": "Makaleler", "item": "https://korayoner.dev/makaleler/" }, { "@type": "ListItem", "position": 3, "name": "Kredi & Finans", "item": "https://korayoner.dev/makaleler/#kredi-finans" }, { "@type": "ListItem", "position": 4, "name": "Faiz artınca bankayı mevduat mı korur? Mevduat imtiyazı hesabı", "item": "https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/" }]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="Koray Öner ana sayfa">
+        <img class="brand-mark" src="../../logo.svg?v=e99cbe2f" width="32" height="32" alt="" aria-hidden="true">
+        <span class="brand-name">Koray Öner</span>
+      </a>
+      <nav class="site-nav" aria-label="Birincil">
+        <ul>
+          <li><a href="../../araclar/">Araçlar</a></li>
+          <li><a href="../../makaleler/" aria-current="true">Makaleler</a></li>
+          <li><a href="../../grafikler/">Grafikler</a></li>
+          <li><a href="../../bordro/">Bordro Motoru</a></li>
+          <li><a href="../../yayinlar/">Araştırma</a></li>
+          <li><a href="../../hakkimda/">Hakkımda</a></li>
+          <li><a href="../../ara/">Ara</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Temayı değiştir">
+        <span class="theme-toggle-icon" aria-hidden="true"></span>
+        <span class="theme-toggle-label">Sistem</span>
+      </button>
+    </div>
+  </header>
+
+    <main id="main">
+    <nav class="breadcrumb wrap" aria-label="Konum">
+      <a href="../../">Ana Sayfa</a> <span aria-hidden="true">›</span>
+      <a href="../../makaleler/">Makaleler</a> <span aria-hidden="true">›</span>
+      <a href="../../makaleler/#kredi-finans">Kredi &amp; Finans</a> <span aria-hidden="true">›</span> Faiz artınca bankayı mevduat mı korur? Mevduat imtiyazı hesabı
+    </nav>
+
+    <section class="ed-article-hero" aria-labelledby="hero-title">
+      <div class="wrap prose">
+        <p class="ed-kicker">Bankacılık · Faiz riski</p>
+        <h1 id="hero-title">Faiz artınca bankayı mevduat mı korur? Mevduat imtiyazı hesabı</h1>
+        <p class="ed-standfirst">Faiz yükselince bankanın elindeki uzun vadeli tahvil ve kredilerin piyasa değeri düşer. Mevduat faizi piyasa faizinden yavaş artıyorsa, banka mevduattan daha geniş bir faiz farkı kazanır ve bu kazancın bugünkü değeri kaybın bir kısmını karşılar. Varsayımsal bir bankada 3 puanlık faiz artışı özkaynağı piyasa değeriyle −4,9 birime indiriyor; mevduat bankada kalırsa bu koruma özkaynağı <strong>4,3 birimde</strong> tutuyor. Koruma iki şeye bağlı: mevduatın bankada kalmasına ve mevduat faizinin piyasa faizini ne kadar izlediğine.</p>
+        <p class="ed-meta">
+          <span class="ed-author"><img src="../../images/koray-oner-portre-360.webp" width="24" height="24" alt="" loading="lazy" decoding="async"><a href="../../hakkimda/">Koray Öner</a></span>
+          <span class="ed-sep" aria-hidden="true">·</span>
+          <time datetime="2026-11-30">30 Kasım 2026</time>
+        </p>
+      </div>
+    </section>
+
+    <section class="content"><div class="wrap prose ed-body">
+          <!-- LEAD-GORSEL:BASLANGIC -->
+          <figure class="ed-veri-gorseli">
+            <img src="../../images/makale/faiz-artinca-bankayi-mevduat-mi-korur-kart.svg"
+                 width="800" height="500" decoding="async"
+                 alt="Varsayımsal bankada 3 puanlık faiz artışında mevduat betasına göre ekonomik özkaynak: beta 0'da 14,8, 0,2'de 9,6, 0,4'te 4,3, 0,6'da −1,0, 0,8'de −6,2, 1'de −11,5 birim.">
+            <figcaption>Mevduat çekilmediği varsayıldı; beta mevduat faizinin piyasa faizindeki artışı yansıtma oranı. Banka ve parametreler varsayımsal; model ve sayısal örnek ön baskıdan (zenodo.24446986), hesap bu yazının modülünde.</figcaption>
+          </figure>
+          <!-- LEAD-GORSEL:BITIS -->
+      <div class="legal-note verdict">
+        <h2 id="kisa-cevap">Kısa cevap</h2>
+        <p><strong>Ne korur?</strong> Mevduat imtiyazı: bankanın mevduattan beklediği net faiz farkının bugünkü değeri. Faiz yükseldikçe değeri artar, çünkü mevduat faizi piyasayı tam izlemez.</p>
+        <p><strong>Ne zaman çöker?</strong> Örnekte 3 puanlık faiz artışında sigortasız mevduatın tamamı çekilirse ekonomik özkaynak −0,7 birime düşüyor. Ekonomik özkaynağı sıfırlayan çekiliş 2 puanlık şokta 82,3, 3 puanda 43,0, 4 puanda 23,0 birim.</p>
+        <p><strong>Mevduat faizi hızlı izlerse:</strong> 3 puanlık şokta mevduat faizi piyasa faizindeki artışın %56,4'ünden fazlasını yansıtıyorsa, mevduat hiç çıkmasa bile ekonomik özkaynak eksiye düşüyor. Yansıma %75'i geçince imtiyazın kendisi eksi oluyor.</p>
+        <p class="ed-kaynak-notu">Bu yazı, aynı konudaki ön baskının modelini ve sayısal örneğini özetler, sayılarını yeniden üretir; mevduat betasına duyarlılık hesabı yazıya özgüdür: <a href="https://doi.org/10.5281/zenodo.24446986" rel="noopener">doi.org/10.5281/zenodo.24446986</a>.</p>
+      </div>
+
+      <h2 id="vade">Vade dönüşümü: kısa borç, uzun alacak</h2>
+      <p>Banka, mevduat sahibine istediği an çekebileceği bir hesap sunarken borçluya yıllara yayılan kredi verir. Bu iki vadeyi aynı bilançoda buluşturmak bankacılığın işidir; adı vade dönüşümü. Bedeli de faiz riskidir: faiz yükseldiğinde sabit getirili uzun vadeli varlıkların piyasa değeri düşer, vadesiz mevduatın değeri ise değişmez.</p>
+      <p>Kaybın büyüklüğü süreyle ölçülür. Düzeltilmiş süresi 7 yıl olan bir tahvilin değeri faiz 1 puan artınca yaklaşık %7 düşer. Örnekteki bankanın 100 birimlik varlığı 10 birim nakit, 50 birim 7 yıl süreli menkul kıymet ve 40 birim 2 yıl süreli krediden oluşuyor; ortalama süre 4,3 yıl. Kaynak tarafında 42 birim sigortalı, 50 birim sigortasız mevduat ve 8 birim özkaynak var. Banka varsayımsal, hiçbir gerçek bankanın bilançosu değil.</p>
+
+      <h2 id="imtiyaz">Mevduat imtiyazı nedir?</h2>
+      <p>Banka piyasa faizi yükselirken mevduat faizini daha az artırabiliyorsa aradaki fark genişler. Örnekte mevduat faizi piyasa faizinin 0,4 katı (mevduat betası); mevduatı sürdürmenin yıllık maliyeti %1; mevduat tabanı yılda %10 eriyor. Bir birim mevduatın imtiyaz değeri, bu net farkın mevduat bankada kaldıkça kazanılacak bugünkü değeri.</p>
+      <p>Başlangıçta piyasa faizi %1 iken fark maliyeti karşılamıyor: imtiyaz −3,3 birim. Faiz yükseldikçe tersine dönüyor. Aşağıdaki tablo çalışmanın Tablo 1'ini yeniden üretiyor.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>Faiz artışı karşısında varsayımsal bir bankanın ekonomik özkaynağı (birim; toplam mevduat 92, sigortasız 50)</caption>
+          <thead><tr><th scope="col">Faiz artışı</th><th scope="col">Varlıkların piyasa değeri</th><th scope="col">Piyasa değeriyle özkaynak</th><th scope="col">Mevduat imtiyazı</th><th scope="col">Ekonomik özkaynak, çekiliş yok</th><th scope="col">Sigortasız mevduat çekilirse</th><th scope="col">Kritik çekiliş</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0 puan</th><td>100,0</td><td>8,0</td><td>−3,3</td><td>4,7</td><td>6,5</td><td>–</td></tr>
+            <tr><th scope="row">1 puan</th><td>95,7</td><td>3,7</td><td>1,5</td><td>5,2</td><td>4,4</td><td>–</td></tr>
+            <tr><th scope="row">2 puan</th><td>91,4</td><td>−0,6</td><td>5,7</td><td>5,1</td><td>2,0</td><td>82,3</td></tr>
+            <tr><th scope="row">3 puan</th><td>87,1</td><td>−4,9</td><td>9,2</td><td>4,3</td><td>−0,7</td><td>43,0</td></tr>
+            <tr><th scope="row">4 puan</th><td>82,8</td><td>−9,2</td><td>12,3</td><td>3,1</td><td>−3,6</td><td>23,0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>3 puanlık artışta varlıklar 12,9 birim değer kaybediyor ve imtiyaz hariç özkaynak −4,9 birime iniyor. İmtiyaz 9,2 birime çıktığı için ekonomik özkaynak 4,3 birimde kalıyor; başlangıçtaki 4,7 birime yakın. Kâğıt üzerinde batık görünen banka, mevduatını tuttuğu sürece ayakta.</p>
+
+      <h2 id="cekilis">Mevduat çıkınca koruma da çıkar</h2>
+      <p>İmtiyaz, mevduat bankada kaldığı sürece değer taşır. Çekilen her birim varlıktan ve yükümlülükten aynı tutarı eksiltir; piyasa değeriyle özkaynak değişmez ama o birimden beklenen faiz farkı kaybolur. 3 puanlık şokta 50 birim sigortasız mevduatın tamamı çekilirse ekonomik özkaynak −0,7 birime düşer. 2 puanlık şokta aynı çekiliş özkaynağı 2,0 birimde bırakıyor.</p>
+      <p>Tablonun son sütunu, ekonomik özkaynağı sıfırlayan çekilişi veriyor. Faiz artışı büyüdükçe eşik hızla iniyor: 2 puanda 82,3 birim, yani sigortasız mevduatın tamamından fazla; 4 puanda 23,0 birim, sigortasız mevduatın yarısından azı. Faiz riski ile çekiliş riski ayrı ayrı yönetilebilir göründüğü hâlde birlikte gelince birbirini büyütüyor. Mart 2023'te ABD'de batan bankalarda uzun vadeli varlıklardaki piyasa değeri kaybı, sigortasız mevduata bağımlılık ve hızlı fon çıkışı birlikte görüldü (Jiang vd., 2024).</p>
+      <p>Bu yüzden mevduat sigortası yalnız mevduat sahibini değil bankanın fonlama istikrarını da korur. Türkiye'de TMSF'ye göre her bir kredi kuruluşunda her bir kişiye ait mevduat ve katılım fonu hesaplarının <strong>1.200.000 TL'ye</strong> kadar olan kısmı güvence altında. Sınır kişi ve kuruluş başına işliyor; aynı bankadaki hesapların toplamı sınırı aşarsa, aşan kısım sigortasızdır. Modeldeki çekiliş eşiğinin ne kadarına ulaşılabileceği, bankanın mevduatının ne kadarının bu sınırın üstünde durduğuna bağlı.</p>
+
+      <h2 id="beta">Mevduat faizi piyasayı ne kadar izliyor?</h2>
+      <p>Çalışmadaki örnekte mevduat faizi piyasa faizindeki artışın %40'ını yansıtıyor. Mevduatın kısa vadeli olduğu ve sık yenilendiği bir sistemde bu oran daha yüksek olabilir: müşteri her vade sonunda yeni faiz teklifine bakar. Yazı bu yüzden aynı 3 puanlık şoku farklı mevduat betalarıyla yeniden hesaplıyor. Diğer bütün varsayımlar aynı.</p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <caption>3 puanlık faiz artışında mevduat betasına göre imtiyaz ve ekonomik özkaynak (birim)</caption>
+          <thead><tr><th scope="col">Mevduat betası</th><th scope="col">Mevduat imtiyazı</th><th scope="col">Ekonomik özkaynak, çekiliş yok</th><th scope="col">Sigortasız mevduat çekilirse</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0,0</th><td>19,7</td><td>14,8</td><td>4,1</td></tr>
+            <tr><th scope="row">0,2</th><td>14,5</td><td>9,6</td><td>1,7</td></tr>
+            <tr><th scope="row">0,4 (çalışmadaki)</th><td>9,2</td><td>4,3</td><td>−0,7</td></tr>
+            <tr><th scope="row">0,6</th><td>3,9</td><td>−1,0</td><td>−3,1</td></tr>
+            <tr><th scope="row">0,8</th><td>−1,3</td><td>−6,2</td><td>−5,5</td></tr>
+            <tr><th scope="row">1,0</th><td>−6,6</td><td>−11,5</td><td>−7,9</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Beta 0,4'ten 0,6'ya çıkınca imtiyaz 9,2 birimden 3,9 birime iniyor ve ekonomik özkaynak mevduat hiç çıkmadan eksiye dönüyor. Eşik betası <strong>0,564</strong>. Beta 0,75'i geçince imtiyazın kendisi eksi: faiz farkı mevduatı sürdürmenin maliyetini karşılamıyor. O noktadan sonra mevduat çıkışı ekonomik özkaynağı azaltmıyor, artırıyor; tablonun son iki satırında sigortasız mevduat çekildiğinde özkaynağın daha az eksi olması bundan.</p>
+      <p>Eşik, şok büyüdükçe iniyor: ekonomik özkaynağı sıfırlayan beta 2 puanlık şokta 0,638, 4 puanlık şokta 0,500. Sonuç bir banka için değil, mekanizma için: mevduatın faize duyarlı olduğu bir sistemde uzun vadeli sabit getirili varlık taşıyan bankayı mevduat imtiyazı daha az korur. Gerçek bir bankanın betasını, mevduat çıkış hızını ve para birimi bileşimini ölçmek ayrı bir veri işi; bu yazı onu yapmıyor.</p>
+
+      <h2 id="varsayim">Varsayımlar ve sınırlar</h2>
+      <ul>
+        <li>Banka ve bütün parametreler açıklama amaçlı ve varsayımsal; hiçbir gerçek bankayı ya da bankacılık sektörünü temsil etmez.</li>
+        <li>Varlık değeri süre yaklaşımıyla hesaplandı; büyük şoklarda dışbükeylik ihmal edildi. Çekilişler varlıkların ek iskontosuz satışıyla karşılandı; zorunlu satışta fiyat düşerse sonuç daha kötü olur.</li>
+        <li>Sigortalı mevduatın bankada kaldığı, mevduat betasının sabit olduğu ve imtiyazın sabit faizle iskonto edildiği varsayıldı. Bankanın müşteriyi tutmak için faizi artırması betayı yükseltir.</li>
+        <li>Model hücum olasılığını ya da mevduat sahiplerinin davranışını tahmin etmez; yalnız belirli bir çekilişin bilançoya etkisini hesaplar. Yabancı para mevduat ayrıca modellenmedi.</li>
+      </ul>
+
+      <h2 id="kaynaklar">Kaynaklar</h2>
+      <ul>
+        <li><strong>Ön baskı:</strong> Öner, K. (2026). <em>Faiz Oranı Riski, Mevduat İmtiyazı ve Banka Kırılganlığı: Vade Dönüşümünün Ekonomisi Üzerine Analitik Bir İnceleme</em>. Zenodo. <a href="https://doi.org/10.5281/zenodo.24446986" rel="noopener">doi.org/10.5281/zenodo.24446986</a> (CC BY 4.0)</li>
+        <li><a href="https://www.tmsf.org.tr/" rel="noopener">Tasarruf Mevduatı Sigorta Fonu</a>: mevduat ve katılım fonu sigorta sınırı (30 Kasım 2026'da okundu)</li>
+        <li>Drechsler, I., Savov, A., &amp; Schnabl, P. (2021). Banking on deposits: Maturity transformation without interest rate risk. <em>The Journal of Finance</em>, 76(3), 1091–1143. <a href="https://doi.org/10.1111/jofi.13013" rel="noopener">doi.org/10.1111/jofi.13013</a></li>
+        <li>Jiang, E. X., Matvos, G., Piskorski, T., &amp; Seru, A. (2024). Monetary tightening and U.S. bank fragility in 2023. <em>Journal of Financial Economics</em>, 159, 103899. <a href="https://doi.org/10.1016/j.jfineco.2024.103899" rel="noopener">doi.org/10.1016/j.jfineco.2024.103899</a></li>
+      </ul>
+      <p>Rakamlar yazının modülünden (<code>imtiyaz.js</code>) gelir; çalışmanın tablosu ve beta duyarlılığı aynı eşitliklerle her seferinde yeniden hesaplanır ve otomatik testle denetlenir. Mevduat faizi ile enflasyon karşılaştırması için <a href="../mevduat-faizi-enflasyon-reel-getiri/">mevduat faizi ve reel getiri yazısına</a> bakabilirsiniz.</p>
+
+      <h2>Sık sorulan sorular</h2>
+      <details><summary>Mevduat imtiyazı nedir?</summary><p>Bankanın mevduattan beklediği net faiz farkının, mevduat bankada kaldıkça kazanılacak bugünkü değeri. Mevduat faizi piyasa faizini tam izlemediği için faiz yükseldikçe değeri artar.</p></details>
+      <details><summary>Faiz artınca banka neden zarar eder?</summary><p>Uzun vadeli sabit getirili tahvil ve kredilerin piyasa değeri düşer. Örnekteki bankada ortalama süre 4,3 yıl; 3 puanlık faiz artışı varlıkları 12,9 birim değersizleştiriyor ve imtiyaz hariç özkaynağı −4,9 birime indiriyor.</p></details>
+      <details><summary>Mevduat sigortası ne kadar?</summary><p>TMSF'ye göre her bir kredi kuruluşunda her bir kişiye ait mevduat ve katılım fonu hesaplarının 1.200.000 TL'ye kadar olan kısmı güvence altında (30 Kasım 2026). Aşan kısım sigortasızdır.</p></details>
+      <details><summary>Mevduat faizi piyasayı hızlı izlerse ne olur?</summary><p>Koruma zayıflar. Örnekte 3 puanlık şokta mevduat betası 0,564'ü geçince mevduat hiç çıkmasa bile ekonomik özkaynak eksiye düşüyor; 0,75'in üstünde imtiyazın kendisi eksi.</p></details>
+    </div></section>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-legal">
+      <p class="muted">© <span id="year">2026</span> Koray Öner · Açık kaynak.</p>
+      <ul class="footer-links" aria-label="Yasal ve kurumsal bağlantılar">
+        <li><a href="../../hakkimda/">Hakkımda</a></li>
+        <li><a href="../">Makaleler</a></li>
+        <li><a href="../../yayinlar/">Araştırma</a></li>
+        <li><a href="../../koray-oner/">Çalışma dizini</a></li>
+        <li><a href="../../iletisim/">İletişim</a></li>
+        <li><a href="../../gizlilik/">Gizlilik Politikası &amp; KVKK</a></li>
+        <li><a href="../../kullanim-kosullari/">Kullanım Koşulları</a></li>
+        <li><a href="/yayin-ilkeleri/">Yayın ilkeleri ve kaynaklar</a></li>
+        <li><a href="https://veri.korayoner.dev/">Türkiye Veri Araştırmaları</a></li>
+      </ul>
+    </div>
+  </footer>
+<script src="../tablo.js?v=bc4525cb" defer></script>
+<script src="../../script.js?v=0e422d26" defer></script>
+</body>
+</html>
