@@ -16,11 +16,11 @@
  ],
  "sayaclar": {
   "arac": 64,
-  "makale": 77,
+  "makale": 79,
   "metodoloji": 10,
   "grafik": 2,
   "sayfa": 12,
-  "indekslenebilir": 166
+  "indekslenebilir": 168
  },
  "sayfalar": [
   {
@@ -503,7 +503,7 @@
    "type": "sayfa",
    "parent": null,
    "title": "Koray Öner — Turkish Payroll, Tax and Pension Tools",
-   "description": "Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 77 tested articles and 11 papers with a DOI.",
+   "description": "Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 79 tested articles and 11 papers with a DOI.",
    "category": null,
    "published": "2026-10-20T07:35:08+03:00",
    "updated": "2026-11-29",
@@ -1185,11 +1185,11 @@
    "type": "sayfa",
    "parent": null,
    "title": "Çalışma Dizini: Araçlar, Yazılar ve Yayınlar",
-   "description": "Koray Öner'in çalışmaları tek yerde: 64 hesaplama aracı, 77 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
+   "description": "Koray Öner'in çalışmaları tek yerde: 64 hesaplama aracı, 79 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
    "category": null,
    "published": "2026-09-29T17:59:13+03:00",
-   "updated": "2026-11-29",
-   "updatedAt": "2026-11-29T17:49:48+03:00",
+   "updated": "2026-11-30",
+   "updatedAt": "2026-11-30T00:00:00+03:00",
    "image": "https://korayoner.dev/images/hakkimda-koray-oner.jpg",
    "imageTitle": "Çalışma Dizini: Araçlar, Yazılar ve Yayınlar — Koray Öner",
    "related": [],
@@ -1876,6 +1876,22 @@
    "updatedAt": "2026-09-25T18:52:41+03:00",
    "image": "https://korayoner.dev/images/makale/bagis-mi-miras-mi-vergi.png",
    "imageTitle": "Evi Çocuğa Bağışlamak mı, Miras mı? Vergi 2026 — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
+   "url": "https://korayoner.dev/makaleler/bagkur-primi-dusuk-gelirde-ne-kadar-agir/",
+   "dosya": "makaleler/bagkur-primi-dusuk-gelirde-ne-kadar-agir/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "Bağ-Kur Primi Düşük Gelirliye Ne Kadar Ağır? 2026 Hesabı",
+   "description": "2026'da Bağ-Kur primi en az 11.808,23 TL. Ayda 15.000 TL kazanan esnaf için bu, kazancın %78,7'si; aynı tutarı ücretle kazananın primi %36,75. Hesap ve tablo.",
+   "category": "emeklilik-sosyal-guvenlik",
+   "published": "2026-11-30T08:10:43+03:00",
+   "updated": "2026-11-30",
+   "updatedAt": "2026-11-30T08:10:43+03:00",
+   "image": "https://korayoner.dev/images/makale/bagkur-primi-dusuk-gelirde-ne-kadar-agir.png",
+   "imageTitle": "Bağ-Kur Primi Düşük Gelirliye Ne Kadar Ağır? 2026 Hesabı — Koray Öner",
    "related": [],
    "noindex": false
   },
@@ -2585,6 +2601,22 @@
    "updatedAt": "2026-09-26T00:20:37+03:00",
    "image": "https://korayoner.dev/images/makale/mevduat-vade-secimi-32-gun-mu-1-yil-mi.png",
    "imageTitle": "Mevduatta 32 Gün mü, 1 Yıl mı? — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
+   "url": "https://korayoner.dev/makaleler/mevsimlik-calisan-ne-zaman-emekli-olur/",
+   "dosya": "makaleler/mevsimlik-calisan-ne-zaman-emekli-olur/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "Mevsimlik Çalışan Ne Zaman Emekli Olur? Yılda Kaç Gün Prim Yeter",
+   "description": "Bugün 25 yaşında ilk kez sigortalı olan biri yılda 136 gün prim öderse 65'te emekli olur; 120 günde 70'e, 90 günde 85'e kayar. Bir ay isteğe bağlı prim farkı kapatıyor.",
+   "category": "emeklilik-sosyal-guvenlik",
+   "published": "2026-11-30T08:10:43+03:00",
+   "updated": "2026-11-30",
+   "updatedAt": "2026-11-30T08:10:43+03:00",
+   "image": "https://korayoner.dev/images/makale/mevsimlik-calisan-ne-zaman-emekli-olur.png",
+   "imageTitle": "Mevsimlik Çalışan Ne Zaman Emekli Olur? Yılda Kaç Gün Prim Yeter — Koray Öner",
    "related": [],
    "noindex": false
   },
