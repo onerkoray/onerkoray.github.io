@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "57d75b396f13c5e1",
+  "version": "e3e310d01c709adc",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -19,7 +19,7 @@ self.offlineRelease = {
     "/manifest.webmanifest",
     "/style.css?v=77f8bfff",
     "/live.css?v=4069b24c",
-    "/makaleler/editoryal.css?v=76a58e18",
+    "/makaleler/editoryal.css?v=d71c7379",
     "/home.css?v=b3aec86d",
     "/logo.svg?v=e99cbe2f",
     "/images/koray-oner-portre-360.webp",
