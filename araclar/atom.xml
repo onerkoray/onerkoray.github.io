@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/araclar/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/araclar/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/araclar/atom.xml</id>
-  <updated>2026-11-29T14:59:34+03:00</updated>
+  <updated>2026-12-01T05:12:33+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -214,7 +214,7 @@
     <link href="https://korayoner.dev/kredi-karti-borcu-hesaplama/"/>
     <id>https://korayoner.dev/kredi-karti-borcu-hesaplama/</id>
     <published>2026-09-24T16:16:24+03:00</published>
-    <updated>2026-09-24T16:16:24+03:00</updated>
+    <updated>2026-12-01T05:12:33+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>Kredi kartı borcunuzu asgari ödeme, aylık bütçe ve hedef tarihle karşılaştırın. Ay ay kalan borcu, faiz ve vergiyi, gereken aylık ödemeyi görün.</summary>
   </entry>

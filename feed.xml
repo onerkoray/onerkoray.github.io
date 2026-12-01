@@ -6,7 +6,34 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 83 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 30 Nov 2026 19:10:52 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 02:12:34 GMT</lastBuildDate>
+    <item>
+      <title>Torba Yasa 2026-2027: Ne Var, Ne Yok</title>
+      <link>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</link>
+      <guid>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</guid>
+      <pubDate>Fri, 04 Sep 2026 23:57:58 GMT</pubDate>
+      <dcterms:modified>2026-12-01T05:12:34+03:00</dcterms:modified>
+      <category>Mevzuat</category>
+      <description>Yeni torba yasada ne var? Kasım'da iki çok konulu teklif geldi: 2/4042 Genel Kurul gündeminde, 2/4054 komisyonda. 2026'da çıkan kanunlar ve takvim.</description>
+    </item>
+    <item>
+      <title>Kredi Kartı Borcu Kaç Ayda Biter? | Kart Borcu Rotası</title>
+      <link>https://korayoner.dev/kredi-karti-borcu-hesaplama/</link>
+      <guid>https://korayoner.dev/kredi-karti-borcu-hesaplama/</guid>
+      <pubDate>Thu, 24 Sep 2026 13:16:24 GMT</pubDate>
+      <dcterms:modified>2026-12-01T05:12:33+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Kredi kartı borcunuzu asgari ödeme, aylık bütçe ve hedef tarihle karşılaştırın. Ay ay kalan borcu, faiz ve vergiyi, gereken aylık ödemeyi görün.</description>
+    </item>
+    <item>
+      <title>Asgari Ödersem Borcum Ne Zaman Biter?</title>
+      <link>https://korayoner.dev/makaleler/kredi-karti-asgari-odeme/</link>
+      <guid>https://korayoner.dev/makaleler/kredi-karti-asgari-odeme/</guid>
+      <pubDate>Wed, 16 Sep 2026 19:45:09 GMT</pubDate>
+      <dcterms:modified>2026-12-01T05:12:33+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Asgari ödersem kart borcum hiç bitmez mi? Türkiye'de bitiyor: asgari oran, borcun büyüme eşiğinin üç katından fazla. Faturası ise anaparanın beşte biri.</description>
+    </item>
     <item>
       <title>TMS 29 Borç Oranını Nasıl Değiştirir?</title>
       <link>https://korayoner.dev/makaleler/tms-29-borc-oranini-nasil-degistirir/</link>
@@ -78,15 +105,6 @@
       <dcterms:modified>2026-11-29T17:45:31+03:00</dcterms:modified>
       <category>Mevzuat</category>
       <description>Tekrarlayan torba yasa beklentilerinin kaçı yasalaştı? Sekiz torba kanun Resmî Gazete künyeleriyle tarandı: gelen maddelerin tamamı tek bir yıla düşüyor.</description>
-    </item>
-    <item>
-      <title>Torba Yasa 2026-2027: Ne Var, Ne Yok</title>
-      <link>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</link>
-      <guid>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</guid>
-      <pubDate>Fri, 04 Sep 2026 23:57:58 GMT</pubDate>
-      <dcterms:modified>2026-11-29T17:45:31+03:00</dcterms:modified>
-      <category>Mevzuat</category>
-      <description>Yeni torba yasada ne var? TBMM'nin 20 Ekim 2026'da taranan teklif listesinde yeni bir çok konulu torba kanun yok. Yürürlükteki kanunlar ve Ekim-Aralık takvimi.</description>
     </item>
     <item>
       <title>Bordro Motoru — Metodoloji ve Parametreler</title>
@@ -825,24 +843,6 @@
       <dcterms:modified>2026-09-25T12:57:41+03:00</dcterms:modified>
       <category>Vergi &amp; Belge</category>
       <description>Yeniden değerleme oranı nedir? TÜFE değil, Yİ-ÜFE'nin ekim ortalaması. Ve hiçbir tutar tam olarak o oranla artmıyor: kanun kesirlerin atılmasına izin veriyor.</description>
-    </item>
-    <item>
-      <title>Kredi Kartı Borcu Kaç Ayda Biter? | Kart Borcu Rotası</title>
-      <link>https://korayoner.dev/kredi-karti-borcu-hesaplama/</link>
-      <guid>https://korayoner.dev/kredi-karti-borcu-hesaplama/</guid>
-      <pubDate>Thu, 24 Sep 2026 13:16:24 GMT</pubDate>
-      <dcterms:modified>2026-09-24T16:16:24+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Kredi kartı borcunuzu asgari ödeme, aylık bütçe ve hedef tarihle karşılaştırın. Ay ay kalan borcu, faiz ve vergiyi, gereken aylık ödemeyi görün.</description>
-    </item>
-    <item>
-      <title>Asgari Ödersem Borcum Ne Zaman Biter?</title>
-      <link>https://korayoner.dev/makaleler/kredi-karti-asgari-odeme/</link>
-      <guid>https://korayoner.dev/makaleler/kredi-karti-asgari-odeme/</guid>
-      <pubDate>Wed, 16 Sep 2026 19:45:09 GMT</pubDate>
-      <dcterms:modified>2026-09-24T16:15:34+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Asgari ödersem kart borcum hiç bitmez mi? Türkiye'de bitiyor: asgari oran, borcun büyüme eşiğinin üç katından fazla. Faturası ise anaparanın beşte biri.</description>
     </item>
     <item>
       <title>Nakit Köprüsü: İşletme Sermayesi Hesabı</title>
