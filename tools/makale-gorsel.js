@@ -2861,9 +2861,9 @@ function mevduatBetaCubuk() {
 }
 
 /* Gerçek primi ayırt etme olasılığı, geçmiş süreye göre (yazının guc.js'inden). */
-var GUC = require(path.join(KOK, "makaleler", "yatirim-stratejisini-sinamak-kac-yil-surer", "guc.js"));
+var SGUC = require(path.join(KOK, "makaleler", "yatirim-stratejisini-sinamak-kac-yil-surer", "guc.js"));
 function gucGecmisCubuk() {
-  var mu = 0.005, tb = GUC.gecmisTablosu(), t80 = GUC.ay80(mu);
+  var mu = 0.005, tb = SGUC.gecmisTablosu(), t80 = SGUC.ay80(mu);
   if (t80 !== 503 || Math.round(tb[1][mu] * 1000) !== 278) throw new Error("güç kapağı yazıyla ayrıştı");
   var SOL = 64, SAG = 576, UST = 100, ALT = 296;
   function y(o) { return ALT - (ALT - UST) * o; }
