@@ -147,9 +147,11 @@ K.BANTLAR.forEach(function (b) {
     K.ASGARI_DUSUK > K.buyumeEsigi(enYuksek * 2),
     "eşik " + yuzde2(K.buyumeEsigi(enYuksek * 2)));
 
-  /* Yazıdaki kat farkı. */
+  /* Yazıdaki kat farkı. 1 Aralık 2026 TCMB tablosuyla azami %4,08:
+     kat 4,5'ten 4,7'ye çıktı (eski tablo %4,25). Metin sayısı aşağıda
+     ayrıca hesaptan denetleniyor; bu aralık tablo değişince haber verir. */
   var kat = kritik / enYuksek;
-  gecer("kritik faiz azaminin 4,5 katı", kat > 4.4 && kat < 4.6, y2(kat) + " kat");
+  gecer("kritik faiz azaminin 4,7 katı", kat > 4.6 && kat < 4.8, y2(kat) + " kat");
 })();
 
 /* ------------------------------------------------------------------ 3 */
@@ -160,7 +162,7 @@ var ORNEKLER = [];
 if (t2) {
   var g2 = t2.slice(1);
   gecer("seyir tablosunda satır var", g2.length >= 4, g2.length + " satır");
-  var dusukVar = 0, yuksekVar = 0;
+  var dusukVar = 0, ortaVar = 0, yuksekVar = 0;
   g2.forEach(function (s) {
     var borc = Number(s[0].replace(/\./g, "").replace(" TL", ""));
     var limit = Number(s[1].replace(/\./g, "").replace(" TL", ""));
@@ -186,13 +188,17 @@ if (t2) {
     });
     gecer(s[0] + " hiçbir ay borç artmıyor", artan === 0, artan + " ayda arttı");
 
-    /* Limit kuralı: asgari oran limite bağlı. */
-    gecer(s[0] + " asgari oran limitle tutarlı",
-      r.asgariOran === (limit > K.ASGARI_SINIR ? K.ASGARI_YUKSEK : K.ASGARI_DUSUK));
-    if (r.asgariOran === K.ASGARI_DUSUK) dusukVar++; else yuksekVar++;
+    /* Limit kuralı: asgari oran limite bağlı, üç kademe (BDDK 19.11.2026/11605). */
+    var beklenen = limit <= K.ASGARI_SINIR ? K.ASGARI_DUSUK :
+      (limit <= K.ASGARI_SINIR2 ? K.ASGARI_ORTA : K.ASGARI_YUKSEK);
+    gecer(s[0] + " asgari oran limitle tutarlı", r.asgariOran === beklenen,
+      r.asgariOran + " ≠ " + beklenen);
+    if (r.asgariOran === K.ASGARI_DUSUK) dusukVar++;
+    else if (r.asgariOran === K.ASGARI_ORTA) ortaVar++;
+    else yuksekVar++;
   });
-  gecer("tabloda her iki asgari grubu da var", dusukVar >= 1 && yuksekVar >= 1,
-    dusukVar + " düşük, " + yuksekVar + " yüksek");
+  gecer("tabloda üç asgari kademesi de var", dusukVar >= 1 && ortaVar >= 1 && yuksekVar >= 1,
+    dusukVar + " düşük, " + ortaVar + " orta, " + yuksekVar + " yüksek");
 }
 
 /* ------------------------------------------------------------------ 4 */
@@ -245,8 +251,13 @@ if (t3) {
   /* 5 kez: twitter aciklamasi, JSON-LD SSS, proza, bant tablosu, SSS. */
   tamKez("en yüksek azami oran metinde", y2(enYuksek * 100), 5);
   gecsin("asgari sınırı metinde", tam(K.ASGARI_SINIR) + " TL");
+  gecsin("ikinci asgari sınırı metinde", tam(K.ASGARI_SINIR2) + " TL");
   gecsin("düşük asgari oranı", "%" + Math.round(K.ASGARI_DUSUK * 100));
+  gecsin("orta asgari oranı", "%" + Math.round(K.ASGARI_ORTA * 100));
   gecsin("yüksek asgari oranı", "%" + Math.round(K.ASGARI_YUKSEK * 100));
+  gecsin("güncel BDDK kararı kaynakta", "19.11.2026 tarih ve 11605 sayılı");
+  gecer("eski eşik kural olarak anlatılmıyor",
+    HTML.indexOf("50.000 TL'ye kadar olan kartlarda") === -1 && HTML.indexOf("zaten %40'lık gruptadır") === -1);
   gecsin("KKDF oranı", "%" + Math.round(K.KKDF * 100) + " KKDF");
   gecsin("vergi çarpanı anlatımı", "100 TL faiz, 130 TL");
   gecsin("kat farkı metinde", y1(kritik / enYuksek) + " katına");

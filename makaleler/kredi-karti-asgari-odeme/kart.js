@@ -10,20 +10,24 @@
  * ---------------
  * Aylık azami akdi ve gecikme faizi oranlarını TCMB belirliyor ve bunlar
  * dönem borcunun büyüklüğüne göre üç banda ayrılıyor. Buradaki değerler
- * 1 Eylül 2026'dan geçerli olan tablodan alındı. Bankalar bu oranları
+ * 1 Aralık 2026'dan geçerli olan tablodan alındı. Bankalar bu oranları
  * AŞAMAZ ama altında kalabilir; dolayısıyla buradaki hesap "en kötü hâl".
  *
  * Asgari ödeme oranını BDDK belirliyor. Yönetmelik (Banka Kartları ve Kredi
  * Kartları Hakkında Yönetmelik m.22/7) Kurul'a oranı "dönem borcunun yüzde
  * yirmisi ile yüzde kırkı arasında" belirleme yetkisi veriyor; Kurul da
- * kartın LİMİTİNE göre ikiye ayırmış durumda.
+ * kartın LİMİTİNE göre kademelendiriyor. 19.11.2026 tarih ve 11605 sayılı
+ * Kurul Kararı: limiti 100.000 TL ve altında %20, 100.000 TL'nin üzerinde
+ * olup 200.000 TL'yi aşmayan %30, 200.000 TL üzerinde %40. (Önceki kararlar:
+ * 26.09.2024/10970 eşik 50.000 TL, %20/%40; 01.10.2026/11581 eşik
+ * 100.000 TL, %20/%40. BDDK sitesinden 1 Aralık 2026'da okundu.)
  *
  * ORAN KARTIN LİMİTİNE BAĞLI, BORCUNA DEĞİL
  * -----------------------------------------
  * Bunun doğrudan bir sonucu var ve gözden kaçıyor: borç kart limitini
- * aşamayacağı için, 50.000 TL'den büyük bir borç zaten yüksek limitli bir
- * kartta demektir ve o kartın asgarisi %40'tır. "150.000 TL borç, %20
- * asgari" diye bir durum yok. Modül böyle bir girdiyi reddediyor.
+ * aşamayacağı için, 100.000 TL'den büyük bir borç zaten limiti 100.000 TL'nin
+ * üzerinde bir kartta demektir ve o kartın asgarisi en az %30'dur. "150.000
+ * TL borç, %20 asgari" diye bir durum yok. Modül böyle bir girdiyi reddediyor.
  *
  * VERGİ
  * -----
@@ -40,23 +44,27 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  /* TCMB — 1 Eylül 2026'dan geçerli aylık azami oranlar. */
-  var ORAN_TARIHI = "2026-09-01";
+  /* TCMB — 1 Aralık 2026'dan geçerli aylık azami oranlar (1 Eylül–30 Kasım:
+     3,25/3,55 · 3,75/4,05 · 4,25/4,55; referans oran 3,11 → 2,94). */
+  var ORAN_TARIHI = "2026-12-01";
   var BANTLAR = [
-    { ad: "30.000 TL'ye kadar", ust: 30000, akdi: 0.0325, gecikme: 0.0355 },
-    { ad: "30.000 – 180.000 TL", ust: 180000, akdi: 0.0375, gecikme: 0.0405 },
-    { ad: "180.000 TL üzeri", ust: Infinity, akdi: 0.0425, gecikme: 0.0455 }
+    { ad: "30.000 TL'ye kadar", ust: 30000, akdi: 0.0308, gecikme: 0.0338 },
+    { ad: "30.000 – 180.000 TL", ust: 180000, akdi: 0.0358, gecikme: 0.0388 },
+    { ad: "180.000 TL üzeri", ust: Infinity, akdi: 0.0408, gecikme: 0.0438 }
   ];
   /* Nakit çekim, dönem borcu ne olursa olsun en üst banttan işler. */
-  var NAKIT_CEKIM = { akdi: 0.0425, gecikme: 0.0455 };
+  var NAKIT_CEKIM = { akdi: 0.0408, gecikme: 0.0438 };
 
   var KKDF = 0.15;
   var BSMV = 0.15;
 
-  /* BDDK: asgari ödeme oranı kartın limitine göre. */
-  var ASGARI_SINIR = 50000;
-  var ASGARI_DUSUK = 0.20;   // limiti sınıra kadar olan kartlar
-  var ASGARI_YUKSEK = 0.40;  // limiti sınırın üzerindeki kartlar
+  /* BDDK: asgari ödeme oranı kartın limitine göre (19.11.2026, 11605). */
+  var ASGARI_KARAR = "BDDK Kurul Kararı, 19.11.2026 tarih ve 11605 sayılı";
+  var ASGARI_SINIR = 100000;   // bu limite kadar (dahil) %20
+  var ASGARI_SINIR2 = 200000;  // bu limite kadar (dahil) %30, üzeri %40
+  var ASGARI_DUSUK = 0.20;
+  var ASGARI_ORTA = 0.30;
+  var ASGARI_YUKSEK = 0.40;
 
   function vergiCarpani() { return 1 + KKDF + BSMV; }
 
@@ -71,7 +79,8 @@
   }
 
   function asgariOrani(limit) {
-    return limit > ASGARI_SINIR ? ASGARI_YUKSEK : ASGARI_DUSUK;
+    if (limit <= ASGARI_SINIR) return ASGARI_DUSUK;
+    return limit <= ASGARI_SINIR2 ? ASGARI_ORTA : ASGARI_YUKSEK;
   }
 
   /* Borcun BÜYÜMEMESİ için asgari oranın aşması gereken eşik.
@@ -169,8 +178,11 @@
     NAKIT_CEKIM: NAKIT_CEKIM,
     KKDF: KKDF,
     BSMV: BSMV,
+    ASGARI_KARAR: ASGARI_KARAR,
     ASGARI_SINIR: ASGARI_SINIR,
+    ASGARI_SINIR2: ASGARI_SINIR2,
     ASGARI_DUSUK: ASGARI_DUSUK,
+    ASGARI_ORTA: ASGARI_ORTA,
     ASGARI_YUKSEK: ASGARI_YUKSEK,
     vergiCarpani: vergiCarpani,
     vergiliOran: vergiliOran,

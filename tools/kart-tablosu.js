@@ -31,14 +31,15 @@ var SAYFA = path.join(KLASOR, "index.html");
 var K = require(path.join(KLASOR, "kart.js"));
 
 /* Örnek borç/limit çiftleri.
-   Limit seçimi keyfi değil: asgari oran limite bağlı olduğu için her iki
-   asgari grubunun da tabloda görünmesi gerekiyor. Borçların hepsi kendi
+   Limit seçimi keyfi değil: asgari oran limite bağlı olduğu için üç
+   asgari kademesinin (%20, %30, %40; BDDK 19.11.2026/11605) de tabloda
+   görünmesi gerekiyor. Borçların hepsi kendi
    limitinin altında — modül zaten aksini reddediyor. */
 var ORNEKLER = [
   { borc: 30000, limit: 50000 },
-  { borc: 50000, limit: 50000 },
+  { borc: 50000, limit: 100000 },
   { borc: 80000, limit: 150000 },
-  { borc: 150000, limit: 200000 }
+  { borc: 150000, limit: 250000 }
 ];
 
 function tam(n) { return Math.round(n).toLocaleString("tr-TR"); }
