@@ -1,5 +1,8 @@
 # korayoner.dev
 
+<!-- project-logo -->
+<img src="logo.svg" alt="korayoner.dev logo" width="72">
+
 Koray Öner'in kişisel sitesi (korayoner.dev) ve açık kaynak proje koleksiyonunun ana giriş noktası.
 
 Modern web teknolojileriyle (HTML, CSS, vanilla JavaScript) geliştirilen; hızlı, erişilebilir
