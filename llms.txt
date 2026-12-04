@@ -13,7 +13,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [Çıkış Takvimi](https://korayoner.dev/cikis-takvimi/): İşten ne zaman ayrılmalı? Kıdem tavanı, ihbar kademesi ve ödenek süresi eşiklerini kendi tarihlerinize göre tarar; hangi günün kaç lira değiştirdiğini söyler.
 - [Emekli Aylığı Hesaplama](https://korayoner.dev/emekli-ayligi-hesaplama/): Emekli aylığı hesaplama: prim gününüze ve kazancınıza göre aylık bağlama oranını (ABO), üç dönemin kısmi aylıklarını ve alt sınır aylığı hesaplayın.
 - [Emekli Çalışan Maaş Hesaplama](https://korayoner.dev/emekli-calisan-maas-hesaplama/): Emekli olup çalışanın net maaşı ve işverene maliyeti: SGDP %7,5 işçi, %22,5 işveren, işsizlik primi yok. Emekli olmayan çalışanla karşılaştırma, 2026.
-- [Emekli Zammı Hesaplama](https://korayoner.dev/emekli-zammi-hesaplama/): Ocak 2027 SSK ve Bağ-Kur zammı için Temmuz–Ekim 2026 enflasyonu açıklandı: birikim %8,28. Kalan 2 ay için senaryolar ve aylığınızın yeni tutarı.
+- [Emekli Zammı Hesaplama](https://korayoner.dev/emekli-zammi-hesaplama/): Ocak 2027 SSK ve Bağ-Kur zammı için Temmuz–Kasım 2026 enflasyonu açıklandı: birikim %9,49. Kalan 1 ay için senaryolar ve aylığınızın yeni tutarı.
 - [Fazla Mesai Ücreti Hesaplama](https://korayoner.dev/fazla-mesai-hesaplama/): Fazla mesai ücreti: %50 ve %25 zamlı saatlerin brüt karşılığı ve — asıl önemlisi — elinize geçen net. Aynı mesai ocakta ve aralıkta farklı para bırakır.
 - [İŞKUR Gençlik Programı Ödeme Hesaplama](https://korayoner.dev/iskur-genclik-programi-hesaplama/): İŞKUR Gençlik Programı ve NEET İşgücü Uyum Programı: günde 1.375 TL, ay ay ne kadar, 140 gün sınırı ne zaman dolar, hane geliri şartı ve emeklilik primi.
 - [İşsizlik Maaşı Hesaplama](https://korayoner.dev/issizlik-maasi-hesaplama/): İşsizlik maaşı hesaplama: son 4 aylık brüt kazanca ve prim gün sayısına göre aylık ödeneği, tavanı ve kaç ay alacağınızı hesaplayın.
@@ -21,7 +21,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [İşveren Maliyeti Hesaplama](https://korayoner.dev/isveren-maliyeti-hesaplama/): Çalışan işverene ne kadara mal oluyor? Brüt ya da net ücretten aylık ve yıllık maliyet, SGK işveren payı ve prim indirimi (imalat dışı 2, imalat 5 puan), 2026.
 - [Kıdem Tazminatı Hesaplama](https://korayoner.dev/kidem-tazminati-hesaplama/): 2026 kıdem tazminatı hesaplama: güncel tavan, giydirilmiş brüt ücret, damga vergisi ve ihbar tazminatıyla gün gün hesaplayın, PDF rapor alın.
 - [Maaş Hesaplama](https://korayoner.dev/maas-hesaplama/): 2026 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2026 geçmiş yıllar ve netten brüte dahil.
-- [Memur Zammı Hesaplama](https://korayoner.dev/memur-zammi-hesaplama/): Ocak 2027 memur ve memur emeklisi zammı en az %6,26. Temmuz–Ekim 2026 enflasyonu %8,28; senaryolar, enflasyon farkı eşiği ve maaşınızın yeni tutarı.
+- [Memur Zammı Hesaplama](https://korayoner.dev/memur-zammi-hesaplama/): Ocak 2027 memur ve memur emeklisi zammı en az %7,44. Temmuz–Kasım 2026 enflasyonu %9,49; senaryolar, enflasyon farkı eşiği ve maaşınızın yeni tutarı.
 - [Ne Zaman Emekli Olurum?](https://korayoner.dev/ne-zaman-emekli-olurum/): EYT, 1999–2008 ya da 2008 sonrası: yaş, prim günü ve sigortalılık süresinden emeklilik tarihinizi, bağlayıcı şartı ve borçlanmanın etkisini hesaplar.
 - [Prim ve İkramiye Vergisi](https://korayoner.dev/prim-ikramiye-vergisi/): Prim, ikramiye ve bonusun net ne kadarı elinize geçer? Marjinal kesinti oranı, SGK tavanı etkisi ve hangi ayda almanın gerçekten fark ettiği — 2026 parametreleriyle.
 - [Rapor Parası Hesaplama](https://korayoner.dev/rapor-parasi-hesaplama/): SGK rapor parası (geçici iş göremezlik ödeneği) ne kadar? Hastalık, iş kazası ve doğum raporu; son 12 ayın kazancından günlük ödenek ve raporlu ayda elinize geçen.
@@ -51,12 +51,12 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Araçlar: Kredi & Finans
 
-- [Altın mı, Dolar mı, Mevduat mı?](https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/): Aralık 2005'te 100.000 TL: altında 29,77 milyon TL, dolarda 3,70 milyon TL, mevduatta 2,44 milyon TL. Kendi tarihlerinizle, enflasyondan sonra hesaplayın.
+- [Altın mı, Dolar mı, Mevduat mı?](https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/): Aralık 2005'te 100.000 TL: altında 28,23 milyon TL, dolarda 3,77 milyon TL, mevduatta 2,51 milyon TL. Kendi tarihlerinizle, enflasyondan sonra hesaplayın.
 - [Başabaş ve Hedef Kâr](https://korayoner.dev/basabas-hesaplama/): Kaç satışla giderlerinizi karşılıyorsunuz? Komisyon dahil başabaş adedi, hedef kâr, kapasite kontrolü ve gerekli satış fiyatını hesaplayın.
 - [Birikim ve BES Hesaplama](https://korayoner.dev/birikim-hesaplama/): Nominal getiri yanıltır. Enflasyona göre reel getiri, BES devlet katkısı ve hak kazanma, hedefe ulaşmak için aylık katkı ve birikimin kaç yıl yeteceği — tek ekranda.
 - [Borç Kapatma Planı](https://korayoner.dev/borc-kapatma-plani/): Birden çok borcu ay ay simüle eder; çığ, kartopu ve asgari ödeme stratejilerini yarıştırır. Hangi borca önce saldıracağınızı ve kurtulan faizi gösterir.
 - [Borç mu, Birikim mi?](https://korayoner.dev/borc-mu-birikim-mi/): Fazladan paranız nereye gitmeli? Her hedefin vergi ve enflasyon sonrası gerçek getirisini hesaplar, acil durum fonu kısıtı altında aylık dağılımı çıkarır.
-- [TCMB Döviz Kurları](https://korayoner.dev/doviz-kurlari/): 1 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 50,84 TL, euro 55,48 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.
+- [TCMB Döviz Kurları](https://korayoner.dev/doviz-kurlari/): 3 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 50,89 TL, euro 55,09 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.
 - [Enflasyon Hesaplama](https://korayoner.dev/enflasyon-hesaplama/): Geçmişteki bir tutar bugün kaç TL eder? 2005'ten bu yana aylık TÜFE ile iki tarih arası enflasyon, yıllık ortalama ve alım gücü kaybı.
 - [Erken Kapatma Analizi](https://korayoner.dev/erken-kapatma-analizi/): Elinizdeki parayla krediyi kapatmak mı, yatırım yapmak mı? Kararın tersine döndüğü getiri eşiğini ve erken ödeme tazminatının yasal sınırını hesaplar.
 - [Ev Almak mı Kiralamak mı](https://korayoner.dev/ev-almak-mi-kiralamak-mi/): Peşinatı yatırsaydınız ne olurdu? Kira ile satın almayı fark yatırımı, masraflar ve enflasyonla karşılaştırır; başabaş yılını ve başabaş kirayı bulur.
@@ -64,7 +64,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [İşsiz Kalırsam Kaç Ay Dayanırım?](https://korayoner.dev/finansal-emniyet-testi/): İşsiz kalırsanız birikim, kıdem, ihbar ve işsizlik ödeneğiyle kaç ay dayanırsınız? Enflasyonla artan giderleri ay ay yürütür, eksik acil durum fonunu hesaplar.
 - [Finansal İkiz](https://korayoner.dev/finansal-ikiz/): Finansal hayatınızın dijital ikizi: gelir, gider, varlık ve borçlarınızdan 20 yıllık servet projeksiyonu. Üç senaryo ve en etkili değişken.
 - [Finansal Özgürlük Hesaplama](https://korayoner.dev/finansal-ozgurluk-hesaplama/): Planınız hangi olasılıkla tutar? Monte Carlo ile getiri ve enflasyonu birlikte rastgeleleştirir, başarı oranını ve sürdürülebilir çekimi hesaplar.
-- [Kira Artışı Hesaplama](https://korayoner.dev/kira-artisi-hesaplama/): Kasım 2026'da yenilenen kiralarda yasal azami artış %31,23. Yeni kiranızı, sözleşmeden bugüne yasal kiranızı ve 2022'den beri her ayın oranını görün.
+- [Kira Artışı Hesaplama](https://korayoner.dev/kira-artisi-hesaplama/): Aralık 2026'da yenilenen kiralarda yasal azami artış %31,13. Yeni kiranızı, sözleşmeden bugüne yasal kiranızı ve 2022'den beri her ayın oranını görün.
 - [Kira Getirisi Hesaplama](https://korayoner.dev/kira-getirisi-hesaplama/): Yatırımlık konut ne kazandırır? Brüt ve net kira getirisi, kira vergisi, amortisman süresi ve mevduatı yakalamak için gereken yıllık değer artışı.
 - [Kişisel Enflasyon](https://korayoner.dev/kisisel-enflasyon/): Kendi harcamanızdan kişisel enflasyonunuzu hesaplayın: hangi kalem kaç puan ekledi, zammınız yetti mi? Resmî oran bir sepet ortalamasıdır, sizinki değil.
 - [Kredi Hesaplama](https://korayoner.dev/kredi-hesaplama/): Bankanın ilan ettiği faiz ödeyeceğiniz maliyet değildir. KKDF, BSMV ve masraflarla yıllık maliyet oranı, ödeme planı, erken kapama ve ek ödeme senaryoları.

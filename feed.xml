@@ -6,15 +6,87 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 83 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 02 Dec 2026 11:46:09 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 06:47:32 GMT</lastBuildDate>
     <item>
-      <title>TCMB Döviz Kurları — 1 Aralık 2026</title>
+      <title>Altın mı, Dolar mı, Mevduat mı? Getiri Hesabı</title>
+      <link>https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/</link>
+      <guid>https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/</guid>
+      <pubDate>Mon, 28 Sep 2026 15:06:55 GMT</pubDate>
+      <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Aralık 2005'te 100.000 TL: altında 28,23 milyon TL, dolarda 3,77 milyon TL, mevduatta 2,51 milyon TL. Kendi tarihlerinizle, enflasyondan sonra hesaplayın.</description>
+    </item>
+    <item>
+      <title>TCMB Döviz Kurları — 3 Aralık 2026</title>
       <link>https://korayoner.dev/doviz-kurlari/</link>
       <guid>https://korayoner.dev/doviz-kurlari/</guid>
       <pubDate>Fri, 04 Sep 2026 19:11:41 GMT</pubDate>
-      <dcterms:modified>2026-12-02T11:46:09+00:00</dcterms:modified>
+      <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
-      <description>1 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 50,84 TL, euro 55,48 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.</description>
+      <description>3 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 50,89 TL, euro 55,09 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.</description>
+    </item>
+    <item>
+      <title>Ocak 2027 Emekli Zammı Hesaplama</title>
+      <link>https://korayoner.dev/emekli-zammi-hesaplama/</link>
+      <guid>https://korayoner.dev/emekli-zammi-hesaplama/</guid>
+      <pubDate>Wed, 23 Sep 2026 15:34:10 GMT</pubDate>
+      <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>Ocak 2027 SSK ve Bağ-Kur zammı için Temmuz–Kasım 2026 enflasyonu açıklandı: birikim %9,49. Kalan 1 ay için senaryolar ve aylığınızın yeni tutarı.</description>
+    </item>
+    <item>
+      <title>Ekonomi Grafikleri: Enflasyon, Faiz, Kur</title>
+      <link>https://korayoner.dev/grafikler/</link>
+      <guid>https://korayoner.dev/grafikler/</guid>
+      <pubDate>Sat, 26 Sep 2026 09:57:20 GMT</pubDate>
+      <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Türkiye'de fiyatlar, enflasyon, faiz, kur, altın, asgari ücret ve büyüme 2005'ten bugüne, G20 ile. TCMB, TÜİK, BIS ve Dünya Bankası verisi.</description>
+    </item>
+    <item>
+      <title>Kira Artışı Hesaplama — Aralık 2026: %31,13</title>
+      <link>https://korayoner.dev/kira-artisi-hesaplama/</link>
+      <guid>https://korayoner.dev/kira-artisi-hesaplama/</guid>
+      <pubDate>Fri, 17 Jul 2026 19:21:49 GMT</pubDate>
+      <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Aralık 2026'da yenilenen kiralarda yasal azami artış %31,13. Yeni kiranızı, sözleşmeden bugüne yasal kiranızı ve 2022'den beri her ayın oranını görün.</description>
+    </item>
+    <item>
+      <title>Ocak 2027 Emekli Zammı Ne Kadar Olacak?</title>
+      <link>https://korayoner.dev/makaleler/ocak-2027-emekli-zammi/</link>
+      <guid>https://korayoner.dev/makaleler/ocak-2027-emekli-zammi/</guid>
+      <pubDate>Thu, 29 Oct 2026 06:01:32 GMT</pubDate>
+      <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>SSK ve Bağ-Kur Ocak 2027 zammının büyük kısmı açıklanan aylarla kesinleşti. Kalan aylar için TÜİK serisinden üç senaryo ve aylığınıza etkisi.</description>
+    </item>
+    <item>
+      <title>Ocak 2027 Memur Zammı Ne Kadar Olacak?</title>
+      <link>https://korayoner.dev/makaleler/ocak-2027-memur-zammi/</link>
+      <guid>https://korayoner.dev/makaleler/ocak-2027-memur-zammi/</guid>
+      <pubDate>Thu, 29 Oct 2026 06:01:32 GMT</pubDate>
+      <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>Memur ve memur emeklisinin Ocak 2027 zammı: toplu sözleşmedeki %5 ve enflasyon farkı. Fark doğdu; üç senaryoda zam ve maaşa etkisi.</description>
+    </item>
+    <item>
+      <title>2027 Yıllık Programı: Emekli, Maaş ve SGK</title>
+      <link>https://korayoner.dev/makaleler/yillik-program-2027/</link>
+      <guid>https://korayoner.dev/makaleler/yillik-program-2027/</guid>
+      <pubDate>Thu, 29 Oct 2026 11:23:18 GMT</pubDate>
+      <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>Resmî Gazete'deki 2027 Yıllık Programı sitenin hesaplarıyla: %21 hedefi zamma nasıl yansır, SGK'da primler neden yetmiyor, hedefler geçmişte tuttu mu?</description>
+    </item>
+    <item>
+      <title>Ocak 2027 Memur Zammı Hesaplama</title>
+      <link>https://korayoner.dev/memur-zammi-hesaplama/</link>
+      <guid>https://korayoner.dev/memur-zammi-hesaplama/</guid>
+      <pubDate>Wed, 23 Sep 2026 15:56:08 GMT</pubDate>
+      <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>Ocak 2027 memur ve memur emeklisi zammı en az %7,44. Temmuz–Kasım 2026 enflasyonu %9,49; senaryolar, enflasyon farkı eşiği ve maaşınızın yeni tutarı.</description>
     </item>
     <item>
       <title>Torba Yasa 2026-2027: Ne Var, Ne Yok</title>
@@ -125,24 +197,6 @@
       <description>Koray Öner'in maaş araçlarını çalıştıran açık bordro motoru: 2020-2026 vergi dilimleri, asgari ücret, SGK tavanı, istisnalar, hesap adımları ve değişiklik günlüğü.</description>
     </item>
     <item>
-      <title>Ekonomi Grafikleri: Enflasyon, Faiz, Kur</title>
-      <link>https://korayoner.dev/grafikler/</link>
-      <guid>https://korayoner.dev/grafikler/</guid>
-      <pubDate>Sat, 26 Sep 2026 09:57:20 GMT</pubDate>
-      <dcterms:modified>2026-11-29T14:59:34+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Türkiye'de fiyatlar, enflasyon, faiz, kur, altın, asgari ücret ve büyüme 2005'ten bugüne, G20 ile. TCMB, TÜİK, BIS ve Dünya Bankası verisi.</description>
-    </item>
-    <item>
-      <title>Kira Artışı Hesaplama — Kasım 2026: %31,23</title>
-      <link>https://korayoner.dev/kira-artisi-hesaplama/</link>
-      <guid>https://korayoner.dev/kira-artisi-hesaplama/</guid>
-      <pubDate>Fri, 17 Jul 2026 19:21:49 GMT</pubDate>
-      <dcterms:modified>2026-11-29T14:59:34+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Kasım 2026'da yenilenen kiralarda yasal azami artış %31,23. Yeni kiranızı, sözleşmeden bugüne yasal kiranızı ve 2022'den beri her ayın oranını görün.</description>
-    </item>
-    <item>
       <title>Kredi Hesaplama ve Gerçek Maliyet</title>
       <link>https://korayoner.dev/kredi-hesaplama/</link>
       <guid>https://korayoner.dev/kredi-hesaplama/</guid>
@@ -242,15 +296,6 @@
       <description>Gençlere ayda 19 bin TL maaş değil: kamu kurumunda katılınan her gün için 1.375 TL. Kimler alır, ayda kaç gün, emekliliğe sayılır mı ve programlar nerede.</description>
     </item>
     <item>
-      <title>Altın mı, Dolar mı, Mevduat mı? Getiri Hesabı</title>
-      <link>https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/</link>
-      <guid>https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/</guid>
-      <pubDate>Mon, 28 Sep 2026 15:06:55 GMT</pubDate>
-      <dcterms:modified>2026-11-11T06:28:17+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Aralık 2005'te 100.000 TL: altında 29,77 milyon TL, dolarda 3,70 milyon TL, mevduatta 2,44 milyon TL. Kendi tarihlerinizle, enflasyondan sonra hesaplayın.</description>
-    </item>
-    <item>
       <title>Kademeli Emeklilik Son Durum 2026</title>
       <link>https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/</link>
       <guid>https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/</guid>
@@ -287,15 +332,6 @@
       <description>2027 asgari ücret zammı yüzde kaç olursa net ne olur? Zam ve dilim artışını girin: net asgari ücret, SGK tavanı, maaşınızın neti ve dilimler geride kalırsa kaybınız.</description>
     </item>
     <item>
-      <title>Ocak 2027 Emekli Zammı Hesaplama</title>
-      <link>https://korayoner.dev/emekli-zammi-hesaplama/</link>
-      <guid>https://korayoner.dev/emekli-zammi-hesaplama/</guid>
-      <pubDate>Wed, 23 Sep 2026 15:34:10 GMT</pubDate>
-      <dcterms:modified>2026-11-06T05:29:18+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Ocak 2027 SSK ve Bağ-Kur zammı için Temmuz–Ekim 2026 enflasyonu açıklandı: birikim %8,28. Kalan 2 ay için senaryolar ve aylığınızın yeni tutarı.</description>
-    </item>
-    <item>
       <title>Enflasyon Hesaplama — Paranın Bugünkü Değeri</title>
       <link>https://korayoner.dev/enflasyon-hesaplama/</link>
       <guid>https://korayoner.dev/enflasyon-hesaplama/</guid>
@@ -312,15 +348,6 @@
       <dcterms:modified>2026-11-06T05:29:18+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>İşsiz kalırsanız birikim, kıdem, ihbar ve işsizlik ödeneğiyle kaç ay dayanırsınız? Enflasyonla artan giderleri ay ay yürütür, eksik acil durum fonunu hesaplar.</description>
-    </item>
-    <item>
-      <title>Ocak 2027 Memur Zammı Hesaplama</title>
-      <link>https://korayoner.dev/memur-zammi-hesaplama/</link>
-      <guid>https://korayoner.dev/memur-zammi-hesaplama/</guid>
-      <pubDate>Wed, 23 Sep 2026 15:56:08 GMT</pubDate>
-      <dcterms:modified>2026-11-06T05:29:18+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Ocak 2027 memur ve memur emeklisi zammı en az %6,26. Temmuz–Ekim 2026 enflasyonu %8,28; senaryolar, enflasyon farkı eşiği ve maaşınızın yeni tutarı.</description>
     </item>
     <item>
       <title>Reel Maaş Hesaplama — Enflasyona Yenildi mi?</title>
@@ -359,15 +386,6 @@
       <description>Taban 23.552 TL kanunla değişmezse Ocak zammı tabandakine yansımaz: zam %10,20 olursa 21.373 TL altındaki aylığa artış yok. 2019'dan beri 15 dönemin hesabı.</description>
     </item>
     <item>
-      <title>Ocak 2027 Emekli Zammı Ne Kadar Olacak?</title>
-      <link>https://korayoner.dev/makaleler/ocak-2027-emekli-zammi/</link>
-      <guid>https://korayoner.dev/makaleler/ocak-2027-emekli-zammi/</guid>
-      <pubDate>Thu, 29 Oct 2026 06:01:32 GMT</pubDate>
-      <dcterms:modified>2026-11-04T14:46:17+03:00</dcterms:modified>
-      <category>Emeklilik &amp; Sosyal Güvenlik</category>
-      <description>SSK ve Bağ-Kur Ocak 2027 zammının büyük kısmı açıklanan aylarla kesinleşti. Kalan aylar için TÜİK serisinden üç senaryo ve aylığınıza etkisi.</description>
-    </item>
-    <item>
       <title>Ocak 2027'yi Meclis mi Belirleyecek?</title>
       <link>https://korayoner.dev/makaleler/ocak-2027-meclis-mi-belirleyecek/</link>
       <guid>https://korayoner.dev/makaleler/ocak-2027-meclis-mi-belirleyecek/</guid>
@@ -375,24 +393,6 @@
       <dcterms:modified>2026-11-04T14:46:17+03:00</dcterms:modified>
       <category>Mevzuat</category>
       <description>Meclis 1 Ekim'de açıldı. Ocak 2027'de maaşa, aylığa ve vergiye dokunan 11 kalemin 7'si Meclis oyuna bağlı değil. Kim karar veriyor, bugün ne kesin?</description>
-    </item>
-    <item>
-      <title>Ocak 2027 Memur Zammı Ne Kadar Olacak?</title>
-      <link>https://korayoner.dev/makaleler/ocak-2027-memur-zammi/</link>
-      <guid>https://korayoner.dev/makaleler/ocak-2027-memur-zammi/</guid>
-      <pubDate>Thu, 29 Oct 2026 06:01:32 GMT</pubDate>
-      <dcterms:modified>2026-11-04T14:46:17+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Memur ve memur emeklisinin Ocak 2027 zammı: toplu sözleşmedeki %5 ve enflasyon farkı. Fark doğdu; üç senaryoda zam ve maaşa etkisi.</description>
-    </item>
-    <item>
-      <title>2027 Yıllık Programı: Emekli, Maaş ve SGK</title>
-      <link>https://korayoner.dev/makaleler/yillik-program-2027/</link>
-      <guid>https://korayoner.dev/makaleler/yillik-program-2027/</guid>
-      <pubDate>Thu, 29 Oct 2026 11:23:18 GMT</pubDate>
-      <dcterms:modified>2026-11-04T14:46:17+03:00</dcterms:modified>
-      <category>Emeklilik &amp; Sosyal Güvenlik</category>
-      <description>Resmî Gazete'deki 2027 Yıllık Programı sitenin hesaplarıyla: %21 hedefi zamma nasıl yansır, SGK'da primler neden yetmiyor, hedefler geçmişte tuttu mu?</description>
     </item>
     <item>
       <title>4/a, 4/b, 4/c Emeklilik Şartları 2026</title>

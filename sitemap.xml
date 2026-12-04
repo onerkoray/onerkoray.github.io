@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://korayoner.dev/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/koray-oner-kapak.png</image:loc>
       <image:title>Koray Öner — Maaş, Vergi ve Finans Hesaplama Araçları</image:title>
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/araclar/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/araclar-koray-oner.png</image:loc>
       <image:title>Hesaplama Araçları: Maaş, Vergi, Kredi — Koray Öner</image:title>
@@ -87,7 +87,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/ocak-2027/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/emekli-zammi-hesaplama-koray-oner.png</image:loc>
       <image:title>Ocak 2027 Zam ve Vergi Panosu — Koray Öner</image:title>
@@ -111,7 +111,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/altin-mi-dolar-mi-mevduat-mi-koray-oner.png</image:loc>
       <image:title>Altın mı, Dolar mı, Mevduat mı? Getiri Hesabı — Koray Öner</image:title>
@@ -207,10 +207,10 @@
   </url>
   <url>
     <loc>https://korayoner.dev/doviz-kurlari/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/doviz-kurlari-koray-oner.png</image:loc>
-      <image:title>TCMB Döviz Kurları — 1 Aralık 2026 — Koray Öner</image:title>
+      <image:title>TCMB Döviz Kurları — 3 Aralık 2026 — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
@@ -231,7 +231,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/emekli-zammi-hesaplama/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/emekli-zammi-hesaplama-koray-oner.png</image:loc>
       <image:title>Ocak 2027 Emekli Zammı Hesaplama — Koray Öner</image:title>
@@ -383,10 +383,10 @@
   </url>
   <url>
     <loc>https://korayoner.dev/kira-artisi-hesaplama/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/kira-artisi-hesaplama-koray-oner.png</image:loc>
-      <image:title>Kira Artışı Hesaplama — Kasım 2026: %31,23 — Koray Öner</image:title>
+      <image:title>Kira Artışı Hesaplama — Aralık 2026: %31,13 — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
@@ -455,7 +455,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/memur-zammi-hesaplama/</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/memur-zammi-hesaplama-koray-oner.png</image:loc>
       <image:title>Ocak 2027 Memur Zammı Hesaplama — Koray Öner</image:title>
@@ -719,7 +719,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/grafikler/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/grafikler-koray-oner.png</image:loc>
       <image:title>Ekonomi Grafikleri: Enflasyon, Faiz, Kur — Koray Öner</image:title>
@@ -1135,7 +1135,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/makaleler/ocak-2027-emekli-zammi/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/makale/ocak-2027-emekli-zammi.png</image:loc>
       <image:title>Ocak 2027 Emekli Zammı Ne Kadar Olacak? — Koray Öner</image:title>
@@ -1151,7 +1151,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/makaleler/ocak-2027-memur-zammi/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/makale/ocak-2027-memur-zammi.png</image:loc>
       <image:title>Ocak 2027 Memur Zammı Ne Kadar Olacak? — Koray Öner</image:title>
@@ -1375,7 +1375,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/makaleler/yillik-program-2027/</loc>
-    <lastmod>2026-11-04</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/makale/yillik-program-2027.png</image:loc>
       <image:title>2027 Yıllık Programı: Emekli, Maaş ve SGK — Koray Öner</image:title>
