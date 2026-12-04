@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 83 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 04 Dec 2026 06:47:32 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 21:28:37 GMT</lastBuildDate>
+    <item>
+      <title>TCMB Döviz Kurları — 4 Aralık 2026</title>
+      <link>https://korayoner.dev/doviz-kurlari/</link>
+      <guid>https://korayoner.dev/doviz-kurlari/</guid>
+      <pubDate>Fri, 04 Sep 2026 19:11:41 GMT</pubDate>
+      <dcterms:modified>2026-12-04T21:28:37+00:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>4 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 50,90 TL, euro 54,98 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.</description>
+    </item>
     <item>
       <title>Altın mı, Dolar mı, Mevduat mı? Getiri Hesabı</title>
       <link>https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/</link>
@@ -15,15 +24,6 @@
       <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Aralık 2005'te 100.000 TL: altında 28,23 milyon TL, dolarda 3,77 milyon TL, mevduatta 2,51 milyon TL. Kendi tarihlerinizle, enflasyondan sonra hesaplayın.</description>
-    </item>
-    <item>
-      <title>TCMB Döviz Kurları — 3 Aralık 2026</title>
-      <link>https://korayoner.dev/doviz-kurlari/</link>
-      <guid>https://korayoner.dev/doviz-kurlari/</guid>
-      <pubDate>Fri, 04 Sep 2026 19:11:41 GMT</pubDate>
-      <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>3 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 50,89 TL, euro 55,09 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.</description>
     </item>
     <item>
       <title>Ocak 2027 Emekli Zammı Hesaplama</title>
