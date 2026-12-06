@@ -26,7 +26,7 @@ t.yakin("Ocak 2024 %37,57", oran("Ocak 2024"), 0.3757, 0.00005);
 t.yakin("Temmuz 2024 %24,73", oran("Temmuz 2024"), 0.2473, 0.00005);
 t.yakin("Ocak 2025 %15,75", oran("Ocak 2025"), 0.1575, 0.00005);
 t.yakin("Temmuz 2025 %16,67", oran("Temmuz 2025"), 0.1667, 0.00005);
-t.dogru("seri Ekim 2026'da kesik", K.SERI.sonAy === "2026-10" && !K.SERI.aylar["2026-11"]);
+t.dogru("seri Kasım 2026'da kesik", K.SERI.sonAy === "2026-11" && !K.SERI.aylar["2026-12"]);
 t.dogru("15 zam dönemi, Temmuz 2019 → Temmuz 2026", D.length === 15 && D[0].ad === "Temmuz 2019" && D[14].ad === "Temmuz 2026");
 
 /* 1 — Taban geçmişi: tutarlar artan, bugünkü 23.552, 11 değişiklik. */
@@ -70,7 +70,9 @@ t.gecsin("tabanın %44,6'sı", yz(m.tabanOrani, 1));
 
 /* 3 — Ocak 2027. */
 var o = K.ocak2027();
-t.dogru("dört ay açıklandı", o.donem.aciklananSayisi === 4 && o.eksik === 2);
+t.dogru("beş ay açıklandı", o.donem.aciklananSayisi === 5 && o.eksik === 1);
+t.gecsin("beş ay metinde", "Temmuz'dan Kasım'a beş ay açıklandı");
+t.gecsin("SSS güncel", "Temmuz–Kasım 2026 TÜFE'si açıklandı ve birikim " + yz(o.kesinBirikim));
 t.gecsin("kesin birikim", yz(o.kesinBirikim) + "'da kesinleşti");
 var gy = o.senaryolar[1];
 t.gecsin("geçen yılın ayları", gy.aylar.map(function (x) { return yz(x); }).join(", ").replace(/, (%[^,]+)$/, ", $1"));
@@ -91,4 +93,4 @@ t.gecsin("geçme dönemi", K.gecmeDonemi(m.kendiAyligi, z) + " dönem sonra");
 t.yakin("taban zamlı artış = taban × zam", K.ocakOdemesi(15000, z, z).artis, 23552 * z, 1e-6);
 htmlde("kart alt metni", "tabandakiler de " + tl(23552 * z) + " TL artış alır");
 
-t.bitir("Kaynak: 5510 m.55 ve ek m.19, TÜFE Ekim 2026'ya kadar.");
+t.bitir("Kaynak: 5510 m.55 ve ek m.19, TÜFE Kasım 2026'ya kadar.");

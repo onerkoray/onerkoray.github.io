@@ -52,7 +52,7 @@
     { id: "dilim", kisa: "Gelir vergisi dilimleri", ad: "Gelir vergisi dilimleri", merci: "cb",
       dayanak: "GVK mükerrer m.123/2-3",
       ne: "2026 yeniden değerleme oranıyla kendiliğinden artar; Cumhurbaşkanı %50'ye kadar artırıp azaltabilir.",
-      zaman: "Oran Kasım'da ilan edilir" },
+      zaman: "Oran 24 Kasım 2026'da %27,83 ilan edildi (VUK GT 599)" },
     { id: "mtv", kisa: "Motorlu taşıtlar vergisi", ad: "Motorlu taşıtlar vergisi", merci: "cb",
       dayanak: "197 s.K. m.10",
       ne: "Yeniden değerleme oranıyla artar; Cumhurbaşkanı oranın %20'si ile %150'si arasında başka bir oran belirleyebilir.",
@@ -117,7 +117,7 @@
   /* Ocak 2027 emekli zammının KESİNLEŞEN kısmı: açıklanmış Temmuz–Ekim 2026
      (Ekim 3 Kasım'da açıklandı). Kalan iki ay ne olursa olsun zam bunun
      altına inmez (aylık TÜFE negatif olmadıkça). */
-  var KESIN_AYLAR = ["2026-07", "2026-08", "2026-09", "2026-10"];
+  var KESIN_AYLAR = ["2026-07", "2026-08", "2026-09", "2026-10", "2026-11"];
   function kesinAylar() {
     return KESIN_AYLAR.map(function (a) {
       var v = Tufe.aylar[a];

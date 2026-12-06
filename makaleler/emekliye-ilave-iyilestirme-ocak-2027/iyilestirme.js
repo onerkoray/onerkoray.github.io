@@ -27,6 +27,25 @@ var SEYYANEN = 1000;              // ölçek için örnek tutar, TL/ay
 function zam(y, a) { return Z.donem(y, a, SERI).birikim; }
 
 /* Ocak 2027 zammının üç senaryosu; ocak.js ile aynı tanım, kesilmiş seri. */
+var AY_ADLARI = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+function yuzde2(o) { return "%" + (o * 100).toFixed(2).replace(".", ","); }
+
+/* Kısa cevap ve SSS'deki yasal zam cümlesi (6 Aralık 2026). Ay adı seri
+   kesitinden (taban.js VERI_AYI) gelir; elle yazılırsa kesit ilerleyince
+   "Temmuz–Ekim" kalıp sayıyla çelişir. Kesin birikim, Aralık'ta fiyatlar
+   düşmezse zammın alt sınırıdır; OVP senaryosu bunun altına düştüyse
+   aralığa alt uç olarak konmaz, ayrıca söylenir. */
+function yasalZamCumlesi() {
+  var o = ocakSenaryolari(), ay = AY_ADLARI[+TB.VERI_AYI.slice(5) - 1];
+  var bas = "SSK ve Bağ-Kur için Temmuz–" + ay + " TÜFE'si " + yuzde2(o.kesin) + " birikti";
+  if (o.ovp < o.kesin) {
+    return bas + "; Aralık'ta fiyatlar düşmezse Ocak zammı en az bu kadar olur. Geçen yılın aynı ayları senaryosu " +
+      yuzde2(o.gecenYil) + ", açıklanan ayların hızı " + yuzde2(o.hiz) + " veriyor; OVP'nin yıl sonu tahmini (" +
+      yuzde2(o.ovp) + ") ancak Aralık'ta fiyatlar düşerse tutar.";
+  }
+  return bas + "; senaryolar Ocak zammını " + yuzde2(o.ovp) + " ile " + yuzde2(o.hiz) + " arasına koyuyor.";
+}
+
 function ocakSenaryolari() {
   var d = Z.donem(2027, 1, SERI);
   var bilinen = d.aylar.filter(function (a) { return a.oran != null; }).map(function (a) { return a.oran; });
@@ -122,7 +141,7 @@ function butce() {
 }
 
 module.exports = {
-  P: P, V: V, TB: TB, SEYYANEN: SEYYANEN, TEMMUZ_ARALIK: TEMMUZ_ARALIK,
+  P: P, V: V, TB: TB, SEYYANEN: SEYYANEN, TEMMUZ_ARALIK: TEMMUZ_ARALIK, yasalZamCumlesi: yasalZamCumlesi,
   ocakSenaryolari: ocakSenaryolari, temmuzMerkez: temmuzMerkez, dosya: dosya, dosyaArtisi: dosyaArtisi,
   ayristirma: ayristirma, aralik: aralik, seyyanenMaliyeti: seyyanenMaliyeti, ortalama: ortalama,
   ekler: ekler, butce: butce

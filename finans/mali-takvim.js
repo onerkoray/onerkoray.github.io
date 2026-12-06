@@ -64,6 +64,7 @@
       if (o.tarih.slice(0, 7) > SON) break;
       if (o.tarih.slice(0, 7) >= ILK) l.push(o);
     }
+    l.push({ tarih: "2026-11-24", tur: "yururluk", ad: "2026 yeniden değerleme oranı ilan edildi: %27,83", etki: "599 sıra numaralı VUK Genel Tebliği (RG 24.11.2026, 33440). 2027 vergi dilimleri, maktu harçlar ve MTV tutarları bu orana bağlı.", araclar: [ARAC.ydo], kim: ["calisan", "arac", "beyan"] });
     l.push({ tarih: "2027-01-01", tur: "yururluk", ad: "2027 asgari ücreti, vergi dilimleri ve SGK tavanı", etki: "Yeni yıl parametreleri bordroya girer; net maaşlar bu tarihten itibaren değişir.", araclar: [ARAC.maas], kim: ["calisan"] });
     l.push({ tarih: "2027-01-01", tur: "yururluk", ad: "Kıdem tazminatı tavanı (Ocak)", etki: "Tavan yılda iki kez yenilenir; çıkış tarihi hesabı değiştirebilir.", araclar: [ARAC.kidem], kim: ["calisan"] });
     l.push({ tarih: "2027-07-01", tur: "yururluk", ad: "Kıdem tazminatı tavanı (Temmuz)", etki: "Tavan memur katsayısıyla yenilenir.", araclar: [ARAC.kidem], kim: ["calisan"] });
@@ -80,9 +81,8 @@
 
   /* Tarihi resmen ilan edilmemiş olaylar. */
   var BEKLEYENLER = [
-    { ad: "2026 yeniden değerleme oranı tebliği", not: "Geçen yılki tebliğ 27 Kasım'da yayımlandı. Sitenin hesabı %27,83.", arac: ARAC.ydo },
     { ad: "2027 asgari ücreti", not: "Bakanlığın 3 Kasım sunumuna göre Tespit Komisyonu Aralık'ta toplanıyor.", arac: ARAC.maas },
-    { ad: "Emekliye ilave iyileştirme", not: "Bakanlık çalışmayı duyurdu; oran, tutar ve tarih yok.", arac: { ad: "Bilinenler", yol: "makaleler/emekliye-ilave-iyilestirme-ocak-2027/" } }
+    { ad: "Emekliye ilave iyileştirme", not: "Bakanlık çalışmayı 3 Kasım'da duyurdu; 6 Aralık'a kadar oran, tutar ve tarih yok.", arac: { ad: "Bilinenler", yol: "makaleler/emekliye-ilave-iyilestirme-ocak-2027/" } }
   ];
 
   function gunFarki(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); }

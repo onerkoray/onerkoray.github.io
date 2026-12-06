@@ -93,10 +93,14 @@ t.gecsin("taban eşiği", tl(T0 / (1 + z)) + " TL'nin altındakine");
 
 /* 7 — Yasal zam cümleleri ve SSS. */
 t.gecsin("birikim", y2(o.kesin) + " birikti");
-t.gecsin("senaryo aralığı", y2(o.ovp) + " ile " + y2(o.hiz));
+/* Yasal zam cümlesi modülden: kısa cevapta ve SSS'de aynı (6 Aralık 2026;
+   SSS elle yazılmıştı ve Kasım verisi gelince eski kalmıştı). */
+var yz = M.yasalZamCumlesi();
+t.dogru("yasal zam cümlesi kısa cevap ve SSS'de", t.metin.split(yz).length - 1 >= 2, yz);
+t.gecsin("kaynak satırı veri ayı", "TCMB tablosu , " + ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"][+TB.VERI_AYI.slice(5) - 1] + " 2026'ya kadar");
 t.gecsin("SSS bin lira", bir(sey) + " milyar TL. Bu bir öneri değil");
 
 /* 8 — Sitenin kuralı: sayfada kişi ya da siyasi kuruluş adı yok. */
 t.dogru("kişi adı yok", !/Işıkhan|Şimşek|Yılmaz|Erdoğan|\bAK Parti\b|\bMHP\b|\bCHP\b/.test(t.html));
 
-t.bitir("Kaynak: Bakanlık sunumu 3 Kasım 2026, 2027 Yıllık Programı, TÜFE Ekim 2026'ya kadar.");
+t.bitir("Kaynak: Bakanlık sunumu 3 Kasım 2026, 2027 Yıllık Programı, TÜFE " + TB.VERI_AYI + "'ya kadar.");

@@ -19,7 +19,7 @@ var KOK = path.join(__dirname, "..", "..");
 var Z = require(path.join(KOK, "finans", "emekli-zammi-motoru.js"));
 var T = require(path.join(KOK, "finans", "tufe-serisi.js"));
 
-var VERI_AYI = "2026-10";
+var VERI_AYI = "2026-11";
 /* Seriyi yazının veri ayına kes. */
 var SERI = (function () {
   var aylar = {};

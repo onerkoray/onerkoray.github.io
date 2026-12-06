@@ -2285,7 +2285,9 @@ function sgkKatkisizDenge() {
 var TBN = require(path.join(KOK, "makaleler", "en-dusuk-emekli-ayligi-ocak-2027", "taban.js"));
 function tabanOcak2027() {
   var z = TBN.ocak2027().senaryolar[1].oran, esik = TBN.esik(z), T0 = TBN.BUGUNKU_TABAN;
-  if (Math.round(z * 10000) !== 1020 || Math.round(esik) !== 21373 || T0 !== 23552) throw new Error("taban kapağı yazıyla ayrıştı");
+  /* Koruma: yazının Kasım 2026 kesitiyle (VERI_AYI 2026-11) aynı değerler. */
+  if (Math.round(z * 10000) !== 1046 || Math.round(esik) !== 21322 || T0 !== 23552) throw new Error("taban kapağı yazıyla ayrıştı");
+  var zY = "%" + (Math.round(z * 10000) / 100).toFixed(2).replace(".", ","), artT = nf0.format(T0 * z);
   var SOL = 66, SAG = 548, UST = 96, ALT = 296, X0 = 10000, X1 = 35000, Y0 = 0, Y1 = 4000;
   function x(a) { return SOL + (a - X0) / (X1 - X0) * (SAG - SOL); }
   function y(v) { return ALT - (v - Y0) / (Y1 - Y0) * (ALT - UST); }
@@ -2294,8 +2296,8 @@ function tabanOcak2027() {
     var nok = [X0, esik, T0, X1];
     return nok.map(function (a, i) { return (i ? "L" : "M") + x(a).toFixed(1) + " " + y(TBN.ocakOdemesi(a, z, tabanArtisi).artis).toFixed(1); }).join(" ");
   }
-  var s = baslikSatirlari("Ocak 2027 zammı kime yansır?", "Ek ödeme dahil toplam aylığa göre aylık artış · senaryo: zam %10,20",
-    "Taban 23.552 TL'de kalırsa toplam aylığı 21.373 TL'nin altında olana Ocak artışı sıfır; taban zam oranında artarsa tabandakiler de 2.402 TL artış alır.");
+  var s = baslikSatirlari("Ocak 2027 zammı kime yansır?", "Ek ödeme dahil toplam aylığa göre aylık artış · senaryo: zam " + zY,
+    "Taban 23.552 TL'de kalırsa toplam aylığı " + nf0.format(esik) + " TL'nin altında olana Ocak artışı sıfır; taban zam oranında artarsa tabandakiler de " + artT + " TL artış alır.");
   s += anahtarKutu(24, R.s1, "taban zam oranında artarsa") + anahtarKutu(250, R.s2, "taban 23.552 TL'de kalırsa");
   s += izgaraY(SOL, SAG, y, [0, 1000, 2000, 3000, 4000], function (v) { return v === 0 ? "0" : nf0.format(v); });
   s += '<path d="M' + x(T0).toFixed(1) + " " + UST + " V" + ALT + '" stroke="' + R.ikincil + '" stroke-width="1" stroke-dasharray="3 3"/>';
@@ -3088,7 +3090,7 @@ var KAPAKLAR = {
   "en-dusuk-emekli-ayligi-ocak-2027": {
     kicker: "Sosyal güvenlik · Emekli aylığı",
     baslik: "Ocak zammı en düşük aylığa yansır mı?",
-    alt: "Taban 23.552 TL'de kalırsa 21.373 TL'nin altındaki aylığa zam yok",
+    alt: "Taban 23.552 TL'de kalırsa 21.322 TL'nin altındaki aylığa zam yok",
     cizim: tabanOcak2027
   },
   "sgk-devlet-katkisi-kalkti": {

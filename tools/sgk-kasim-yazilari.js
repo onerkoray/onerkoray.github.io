@@ -128,7 +128,7 @@ function iyilestirmeGovde() {
 
   out.push('<div class="legal-note verdict">\n<h2 id="kisa-cevap">Kısa cevap</h2>\n' +
     "<p><strong>Oran da tutar da henüz yok.</strong> Çalışma ve Sosyal Güvenlik Bakanlığı 3 Kasım 2026'da TBMM Plan ve Bütçe Komisyonu'nda, Ocak 2027'den geçerli olması hedeflenen ve yasal artışların üzerine ilave iyileştirme içeren bir çalışma yürüttüğünü açıkladı. Sonuç önce kamuoyuyla paylaşılacak, sonra Meclis'e gelecek.</p>\n" +
-    "<p><strong>Kesin olan yasal zam.</strong> SSK ve Bağ-Kur için Temmuz–Ekim TÜFE'si " + y2(o.kesin) + " birikti; senaryolar Ocak zammını " + y2(o.ovp) + " ile " + y2(o.hiz) + " arasına koyuyor.</p>\n" +
+    "<p><strong>Kesin olan yasal zam.</strong> " + I.yasalZamCumlesi() + "</p>\n" +
     "<p><strong>Ölçtüğümüz fark:</strong> 2027 Yıllık Programı'ndaki aylık ve gelir ödemesi, yasal zam ve dosya artışının açıkladığından yaklaşık <strong>" + mlyTam(r27.kalintiTl) + " milyar TL</strong> yüksek. Aynı hesap 2025'te " + y1(rows[0].kalinti) + ", 2026'da " + y1(rows[1].kalinti) + " fark bırakmıştı; 2027'de " + y1(r27.kalinti) + ". Bu bir zam vaadi değil, Program'da yasal zamın dışında bir pay olabileceğinin işareti.</p>\n" +
     "<p><strong>Biçim rakam kadar önemli.</strong> Aynı parayla seyyanen tutar her dosyaya eşit, ek oran yüksek aylığa daha çok gider ve tabandakine hiç ulaşmaz.</p>\n</div>");
 
