@@ -10,6 +10,28 @@ const KIDEM_KAYNAGI = {
   url: "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf"
 };
 const KAYNAKLAR = {
+  2024: {
+    asgari: {
+      kurum: "Çalışma ve Sosyal Güvenlik Bakanlığı",
+      belge: "Asgari ücretin net hesabı ve işverene maliyeti, 2024",
+      url: "https://www.csgb.gov.tr/Media/pbqphfb4/2024-asgari-%C3%BCcret.pdf"
+    },
+    pek: {
+      kurum: "Sosyal Güvenlik Kurumu",
+      belge: "8 Ocak 2024 tarihli 2024/2 sayılı Genelge, özel sektör (belge kopyası)",
+      url: "https://assets.ey.com/content/dam/ey-sites/ey-com/tr_tr/pdf/sosyal-guvenlikte-gundem/sirkuler/2024/ey-sgk-05-ek.pdf#page=1"
+    },
+    tarife: {
+      kurum: "Gelir İdaresi Başkanlığı",
+      belge: "Gelir Vergisi Tarifesi 2024, ücret gelirleri",
+      url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2024.pdf"
+    },
+    kisaVadeli: {
+      kurum: "Resmî Gazete",
+      belge: "7524 sayılı Kanun, madde 28 ve 61",
+      url: "https://cdn.tbmm.gov.tr/KKBSPublicFile/D28/Y2/KanunMetni/885b55a7-4db6-48c3-88b8-5c1653298048.htm"
+    }
+  },
   2025: {
     asgari: {
       kurum: "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -61,7 +83,7 @@ function donemler(yil, takvim, tarih, alanlar) {
 function parametreler(yil, tarih) {
   const p = bordroParametreleri[yil];
   const kaynaklar = KAYNAKLAR[yil];
-  return {
+  const veri = {
     surum: 1,
     yil,
     tarih,
@@ -92,6 +114,17 @@ function parametreler(yil, tarih) {
       kaynak: KIDEM_KAYNAGI
     }))
   };
+  if (kaynaklar.kisaVadeli) {
+    const primTakvimi = [
+      { ay: 1, kisaVadeli: p.oranlar.kisaVadeli },
+      ...p.oranDegisimleri.filter(d => d.kisaVadeli !== undefined)
+    ];
+    veri.kisa_vadeli_sigorta_primi = donemler(yil, primTakvimi, tarih, d => ({
+      oran_yuzde: (d.kisaVadeli * 100).toFixed(2),
+      kaynak: kaynaklar.kisaVadeli
+    }));
+  }
+  return veri;
 }
 
 function tarihGecerli(tarih) {

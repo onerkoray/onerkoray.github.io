@@ -256,7 +256,7 @@
 
     2024: {
       yil: 2024,
-      guncelleme: "2026-07-16",
+      guncelleme: "2026-12-06",
       istisnaRejimi: "asgari-ucret",
       damgaIstisnasi: true,
       tavanKatsayisi: 7.5,
@@ -267,7 +267,8 @@
       // GVK m.31 engellilik indirimi, aylık TL (1., 2., 3. derece); 324 Seri No'lu GVGT, RG 30.12.2023.
       engellilik: [6900, 4000, 1700],
       donemler: [
-        { ay: 1, asgariBrut: 20002.50, asgariNet: 17002.12, sgkTavan: 150018.75 }
+        // SGK 2024/2: yuvarlanmış günlük üst sınır 5.000,63 TL × 30.
+        { ay: 1, asgariBrut: 20002.50, asgariNet: 17002.12, sgkTavan: 150018.90 }
       ],
       kidemTavanlari: [
         { ay: 1, tutar: 35058.58 },
@@ -275,7 +276,7 @@
       ],
       issizlik: ISSIZLIK_VARSAYILAN,
       fazlaMesai: FAZLA_MESAI_VARSAYILAN,
-      dayanak: "GVK m.103 (2024 tarifesi), GVK m.23/18, 5510/82; kıdem tavanı: Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklar Genelgeleri; 7524 s.K. m.28 (kısa vadeli %2,25, işveren payı %20,75, Eylül 2024)"
+      dayanak: "GVK m.103 (2024 tarifesi), GVK m.23/18, 5510/82 ve SGK 2024/2 (aylık tavan = yuvarlanmış günlük tavan × 30); kıdem tavanı: Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklar Genelgeleri; 7524 s.K. m.28 (kısa vadeli %2,25, işveren payı %20,75, Eylül 2024)"
     },
 
     2023: {

@@ -33,6 +33,7 @@ var IMZALAR = [
   { desen: /\b297270(\.\d+)?\b/, ad: "2026 SGK prim tavanı" },
   { desen: /\b26005\.5\d*\b/, ad: "2025 brüt asgari ücret" },
   { desen: /\b195041\.(?:25|40?)\b/, ad: "2025 SGK prim tavanı" },
+  { desen: /\b150018\.(?:75|90?)\b/, ad: "2024 SGK prim tavanı" },
   { desen: /\b0\.00759\b/, ad: "damga vergisi oranı" },
   { desen: /\b73729\.87\b/, ad: "2026/II kıdem tavanı" },
   { desen: /\b64948\.77\b/, ad: "2026/I kıdem tavanı" },

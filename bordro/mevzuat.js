@@ -76,8 +76,8 @@
     return tr;
   }
 
-  function tutarSatiri(baslik, tutar, donem, kurum) {
-    const tr = satir(baslik, para.format(Number(tutar)) + " TL");
+  function kaynakliSatir(baslik, deger, donem, kurum) {
+    const tr = satir(baslik, deger);
     const td = tr.insertCell();
     const aralik = document.createElement("span");
     aralik.className = "mevzuat-donem";
@@ -86,11 +86,16 @@
     return tr;
   }
 
+  function tutarSatiri(baslik, tutar, donem, kurum) {
+    return kaynakliSatir(baslik, para.format(Number(tutar)) + " TL", donem, kurum);
+  }
+
   function goster(veri, tarih) {
     const yururlukte = donem => donem.gecerli_baslangic <= tarih && tarih <= donem.gecerli_son;
     const asgari = veri.asgari_ucret.find(yururlukte);
     const sgk = veri.sgk_prime_esas_kazanc.find(yururlukte);
     const kidem = veri.kidem_tazminati_tavani.find(yururlukte);
+    const kisaVadeli = veri.kisa_vadeli_sigorta_primi?.find(yururlukte);
     const tarife = veri.ucret_gelir_vergisi;
     if (!asgari || !sgk || !kidem || !yururlukte(tarife)) {
       sonuc.hidden = true;
@@ -98,13 +103,17 @@
       return;
     }
 
-    tutarlar.replaceChildren(
+    const satirlar = [
       tutarSatiri("Brüt asgari ücret (aylık)", asgari.brut_aylik_tl, asgari, "ÇSGB"),
       tutarSatiri("Net asgari ücret (aylık)", asgari.net_aylik_tl, asgari, "ÇSGB"),
       tutarSatiri("Prime esas kazanç alt sınırı (aylık)", sgk.aylik_alt_sinir_tl, sgk, "SGK"),
       tutarSatiri("Prime esas kazanç üst sınırı (aylık)", sgk.aylik_ust_sinir_tl, sgk, "SGK"),
       tutarSatiri("Kıdem tazminatı tavanı (hizmet yılı başına)", kidem.yillik_tavan_tl, kidem, "ÇSGB")
-    );
+    ];
+    if (kisaVadeli) {
+      satirlar.push(kaynakliSatir("Kısa vadeli sigorta kolları primi", "%" + oran.format(Number(kisaVadeli.oran_yuzde)), kisaVadeli, "Resmî Gazete"));
+    }
+    tutarlar.replaceChildren(...satirlar);
     dilimler.replaceChildren(...tarife.dilimler.map(dilim => satir(
       dilim.kumulatif_matrah_ust_tl === null ? "Üst sınır yok" : para.format(Number(dilim.kumulatif_matrah_ust_tl)) + " TL",
       "%" + oran.format(Number(dilim.oran_yuzde))
