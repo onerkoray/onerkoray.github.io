@@ -21,6 +21,7 @@
   <!-- ARAMA:BASLANGIC -->
   <script type="module" src="/arama.js?v=48fe700f"></script>
   <!-- ARAMA:BITIS -->
+  <link rel="stylesheet" href="../rehber.css?v=2bb4026e">
 
   <link rel="icon" href="../favicon.ico?v=26b47b65" sizes="32x32">
   <link rel="icon" href="favicon.svg?v=bc5fe3c1" type="image/svg+xml">
@@ -534,7 +535,7 @@
     </div>
   </header>
   <nav class="yerel-menu" aria-label="Bu sayfada">
-    <div class="wrap"><span class="yerel-menu__baslik">Bu sayfada</span><ul><li><a href="#calismalar">Çalışmalar</a></li><li><a href="#veri-yontem">Veri ve yöntem</a></li><li><a href="#yazilim-kod">Yazılım ve kod</a></li><li><a href="#kullanim">Atıf</a></li></ul></div>
+    <div class="wrap"><span class="yerel-menu__baslik">Bu sayfada</span><ul><li><a href="#konu-dizini-baslik">Konular</a></li><li><a href="#calismalar">Çalışmalar</a></li><li><a href="#veri-yontem">Veri ve yöntem</a></li><li><a href="#yazilim-kod">Yazılım ve kod</a></li><li><a href="#kullanim">Atıf</a></li></ul></div>
   </nav>
 
   <main id="main">
@@ -558,12 +559,22 @@
 
     <div class="wrap prose">
       <article>
+        <section class="yayin-konu-dizini" aria-labelledby="konu-dizini-baslik">
+          <h2 id="konu-dizini-baslik">Konuya göre okumaya başlayın</h2>
+          <ul class="konu-sira">
+            <li class="konu-satir"><strong>Ücret ve vergi</strong><span><a href="#calisma-22819021">Prim tavanı ve vergi kaması</a> · <a href="#calisma-22818390">Ücret vergisinde dilim kayması</a></span></li>
+            <li class="konu-satir"><strong>Sosyal güvenlik</strong><span><a href="#calisma-22819909">Emekliliğin finansal matematiği</a> · <a href="#calisma-22852165">BES devlet katkısı ve fon giderleri</a></span></li>
+            <li class="konu-satir"><strong>Hane ve işletme finansı</strong><span><a href="#calisma-23771234">Hane bütçesinde konut</a> · <a href="#calisma-22972368">Enflasyon muhasebesi ve borç oranı</a></span></li>
+            <li class="konu-satir"><strong>Bankacılık ve yatırım</strong><span><a href="#calisma-24446986">Mevduat ve banka kırılganlığı</a> · <a href="#calisma-24446973">Yatırım stratejilerini sınama</a></span></li>
+          </ul>
+        </section>
+
         <div class="legal-note">
-          <h2 id="nasil-okunmali">Bu çalışmalar ne, ne değil</h2>
-          <p><strong>Bunlar hakemli dergi yayını değildir.</strong> Her biri
-            Zenodo'da kalıcı kaydı bulunan bir <em>çalışma metni</em>. Kayıtların
-            kendisi bunu açıkça yazıyor ve burada da yazıyor — bir künyenin
-            ağırlığı, ne olduğunun doğru söylenmesine bağlıdır.</p>
+          <h2 id="nasil-okunmali">Künyeler nasıl okunur?</h2>
+          <p><strong>Bunlar hakemli dergi yayını değildir.</strong></p>
+          <p>Her metnin yayın durumu ve lisansı künyesinde yer alır. DOI,
+            çalışmanın Zenodo’daki kalıcı kaydına götürür. Yöntemi uygulamak
+            isterseniz varsa ilgili yazıya veya hesaplama aracına geçebilirsiniz.</p>
           <p>Listede bir de yazılım kaydı var: sitedeki araçların hesap
             çekirdeği. Zenodo'daki dosya, npm'de yayımlanan paketin değişmemiş
             arşivi; kaynak kodu GitHub'da.</p>
@@ -582,45 +593,45 @@
 <!-- YAYIN-LISTE:BASLANGIC -->
         <h3 id="y2026">2026</h3>
         <ol class="ed-yayin-listesi">
-          <li>
+          <li id="calisma-24446986">
             <p class="ed-yayin-baslik"><a href="https://doi.org/10.5281/zenodo.24446986" rel="noopener">Faiz Oranı Riski, Mevduat İmtiyazı ve Banka Kırılganlığı: Vade Dönüşümünün Ekonomisi Üzerine Analitik Bir İnceleme</a></p>
             <p class="ed-yayin-ozet"><span class="ed-yayin-durum">Ön baskı · hakemsiz</span> Faiz yükseldiğinde mevduat imtiyazının banka özkaynağını ne ölçüde koruduğunu varsayımsal bir bilançoyla inceler; korunmanın sigortasız mevduat çıkışına duyarlı olduğunu gösterir.</p>
             <p class="ed-yayin-kunye">Öner, K. (2026). Preprint. Zenodo. 10.5281/zenodo.24446986 &middot; 22 Kasım 2026 &middot; <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></p>
             <p class="ed-yayin-baglanti">Bulgularını anlatan yazı: <a href="../makaleler/faiz-artinca-bankayi-mevduat-mi-korur/">Faiz artınca bankayı mevduat mı korur? Mevduat imtiyazı hesabı</a></p>
           </li>
-          <li>
+          <li id="calisma-24446973">
             <p class="ed-yayin-baslik"><a href="https://doi.org/10.5281/zenodo.24446973" rel="noopener">Faktör Hayvanat Bahçesi ve Tekrarlanabilirlik Tartışması: Hisse Senedi Getiri Anomalilerinin Güvenilirliği ve Küçük Piyasalar İçin Çıkarımlar</a></p>
             <p class="ed-yayin-ozet"><span class="ed-yayin-durum">Ön baskı · hakemsiz</span> Hisse getiri anomalilerinin risk primi, kalıcı fiyatlama hatası ya da veri taraması olarak okunmasını destekleyen kanıtları değerlendirir; kısa örneklemli küçük piyasalarda sınama gücü sorununa dikkat çeker.</p>
             <p class="ed-yayin-kunye">Öner, K. (2026). Preprint. Zenodo. 10.5281/zenodo.24446973 &middot; 22 Kasım 2026 &middot; <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></p>
             <p class="ed-yayin-baglanti">Bulgularını anlatan yazı: <a href="../makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/">Bir yatırım stratejisini sınamak kaç yıl sürer? İstatistiksel güç hesabı</a></p>
           </li>
-          <li>
+          <li id="calisma-23771234">
             <p class="ed-yayin-baslik"><a href="https://doi.org/10.5281/zenodo.23771234" rel="noopener">Türkiye'de Hanehalkı Bütçesinin Konuta Kayışı ve Fiyat Şoklarına Duyarlılık</a></p>
             <p class="ed-yayin-ozet"><span class="ed-yayin-durum">Çalışma metni · hakemsiz</span> Hanehalkı Bütçe Araştırması sonuçlarıyla düşük ve yüksek gelirli hanelerin gıda, konut ve ulaştırma fiyatlarına duyarlılığını karşılaştırır; iki grup arasındaki konut payı farkının genişlediğini gösterir.</p>
             <p class="ed-yayin-kunye">Öner, K. (2026). Working paper. Zenodo. 10.5281/zenodo.23771234 &middot; 29 Ekim 2026 &middot; <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></p>
             <p class="ed-yayin-baglanti">Bulgularını anlatan yazı: <a href="../makaleler/konut-pahalaninca-kimin-sepeti-agirlasir/">Konut pahalanınca kimin sepeti ağırlaşır? Gelir gruplarına göre hesap</a></p>
           </li>
-          <li>
+          <li id="calisma-23718278">
             <p class="ed-yayin-baslik" lang="en"><a href="https://doi.org/10.5281/zenodo.23718278" rel="noopener">Hesap Çekirdeği: Payroll, Tax and Financial Calculation Software for Türkiye (v1.3.0)</a></p>
             <p class="ed-yayin-ozet"><span class="ed-yayin-durum">Yazılım · sürüm 1.3.0</span> Sitedeki araçların kullandığı bağımlılıksız JavaScript hesap kütüphanesinin npm dağıtımının değişmemiş arşivi: bordro, gelir vergisi, tazminat, kira geliri, kredi ve paranın zaman değeri modülleri.</p>
             <p class="ed-yayin-kunye">Öner, K. (2026). Software. Zenodo. 10.5281/zenodo.23718278 &middot; 20 Ekim 2026 &middot; <a href="https://opensource.org/licenses/MIT" rel="noopener license">MIT</a></p>
             <p class="ed-yayin-baglanti">Kaynak kodu: <a href="https://github.com/onerkoray/hesap-cekirdegi" rel="noopener">GitHub</a> &middot; <a href="https://www.npmjs.com/package/hesap-cekirdegi" rel="noopener">npm</a>. Sitedeki araçların hesap çekirdeği.</p>
           </li>
-          <li>
+          <li id="calisma-22972569">
             <p class="ed-yayin-baslik"><a href="https://doi.org/10.5281/zenodo.22972569" rel="noopener">Gelişmekte Olan Hisse Senedi Piyasalarında Yatırımcı Duyarlılığı ve Arbitraj Sınırları: Borsa İstanbul İçin Kuramsal Bir Çerçeve ve Sınanabilir Önermeler</a></p>
             <p class="ed-yayin-ozet"><span class="ed-yayin-durum">Çalışma metni · hakemsiz</span> Borsa İstanbul için yatırımcı duyarlılığı ve arbitraj sınırları üzerine kuramsal bir çerçeve önerir; duyarlılığın değerlemesi zor ve arbitrajı maliyetli hisselerde daha güçlü fiyat etkisi yaratacağı yönünde sınanabilir önermeler geliştirir.</p>
             <p class="ed-yayin-kunye">Öner, K. (2026). Working paper. Zenodo. 10.5281/zenodo.22972569 &middot; 26 Eylül 2026 &middot; <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></p>
             <p class="ed-yayin-kunye"><a href="../yayinlar/dosyalar/22972569.pdf" type="application/pdf">Tam metin PDF</a> &middot; Zenodo'daki özgün dosyanın değişmemiş kopyası.</p>
             <p class="ed-yayin-baglanti">Bu çalışmayı anlatan bir site yazısı henüz yok.</p>
           </li>
-          <li>
+          <li id="calisma-22972368">
             <p class="ed-yayin-baslik"><a href="https://doi.org/10.5281/zenodo.22972368" rel="noopener">Yüksek Enflasyon Ortamında Sermaye Yapısı Kararları ve Finansal Kaldıracın Ölçümü: TMS 29 Uygulamasının Kuramsal ve Yöntemsel Sonuçları</a></p>
             <p class="ed-yayin-ozet"><span class="ed-yayin-durum">Çalışma metni · hakemsiz</span> Yüksek enflasyonun sermaye yapısı kararlarını ve bu kararları ölçen finansal tabloları nasıl etkilediğini inceler; TMS 29 geçişinin defter değerine dayalı kaldıraç oranlarında yarattığı süreksizliği tartışır.</p>
             <p class="ed-yayin-kunye">Öner, K. (2026). Working paper. Zenodo. 10.5281/zenodo.22972368 &middot; 26 Eylül 2026 &middot; <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></p>
             <p class="ed-yayin-kunye"><a href="../yayinlar/dosyalar/22972368.pdf" type="application/pdf">Tam metin PDF</a> &middot; Zenodo'daki özgün dosyanın değişmemiş kopyası.</p>
             <p class="ed-yayin-baglanti">Bulgularını anlatan yazı: <a href="../makaleler/tms-29-borc-oranini-nasil-degistirir/">TMS 29 enflasyon düzeltmesi borç oranını nasıl değiştirir? Varlığın yaşına göre hesap</a></p>
           </li>
-          <li>
+          <li id="calisma-22852342">
             <p class="ed-yayin-baslik"><a href="https://doi.org/10.5281/zenodo.22852342" rel="noopener">Faiz Oranı Değişimlerinin Banka Kârlılığı ve Kredi Büyümesine Etkisi: Türkiye'de Fiyat ve Miktar Araçlarının Ayrışması (2021–2026)</a></p>
             <p class="ed-yayin-ozet"><span class="ed-yayin-durum">Çalışma metni · hakemsiz</span> 2021–2026'da politika faizi ile kredi büyümesine bağlı miktar araçlarının banka kârlılığına ve kredi büyümesine etkisini kamuya açık toplu verilerle inceler; nominal ve reel kârlılık arasındaki ayrışmanın kalıcı olduğunu bulur.</p>
             <p class="ed-yayin-kunye">Öner, K. (2026). Working paper. Zenodo. 10.5281/zenodo.22852342 &middot; 20 Eylül 2026 &middot; <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></p>
@@ -628,7 +639,7 @@
             <p class="ed-yayin-baglanti">Bulgularını anlatan yazı: <a href="../makaleler/kredi-tavani-ve-banka-karliligi/">Kredi tavanı tutuyor mu?</a></p>
             <p class="ed-yayin-not">Tam metin Türkçe; Zenodo kaydında İngilizce özet bulunur.</p>
           </li>
-          <li>
+          <li id="calisma-22852165">
             <p class="ed-yayin-baslik"><a href="https://doi.org/10.5281/zenodo.22852165" rel="noopener">Akış ve Stok: BES Devlet Katkısının Efektif Getirisi ve 2026 İndiriminin Ufuk Etkisi (Eşleşme, Hak Ediş ve Fon Giderlerinin Birleşik Bir Ölçümü)</a></p>
             <p class="ed-yayin-ozet"><span class="ed-yayin-durum">Çalışma metni · hakemsiz</span> BES devlet katkısının efektif getirisini hak ediş, stopaj ve fon giderleriyle birlikte ölçer. Katkı yeni ödemeye, gider birikime bağlı olduğundan belli bir ufukta gider katkıyı geçer; 2026 oran indirimi bu ufku öne çeker.</p>
             <p class="ed-yayin-kunye">Öner, K. (2026). Working paper. Zenodo. 10.5281/zenodo.22852165 &middot; 20 Eylül 2026 &middot; <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></p>
@@ -636,7 +647,7 @@
             <p class="ed-yayin-baglanti">Bulgularını anlatan yazı: <a href="../makaleler/bes-devlet-katkisi-ne-kadar-degerli/">BES devlet katkısı ne kadar değerli?</a></p>
             <p class="ed-yayin-not">Tam metin Türkçe; Zenodo kaydında İngilizce özet bulunur.</p>
           </li>
-          <li>
+          <li id="calisma-22818390">
             <p class="ed-yayin-baslik"><a href="https://doi.org/10.5281/zenodo.22818390" rel="noopener">Endekslemenin Aritmetiği: Türkiye'de Ücret Vergisi Tarifesinde Dilim Kayması (2022–2026 Dönemi İçin Bir Ölçüm ve Bir Nötrleştirme Önermesi)</a></p>
             <p class="ed-yayin-ozet"><span class="ed-yayin-durum">Çalışma metni · hakemsiz</span> 2022–2026 ücret vergisi tarifesinin endekslenmesini tam bordro benzetimiyle ölçer: dönemin bütününde sistematik dilim kayması yoktur, 2024'ten sonra yön tersine döner. Asgari ücret matrahının altındaki eşiklerin değişmesinin, asgari ücretin üstünde kazananın vergisini etkilemediğini gösterir.</p>
             <p class="ed-yayin-kunye">Öner, K. (2026). Working paper. Zenodo. 10.5281/zenodo.22818390 &middot; 15 Eylül 2026 &middot; <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></p>
@@ -644,21 +655,21 @@
             <p class="ed-yayin-baglanti">Bu çalışmanın site sürümü: <a href="../makaleler/dilim-kaymasi-2022-2026/">Endekslemenin aritmetiği: dilim kayması gerçekten oluyor mu?</a></p>
             <p class="ed-yayin-arac">Kendi rakamınızla deneyin: <a href="../dilim-kaymasi-hesaplama/">Dilim Kayması Hesaplama</a></p>
           </li>
-          <li>
+          <li id="calisma-22819909">
             <p class="ed-yayin-baslik"><a href="https://doi.org/10.5281/zenodo.22819909" rel="noopener">Türkiye'de Emekliliğin Finansal Matematiği: Nüfus yaşlanması, çalışma hayatı, gelir ve tasarruf ilişkileri</a></p>
             <p class="ed-yayin-ozet"><span class="ed-yayin-durum">Çalışma metni · hakemsiz</span> Nüfus yaşlanması, çalışma hayatı, emeklilik geliri ve tasarrufu ortak bir finansal çerçevede ele alır; sıkça karıştırılan göstergeleri (demografik bağımlılık oranı ile sigortadaki aktif/pasif oranı gibi) birbirinden ayırır ve deterministik senaryolar kurar.</p>
             <p class="ed-yayin-kunye">Öner, K. (2026). Working paper. Zenodo. 10.5281/zenodo.22819909 &middot; 13 Eylül 2026 &middot; <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></p>
             <p class="ed-yayin-kunye"><a href="../yayinlar/dosyalar/22819909.pdf" type="application/pdf">Tam metin PDF</a> &middot; Zenodo'daki özgün dosyanın değişmemiş kopyası.</p>
             <p class="ed-yayin-baglanti">Bu çalışmanın site sürümü: <a href="../makaleler/emekliligin-finansal-matematigi/">Türkiye'de emekliliğin finansal matematiği</a></p>
           </li>
-          <li>
+          <li id="calisma-22819842">
             <p class="ed-yayin-baslik"><a href="https://doi.org/10.5281/zenodo.22819842" rel="noopener">OECD Verileriyle Türkiye Ekonomisinin Finansal Haritası: Tasarruf, Yatırım, Borçluluk ve Sermaye Akımları</a></p>
             <p class="ed-yayin-ozet"><span class="ed-yayin-durum">Çalışma metni · hakemsiz</span> Tasarruf kapasitesi ile yatırım finansmanına erişimi hanehalkı, firma ve dış finansman düzeyinde birlikte inceler. OECD, TÜİK ve TCMB verisine dayanır; betimseldir, nedensel etki tahmin etmez.</p>
             <p class="ed-yayin-kunye">Öner, K. (2026). Working paper. Zenodo. 10.5281/zenodo.22819842 &middot; 10 Eylül 2026 &middot; <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></p>
             <p class="ed-yayin-kunye"><a href="../yayinlar/dosyalar/22819842.pdf" type="application/pdf">Tam metin PDF</a> &middot; Zenodo'daki özgün dosyanın değişmemiş kopyası.</p>
             <p class="ed-yayin-baglanti">Bulgularını anlatan yazı: <a href="../makaleler/tasarruf-kimde-finansman-kimde/">Tasarruf kimde, finansman ihtiyacı kimde?</a></p>
           </li>
-          <li>
+          <li id="calisma-22819021">
             <p class="ed-yayin-baslik"><a href="https://doi.org/10.5281/zenodo.22819021" rel="noopener">Ücret Üzerindeki Zorunlu Yükün Biçimi: Türkiye'de Vergi Kamasının Prim Tavanında Kırılması (2026 Parametreleriyle Bir Ölçüm ve Kapalı Form Türetme)</a></p>
             <p class="ed-yayin-ozet"><span class="ed-yayin-durum">Çalışma metni · hakemsiz</span> Ücret üzerindeki toplam zorunlu yükü 2026 mevzuatıyla gelir düzeyine göre ölçer ve kapalı formla doğrular: ortalama yük prim tavanında en yüksek noktasına çıkar, tavanın iki yanında marjinal yük kesintili biçimde düşer.</p>
             <p class="ed-yayin-kunye">Öner, K. (2026). Working paper. Zenodo. 10.5281/zenodo.22819021 &middot; 9 Eylül 2026 &middot; <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a></p>

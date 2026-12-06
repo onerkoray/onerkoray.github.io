@@ -44,8 +44,8 @@ HARIC_KOK = {"yayin-ilkeleri", "decorpalette", "keymint", "dither-studio", "imag
              "koray-oner",
              # İngilizce tanıtım (20 Ekim 2026): hakkımda'nın karşılığı.
              "en",
-             # Katalog ve arama sayfaları (7 Ekim 2026): liste, araç değil.
-             "araclar", "ara", "scripts", "pagefind"}
+             # Katalog, rehber ve arama site gezintisine yardımcı olur.
+             "araclar", "rehber", "ara", "scripts", "pagefind"}
 
 # İsteğe bağlı editoryal kısa başlıklar. Yeni sayfalar bu listeye kayıt
 # gerektirmez; HTML başlıkları doğrudan kullanılır ve kartta satıra sarılır.
