@@ -11,13 +11,28 @@ name: Site doğrulamaları
 # çalışmıyordu — muhafızlar duruyor ama nöbet tutmuyorlardı. İş tarayıcı
 # gerektirmiyor ve saniyeler sürüyor; her push'ta çalışması doğru olanı.
 
+# GECE İŞİ (6 Aralık 2026): "Günlük veri güncelleme" github.token ile push
+# ediyor ve GitHub o push'ta başka workflow başlatmıyor. Bu yüzden gece
+# commit'leri hiç doğrulanmıyordu: 4 Aralık gecesinin metin değişikliği arama
+# kabul testini kırdı, ana dal iki gün kırmızı kaldı ve kimse görmedi.
+# workflow_run bunu kapatır. Gece işi push etmediyse ana dalın ucu çalışmanın
+# başladığı commit'le aynıdır (workflow_run'da github.sha = ana dalın ucu);
+# o zaman iş atlanır, TÜFE günlerindeki yarım saatlik denemeler boşa koşmaz.
 on:
   push:
   pull_request:
   workflow_dispatch: {}
+  workflow_run:
+    workflows: ["Günlük veri güncelleme"]
+    types: [completed]
+    branches: [main]
 
 jobs:
   dogrula:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_sha != github.sha)
     runs-on: ubuntu-latest
     # Bildirim adiminin issue acabilmesi icin. Varsayilan salt-okunur token
     # yeterli degil; actions:read da gerekiyor cunku DUSEN ADIMIN ADINI
@@ -1399,7 +1414,7 @@ jobs:
       # gibi olur. Acik issue sayisi bu yuzden en fazla bir.
       # ----------------------------------------------------------------
       - name: Başarısızlığı bildir
-        if: failure() && github.event_name == 'push'
+        if: failure() && (github.event_name == 'push' || github.event_name == 'workflow_run')
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
         with:
           script: |
@@ -1481,7 +1496,7 @@ jobs:
             }
 
       - name: Yeşile dönünce takip issue'sunu kapat
-        if: success() && github.event_name == 'push'
+        if: success() && (github.event_name == 'push' || github.event_name == 'workflow_run')
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
         with:
           script: |

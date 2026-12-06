@@ -113,8 +113,12 @@ var ISLER = [{ steps: [
   var kapat = hepsi.filter(function (s) { return /success\(\)/.test(s.kosul); })[0];
   dogru("dusme adimi bulundu", !!bildir && bildir.kod.indexOf("issues.create") > 0);
   dogru("kapatma adimi bulundu", !!kapat && kapat.kod.indexOf('state: "closed"') > 0);
-  dogru("ikisi de yalnizca push'ta calisiyor",
-    /event_name == 'push'/.test(bildir.kosul) && /event_name == 'push'/.test(kapat.kosul));
+  /* Push'ta ve gece isinin push'unda (workflow_run) calisir; PR'da calismaz:
+     dis katkinin dusmesi ana dalin takip issue'sunu acmamali. */
+  dogru("ikisi de push'ta ve gece isinde calisiyor",
+    [bildir, kapat].every(function (s) {
+      return /event_name == 'push'/.test(s.kosul) && /event_name == 'workflow_run'/.test(s.kosul) && !/pull_request/.test(s.kosul);
+    }));
   if (!bildir || !kapat) { console.error("\nScriptler okunamadi."); process.exit(1); }
 
   console.log("\nIlk dusus — issue ACILIR");
