@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "24e9dcd468047fd4",
+  "version": "b773c6d25a998662",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -13,7 +13,7 @@ self.offlineRelease = {
     "/onay.js?v=efa24a36",
     "/tema-erken.js?v=a2f32851",
     "/arama.js?v=48fe700f",
-    "/rehber.css?v=2bb4026e",
+    "/rehber.css?v=4b7010cf",
     "/favicon.ico?v=26b47b65",
     "/favicon.svg?v=0746cf62",
     "/apple-touch-icon.png?v=2802f877",
