@@ -28,7 +28,10 @@ let pfSoz = null;
 function pagefind() {
   if (!pfSoz) {
     pfSoz = import("/pagefind/pagefind.js").then(async (pf) => {
-      await pf.options({ excerptLength: 22 });
+      /* termSimilarity: tam eşleşmeyi önekten öne alır (6 Aralık 2026).
+         Varsayılanla "emekli zammı" sorgusunda son kelime önek olarak
+         "zaman"a da uyuyor, emekli zammı aracı on birinci sıraya düşüyordu. */
+      await pf.options({ excerptLength: 22, ranking: { termSimilarity: 4 } });
       pf.init();
       return pf;
     });
