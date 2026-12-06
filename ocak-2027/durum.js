@@ -52,10 +52,16 @@ function gecenYilVarsayimi(t) {
   return (1 + t.birikim) * ek - 1;
 }
 
+/* Enflasyon farkı ve toplam, yüzdenin iki ondalığına (oranın dört
+   ondalığına) yuvarlanır: farkın ilanı da zammın ilanı da böyle (%3,23 ·
+   %8,39). Ham hesapta Kasım 2026 verisiyle pano %8,40, yazı %8,39
+   gösteriyordu (6 Aralık 2026). Yuvarlama burada ayrıca yazıldı; motorun
+   yuvarla4'ü çağrılmaz, test iki yolu karşılaştırır. */
+function dortOndalik(o) { return Math.round(o * 10000) / 10000; }
 function memurZammi(emekli) {
   var ikinci = TS.oranlar["2026-2"], ocak = TS.oranlar["2027-1"];
-  var fark = Math.max(0, (1 + emekli) / (1 + ikinci) - 1);
-  return { toplam: (1 + ocak) * (1 + fark) - 1, toplu: ocak, fark: fark, ikinci: ikinci };
+  var fark = Math.max(0, dortOndalik((1 + emekli) / (1 + ikinci) - 1));
+  return { toplam: dortOndalik((1 + ocak) * (1 + fark) - 1), toplu: ocak, fark: fark, ikinci: ikinci };
 }
 
 function asgari(yil) {

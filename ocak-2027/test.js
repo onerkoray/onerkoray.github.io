@@ -41,11 +41,12 @@ var sen = O.senaryolar().filter(function (s) { return /Geçen yılın/.test(s.ad
 var em = satir("emekli"), me = satir("memur");
 if (t.kalan) {
   dogru("emekli: yazının senaryosuyla aynı", yakin(em.deger, sen.emekli, 1e-9), em.deger + " / " + sen.emekli);
-  dogru("memur: yazının senaryosuyla aynı", yakin(me.deger, sen.memur, 5e-5), me.deger + " / " + sen.memur);
+  dogru("memur: yazının senaryosuyla aynı", yakin(me.deger, sen.memur, 1e-12), me.deger + " / " + sen.memur);
 } else {
   dogru("emekli: altı ay açıklandı, değer birikimin kendisi", yakin(em.deger, el - 1));
 }
-dogru("memur = (1 + toplu) × (1 + fark) − 1", yakin(me.deger, (1 + me.toplu) * (1 + me.fark) - 1));
+/* Fark ve toplam ilan edildiği gibi dört ondalığa yuvarlanır (6 Aralık 2026). */
+dogru("memur = (1 + toplu) × (1 + fark) − 1, dört ondalık", yakin(me.deger, Math.round(((1 + me.toplu) * (1 + me.fark) - 1) * 10000) / 10000));
 
 /* 3. Durum kuralları. */
 dogru("emekli durumu kalan aya göre", em.durum === (t.kalan ? "senaryo" : "kesin"));
