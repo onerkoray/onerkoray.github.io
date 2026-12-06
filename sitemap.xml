@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/araclar/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/araclar-koray-oner.png</image:loc>
       <image:title>Hesaplama Araçları: Maaş, Vergi, Kredi — Koray Öner</image:title>
@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/hakkimda/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/hakkimda-koray-oner.jpg</image:loc>
       <image:title>Koray Öner Kimdir? — Yazılım Geliştirici | Hakkımda</image:title>
@@ -94,6 +94,14 @@
     </image:image>
   </url>
   <url>
+    <loc>https://korayoner.dev/rehber/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image>
+      <image:loc>https://korayoner.dev/images/araclar-koray-oner.png</image:loc>
+      <image:title>Bordro, SGK, Vergi ve Finans Rehberi — Koray Öner</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://korayoner.dev/yayin-ilkeleri/</loc>
     <lastmod>2026-10-03</lastmod>
     <image:image>
@@ -103,7 +111,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/yayinlar/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/koray-oner-kapak.png</image:loc>
       <image:title>Araştırma: DOI'li Çalışmalar, Veri ve Kod — Koray Öner</image:title>

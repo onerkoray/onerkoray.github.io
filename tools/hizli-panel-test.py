@@ -79,6 +79,7 @@ class PanelTest(unittest.TestCase):
         self.page("makaleler", 11)
         self.page("hakkimda", 12)
         self.page("taslak", 13, noindex=True)
+        self.page("rehber", 14)
         self.assertEqual([s for _, s in panel.toplam()], ["arac"])
 
     def test_shallow_history_is_rejected_without_modifying_page(self):
