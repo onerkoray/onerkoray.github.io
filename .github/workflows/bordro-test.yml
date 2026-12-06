@@ -494,7 +494,7 @@ jobs:
         run: node finans/dagitim-test.js
 
       - name: Motor testleri
-        run: node bordro/test.js
+        run: node bordro/test.js && node tools/mevzuat-parametreleri-test.js
 
       # Emekli calisan (SGDP): sayfadaki SSS ve metin rakamlari motordan
       # yeniden uretiliyor. Asgari ucret ya da oran degisip sayfa
