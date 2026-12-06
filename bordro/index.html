@@ -170,7 +170,7 @@
     </div>
   </header>
   <nav class="yerel-menu" aria-label="Bu sayfada">
-    <div class="wrap"><span class="yerel-menu__baslik">Bu sayfada</span><ul><li><a href="#ekosistem">Motor</a></li><li><a href="#deney">Hesabı dene</a></li><li><a href="#metodoloji">Metodoloji</a></li><li><a href="#parametreler">Parametreler</a></li></ul></div>
+    <div class="wrap"><span class="yerel-menu__baslik">Bu sayfada</span><ul><li><a href="#ekosistem">Motor</a></li><li><a href="#deney">Hesabı dene</a></li><li><a href="#metodoloji">Metodoloji</a></li><li><a href="#mevzuat-parametreleri">Tarihe göre</a></li><li><a href="#parametreler">Yıl yıl</a></li></ul></div>
   </nav>
 
   <main id="main">
@@ -467,6 +467,44 @@
           <a href="#kapsam-title">Kapsam ve varsayımlar</a></p>
       </div>
     </article>
+
+    <section class="content mevzuat" id="mevzuat-parametreleri" aria-labelledby="mevzuat-baslik">
+      <div class="wrap">
+        <header class="mevzuat-bas">
+          <div>
+            <h2 id="mevzuat-baslik">Tarihe göre mevzuat parametreleri</h2>
+            <p id="mevzuat-kapsam">2026 özel sektör bordrosu için bir tarih seçin. Tablolar o gün geçerli değerleri ve resmî dayanaklarını gösterir.</p>
+          </div>
+          <div class="mevzuat-secim" id="mevzuat-secim" hidden>
+            <label for="mevzuat-tarih">Geçerlilik tarihi</label>
+            <input type="date" id="mevzuat-tarih" min="2026-01-01" max="2026-12-31" required aria-describedby="mevzuat-kapsam">
+          </div>
+        </header>
+        <p class="mevzuat-durum" id="mevzuat-durum" role="status" aria-atomic="true"></p>
+        <button class="btn" type="button" id="mevzuat-tekrar" hidden>Yeniden dene</button>
+        <div id="mevzuat-sonuc" hidden>
+          <div class="mevzuat-tablolar">
+            <section class="mevzuat-grup" aria-labelledby="mevzuat-ucret">
+              <h3 id="mevzuat-ucret">Ücret, prim ve kıdem</h3>
+              <table class="mevzuat-tablo" aria-labelledby="mevzuat-ucret">
+                <thead><tr><th scope="col">Parametre</th><th scope="col" class="mevzuat-sayi">Tutar</th><th scope="col">Yürürlük ve kaynak</th></tr></thead>
+                <tbody id="mevzuat-tutarlar"></tbody>
+              </table>
+            </section>
+            <section class="mevzuat-grup" aria-labelledby="mevzuat-vergi">
+              <h3 id="mevzuat-vergi">Ücret gelir vergisi</h3>
+              <table class="mevzuat-tablo" aria-labelledby="mevzuat-vergi">
+                <thead><tr><th scope="col">Kümülatif matrah üst sınırı</th><th scope="col" class="mevzuat-sayi">Oran</th></tr></thead>
+                <tbody id="mevzuat-dilimler"></tbody>
+              </table>
+              <p class="mevzuat-vergi-kaynak" id="mevzuat-vergi-kaynak"></p>
+            </section>
+          </div>
+        </div>
+        <noscript><p>Geçmiş yıllar için <a href="#parametreler">yıllık tabloları</a> inceleyebilirsiniz. Tarih seçimi için JavaScript gerekir.</p></noscript>
+        <p class="mevzuat-arsiv"><a href="#parametreler">Yıllara göre tablolar</a></p>
+      </div>
+    </section>
 
     <section class="content" aria-labelledby="parametreler">
       <div class="wrap prose">
@@ -786,5 +824,6 @@ console.log(sonuc.toplam.net);
   <script src="ornek.js?v=07ad4389" defer></script>
   <script src="diyagram.js?v=83ea6df3" defer></script>
   <script src="hat.js?v=2df8fd1d" defer></script>
+  <script src="mevzuat.js" defer></script>
 </body>
 </html>

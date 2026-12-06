@@ -3,8 +3,12 @@
 .home-kimlik a { color: var(--text-muted); text-underline-offset: .2em; }
 .home-kimlik a:is(:hover,:focus-visible) { color: var(--text); }
 
-.konu-rehberi { border-block: 1px solid var(--rule); background: var(--surface); }
-.konu-rehberi .wrap { padding-block: clamp(2rem, 5vw, 4rem); }
+.konu-rehberi { padding-block: 0; border-block: 1px solid var(--rule); background: var(--surface); }
+.konu-rehberi .wrap {
+  width: min(100% - var(--page-gutter), 1360px);
+  padding-block: clamp(1.25rem, 2.6vw, 2.5rem);
+}
+.home-page .konu-rehberi .hero-quick { margin-top: 1rem; }
 .konu-baslik {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
   gap: .45rem 2rem; margin-bottom: 1.3rem;
