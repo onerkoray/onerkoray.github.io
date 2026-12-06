@@ -2,7 +2,9 @@
   "use strict";
 
   const secim = document.getElementById("mevzuat-secim");
-  const tarih = document.getElementById("mevzuat-tarih");
+  const yil = document.getElementById("mevzuat-yil");
+  const ay = document.getElementById("mevzuat-ay");
+  const gun = document.getElementById("mevzuat-gun");
   const durum = document.getElementById("mevzuat-durum");
   const tekrar = document.getElementById("mevzuat-tekrar");
   const sonuc = document.getElementById("mevzuat-sonuc");
@@ -15,13 +17,31 @@
   const oran = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 2 });
   const kisaTarih = new Intl.DateTimeFormat("tr-TR", { dateStyle: "short", timeZone: "UTC" });
   const uzunTarih = new Intl.DateTimeFormat("tr-TR", { dateStyle: "long", timeZone: "UTC" });
+  const ayAdi = new Intl.DateTimeFormat("tr-TR", { month: "long", timeZone: "UTC" });
   const bugun = new Intl.DateTimeFormat("sv-SE", {
     timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit"
   }).format(new Date());
 
   const yilIstekleri = new Map();
   let sonSecim = 0;
-  tarih.value = bugun < tarih.min ? tarih.min : bugun > tarih.max ? tarih.max : bugun;
+  const ilkYil = yil.options[yil.options.length - 1].value;
+  const sonYil = yil.options[0].value;
+  const ilkTarih = ilkYil + "-01-01";
+  const sonTarih = sonYil + "-12-31";
+  const [baslangicYili, baslangicAyi, baslangicGunu] = (bugun < ilkTarih ? ilkTarih : bugun > sonTarih ? sonTarih : bugun).split("-");
+
+  function ikiHane(deger) {
+    return String(deger).padStart(2, "0");
+  }
+
+  function gunleriYenile(seciliGun) {
+    const sonGun = new Date(Date.UTC(Number(yil.value), Number(ay.value), 0)).getUTCDate();
+    gun.replaceChildren(...Array.from({ length: sonGun }, (_, i) => {
+      const deger = ikiHane(i + 1);
+      return new Option(deger, deger);
+    }));
+    gun.value = ikiHane(Math.min(Number(seciliGun), sonGun));
+  }
 
   function tarihYaz(bicim, gun) {
     return bicim.format(new Date(gun + "T00:00:00Z"));
@@ -66,8 +86,8 @@
     return tr;
   }
 
-  function goster(veri, gun) {
-    const yururlukte = donem => donem.gecerli_baslangic <= gun && gun <= donem.gecerli_son;
+  function goster(veri, tarih) {
+    const yururlukte = donem => donem.gecerli_baslangic <= tarih && tarih <= donem.gecerli_son;
     const asgari = veri.asgari_ucret.find(yururlukte);
     const sgk = veri.sgk_prime_esas_kazanc.find(yururlukte);
     const kidem = veri.kidem_tazminati_tavani.find(yururlukte);
@@ -91,7 +111,7 @@
     )));
     vergiKaynagi.replaceChildren(donemYaz(tarife) + " · ", kaynakBaglantisi(tarife.kaynak, "GİB tarifesi"));
     sonuc.hidden = false;
-    durum.textContent = tarihYaz(uzunTarih, gun) + " için geçerli değerler";
+    durum.textContent = tarihYaz(uzunTarih, tarih) + " için geçerli değerler";
   }
 
   async function yiliAl(yil) {
@@ -106,17 +126,11 @@
   async function secimiGoster() {
     const secimNo = ++sonSecim;
     tekrar.hidden = true;
-    if (!tarih.validity.valid) {
-      sonuc.hidden = true;
-      durum.textContent = "2025 veya 2026 içinde geçerli bir tarih seçin.";
-      return;
-    }
-
-    const gun = tarih.value;
-    const yil = gun.slice(0, 4);
-    if (!yilIstekleri.has(yil)) {
-      yilIstekleri.set(yil, yiliAl(yil).catch(hata => {
-        yilIstekleri.delete(yil);
+    const seciliYil = yil.value;
+    const tarih = [seciliYil, ay.value, gun.value].join("-");
+    if (!yilIstekleri.has(seciliYil)) {
+      yilIstekleri.set(seciliYil, yiliAl(seciliYil).catch(hata => {
+        yilIstekleri.delete(seciliYil);
         throw hata;
       }));
     }
@@ -124,8 +138,8 @@
     durum.textContent = "Parametreler yükleniyor…";
 
     try {
-      const veri = await yilIstekleri.get(yil);
-      if (secimNo === sonSecim) goster(veri, gun);
+      const veri = await yilIstekleri.get(seciliYil);
+      if (secimNo === sonSecim) goster(veri, tarih);
     } catch {
       if (secimNo !== sonSecim) return;
       durum.textContent = "Parametreler şu anda yüklenemedi. Yeniden deneyebilir veya yıllık tablolara bakabilirsiniz.";
@@ -133,7 +147,17 @@
     }
   }
 
-  tarih.addEventListener("change", secimiGoster);
+  ay.replaceChildren(...Array.from({ length: 12 }, (_, i) => {
+    return new Option(ayAdi.format(new Date(Date.UTC(2000, i, 1))), ikiHane(i + 1));
+  }));
+  yil.value = baslangicYili;
+  ay.value = baslangicAyi;
+  gunleriYenile(baslangicGunu);
+
+  secim.addEventListener("change", olay => {
+    if (olay.target !== gun) gunleriYenile(gun.value);
+    secimiGoster();
+  });
   tekrar.addEventListener("click", secimiGoster);
   secim.hidden = false;
   secimiGoster();
