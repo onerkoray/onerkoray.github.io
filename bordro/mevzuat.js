@@ -9,7 +9,6 @@
   const tutarlar = document.getElementById("mevzuat-tutarlar");
   const dilimler = document.getElementById("mevzuat-dilimler");
   const vergiKaynagi = document.getElementById("mevzuat-vergi-kaynak");
-  const yil = tarih.min.slice(0, 4);
   const para = new Intl.NumberFormat("tr-TR", {
     minimumFractionDigits: 2, maximumFractionDigits: 2
   });
@@ -20,7 +19,8 @@
     timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit"
   }).format(new Date());
 
-  let veri;
+  const yilIstekleri = new Map();
+  let sonSecim = 0;
   tarih.value = bugun < tarih.min ? tarih.min : bugun > tarih.max ? tarih.max : bugun;
 
   function tarihYaz(bicim, gun) {
@@ -66,15 +66,7 @@
     return tr;
   }
 
-  function goster() {
-    if (!veri) return;
-    if (!tarih.validity.valid) {
-      sonuc.hidden = true;
-      durum.textContent = yil + " yılı içinde geçerli bir tarih seçin.";
-      return;
-    }
-
-    const gun = tarih.value;
+  function goster(veri, gun) {
     const yururlukte = donem => donem.gecerli_baslangic <= gun && gun <= donem.gecerli_son;
     const asgari = veri.asgari_ucret.find(yururlukte);
     const sgk = veri.sgk_prime_esas_kazanc.find(yururlukte);
@@ -102,28 +94,47 @@
     durum.textContent = tarihYaz(uzunTarih, gun) + " için geçerli değerler";
   }
 
-  async function yukle() {
-    secim.hidden = true;
+  async function yiliAl(yil) {
+    // Tarayıcı yalnız kamuya açık yıllık veriyi ister. Seçilen gün cihazda kalır.
+    const yanit = await fetch("/api/mevzuat/v1/parametreler/?yil=" + yil);
+    if (!yanit.ok) throw new Error("Parametre verisi alınamadı");
+    const kayit = await yanit.json();
+    if (kayit.surum !== 1 || String(kayit.yil) !== yil) throw new Error("Beklenmeyen veri sürümü");
+    return kayit;
+  }
+
+  async function secimiGoster() {
+    const secimNo = ++sonSecim;
     tekrar.hidden = true;
-    durum.textContent = "Parametreler yükleniyor…";
-    try {
-      // Yılın kamuya açık parametrelerini bir kez al. Tarih seçimi tarayıcıda kalır.
-      const yanit = await fetch("/api/mevzuat/v1/parametreler/?yil=" + yil);
-      if (!yanit.ok) throw new Error("Parametre verisi alınamadı");
-      const kayit = await yanit.json();
-      if (kayit.surum !== 1 || String(kayit.yil) !== yil) throw new Error("Beklenmeyen veri sürümü");
-      veri = kayit;
-      goster();
-      secim.hidden = false;
-    } catch {
-      veri = null;
+    if (!tarih.validity.valid) {
       sonuc.hidden = true;
+      durum.textContent = "2025 veya 2026 içinde geçerli bir tarih seçin.";
+      return;
+    }
+
+    const gun = tarih.value;
+    const yil = gun.slice(0, 4);
+    if (!yilIstekleri.has(yil)) {
+      yilIstekleri.set(yil, yiliAl(yil).catch(hata => {
+        yilIstekleri.delete(yil);
+        throw hata;
+      }));
+    }
+    sonuc.hidden = true;
+    durum.textContent = "Parametreler yükleniyor…";
+
+    try {
+      const veri = await yilIstekleri.get(yil);
+      if (secimNo === sonSecim) goster(veri, gun);
+    } catch {
+      if (secimNo !== sonSecim) return;
       durum.textContent = "Parametreler şu anda yüklenemedi. Yeniden deneyebilir veya yıllık tablolara bakabilirsiniz.";
       tekrar.hidden = false;
     }
   }
 
-  tarih.addEventListener("change", goster);
-  tekrar.addEventListener("click", yukle);
-  yukle();
+  tarih.addEventListener("change", secimiGoster);
+  tekrar.addEventListener("click", secimiGoster);
+  secim.hidden = false;
+  secimiGoster();
 })();

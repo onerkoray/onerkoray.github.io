@@ -203,15 +203,14 @@ B.yillar().forEach(function (yil) {
       if (!(sayi(d.asgariBrut) && d.asgariBrut > 0)) sorun.push("asgariBrut");
       if (!(sayi(d.asgariNet) && d.asgariNet > 0 && d.asgariNet < d.asgariBrut)) sorun.push("asgariNet");
 
-      /* İŞTE ASIL KAPI. 5510 m.82 üst sınırı alt sınırın KATI olarak
-         tanımlıyor; katsayı kanunla değişir, ilişki değişmez. Tavanı
-         katsayıdan bağımsız yazmak, ikisinin sessizce ayrışmasına izin
-         verirdi — tek doğruluk kaynağı kuralının prim tarafındaki hâli. */
+      /* SGK 2025/2'de yayımlanan aylık tavan, günlük tavanın kuruşa
+         yuvarlanıp 30 ile çarpılmasından gelir. */
+      var tavan = d.asgariBrut * P.tavanKatsayisi;
+      if (P.yil === 2025) tavan = Math.round(tavan * 100 / 30) * 30 / 100;
       if (!sayi(P.tavanKatsayisi) || P.tavanKatsayisi <= 0) sorun.push("tavanKatsayisi");
-      else if (!(sayi(d.sgkTavan) &&
-                 Math.abs(d.sgkTavan - d.asgariBrut * P.tavanKatsayisi) < 0.005)) {
+      else if (!(sayi(d.sgkTavan) && Math.abs(d.sgkTavan - tavan) < 0.005)) {
         sorun.push(d.ay + ". ay tavanı katsayıyla uyuşmuyor (" + d.sgkTavan +
-          " ≠ " + d.asgariBrut + " × " + P.tavanKatsayisi + ")");
+          " ≠ " + tavan + ")");
       }
     });
   }

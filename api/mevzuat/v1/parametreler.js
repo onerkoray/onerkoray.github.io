@@ -3,72 +3,93 @@
 const bordroParametreleri = require("../../../bordro/parametreler.js");
 
 const URL_YOLU = "/api/mevzuat/v1/parametreler/";
-const YIL = 2026;
+const ORNEK_YIL = 2026;
+const KIDEM_KAYNAGI = {
+  kurum: "Çalışma ve Sosyal Güvenlik Bakanlığı",
+  belge: "Kıdem Tazminatı Tavan Miktarları, 1980–2026",
+  url: "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf"
+};
 const KAYNAKLAR = {
-  asgari: {
-    kurum: "Çalışma ve Sosyal Güvenlik Bakanlığı",
-    belge: "Asgari ücretin net hesabı ve işverene maliyeti, 2026",
-    url: "https://csgb.gov.tr/tr/poco-pages/asgari-ucret/"
+  2025: {
+    asgari: {
+      kurum: "Çalışma ve Sosyal Güvenlik Bakanlığı",
+      belge: "Asgari ücretin net hesabı ve işverene maliyeti, 2025",
+      url: "https://www.csgb.gov.tr/Media/aynk2xhm/2025-asgari-%C3%BCcret.pdf"
+    },
+    pek: {
+      kurum: "Sosyal Güvenlik Kurumu",
+      belge: "10 Ocak 2025 tarihli 2025/2 sayılı Genelge, özel sektör (belge kopyası)",
+      url: "https://www.alomaliye.com/wp-content/uploads/2025/01/sgk-genelgesi-2025-2.pdf#page=1"
+    },
+    tarife: {
+      kurum: "Gelir İdaresi Başkanlığı",
+      belge: "Ücret Geliri Rehberi, 2025 yılı vergi tarifesi",
+      url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Ffileadmin%2Fbeyannamerehberi%2F2026%2F2026_Ucret_Geliri.pdf#page=48"
+    }
   },
-  pek: {
-    kurum: "Sosyal Güvenlik Kurumu",
-    belge: "Prime Esas Kazanç Miktarları, özel sektör, 2026",
-    url: "https://www.sgk.gov.tr/Content/Post/2e0c9e1a-2cfe-4456-af10-49d3de0c58ba/Prime-Esas-Kazanc-Miktarlari-2026-01-14-10-35-39"
-  },
-  tarife: {
-    kurum: "Gelir İdaresi Başkanlığı",
-    belge: "Gelir Vergisi Tarifesi 2026, ücret gelirleri",
-    url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2026.pdf"
-  },
-  kidem: {
-    kurum: "Çalışma ve Sosyal Güvenlik Bakanlığı",
-    belge: "Kıdem Tazminatı Tavan Miktarları, 1980–2026",
-    url: "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf"
+  2026: {
+    asgari: {
+      kurum: "Çalışma ve Sosyal Güvenlik Bakanlığı",
+      belge: "Asgari ücretin net hesabı ve işverene maliyeti, 2026",
+      url: "https://csgb.gov.tr/tr/poco-pages/asgari-ucret/"
+    },
+    pek: {
+      kurum: "Sosyal Güvenlik Kurumu",
+      belge: "Prime Esas Kazanç Miktarları, özel sektör, 2026",
+      url: "https://www.sgk.gov.tr/Content/Post/2e0c9e1a-2cfe-4456-af10-49d3de0c58ba/Prime-Esas-Kazanc-Miktarlari-2026-01-14-10-35-39"
+    },
+    tarife: {
+      kurum: "Gelir İdaresi Başkanlığı",
+      belge: "Gelir Vergisi Tarifesi 2026, ücret gelirleri",
+      url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2026.pdf"
+    }
   }
 };
+const YILLAR = Object.keys(KAYNAKLAR).map(Number);
 
-function donemler(takvim, tarih, alanlar) {
+function donemler(yil, takvim, tarih, alanlar) {
   return takvim.map((donem, sira) => {
     const sonrakiAy = takvim[sira + 1]?.ay ?? 13;
     return {
-      gecerli_baslangic: `${YIL}-${String(donem.ay).padStart(2, "0")}-01`,
-      gecerli_son: new Date(Date.UTC(YIL, sonrakiAy - 1, 0)).toISOString().slice(0, 10),
+      gecerli_baslangic: `${yil}-${String(donem.ay).padStart(2, "0")}-01`,
+      gecerli_son: new Date(Date.UTC(yil, sonrakiAy - 1, 0)).toISOString().slice(0, 10),
       ...alanlar(donem)
     };
   }).filter(donem => !tarih || (donem.gecerli_baslangic <= tarih && tarih <= donem.gecerli_son));
 }
 
-function parametreler(tarih) {
-  const p = bordroParametreleri[YIL];
+function parametreler(yil, tarih) {
+  const p = bordroParametreleri[yil];
+  const kaynaklar = KAYNAKLAR[yil];
   return {
     surum: 1,
-    yil: YIL,
+    yil,
     tarih,
     para_birimi: "TRY",
     kapsam: "Türkiye, takvim ayına göre özel sektör bordrosu ve kıdem tazminatı tavanı",
     parametre_guncellemesi: p.guncelleme,
-    asgari_ucret: donemler(p.donemler, tarih, d => ({
+    asgari_ucret: donemler(yil, p.donemler, tarih, d => ({
       brut_aylik_tl: d.asgariBrut.toFixed(2),
       net_aylik_tl: d.asgariNet.toFixed(2),
-      kaynak: KAYNAKLAR.asgari
+      kaynak: kaynaklar.asgari
     })),
-    sgk_prime_esas_kazanc: donemler(p.donemler, tarih, d => ({
+    sgk_prime_esas_kazanc: donemler(yil, p.donemler, tarih, d => ({
       aylik_alt_sinir_tl: d.asgariBrut.toFixed(2),
       aylik_ust_sinir_tl: d.sgkTavan.toFixed(2),
-      kaynak: KAYNAKLAR.pek
+      kaynak: kaynaklar.pek
     })),
     ucret_gelir_vergisi: {
-      gecerli_baslangic: `${YIL}-01-01`,
-      gecerli_son: `${YIL}-12-31`,
+      gecerli_baslangic: `${yil}-01-01`,
+      gecerli_son: `${yil}-12-31`,
       dilimler: p.dilimler.map(([ust, oran]) => ({
         kumulatif_matrah_ust_tl: ust === null ? null : ust.toFixed(2),
         oran_yuzde: (oran * 100).toFixed(2)
       })),
-      kaynak: KAYNAKLAR.tarife
+      kaynak: kaynaklar.tarife
     },
-    kidem_tazminati_tavani: donemler(p.kidemTavanlari, tarih, d => ({
+    kidem_tazminati_tavani: donemler(yil, p.kidemTavanlari, tarih, d => ({
       yillik_tavan_tl: d.tutar.toFixed(2),
-      kaynak: KAYNAKLAR.kidem
+      kaynak: KIDEM_KAYNAGI
     }))
   };
 }
@@ -110,17 +131,17 @@ module.exports = function mevzuat(req, res) {
   }
 
   const istenenYil = yil ?? tarih?.slice(0, 4);
-  if (!istenenYil) {
+  if (istenenYil === undefined) {
     return yanitla(200, {
       surum: 1,
-      yillar: [YIL],
-      ornekler: { yil: `${URL_YOLU}?yil=${YIL}`, tarih: `${URL_YOLU}?tarih=${YIL}-07-01` },
+      yillar: YILLAR,
+      ornekler: { yil: `${URL_YOLU}?yil=${ORNEK_YIL}`, tarih: `${URL_YOLU}?tarih=${ORNEK_YIL}-07-01` },
       tarih_araligi: "Başlangıç ve son gün geçerlilik aralığına dahildir.",
       gosterim: "Tutarlar ve yüzde oranları ondalık metindir. Açık uçlu vergi dilimi üst sınırı null olur."
     });
   }
-  if (istenenYil !== String(YIL)) {
-    return yanitla(404, { hata: "Bu yıl pilot kapsamına alınmadı.", yillar: [YIL] });
+  if (!YILLAR.includes(Number(istenenYil))) {
+    return yanitla(404, { hata: "Bu yıl pilot kapsamına alınmadı.", yillar: YILLAR });
   }
-  return yanitla(200, parametreler(tarih));
+  return yanitla(200, parametreler(Number(istenenYil), tarih));
 };

@@ -46,12 +46,35 @@ test("tarih sorgusu kıdem tavanını yürürlük sınırında değiştirir", ()
   assert.equal(temmuz[0].yillik_tavan_tl, "73729.87");
 });
 
+test("2025 SGK genelgesindeki yuvarlanmış tavanı ve döneme ait kayıtları döndürür", () => {
+  const { durum, veri } = istek("?yil=2025");
+  assert.equal(durum, 200);
+  assert.equal(veri.yil, 2025);
+  assert.equal(veri.tarih, null);
+  assert.equal(veri.asgari_ucret[0].net_aylik_tl, "22104.67");
+  const [pek] = veri.sgk_prime_esas_kazanc;
+  assert.equal(pek.aylik_alt_sinir_tl, "26005.50");
+  assert.equal(pek.aylik_ust_sinir_tl, "195041.40");
+  assert.equal(pek.gecerli_baslangic, "2025-01-01");
+  assert.equal(pek.gecerli_son, "2025-12-31");
+  assert.equal(pek.kaynak.kurum, "Sosyal Güvenlik Kurumu");
+  assert.match(pek.kaynak.belge, /2025\/2/);
+  assert.deepEqual(veri.ucret_gelir_vergisi.dilimler.map(d => d.kumulatif_matrah_ust_tl),
+    ["158000.00", "330000.00", "1200000.00", "4300000.00", null]);
+  for (const [tarih, tavan] of [["2025-06-30", "46655.43"], ["2025-07-01", "53919.68"]]) {
+    const secili = istek("?tarih=" + tarih).veri;
+    assert.equal(secili.tarih, tarih);
+    assert.deepEqual(secili.sgk_prime_esas_kazanc, [pek]);
+    assert.deepEqual(secili.kidem_tazminati_tavani.map(d => d.yillik_tavan_tl), [tavan]);
+  }
+});
+
 test("sorgu doğrulaması, pilot kapsamı ve salt okunur yöntemler", () => {
-  assert.deepEqual(istek().veri.yillar, [2026]);
+  assert.deepEqual(istek().veri.yillar, [2025, 2026]);
   for (const sorgu of ["?yil=", "?yil=2026&yil=2025", "?tarih=2026-02-29", "?yil=2025&tarih=2026-01-01", "?brut=10000"]) {
     assert.equal(istek(sorgu).durum, 400, sorgu);
   }
-  assert.equal(istek("?yil=2025").durum, 404);
+  assert.equal(istek("?yil=2024").durum, 404);
   assert.equal(istek("?yil=2026", "HEAD").veri, null);
   const post = istek("?yil=2026", "POST");
   assert.equal(post.durum, 405);

@@ -103,7 +103,7 @@ var k = R.kazancTuret({ baslangic: "2026-10-05", brutSimdi: 60000, brutOnce: 500
 ok("12 ay: Ekim 2025 – Eylül 2026", k.aylar[0].anahtar === "2025-10" && k.aylar[11].anahtar === "2026-09");
 ok("9 ay 50.000 + 3 ay 60.000 = 630.000", yakin(k.kazanc, 630000) && k.gun === 360);
 var kt = R.kazancTuret({ baslangic: "2026-10-05", brutSimdi: 400000 });
-// Ekim–Aralık 2025 tavanı 195.041,25; 2026 tavanı 297.270.
+// Ekim–Aralık 2025 tavanı 195.041,40 TL, 2026 tavanı 297.270 TL.
 ok("her ay kendi tavanına çekilir", yakin(kt.aylar[0].pek, B.donem(B.parametre(2025), 10).sgkTavan) && yakin(kt.aylar[11].pek, T26));
 var kc = R.kazancTuret({ baslangic: "2026-10-05", brutSimdi: 60000, calisilanAy: 4 });
 ok("4 ay çalışmış: 120 gün, 240.000", kc.gun === 120 && yakin(kc.kazanc, 240000));

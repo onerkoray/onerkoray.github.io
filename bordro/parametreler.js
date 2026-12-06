@@ -217,7 +217,7 @@
 
     2025: {
       yil: 2025,
-      guncelleme: "2026-07-16",
+      guncelleme: "2026-12-06",
       istisnaRejimi: "asgari-ucret",
       damgaIstisnasi: true,
       tavanKatsayisi: 7.5,
@@ -242,7 +242,8 @@
       // GVK m.31 engellilik indirimi, aylık TL (1., 2., 3. derece); 329 Seri No'lu GVGT, RG 30.12.2024.
       engellilik: [9900, 5700, 2400],
       donemler: [
-        { ay: 1, asgariBrut: 26005.50, asgariNet: 22104.67, sgkTavan: 195041.25 }
+        // SGK 2025/2: yuvarlanmış günlük üst sınır 6.501,38 TL × 30.
+        { ay: 1, asgariBrut: 26005.50, asgariNet: 22104.67, sgkTavan: 195041.40 }
       ],
       issizlik: ISSIZLIK_VARSAYILAN,
       fazlaMesai: FAZLA_MESAI_VARSAYILAN,
@@ -250,7 +251,7 @@
         { ay: 1, tutar: 46655.43 },
         { ay: 7, tutar: 53919.68 }
       ],
-      dayanak: "GVK m.103 (2025 tarifesi), GVK m.23/18, 5510/82 (tavan = taban x 7,5); işveren payı %20,75; 7538 s.K. (m.81/ı imalat dışı 4 puan, Şubat 2025)"
+      dayanak: "GVK m.103 (2025 tarifesi), GVK m.23/18, 5510/82 ve SGK 2025/2 (aylık tavan = yuvarlanmış günlük tavan × 30), işveren payı %20,75, 7538 s.K. (m.81/ı imalat dışı 4 puan, Şubat 2025)"
     },
 
     2024: {
