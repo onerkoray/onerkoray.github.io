@@ -63,7 +63,7 @@ function liste() {
 
     Y.yilinCalismalari(yil).forEach(function (c) {
       var satir = [];
-      satir.push("          <li>");
+      satir.push("          <li id=\"calisma-" + esc(c.doi.split(".").pop()) + "\">");
       satir.push("            <p class=\"ed-yayin-baslik\"" +
         (Y.dil(c) !== "tr" ? " lang=\"" + Y.dil(c) + "\"" : "") + "><a href=\"" +
         Y.adres(c) + "\" rel=\"noopener\">" + esc(c.baslik) + "</a></p>");

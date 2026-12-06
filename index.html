@@ -23,6 +23,7 @@
   <!-- ARAMA:BASLANGIC -->
   <script type="module" src="/arama.js?v=48fe700f"></script>
   <!-- ARAMA:BITIS -->
+  <link rel="stylesheet" href="rehber.css">
 
   <!-- ESKI MULKUN SAHIPLIK DOGRULAMASI. Bu etiket korayoner.dev icin degil,
        https://onerkoray.github.io/ mulku icin duruyor: o adres buraya 301
@@ -1361,23 +1362,14 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow reveal">Bordro &middot; Vergi &middot; SGK &middot; Emeklilik</p>
-          <h1 id="hero-title" class="reveal" style="--reveal-delay:80ms">Koray Öner<br><span class="accent">Hesap araçları.</span></h1>
-          <p class="lede reveal" style="--reveal-delay:160ms">Türkiye’de maaş, vergi, SGK ve emeklilik hesaplarını yapan açık kaynak araçlar ve arkalarındaki mevzuatı açıklayan yazılar.</p>
+          <p class="eyebrow">Koray Öner · Yazılım geliştirici</p>
+          <h1 id="hero-title">Bordro, sosyal güvenlik ve finans</h1>
+          <p class="lede">Türkiye’de ücret, emeklilik, vergi ve finans kararlarını inceliyorum. Hesaplama araçları, mevzuat yazıları ve araştırmalar üzerinden sonucun nasıl elde edildiğini görebilirsiniz.</p>
           <div class="hero-actions reveal" style="--reveal-delay:200ms">
-            <a class="btn btn-primary" href="#makaleler">G&uuml;ndemi oku</a>
-            <a class="btn" href="#projects">64 araca g&ouml;z at</a>
+            <a class="btn btn-primary" href="#konular">Konu seç</a>
+            <a class="btn" href="araclar/">Tüm araçlar</a>
           </div>
-          <aside class="hero-quick" aria-labelledby="quick-title">
-            <h2 id="quick-title">Sık kullanılan</h2>
-            <ul>
-            <li><a href="maas-hesaplama/"><span>Brüt–net maaş</span></a></li>
-            <li><a href="isten-ayrilma-hesaplama/"><span>İşten ayrılma paketi</span></a></li>
-            <li><a href="kidem-tazminati-hesaplama/"><span>Kıdem ve ihbar</span></a></li>
-            <li><a href="kredi-hesaplama/"><span>Kredi</span></a></li>
-            <li><a href="kdv-hesaplama/"><span>KDV</span></a></li>
-            </ul>
-          </aside>
+          <p class="home-kimlik"><a href="hakkimda/">Hakkımda</a> <a href="yayinlar/">Araştırmalar</a> <a href="yayin-ilkeleri/#kaynaklar">Kaynaklar</a></p>
         </div>
 
         <section class="net-alet" id="net-alet" aria-labelledby="na-baslik">
@@ -1409,6 +1401,31 @@
             <li><a href="makaleler/faiz-artinca-bankayi-mevduat-mi-korur/"><span>Faiz Artınca Bankayı Mevduat mı Korur?</span><em>Makale</em></a></li>
           </ul>
         </nav>
+      </div>
+    </section>
+
+    <section id="konular" class="konu-rehberi" aria-labelledby="konular-baslik">
+      <div class="wrap">
+        <header class="konu-baslik">
+          <h2 id="konular-baslik">Konu rehberleri</h2>
+          <a href="rehber/">Rehberin tamamı <span aria-hidden="true">→</span></a>
+        </header>
+        <nav class="konu-izgara" aria-label="Konu rehberleri">
+          <a href="rehber/#bordro"><strong>Maaş ve çalışma hayatı</strong><small>Net ücret, bordro denetimi ve işten ayrılma</small><span class="konu-ok" aria-hidden="true">→</span></a>
+          <a href="rehber/#sgk"><strong>SGK ve emeklilik</strong><small>Sigortalılık statüsü, prim günü ve aylık</small><span class="konu-ok" aria-hidden="true">→</span></a>
+          <a href="rehber/#vergi"><strong>Vergi ve mali takvim</strong><small>Gelir beyanı, ücret vergisi ve tarihler</small><span class="konu-ok" aria-hidden="true">→</span></a>
+          <a href="rehber/#finans"><strong>Hane ve işletme finansı</strong><small>Borçlanma, alım gücü ve nakit akışı</small><span class="konu-ok" aria-hidden="true">→</span></a>
+        </nav>
+        <aside class="hero-quick" aria-labelledby="quick-title">
+          <h2 id="quick-title">Sık kullanılan araçlar</h2>
+          <ul>
+            <li><a href="maas-hesaplama/"><span>Brüt–net maaş</span></a></li>
+            <li><a href="isten-ayrilma-hesaplama/"><span>İşten ayrılma paketi</span></a></li>
+            <li><a href="kidem-tazminati-hesaplama/"><span>Kıdem ve ihbar</span></a></li>
+            <li><a href="kredi-hesaplama/"><span>Kredi</span></a></li>
+            <li><a href="kdv-hesaplama/"><span>KDV</span></a></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
