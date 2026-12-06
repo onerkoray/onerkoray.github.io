@@ -281,7 +281,7 @@
 
     2023: {
       yil: 2023,
-      guncelleme: "2026-07-16",
+      guncelleme: "2026-12-06",
       istisnaRejimi: "asgari-ucret",
       damgaIstisnasi: true,
       tavanKatsayisi: 7.5,
@@ -291,7 +291,8 @@
       engellilik: [4400, 2600, 1100],
       donemler: [
         { ay: 1, asgariBrut: 10008.00, asgariNet: 8506.80, sgkTavan: 75060.00 },
-        { ay: 7, asgariBrut: 13414.50, asgariNet: 11402.32, sgkTavan: 100608.75 }
+        // SGK 2023/22: yuvarlanmış günlük üst sınır 3.353,63 TL × 30.
+        { ay: 7, asgariBrut: 13414.50, asgariNet: 11402.32, sgkTavan: 100608.90 }
       ],
       kidemTavanlari: [
         { ay: 1, tutar: 19982.83 },
@@ -300,7 +301,7 @@
       issizlik: ISSIZLIK_VARSAYILAN,
       fazlaMesai: FAZLA_MESAI_VARSAYILAN,
       notlar: "Asgari ücret 1 Temmuz 2023'te yeniden belirlendi; istisna, damga ve SGK tavanı Temmuz'dan itibaren yeni tutar üzerinden uygulanır.",
-      dayanak: "GVK m.103 (2023 tarifesi), GVK m.23/18, 5510/82; kıdem tavanı: Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklar Genelgeleri"
+      dayanak: "GVK m.103 (2023 tarifesi), GVK m.23/18, 5510/82 ve SGK 2023/3 ile 2023/22 (aylık tavan = yuvarlanmış günlük tavan × 30); kıdem tavanı: Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklar Genelgeleri"
     },
 
     2022: {

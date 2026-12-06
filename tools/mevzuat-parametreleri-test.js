@@ -103,12 +103,40 @@ test("2024 SGK tavanı, vergi tarifesi ve yıl içindeki yürürlük dönemleri"
   assert.ok(!("kisa_vadeli_sigorta_primi" in istek("?yil=2026").veri));
 });
 
+test("2023 asgari ücret, SGK ve kıdem tabloları 1 Temmuz'da yeni döneme geçer", () => {
+  const { durum, veri } = istek("?yil=2023");
+  assert.equal(durum, 200);
+  assert.equal(veri.yil, 2023);
+  assert.equal(veri.tarih, null);
+  assert.deepEqual(veri.ucret_gelir_vergisi.dilimler.map(d => d.kumulatif_matrah_ust_tl),
+    ["70000.00", "150000.00", "550000.00", "1900000.00", null]);
+  for (const [sira, tarih, ilkGun, sonGun, brut, net, pek, kidem, genelge] of [
+    [0, "2023-06-30", "2023-01-01", "2023-06-30", "10008.00", "8506.80", "75060.00", "19982.83", "2023/3"],
+    [1, "2023-07-01", "2023-07-01", "2023-12-31", "13414.50", "11402.32", "100608.90", "23489.83", "2023/22"]
+  ]) {
+    const secili = istek("?yil=2023&tarih=" + tarih);
+    assert.equal(secili.durum, 200, tarih);
+    for (const alan of ["asgari_ucret", "sgk_prime_esas_kazanc", "kidem_tazminati_tavani"]) {
+      assert.equal(veri[alan].length, 2, alan);
+      assert.deepEqual(secili.veri[alan], [veri[alan][sira]], alan);
+      assert.equal(veri[alan][sira].gecerli_baslangic, ilkGun, alan);
+      assert.equal(veri[alan][sira].gecerli_son, sonGun, alan);
+    }
+    assert.equal(veri.asgari_ucret[sira].brut_aylik_tl, brut);
+    assert.equal(veri.asgari_ucret[sira].net_aylik_tl, net);
+    assert.equal(veri.sgk_prime_esas_kazanc[sira].aylik_alt_sinir_tl, brut);
+    assert.equal(veri.sgk_prime_esas_kazanc[sira].aylik_ust_sinir_tl, pek);
+    assert.ok(veri.sgk_prime_esas_kazanc[sira].kaynak.belge.includes(genelge));
+    assert.equal(veri.kidem_tazminati_tavani[sira].yillik_tavan_tl, kidem);
+  }
+});
+
 test("sorgu doğrulaması, pilot kapsamı ve salt okunur yöntemler", () => {
-  assert.deepEqual(istek().veri.yillar, [2024, 2025, 2026]);
+  assert.deepEqual(istek().veri.yillar, [2023, 2024, 2025, 2026]);
   for (const sorgu of ["?yil=", "?yil=2026&yil=2025", "?tarih=2026-02-29", "?yil=2025&tarih=2026-01-01", "?brut=10000"]) {
     assert.equal(istek(sorgu).durum, 400, sorgu);
   }
-  assert.equal(istek("?yil=2023").durum, 404);
+  assert.equal(istek("?yil=2022").durum, 404);
   assert.equal(istek("?yil=2026", "HEAD").veri, null);
   const post = istek("?yil=2026", "POST");
   assert.equal(post.durum, 405);

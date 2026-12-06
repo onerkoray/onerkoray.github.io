@@ -203,10 +203,10 @@ B.yillar().forEach(function (yil) {
       if (!(sayi(d.asgariBrut) && d.asgariBrut > 0)) sorun.push("asgariBrut");
       if (!(sayi(d.asgariNet) && d.asgariNet > 0 && d.asgariNet < d.asgariBrut)) sorun.push("asgariNet");
 
-      /* SGK 2024/2 ve 2025/2'de aylık tavan, günlük tavanın kuruşa
+      /* SGK'nın 2023–2025 genelgelerinde aylık tavan, günlük tavanın kuruşa
          yuvarlanıp 30 ile çarpılmasından gelir. */
       var tavan = d.asgariBrut * P.tavanKatsayisi;
-      if (P.yil === 2024 || P.yil === 2025) tavan = Math.round(tavan * 100 / 30) * 30 / 100;
+      if (P.yil >= 2023 && P.yil <= 2025) tavan = Math.round(tavan * 100 / 30) * 30 / 100;
       if (!sayi(P.tavanKatsayisi) || P.tavanKatsayisi <= 0) sorun.push("tavanKatsayisi");
       else if (!(sayi(d.sgkTavan) && Math.abs(d.sgkTavan - tavan) < 0.005)) {
         sorun.push(d.ay + ". ay tavanı katsayıyla uyuşmuyor (" + d.sgkTavan +

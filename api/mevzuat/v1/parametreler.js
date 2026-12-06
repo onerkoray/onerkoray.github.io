@@ -10,6 +10,30 @@ const KIDEM_KAYNAGI = {
   url: "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf"
 };
 const KAYNAKLAR = {
+  2023: {
+    asgari: {
+      kurum: "Çalışma ve Sosyal Güvenlik Bakanlığı",
+      belge: "Yıllar itibarıyla brüt ve net asgari ücret, 2023",
+      url: "https://www.csgb.gov.tr/media/91722/yillar-itibariyle-net-brut-asgari-ucretler.pdf#page=1"
+    },
+    pek: {
+      kurum: "Sosyal Güvenlik Kurumu",
+      belge: "5 Ocak 2023 tarihli 2023/3 sayılı Genelge, özel sektör (belge kopyası)",
+      url: "https://assets.ey.com/content/dam/ey-sites/ey-com/tr_tr/pdf/sosyal-guvenlikte-gundem/sirkuler/2023/ey-sirkuler-03-ek.pdf#page=1"
+    },
+    pekDonemleri: {
+      7: {
+        kurum: "Sosyal Güvenlik Kurumu",
+        belge: "11 Temmuz 2023 tarihli 2023/22 sayılı Genelge, özel sektör (belge kopyası)",
+        url: "https://www.pwc.com.tr/tr/sosyal-guvenlik-hizmetleri/2023-22-sayili-genelge.pdf#page=1"
+      }
+    },
+    tarife: {
+      kurum: "Gelir İdaresi Başkanlığı",
+      belge: "Gelir Vergisi Tarifesi 2023, ücret gelirleri",
+      url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2023.pdf"
+    }
+  },
   2024: {
     asgari: {
       kurum: "Çalışma ve Sosyal Güvenlik Bakanlığı",
@@ -98,7 +122,7 @@ function parametreler(yil, tarih) {
     sgk_prime_esas_kazanc: donemler(yil, p.donemler, tarih, d => ({
       aylik_alt_sinir_tl: d.asgariBrut.toFixed(2),
       aylik_ust_sinir_tl: d.sgkTavan.toFixed(2),
-      kaynak: kaynaklar.pek
+      kaynak: kaynaklar.pekDonemleri?.[d.ay] ?? kaynaklar.pek
     })),
     ucret_gelir_vergisi: {
       gecerli_baslangic: `${yil}-01-01`,
