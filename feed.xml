@@ -6,15 +6,33 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 83 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 06 Dec 2026 19:19:25 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 19:49:09 GMT</lastBuildDate>
     <item>
       <title>Bordro Motoru — Metodoloji ve Parametreler</title>
       <link>https://korayoner.dev/bordro/</link>
       <guid>https://korayoner.dev/bordro/</guid>
       <pubDate>Sun, 06 Sep 2026 21:00:00 GMT</pubDate>
-      <dcterms:modified>2026-12-06T22:19:25+03:00</dcterms:modified>
+      <dcterms:modified>2026-12-06T22:49:09+03:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>Koray Öner'in maaş araçlarını çalıştıran açık bordro motoru: 2020-2026 vergi dilimleri, asgari ücret, SGK tavanı, istisnalar, hesap adımları ve değişiklik günlüğü.</description>
+    </item>
+    <item>
+      <title>Doğum Parası Ne Kadar? 24 Haftalık İzin Hesabı</title>
+      <link>https://korayoner.dev/makaleler/dogum-parasi-ne-kadar/</link>
+      <guid>https://korayoner.dev/makaleler/dogum-parasi-ne-kadar/</guid>
+      <pubDate>Sat, 03 Oct 2026 17:35:35 GMT</pubDate>
+      <dcterms:modified>2026-12-06T22:44:49+03:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>Doğum izni 24 hafta, SGK 168 gün öder. 2026'da 60.000 TL brütte doğum parası 224.000 TL. Vergisiz olduğu için izin yılı bazı maaşlarda kayıp, bazılarında kazanç.</description>
+    </item>
+    <item>
+      <title>2026'da SGK Primlerinde Ne Değişti?</title>
+      <link>https://korayoner.dev/makaleler/sgk-primleri-2026-ne-degisti/</link>
+      <guid>https://korayoner.dev/makaleler/sgk-primleri-2026-ne-degisti/</guid>
+      <pubDate>Fri, 25 Sep 2026 21:17:23 GMT</pubDate>
+      <dcterms:modified>2026-12-06T22:44:49+03:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>Asgari ücret %27 arttı; GSS primi %154, askerlik borçlanması %79, SGK tavanı %52 arttı. 7566 sayılı Kanunun 2026 prim değişiklikleri tek tabloda.</description>
     </item>
     <item>
       <title>Mali Takvim 2027: Zam, Vergi ve Veri Tarihleri</title>
@@ -521,15 +539,6 @@
       <description>Engelli raporuyla ÖTV'siz araç: 2.873.900 TL sınırı, %40 yerli katkı, 10 yıl kuralı. Uygun musunuz, ne kadar ödersiniz, MTV ve 5 yıl içinde satış.</description>
     </item>
     <item>
-      <title>Doğum Parası Ne Kadar? 24 Haftalık İzin Hesabı</title>
-      <link>https://korayoner.dev/makaleler/dogum-parasi-ne-kadar/</link>
-      <guid>https://korayoner.dev/makaleler/dogum-parasi-ne-kadar/</guid>
-      <pubDate>Sat, 03 Oct 2026 17:35:35 GMT</pubDate>
-      <dcterms:modified>2026-10-03T20:35:35+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Doğum izni 24 hafta, SGK 168 gün öder. 2026'da 60.000 TL brütte doğum parası 224.000 TL. Vergisiz olduğu için izin yılı bazı maaşlarda kayıp, bazılarında kazanç.</description>
-    </item>
-    <item>
       <title>Rapor Parası Hesaplama 2026</title>
       <link>https://korayoner.dev/rapor-parasi-hesaplama/</link>
       <guid>https://korayoner.dev/rapor-parasi-hesaplama/</guid>
@@ -654,15 +663,6 @@
       <dcterms:modified>2026-09-26T00:20:37+03:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>İmalat dışı işverenin SGK prim indirimi 2025'te 4, 2026'da 2 puan; imalatta 5. Asgari ücretli başına yıllık ek yük 11.890,80 TL. Maaş düzeyine göre işveren maliyeti.</description>
-    </item>
-    <item>
-      <title>2026'da SGK Primlerinde Ne Değişti?</title>
-      <link>https://korayoner.dev/makaleler/sgk-primleri-2026-ne-degisti/</link>
-      <guid>https://korayoner.dev/makaleler/sgk-primleri-2026-ne-degisti/</guid>
-      <pubDate>Fri, 25 Sep 2026 21:17:23 GMT</pubDate>
-      <dcterms:modified>2026-09-26T00:20:37+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Asgari ücret %27 arttı; GSS primi %154, askerlik borçlanması %79, SGK tavanı %52 arttı. 7566 sayılı Kanunun 2026 prim değişiklikleri tek tabloda.</description>
     </item>
     <item>
       <title>Vergi Borcunu Geç Ödemek Kârlı mı?</title>
