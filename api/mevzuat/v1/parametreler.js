@@ -10,6 +10,30 @@ const KIDEM_KAYNAGI = {
   url: "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf"
 };
 const KAYNAKLAR = {
+  2022: {
+    asgari: {
+      kurum: "Çalışma ve Sosyal Güvenlik Bakanlığı",
+      belge: "Yıllar itibarıyla brüt ve net asgari ücret, 2022",
+      url: "https://www.csgb.gov.tr/media/35787/yillar-itibariyle-net-brut-asgari-ucretler.pdf#page=1"
+    },
+    pek: {
+      kurum: "Sosyal Güvenlik Kurumu",
+      belge: "7 Ocak 2022 tarihli 2022/1 sayılı Genelge, özel sektör (belge kopyası)",
+      url: "https://www.alomaliye.com/wp-content/uploads/2022/01/sgk-genelgesi-2022-1.pdf#page=1"
+    },
+    pekDonemleri: {
+      7: {
+        kurum: "Sosyal Güvenlik Kurumu",
+        belge: "6 Temmuz 2022 tarihli 2022/13 sayılı Genelge, özel sektör (belge kopyası)",
+        url: "https://gulbenkmusavirlik.com/Files/File/2022-13.pdf#page=1"
+      }
+    },
+    tarife: {
+      kurum: "Gelir İdaresi Başkanlığı",
+      belge: "Gelir Vergisi Tarifesi 2022, ücret gelirleri",
+      url: "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2022.pdf"
+    }
+  },
   2023: {
     asgari: {
       kurum: "Çalışma ve Sosyal Güvenlik Bakanlığı",
