@@ -3,18 +3,54 @@
   <channel>
     <title>Koray Öner — Araçlar ve Yazılar</title>
     <link>https://korayoner.dev/</link>
-    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 83 yazı.</description>
+    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 85 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 07 Dec 2026 03:09:06 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 04:27:25 GMT</lastBuildDate>
+    <item>
+      <title>GSS Borcu Silindi mi? 2017 Öncesi ve Sonrası</title>
+      <link>https://korayoner.dev/makaleler/gss-borcu-silindi-mi/</link>
+      <guid>https://korayoner.dev/makaleler/gss-borcu-silindi-mi/</guid>
+      <pubDate>Mon, 07 Dec 2026 04:27:25 GMT</pubDate>
+      <dcterms:modified>2026-12-07T07:27:25+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>1 Ocak 2017 öncesi GSS prim borcunu silen madde Genel Kurul'da kabul edildi. Kalan 2017–2026 borcunun %79'u son üç yılda; 2026'da prim ayda 1.981,80 TL.</description>
+    </item>
+    <item>
+      <title>Stajyer Maaşı 2026: Devlet Katkısı Ne Kadar?</title>
+      <link>https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/</link>
+      <guid>https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/</guid>
+      <pubDate>Mon, 07 Dec 2026 04:27:25 GMT</pubDate>
+      <dcterms:modified>2026-12-07T07:27:25+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>2026'da stajyere en az 8.422,65 TL ödenir. 20'den az çalışanı olan işletmede bunun 5.615,10 TL'sini Devlet karşılar; MESEM öğrencisinde tamamını. Hesap ve tablo.</description>
+    </item>
     <item>
       <title>Bordro Motoru — Metodoloji ve Parametreler</title>
       <link>https://korayoner.dev/bordro/</link>
       <guid>https://korayoner.dev/bordro/</guid>
       <pubDate>Sun, 06 Sep 2026 21:00:00 GMT</pubDate>
-      <dcterms:modified>2026-12-07T06:09:06+03:00</dcterms:modified>
+      <dcterms:modified>2026-12-07T07:05:30+03:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>Koray Öner'in maaş araçlarını çalıştıran açık bordro motoru: 2020-2026 vergi dilimleri, asgari ücret, SGK tavanı, istisnalar, hesap adımları ve değişiklik günlüğü.</description>
+    </item>
+    <item>
+      <title>Torba Teklifte SGK: GSS Borcu ve Teşvik</title>
+      <link>https://korayoner.dev/makaleler/torba-teklif-gss-borcu-istihdam-tesviki/</link>
+      <guid>https://korayoner.dev/makaleler/torba-teklif-gss-borcu-istihdam-tesviki/</guid>
+      <pubDate>Mon, 23 Nov 2026 07:22:43 GMT</pubDate>
+      <dcterms:modified>2026-12-07T07:05:30+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>2/4042 sayılı teklif: 2017 öncesi 60/g GSS borcu silinecek, kadın ve genç istihdamı teşviki 2028'e uzayacak. Teşvik asgari ücrette ayda 6.523,43 TL.</description>
+    </item>
+    <item>
+      <title>Torba Yasa 2026-2027: Ne Var, Ne Yok</title>
+      <link>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</link>
+      <guid>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</guid>
+      <pubDate>Fri, 04 Sep 2026 23:57:58 GMT</pubDate>
+      <dcterms:modified>2026-12-07T06:34:26+03:00</dcterms:modified>
+      <category>Mevzuat</category>
+      <description>Yeni torba yasada ne var? Kasım'da iki çok konulu teklif geldi: 2/4042 3 Aralık'ta Genel Kurul'da kabul edildi, yayım bekliyor. 2026'da çıkan kanunlar ve takvim.</description>
     </item>
     <item>
       <title>Doğum Parası Ne Kadar? 24 Haftalık İzin Hesabı</title>
@@ -150,15 +186,6 @@
       <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>Ocak 2027 memur ve memur emeklisi zammı en az %7,44. Temmuz–Kasım 2026 enflasyonu %9,49; senaryolar, enflasyon farkı eşiği ve maaşınızın yeni tutarı.</description>
-    </item>
-    <item>
-      <title>Torba Yasa 2026-2027: Ne Var, Ne Yok</title>
-      <link>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</link>
-      <guid>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</guid>
-      <pubDate>Fri, 04 Sep 2026 23:57:58 GMT</pubDate>
-      <dcterms:modified>2026-12-01T05:12:34+03:00</dcterms:modified>
-      <category>Mevzuat</category>
-      <description>Yeni torba yasada ne var? Kasım'da iki çok konulu teklif geldi: 2/4042 Genel Kurul gündeminde, 2/4054 komisyonda. 2026'da çıkan kanunlar ve takvim.</description>
     </item>
     <item>
       <title>Kredi Kartı Borcu Kaç Ayda Biter? | Kart Borcu Rotası</title>
@@ -303,15 +330,6 @@
       <dcterms:modified>2026-11-23T10:48:22+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>TCMB 2027 sonu enflasyon tahmini %21, politika faizi %36: ileriye dönük reel faiz %12,4, geçmişe göre %4,8. Ara hedef yükselişi 2028 fiyat düzeyini %9,6 artırıyor.</description>
-    </item>
-    <item>
-      <title>Torba Teklifte SGK: GSS Borcu ve Teşvik</title>
-      <link>https://korayoner.dev/makaleler/torba-teklif-gss-borcu-istihdam-tesviki/</link>
-      <guid>https://korayoner.dev/makaleler/torba-teklif-gss-borcu-istihdam-tesviki/</guid>
-      <pubDate>Mon, 23 Nov 2026 07:22:43 GMT</pubDate>
-      <dcterms:modified>2026-11-23T10:48:22+03:00</dcterms:modified>
-      <category>Emeklilik &amp; Sosyal Güvenlik</category>
-      <description>2/4042 sayılı teklif: 2017 öncesi 60/g GSS borcu silinecek, kadın ve genç istihdamı teşviki 2028'e uzayacak. Teşvik asgari ücrette ayda 6.523,43 TL.</description>
     </item>
     <item>
       <title>Yaşa Göre Emekli Artışı Kime Gider?</title>

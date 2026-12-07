@@ -16,11 +16,11 @@
  ],
  "sayaclar": {
   "arac": 64,
-  "makale": 83,
+  "makale": 85,
   "metodoloji": 10,
   "grafik": 2,
   "sayfa": 13,
-  "indekslenebilir": 173
+  "indekslenebilir": 175
  },
  "sayfalar": [
   {
@@ -307,7 +307,7 @@
    "category": "maas-tazminat",
    "published": "2026-09-07T00:00:00+03:00",
    "updated": "2026-12-07",
-   "updatedAt": "2026-12-07T06:09:06+03:00",
+   "updatedAt": "2026-12-07T07:05:30+03:00",
    "image": "https://korayoner.dev/images/bordro-koray-oner.png",
    "imageTitle": "Bordro Motoru — Metodoloji ve Parametreler — Koray Öner",
    "related": [
@@ -503,7 +503,7 @@
    "type": "sayfa",
    "parent": null,
    "title": "Koray Öner — Turkish Payroll, Tax and Pension Tools",
-   "description": "Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 83 tested articles and 11 papers with a DOI.",
+   "description": "Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 85 tested articles and 11 papers with a DOI.",
    "category": null,
    "published": "2026-10-20T07:35:08+03:00",
    "updated": "2026-11-30",
@@ -1185,11 +1185,11 @@
    "type": "sayfa",
    "parent": null,
    "title": "Çalışma Dizini: Araçlar, Yazılar ve Yayınlar",
-   "description": "Koray Öner'in çalışmaları tek yerde: 64 hesaplama aracı, 83 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
+   "description": "Koray Öner'in çalışmaları tek yerde: 64 hesaplama aracı, 85 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
    "category": null,
    "published": "2026-09-29T17:59:13+03:00",
-   "updated": "2026-11-30",
-   "updatedAt": "2026-11-30T22:17:48+03:00",
+   "updated": "2026-12-07",
+   "updatedAt": "2026-12-07T00:00:00+03:00",
    "image": "https://korayoner.dev/images/hakkimda-koray-oner.jpg",
    "imageTitle": "Çalışma Dizini: Araçlar, Yazılar ve Yayınlar — Koray Öner",
    "related": [],
@@ -2211,6 +2211,22 @@
    "noindex": false
   },
   {
+   "url": "https://korayoner.dev/makaleler/gss-borcu-silindi-mi/",
+   "dosya": "makaleler/gss-borcu-silindi-mi/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "GSS Borcu Silindi mi? 2017 Öncesi ve Sonrası",
+   "description": "1 Ocak 2017 öncesi GSS prim borcunu silen madde Genel Kurul'da kabul edildi. Kalan 2017–2026 borcunun %79'u son üç yılda; 2026'da prim ayda 1.981,80 TL.",
+   "category": "emeklilik-sosyal-guvenlik",
+   "published": "2026-12-07T07:27:25+03:00",
+   "updated": "2026-12-07",
+   "updatedAt": "2026-12-07T07:27:25+03:00",
+   "image": "https://korayoner.dev/images/makale/gss-borcu-silindi-mi.png",
+   "imageTitle": "GSS Borcu Silindi mi? 2017 Öncesi ve Sonrası — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
    "url": "https://korayoner.dev/makaleler/iki-isten-maas-beyanname-siniri/",
    "dosya": "makaleler/iki-isten-maas-beyanname-siniri/index.html",
    "type": "makale",
@@ -2963,6 +2979,22 @@
    "noindex": false
   },
   {
+   "url": "https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/",
+   "dosya": "makaleler/stajyer-ucreti-devlet-katkisi/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "Stajyer Maaşı 2026: Devlet Katkısı Ne Kadar?",
+   "description": "2026'da stajyere en az 8.422,65 TL ödenir. 20'den az çalışanı olan işletmede bunun 5.615,10 TL'sini Devlet karşılar; MESEM öğrencisinde tamamını. Hesap ve tablo.",
+   "category": "emeklilik-sosyal-guvenlik",
+   "published": "2026-12-07T07:27:25+03:00",
+   "updated": "2026-12-07",
+   "updatedAt": "2026-12-07T07:27:25+03:00",
+   "image": "https://korayoner.dev/images/makale/stajyer-ucreti-devlet-katkisi.png",
+   "imageTitle": "Stajyer Maaşı 2026: Devlet Katkısı Ne Kadar? — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
    "url": "https://korayoner.dev/makaleler/stopaj-nasil-hesaplanir/",
    "dosya": "makaleler/stopaj-nasil-hesaplanir/index.html",
    "type": "makale",
@@ -3027,8 +3059,8 @@
    "description": "2/4042 sayılı teklif: 2017 öncesi 60/g GSS borcu silinecek, kadın ve genç istihdamı teşviki 2028'e uzayacak. Teşvik asgari ücrette ayda 6.523,43 TL.",
    "category": "emeklilik-sosyal-guvenlik",
    "published": "2026-11-23T10:22:43+03:00",
-   "updated": "2026-11-23",
-   "updatedAt": "2026-11-23T10:48:22+03:00",
+   "updated": "2026-12-07",
+   "updatedAt": "2026-12-07T07:05:30+03:00",
    "image": "https://korayoner.dev/images/makale/torba-teklif-gss-borcu-istihdam-tesviki.png",
    "imageTitle": "Torba Teklifte SGK: GSS Borcu ve Teşvik — Koray Öner",
    "related": [],
@@ -3056,11 +3088,11 @@
    "type": "makale",
    "parent": null,
    "title": "Torba Yasa 2026-2027: Ne Var, Ne Yok",
-   "description": "Yeni torba yasada ne var? Kasım'da iki çok konulu teklif geldi: 2/4042 Genel Kurul gündeminde, 2/4054 komisyonda. 2026'da çıkan kanunlar ve takvim.",
+   "description": "Yeni torba yasada ne var? Kasım'da iki çok konulu teklif geldi: 2/4042 3 Aralık'ta Genel Kurul'da kabul edildi, yayım bekliyor. 2026'da çıkan kanunlar ve takvim.",
    "category": "mevzuat",
    "published": "2026-09-05T02:57:58+03:00",
-   "updated": "2026-12-01",
-   "updatedAt": "2026-12-01T05:12:34+03:00",
+   "updated": "2026-12-07",
+   "updatedAt": "2026-12-07T06:34:26+03:00",
    "image": "https://korayoner.dev/images/makale/torba-yasa-ne-var-ne-yok.png",
    "imageTitle": "Torba Yasa 2026-2027: Ne Var, Ne Yok — Koray Öner",
    "related": [

@@ -1,13 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="tr">
   <title>Koray Öner — Araçlar ve Yazılar</title>
-  <subtitle>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 83 yazı.</subtitle>
+  <subtitle>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 85 yazı.</subtitle>
   <link href="https://korayoner.dev/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/atom.xml</id>
-  <updated>2026-12-07T06:09:06+03:00</updated>
+  <updated>2026-12-07T07:27:25+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
+
+  <entry>
+    <title>GSS Borcu Silindi mi? 2017 Öncesi ve Sonrası</title>
+    <link href="https://korayoner.dev/makaleler/gss-borcu-silindi-mi/"/>
+    <id>https://korayoner.dev/makaleler/gss-borcu-silindi-mi/</id>
+    <published>2026-12-07T07:27:25+03:00</published>
+    <updated>2026-12-07T07:27:25+03:00</updated>
+    <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
+    <summary>1 Ocak 2017 öncesi GSS prim borcunu silen madde Genel Kurul'da kabul edildi. Kalan 2017–2026 borcunun %79'u son üç yılda; 2026'da prim ayda 1.981,80 TL.</summary>
+  </entry>
+
+  <entry>
+    <title>Stajyer Maaşı 2026: Devlet Katkısı Ne Kadar?</title>
+    <link href="https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/"/>
+    <id>https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/</id>
+    <published>2026-12-07T07:27:25+03:00</published>
+    <updated>2026-12-07T07:27:25+03:00</updated>
+    <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
+    <summary>2026'da stajyere en az 8.422,65 TL ödenir. 20'den az çalışanı olan işletmede bunun 5.615,10 TL'sini Devlet karşılar; MESEM öğrencisinde tamamını. Hesap ve tablo.</summary>
+  </entry>
 
   <entry>
     <title>TMS 29 Borç Oranını Nasıl Değiştirir?</title>
@@ -94,7 +114,7 @@
     <link href="https://korayoner.dev/makaleler/torba-teklif-gss-borcu-istihdam-tesviki/"/>
     <id>https://korayoner.dev/makaleler/torba-teklif-gss-borcu-istihdam-tesviki/</id>
     <published>2026-11-23T10:22:43+03:00</published>
-    <updated>2026-11-23T10:48:22+03:00</updated>
+    <updated>2026-12-07T07:05:30+03:00</updated>
     <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
     <summary>2/4042 sayılı teklif: 2017 öncesi 60/g GSS borcu silinecek, kadın ve genç istihdamı teşviki 2028'e uzayacak. Teşvik asgari ücrette ayda 6.523,43 TL.</summary>
   </entry>
@@ -1344,7 +1364,7 @@
     <link href="https://korayoner.dev/bordro/"/>
     <id>https://korayoner.dev/bordro/</id>
     <published>2026-09-07T00:00:00+03:00</published>
-    <updated>2026-12-07T06:09:06+03:00</updated>
+    <updated>2026-12-07T07:05:30+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>Koray Öner'in maaş araçlarını çalıştıran açık bordro motoru: 2020-2026 vergi dilimleri, asgari ücret, SGK tavanı, istisnalar, hesap adımları ve değişiklik günlüğü.</summary>
   </entry>
@@ -1464,9 +1484,9 @@
     <link href="https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/"/>
     <id>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</id>
     <published>2026-09-05T02:57:58+03:00</published>
-    <updated>2026-12-01T05:12:34+03:00</updated>
+    <updated>2026-12-07T06:34:26+03:00</updated>
     <category term="mevzuat" label="Mevzuat"/>
-    <summary>Yeni torba yasada ne var? Kasım'da iki çok konulu teklif geldi: 2/4042 Genel Kurul gündeminde, 2/4054 komisyonda. 2026'da çıkan kanunlar ve takvim.</summary>
+    <summary>Yeni torba yasada ne var? Kasım'da iki çok konulu teklif geldi: 2/4042 3 Aralık'ta Genel Kurul'da kabul edildi, yayım bekliyor. 2026'da çıkan kanunlar ve takvim.</summary>
   </entry>
 
   <entry>
