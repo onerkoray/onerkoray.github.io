@@ -3,7 +3,10 @@
  * hesaplar ve kaynak künyeleri. Saf modül; yazının gövdesi
  * tools/kasim-2026-gundem-yazilari.js, sınaması sayi-testi.js.
  *
- * KAYNAKLAR (23 Kasım 2026'da okundu)
+ * KAYNAKLAR (23 Kasım 2026'da okundu; kabul 7 Aralık 2026'da işlendi)
+ *   Genel Kurul kabulü: Anadolu Ajansı, 3 Aralık 2026. Yatırım fonlarıyla
+ *     ilgili madde 13 çıkarıldı; SGK maddeleri haberde teklifteki içerikle.
+ *     7 Aralık 2026 itibarıyla Resmî Gazete'de yok (4–7 Aralık fihristleri).
  *   Teklif metni ve gerekçesi: cdn.tbmm.gov.tr, Dönem 28, Yasama Yılı 5,
  *     Esas No 2/4042, Başkanlığa geliş 12/11/2026. Madde 2 (3308 geçici 12),
  *     Madde 3 (4447 geçici 10), Madde 10 (5510'a geçici madde 114),
@@ -30,7 +33,8 @@
   var GSS_60G_ORANI = Y.sigortalilik.gssOrani;            // %6, asgari ücret üzerinden (2026)
 
   var TEKLIF = {
-    esasNo: "2/4042", gelis: "2026-11-12", maddeSayisi: 15, durum: "Komisyonda",
+    esasNo: "2/4042", gelis: "2026-11-12", maddeSayisi: 15, durum: "Genel Kurulda kabul edildi",
+    kabul: "2026-12-03", cikarilanMadde: 13, rgKontrol: "2026-12-07",
     tesvikBitisEski: "2025-12-31", tesvikYetkiEski: "2026-12-31",   // 4447 g.10 onikinci fıkra (7495 s.K.)
     tesvikBitisYeni: "2028-12-31", tesvikYetkiYeni: "2029-12-31",   // teklif m.3
     cbKarari: { no: 10769, rg: "2025-12-25", bitis: "2026-12-31" }, // mevcut uzatma

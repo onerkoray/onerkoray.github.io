@@ -64,7 +64,9 @@ t.dogru("tablo maliyet", t.html.indexOf(v2(m0) + " TL") >= 0 && t.html.indexOf(v
 t.dogru("süre tablosu 48 ay", t.html.indexOf('<td class="num">48 ay</td><td class="num">' + tl(48 * tes) + ' TL</td><td class="num">54 ay, ' + tl(54 * tes) + " TL</td>") >= 0);
 t.gecsin("GSS kişi", "2.199.869");
 t.gecsin("GSS toplam", tl(5627666000) + " TL");
-t.gecsin("teklif hâli", "Henüz kanun değil.");
+t.gecsin("kabul hâli", "Genel Kurul'da kabul edildi, henüz yürürlükte değil.");
+t.gecsin("yayım durumu", "7 Aralık 2026 itibarıyla Resmî Gazete'de yayımlanmadı");
+t.gecmesin("eski komisyon cümlesi", "komisyon aşamasında");
 t.gecsin("iade yok", "ödenmiş olan geri verilmiyor");
 t.gecsin("6824", "6824 sayılı Kanun");
 

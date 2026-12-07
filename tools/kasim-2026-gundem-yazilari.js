@@ -45,7 +45,7 @@ function teklifGovde() {
   var en = T.SURELER[0].ay + T.ISKUR_EK_AY;
 
   out.push('<div class="legal-note verdict">\n<h2 id="kisa-cevap">Kısa cevap</h2>\n' +
-    "<p><strong>Henüz kanun değil.</strong> " + K.esasNo + " esas numaralı teklif " + gun(K.gelis) + "'te TBMM'ye geldi; " + K.maddeSayisi + " maddenin çoğu enerjiyle ilgili. SGK'yı ilgilendiren üç madde var. Aşağıdaki hesaplar teklifin metnine göre; Genel Kurul'da değişebilir.</p>\n" +
+    "<p><strong>Genel Kurul'da kabul edildi, henüz yürürlükte değil.</strong> " + K.esasNo + " esas numaralı teklif " + gun(K.gelis) + "'da TBMM'ye geldi ve " + gun(K.kabul) + "'da Genel Kurul'da kabul edildi; yatırım fonlarıyla ilgili " + K.cikarilanMadde + " üncü madde metinden çıkarıldı. " + gun(K.rgKontrol) + " itibarıyla Resmî Gazete'de yayımlanmadı. SGK'yı ilgilendiren üç madde kabul haberinde teklifteki içerikle yer alıyor; aşağıdaki hesaplar teklifin metnine göre.</p>\n" +
     "<p><strong>Kadın ve genç istihdamı teşviki " + gun(K.tesvikBitisYeni) + "'e uzuyor.</strong> İşverenin sigorta primi hissesini İşsizlik Sigortası Fonu ödüyor. 2026 asgari ücretinde bu ayda <strong>" + tl2(t) + " TL</strong>; asgari ücretli bir çalışanın işverene maliyetini " + y1(T.maliyetDususu(b, false) * 100) + " düşürüyor. Mesleki belgeli bir kadın ya da genç İŞKUR'dan işe alınırsa destek " + en + " ay sürüyor.</p>\n" +
     "<p><strong>2017 öncesi GSS borcu siliniyor.</strong> Kapsam: başka yerden sağlık güvencesi olmadığı için prim borcu yazılan vatandaşlar (5510 m.60/1-g). Borcun aslı, gecikme cezası ve zammı tahsil edilmiyor; ama ödenmiş olan geri verilmiyor. Açıklanan rakamla kişi başı ortalama " + tl2(kb) + " TL; bu bugünkü GSS priminin " + v1(kb / g60) + " ayı.</p>\n</div>");
 
@@ -54,8 +54,8 @@ function teklifGovde() {
     tablo("Teklifin SGK maddeleri", ["Madde", "Ne değişiyor", "Yürürlük"], [
       ["Madde 3 — 4447 geçici 10", "İstihdam teşvikinin süresi " + gun(K.tesvikBitisEski) + " yerine " + gun(K.tesvikBitisYeni) + "; Cumhurbaşkanı " + gun(K.tesvikYetkiYeni) + "'e kadar uzatabilir", "Yayım tarihi"],
       ["Madde 10 — 5510 geçici 114", gun(K.gssKesim) + " öncesi 60/1-g GSS borcunun tamamının tahsilinden vazgeçilir; ödenen iade edilmez", "Yayım tarihi"],
-      ["Madde 2 — 3308 geçici 12", "Çırak ve stajyer ücretine Devlet katkısını uzatma yetkisi her defasında bir eğitim yılı olmak üzere 15 eğitim yılına çıkar", gun(K.stajYuruluk) + "'ten geçerli"]]) + "\n" +
-    "<p>Teklif " + gun(K.gelis) + " itibarıyla komisyon aşamasında. Kanunlaşması için Genel Kurul'da kabul edilmesi ve Resmî Gazete'de yayımlanması gerekiyor.</p>");
+      ["Madde 2 — 3308 geçici 12", "Çırak ve stajyer ücretine Devlet katkısını uzatma yetkisi her defasında bir eğitim yılı olmak üzere 15 eğitim yılına çıkar", gun(K.stajYuruluk) + "'dan geçerli"]]) + "\n" +
+    "<p>Teklif " + gun(K.kabul) + "'da Genel Kurul'da kabul edildi. Kanun Resmî Gazete'de yayımlandığı gün yürürlüğe girer; kanun numarası ve 5510'a eklenecek geçici maddenin numarası yayımla kesinleşir.</p>");
 
   out.push('<h2 id="tesvik">İstihdam teşviki işverene ne kazandırır?</h2>\n' +
     "<p>4447 sayılı Kanun'un geçici 10. maddesi 2011'den beri var; teklif yalnız süresini uzatıyor. Kural şu: işe alınan kişi önceki altı ayda sigortalı olmamalı ve işyerinin bir önceki yıl ortalamasına ek istihdam sağlamalı. O zaman işverenin sigorta primi hissesini fon öder. Önce herkese uygulanan genel indirim (5510 m.81/ı; 2026'da imalat dışında " + pn(T.ORANLAR.sgkIsverenIndirim * 100) + ", imalatta " + pn(T.ORANLAR.sgkIsverenIndirimImalat * 100) + " puan) düşülür, teşvik kalan işveren hissesini karşılar. İşsizlik sigortası işveren payı (" + yp(T.ORANLAR.issizlikIsveren * 100) + ") kapsam dışında.</p>\n" +
@@ -85,13 +85,13 @@ function teklifGovde() {
       ["Kişi başı ortalama", tl2(kb) + " TL"],
       ["2026'da 60/g GSS primi (asgari ücretin " + yp(T.GSS_60G_ORANI * 100) + "'sı)", tl2(g60) + " TL/ay"],
       ["Ortalama borç kaç aylık prime denk", v1(kb / g60) + " ay"]]) + "\n" +
-    "<p>Kişi sayısı ve tutar teklif metninde değil, teklif sahiplerinin açıklamasında. Ortalama, borçların çoğunun küçük olduğunu söylemez: dağılım yayımlanmadığı için kaç kişinin borcunun ortalamanın çok üstünde olduğu bilinmiyor. Ödemiş olan geri alamıyor; bu yüzden düzenleme borcunu ödeyenle ödemeyen arasında fark yaratıyor.</p>");
+    "<p>Kişi sayısı ve tutar teklif metninde değil, teklif sahiplerinin açıklamasında. Ortalama, borçların çoğunun küçük olduğunu söylemez: dağılım yayımlanmadığı için kaç kişinin borcunun ortalamanın çok üstünde olduğu bilinmiyor. Ödemiş olan geri alamıyor; bu yüzden düzenleme borcunu ödeyenle ödemeyen arasında fark yaratıyor. Aynı maddenin 2023'ten beri her yıl bir yıl ilerleyerek gelmesi ve silinmeyen 2017–2026 borcunun yıllara dağılımı <a href=\"../gss-borcu-silindi-mi/\">ayrı bir yazıda</a>.</p>");
 
   out.push('<h2 id="staj">Stajyer ücretine Devlet katkısı</h2>\n' +
-    "<p>3308 sayılı Kanun'un geçici 12. maddesine göre işletmelerde mesleki eğitim gören, staj ya da tamamlayıcı eğitim yapan öğrencilere ödenen ücretin bir bölümünü Devlet karşılıyor. Teklif, bu uygulamayı uzatma yetkisini her defasında bir eğitim yılı olmak üzere 15 eğitim yılına çıkarıyor ve usul belirleme yetkisini Cumhurbaşkanına veriyor. Madde " + gun(K.stajYuruluk) + "'ten geçerli olacak; katkının tutarını değiştirmiyor.</p>");
+    "<p>3308 sayılı Kanun'un geçici 12. maddesine göre işletmelerde mesleki eğitim gören, staj ya da tamamlayıcı eğitim yapan öğrencilere ödenen ücretin bir bölümünü Devlet karşılıyor. Teklif, bu uygulamayı uzatma yetkisini her defasında bir eğitim yılı olmak üzere 15 eğitim yılına çıkarıyor ve usul belirleme yetkisini Cumhurbaşkanına veriyor. Madde " + gun(K.stajYuruluk) + "'dan geçerli olacak; katkının tutarını değiştirmiyor. Öğrenci türüne göre 2026 tutarları ve işletmeye kalan pay <a href=\"../stajyer-ucreti-devlet-katkisi/\">ayrı bir yazıda</a>.</p>");
 
   out.push('<h2 id="varsayim">Varsayımlar ve sınırlar</h2>\n<ul>' +
-    "<li>Metin <strong>teklif</strong>tir; Genel Kurul'da madde eklenebilir, çıkarılabilir ya da değiştirilebilir.</li>" +
+    "<li>Hesaplar <strong>teklif</strong> metnine göre. Kabul edilen metin Resmî Gazete'de yayımlanınca madde numaraları ve yürürlük kesinleşir.</li>" +
     "<li>Teşvik hesabı 2026 brüt asgari ücreti, %21,75 işveren payı ve m.81/ı indirimiyle yapıldı (bordro parametreleri). Süre toplamları 2026 tutarını sabit tutar.</li>" +
     "<li>Kadın, genç ve belge koşullarının her biri kanunda ayrıca tanımlı; işverenin borcunun olmaması ve bildirgeleri zamanında vermesi de şart. Uygulamada SGK'nın kontrolüne bakın.</li>" +
     "<li>GSS kişi sayısı ve tutarı resmî metinde değil, açıklamadır; sitenin hesabı yalnız ortalamayı bölerek bulur.</li></ul>");
@@ -101,12 +101,13 @@ function teklifGovde() {
     '<li>4447 sayılı İşsizlik Sigortası Kanunu geçici madde 10: <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener">mevzuat.gov.tr</a>; uzatma için ' + K.cbKarari.no + ' sayılı Cumhurbaşkanı Kararı (RG ' + gun(K.cbKarari.rg) + ')</li>' +
     '<li>5510 sayılı Kanun m.60/1-(g) ve m.82: <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener">mevzuat.gov.tr</a></li>' +
     '<li>Kişi sayısı ve tutar: teklif sahiplerinin açıklaması, <a href="https://www.aa.com.tr/tr/gundem/enerjiye-ve-sosyal-guvenlige-iliskin-duzenlemeleri-de-iceren-kanun-teklifi-tbmmde/4122582" rel="noopener">Anadolu Ajansı</a>, 12 Kasım 2026</li>' +
+    '<li>Genel Kurul kabulü: <a href="https://www.aa.com.tr/tr/gundem/enerjiye-ve-sosyal-guvenlige-iliskin-duzenlemeleri-de-iceren-kanun-teklifi-tbmm-genel-kurulunda-kabul-edildi-/4147178" rel="noopener">Anadolu Ajansı</a>, ' + gun(K.kabul) + '</li>' +
     "<li>Hesap: sitenin 2026 bordro parametreleri (asgari ücret, işveren payı, m.81/ı indirimi, 60/g GSS oranı)</li></ul>");
 
   out.push("<h2>Sık sorulan sorular</h2>\n" +
-    "<details><summary>GSS borcum silindi mi?</summary><p>Henüz değil. Teklif kanunlaşırsa 1 Ocak 2017 öncesine ait, 60/1-(g) kapsamındaki ödenmemiş GSS primleri ile gecikme cezası ve zammının tahsilinden vazgeçilecek. Sonraki dönemin borcu bu maddenin kapsamında değil.</p></details>\n" +
+    "<details><summary>GSS borcum silindi mi?</summary><p>Madde " + gun(K.kabul) + "'da Genel Kurul'da kabul edildi; Resmî Gazete'de yayımlandığı gün 1 Ocak 2017 öncesine ait, 60/1-(g) kapsamındaki ödenmemiş GSS primleri ile gecikme cezası ve zammının tahsilinden vazgeçilecek. Sonraki dönemin borcu bu maddenin kapsamında değil.</p></details>\n" +
     "<details><summary>Daha önce ödediğim GSS borcu geri verilecek mi?</summary><p>Hayır. Teklifin metni, maddenin yayımlandığı tarihe kadar o dönemler için ödenmiş primlerin iade ve mahsup edilmeyeceğini söylüyor.</p></details>\n" +
-    "<details><summary>Kadın çalışan teşviki 2027'de var mı?</summary><p>Bugünkü kanunla 31 Aralık 2025'te bitiyordu; Cumhurbaşkanı Kararıyla 31 Aralık 2026'ya uzatıldı. Teklif kanunlaşırsa 31 Aralık 2028'e kadar sürecek ve 2029 sonuna kadar uzatılabilecek.</p></details>");
+    "<details><summary>Kadın çalışan teşviki 2027'de var mı?</summary><p>Bugünkü kanunla 31 Aralık 2025'te bitiyordu; Cumhurbaşkanı Kararıyla 31 Aralık 2026'ya uzatıldı. Genel Kurul'da kabul edilen metin yayımlanınca 31 Aralık 2028'e kadar sürecek ve 2029 sonuna kadar uzatılabilecek.</p></details>");
   return out.join("\n\n");
 }
 

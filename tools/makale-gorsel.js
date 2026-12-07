@@ -2788,6 +2788,57 @@ function bagkurYukCubuk() {
   return s + "</svg>";
 }
 
+/* Stajyerin en az ücretinde Devlet ve işletme payı, 2026 (yazının katki.js'inden). */
+var STJK = require(path.join(KOK, "makaleler", "stajyer-ucreti-devlet-katkisi", "katki.js"));
+function stajyerKatkiCubuk() {
+  var tb = STJK.tablo();
+  if (Math.round(tb[0].ucret * 100) !== 842265 || Math.round(tb[0].isletme * 100) !== 280755) throw new Error("stajyer kapağı yazıyla ayrıştı");
+  var SOL = 70, SAG = 576, UST = 104, ALT = 296, Y1 = 15000;
+  function y(v) { return ALT - v / Y1 * (ALT - UST); }
+  function tl(v) { return v.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  var adlar = ["20'den az çalışan", "20 ve üzeri", "MESEM", "MESEM kalfa"];
+  var s = baslikSatirlari("Küçük işletmede stajyer ücretinin üçte ikisi Devletten",
+    "Stajyerin en az aylık ücretinde Devlet ve işletme payı, 2026, TL",
+    "Stajyerin en az ücretinin Devlet ve işletme payı, 2026: " + tb.map(function (r, i) {
+      return adlar[i] + " Devlet " + tl(r.devlet) + " TL, işletme " + tl(r.isletme) + " TL";
+    }).join("; "));
+  s += anahtarKutu(24, R.s1, "Devlet katkısı") + anahtarKutu(150, R.s2, "işletmeye kalan");
+  s += izgaraY(SOL, SAG, y, [0, 5000, 10000, 15000], function (v) { return nf0.format(v); });
+  var genis = (SAG - SOL) / tb.length, c = 64;
+  tb.forEach(function (r, i) {
+    var mx = SOL + genis * (i + 0.5), x0 = (mx - c / 2).toFixed(1);
+    var yd = y(r.devlet), yu = y(r.ucret);
+    s += '<rect x="' + x0 + '" y="' + yd.toFixed(1) + '" width="' + c + '" height="' + (ALT - yd).toFixed(1) + '" rx="2" fill="' + R.s1 + '"/>';
+    if (r.isletme > 0) s += '<rect x="' + x0 + '" y="' + yu.toFixed(1) + '" width="' + c + '" height="' + (yd - yu - 2).toFixed(1) + '" rx="2" fill="' + R.s2 + '"/>';
+    s += cubukEtiket(mx, yu - 8, r.isletme > 0 ? "işletme " + nf0.format(Math.round(r.isletme)) : "işletme 0", 12);
+    s += altYazi(mx, ALT + 18, adlar[i]);
+  });
+  return s + "</svg>";
+}
+
+/* Hiç ödenmemiş 60/1-g GSS priminin yıllık aslı (yazının gss.js'inden). */
+var GSSB = require(path.join(KOK, "makaleler", "gss-borcu-silindi-mi", "gss.js"));
+function gssBorcYillik() {
+  var pn = GSSB.pencere(), yl = pn.yillar;
+  if (Math.round(pn.toplam * 100) !== 5204542 || Math.round(pn.son3Pay * 100) !== 79) throw new Error("GSS kapağı yazıyla ayrıştı");
+  var SOL = 64, SAG = 576, UST = 104, ALT = 296, Y1 = 25000;
+  function y(v) { return ALT - v / Y1 * (ALT - UST); }
+  var s = baslikSatirlari("Kalan GSS borcunun %" + Math.round(pn.son3Pay * 100) + "'u son üç yılda",
+    "Hiç ödenmemiş 60/1-g GSS priminin yıllık aslı, TL · 2016 ve öncesi siliniyor",
+    "Hiç ödenmemiş genel sağlık sigortası priminin yıllık aslı: " + yl.map(function (r) { return r.yil + " " + nf0.format(Math.round(r.toplam)) + " TL"; }).join(", ") +
+      "; 2024–2026 toplamın %" + Math.round(pn.son3Pay * 100) + "'u");
+  s += anahtarKutu(24, R.s1, "2017–2023") + anahtarKutu(124, R.s2, "2024–2026");
+  s += izgaraY(SOL, SAG, y, [0, 10000, 20000], function (v) { return nf0.format(v); });
+  var genis = (SAG - SOL) / yl.length, c = 34;
+  yl.forEach(function (r, i) {
+    var mx = SOL + genis * (i + 0.5), renk = r.yil >= 2024 ? R.s2 : R.s1;
+    s += '<rect x="' + (mx - c / 2).toFixed(1) + '" y="' + y(r.toplam).toFixed(1) + '" width="' + c + '" height="' + (ALT - y(r.toplam)).toFixed(1) + '" rx="2" fill="' + renk + '"/>';
+    s += cubukEtiket(mx, y(r.toplam) - 7, nf0.format(Math.round(r.toplam)), 11);
+    s += altYazi(mx, ALT + 18, String(r.yil));
+  });
+  return s + "</svg>";
+}
+
 /* Yılda ödenen prim gününe göre emeklilik yaşı (yazının mevsim.js'inden). */
 var MVS = require(path.join(KOK, "makaleler", "mevsimlik-calisan-ne-zaman-emekli-olur", "mevsim.js"));
 function mevsimEmeklilikYasi() {
@@ -2942,6 +2993,18 @@ var KAPAKLAR = {
     baslik: "Bağ-Kur primi düşük gelirde ne kadar ağır?",
     alt: "15 bin TL kazananda prim kazancın %78,7'si; ücretlide %36,75",
     cizim: bagkurYukCubuk
+  },
+  "stajyer-ucreti-devlet-katkisi": {
+    kicker: "Sosyal güvenlik · Staj",
+    baslik: "Stajyer ücretinin ne kadarını Devlet öder?",
+    alt: "20'den az çalışanlı işletmede 8.422,65 TL'nin 5.615,10 TL'si Devletten",
+    cizim: stajyerKatkiCubuk
+  },
+  "gss-borcu-silindi-mi": {
+    kicker: "Sosyal güvenlik · GSS",
+    baslik: "GSS borcu silindi mi?",
+    alt: "2017 öncesi siliniyor; kalan 52.045 TL'nin %79'u son üç yılda",
+    cizim: gssBorcYillik
   },
   "mevsimlik-calisan-ne-zaman-emekli-olur": {
     kicker: "Sosyal güvenlik · Emeklilik",

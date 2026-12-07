@@ -466,6 +466,18 @@
     "altyazi": "Her yıl aynı sayıda gün prim ödendiği varsayıldı; tarihler sitenin emeklilik motorundan. Kaynak: 5510 sayılı Kanun m.28 ve Geçici m.6."
   },
   {
+    "slug": "stajyer-ucreti-devlet-katkisi",
+    "kicker": "Emeklilik ve sosyal güvenlik",
+    "alt": "Stajyerin en az ücretinin Devlet ve işletme payı, 2026: 20'den az çalışanda Devlet 5.615,10 TL, işletme 2.807,55 TL; 20 ve üzerinde Devlet 2.807,55 TL, işletme 5.615,10 TL; MESEM öğrencisinde Devlet 8.422,65 TL; kalfalık 12. sınıfta Devlet 14.037,75 TL",
+    "altyazi": "En az ücret ödeyen işletme için, aylık. Kaynak: 3308 sayılı Kanun m.25 ve geçici m.12; 2026 net asgari ücret 28.075,50 TL; hesap bu yazının modülünde."
+  },
+  {
+    "slug": "gss-borcu-silindi-mi",
+    "kicker": "Emeklilik ve sosyal güvenlik",
+    "alt": "Hiç ödenmemiş genel sağlık sigortası priminin yıllık aslı, 60/1-g: 2017 639,96 TL, 2020 1.059,48 TL, 2023 4.216,08 TL, 2024 7.200,96 TL, 2025 10.142,20 TL, 2026 23.781,60 TL; 2016 ve öncesi siliniyor",
+    "altyazi": "On iki ayı da ödenmemiş bir yıl için prim aslı; gecikme cezası ve gecikme zammı hariç. Kaynak: 5510 sayılı Kanun m.80-81, 10602 sayılı Cumhurbaşkanı Kararı; asgari ücret sitenin parametrelerinden; hesap bu yazının modülünde."
+  },
+  {
     "slug": "konut-pahalaninca-kimin-sepeti-agirlasir",
     "kicker": "Finans",
     "alt": "Seçili kalemde yüzde 10'luk fiyat artışının sepet maliyetine etkisi, 2025 harcama paylarıyla: gıdada en düşük gelirli %20 için %2,92, en yüksek gelirli %20 için %1,24; konutta %3,87 ve %2,57; ulaştırmada %0,86 ve %2,50.",
