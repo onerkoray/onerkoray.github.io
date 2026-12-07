@@ -51,7 +51,9 @@ ok("eksik gün, bir ay geçti, 3 sigortalı: 2.558,40 / 2 × 3 = 3.837 TL", e11.
 baslik("Asgari ücret parametrelerden, fiilin işlendiği aya göre");
 ok("2026: bordro parametrelerindeki brüt asgari ücret", C.asgari(2026, 10) === B.donem(B.parametre(2026), 10).asgariBrut);
 ok("2023 Haziran ile Temmuz farklı (yıl içi artış)", C.asgari(2023, 6) === B.donem(B.parametre(2023), 6).asgariBrut && C.asgari(2023, 7) === B.donem(B.parametre(2023), 7).asgariBrut && C.asgari(2023, 6) < C.asgari(2023, 7), C.asgari(2023, 6) + " / " + C.asgari(2023, 7));
-ok("parametresi olmayan yıl açık hata verir", hata(function () { h({ fiil: "isyeri", yil: 2027, ay: 1 }); }, /açıklandığında/));
+/* Parametresi olmayan yıl: son parametre yılının bir sonrası (2027 girilince 2028). */
+var YOK = B.sonYil() + 1;
+ok("parametresi olmayan yıl açık hata verir", hata(function () { h({ fiil: "isyeri", yil: YOK, ay: 1 }); }, /açıklandığında/));
 
 baslik("5510 m.102 katları (2026, asgari ücret 33.030 TL)");
 var AU = B.donem(B.parametre(2026), 10).asgariBrut;
@@ -120,7 +122,8 @@ ok("kayıt dışı: her kalem ayrı peşin indirim", kd.pesin === kd.kalemler.re
 var kd2 = h({ fiil: "kayitDisi", yil: 2025, ay: 11, sigortali: 1, aySayisi: 2, defter: "bilanco" });
 ok("Aralık dönemi beyannamesi Ocak'ta verilir: Ocak'ın asgari ücreti", kd2.kalemler[2].yil === 2026 && kd2.kalemler[2].asgari === C.asgari(2026, 1) && kd2.kalemler[1].asgari === C.asgari(2025, 12));
 ok("2016–2019 asgari ücreti tablodan", C.asgari(2017, 5) === 1777.50 && C.asgari(2019, 1) === 2558.40);
-ok("kayıt dışı: beyannamesi henüz verilmemiş dönem açık hata", hata(function () { t({ fiil: "kayitDisi", sigortali: 1, aySayisi: 3 }); }, /Ocak 2027/));
+/* Ekim–Aralık; Aralık'ın beyannamesi bir sonraki yılın Ocak'ında, o yılın asgari ücreti henüz yok. */
+ok("kayıt dışı: beyannamesi henüz verilmemiş dönem açık hata", hata(function () { h({ fiil: "kayitDisi", yil: YOK - 1, ay: 10, sigortali: 1, aySayisi: 3 }); }, new RegExp(String(YOK))));
 ok("2016 öncesi açık hata", hata(function () { h({ fiil: "isyeri", yil: 2015, ay: 1 }); }, /zamanaşımı/));
 
 baslik("Süreler (Genelge 5.1, 6, 10)");

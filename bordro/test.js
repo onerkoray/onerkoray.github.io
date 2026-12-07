@@ -378,8 +378,12 @@ baslik("Fazla mesai parametreleri");
     return a.brut === 0 && a.net === 0 && a.sgk === 0 && a.gelirVergisi === 0 && a.isverenMaliyeti === 0;
   }));
   var am = d.asgariBrut * (1 - CAL);
-  ok("kıst Eylül istisnası = asgari ücretin Eylül vergisi (tam, günle orantılanmaz)",
-     yakin(r.aylar[8].istisna, T(9 * am) - T(8 * am)), r.aylar[8].istisna.toFixed(2));
+  /* İstisna hesaplanan vergiyi aşamaz (aşağıdaki kontrol). Çalışanın Eylül
+     vergisi asgarininkinden küçükse sınır odur; 2026'da sınır devreye
+     girmiyordu, varsayımsal 2027 provasında girdi (6 Aralık 2026). */
+  var kistBek = Math.min(T(9 * am) - T(8 * am), r.aylar[8].vergiTarife);
+  ok("kıst Eylül istisnası = asgari ücretin Eylül vergisi (tam, günle orantılanmaz; vergiyle sınırlı)",
+     yakin(r.aylar[8].istisna, kistBek), r.aylar[8].istisna.toFixed(2) + " ≠ " + kistBek.toFixed(2));
   ok("işe girişte çalışanın matrah birikimi sıfırdan başlar",
      yakin(r.aylar[8].kumulatifMatrah, 50000 * (1 - CAL)));
   ok("istisna menfaati hesaplanan vergiyi aşmaz (düşük kıst ücret)",
@@ -421,8 +425,13 @@ baslik("Fazla mesai parametreleri");
   });
   // 7 günlük kıst ücret: matrah indirimden küçük; indirim matrahla sınırlanır, sonraki aya devretmez
   var gunK = [7, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30];
-  var kr = B.hesaplaYil(gunK.map(function (g, i) { return i ? 100000 : 8000; }), Y, { engellilik: 1, gun: gunK }).aylar;
-  var mo = 8000 * (1 - CAL);
+  /* Kıst ücret asgarinin 7 günlük karşılığının %10 üstünde: prim tabana
+     çekilmez, matrah yine indirimden küçük kalır. Sabit 8.000 TL 2026'da
+     tabanın üstündeydi, 2027 provasında altına düştü (6 Aralık 2026). */
+  var kistUcret = Math.round(d.asgariBrut * 7 / 30 * 1.1);
+  var kr = B.hesaplaYil(gunK.map(function (g, i) { return i ? 100000 : kistUcret; }), Y, { engellilik: 1, gun: gunK }).aylar;
+  var mo = kistUcret * (1 - CAL);
+  ok("kıst ücret indirimden küçük matrah üretiyor (kontrolün ön şartı)", mo < P.engellilik[0], mo + " / " + P.engellilik[0]);
   ok("indirim matrahı aşamaz (kıst ay: indirim = matrah, matrah 0)", yakin(kr[0].engellilik, mo) && yakin(kr[0].matrah, 0));
   ok("artan indirim sonraki aya devretmez", yakin(kr[1].engellilik, P.engellilik[0]), kr[1].engellilik);
 

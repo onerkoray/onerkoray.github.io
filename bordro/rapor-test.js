@@ -94,7 +94,10 @@ ok("doğumdan önce 56 gün, 25 Eylül'den", an.segmentler[0].gun === 56 && an.s
 ok("ayakta oranı: 168 × 1.166,67 = 196.000", yakin(an.toplam, 196000, 0.05));
 var co = R.hesapla({ tur: "analik", baslangic: "2026-11-20", cogul: true, kazanc: 630000, gun: 360 });
 ok("çoğul gebelik 10 + 16 hafta = 182 gün", co.raporGunu === 182 && co.segmentler[0].gun === 70);
-ok("2027 günleri parametresiz işaretlenir", an.parametreYok);
+/* Parametresiz gün: son parametre yılının sonuna taşan bir analık raporu
+   (2027 girilince 2028'e kayar; 6 Aralık 2026). */
+var sonY = B.sonYil(), anY = R.hesapla({ tur: "analik", baslangic: sonY + "-11-20", kazanc: 630000, gun: 360 });
+ok("son parametre yılından sonraki günler parametresiz işaretlenir", anY.parametreYok);
 var an89 = R.hesapla({ tur: "analik", baslangic: "2026-11-20", kazanc: 89 * 1500, gun: 89 });
 ok("analıkta da 90 gün şartı", !an89.uygun);
 
