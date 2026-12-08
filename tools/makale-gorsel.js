@@ -2839,6 +2839,40 @@ function gssBorcYillik() {
   return s + "</svg>";
 }
 
+/* Giriş yılına göre emeklilik yaşı: yürürlük, üç teklif metni, basın tablosu (yazının metinler.js'inden). */
+var KDM = require(path.join(KOK, "makaleler", "kademeli-emeklilik-tablosu-teklifler", "metinler.js"));
+function kademeTeklifCizgi() {
+  var tb = KDM.tablo("kadin"), es = KDM.basinEslesme();
+  if (tb[4].t2755Yasi !== 44 || tb[4].basinYasi !== 46 || tb[4].t4068Yasi !== 53 || tb[4].t3988Yasi !== 39 || es.t2755 !== 0 || es.t4068 !== 0) throw new Error("kademe kapağı yazıyla ayrıştı");
+  var SOL = 58, SAG = 430, UST = 96, ALT = 300, Y0 = 36, Y1 = 60;
+  function x(i) { return SOL + (SAG - SOL) * i / (tb.length - 1); }
+  function y(a) { return ALT - (ALT - UST) * (a - Y0) / (Y1 - Y0); }
+  var seriler = [
+    ["yurur", R.murekkep, false, "yürürlük ve 2/4068"],
+    ["t4068", R.ikincil, true, null],
+    ["basin", R.s2, false, "basındaki tablo"],
+    ["t2755", R.s1, false, "2/2755"],
+    ["t3988", R.s3, false, "2/3988"]
+  ];
+  var s = baslikSatirlari("Basındaki tablo Meclis'teki hiçbir metinde yok",
+    "Kadın, 20 yaşında ilk giriş, kesintisiz: giriş yılına göre emeklilik yaşı",
+    "Giriş yılına göre kadın emeklilik yaşı. Yürürlükte her yıl 58. Teklif 2/2755'te 43'ten 49'a, geri alınan 2/4068'de 49'dan 58'e, 2/3988'de yaş şartı yok ve kesintisiz çalışanda 39. Basında dolaşan tabloda 43'ten 51'e; on satırın hiçbiri bir teklifle aynı değil");
+  s += izgaraY(SOL, SAG, y, [36, 42, 48, 54, 60], function (a) { return nf0.format(a); });
+  seriler.forEach(function (sr) {
+    s += '<polyline fill="none" stroke="' + sr[1] + '" stroke-width="' + (sr[2] ? 2 : 2.4) + '"' + (sr[2] ? ' stroke-dasharray="5 4"' : "") +
+      ' stroke-linejoin="round" points="' + tb.map(function (r, i) { return x(i).toFixed(1) + "," + y(r[sr[0] + "Yasi"]).toFixed(1); }).join(" ") + '"/>';
+    if (!sr[2]) tb.forEach(function (r, i) { s += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(r[sr[0] + "Yasi"]).toFixed(1) + '" r="3" fill="' + sr[1] + '" stroke="' + R.zemin + '" stroke-width="1.2"/>'; });
+    if (sr[3]) {
+      var son = tb[tb.length - 1][sr[0] + "Yasi"];
+      s += '<text x="' + (SAG + 10) + '" y="' + (y(son) + 4).toFixed(1) + '" font-size="12" fill="' + R.murekkep + '">' + esc(sr[3] + " · " + son) + "</text>";
+    }
+  });
+  s += '<text x="' + (x(0) + 4).toFixed(1) + '" y="' + (y(tb[0].t4068Yasi) + 20).toFixed(1) + '" font-size="12" fill="' + R.ikincil + '">2/4068, geri alındı · ' + tb[0].t4068Yasi + "</text>";
+  tb.forEach(function (r, i) { if (i % 3 === 0 || i === tb.length - 1) s += altYazi(x(i), ALT + 20, String(r.yil)); });
+  s += '<text x="' + SOL + '" y="' + (ALT + 40) + '" font-size="11" fill="' + R.ikincil + '">ilk sigorta girişi yılı</text>';
+  return s + "</svg>";
+}
+
 /* Yılda ödenen prim gününe göre emeklilik yaşı (yazının mevsim.js'inden). */
 var MVS = require(path.join(KOK, "makaleler", "mevsimlik-calisan-ne-zaman-emekli-olur", "mevsim.js"));
 function mevsimEmeklilikYasi() {
@@ -3005,6 +3039,12 @@ var KAPAKLAR = {
     baslik: "GSS borcu silindi mi?",
     alt: "2017 öncesi siliniyor; kalan 52.045 TL'nin %79'u son üç yılda",
     cizim: gssBorcYillik
+  },
+  "kademeli-emeklilik-tablosu-teklifler": {
+    kicker: "Sosyal güvenlik · Emeklilik",
+    baslik: "Kademeli emeklilik tablosu hangi teklifte var?",
+    alt: "Basındaki yaşlar TBMM'deki üç metnin hiçbirinde yok",
+    cizim: kademeTeklifCizgi
   },
   "mevsimlik-calisan-ne-zaman-emekli-olur": {
     kicker: "Sosyal güvenlik · Emeklilik",

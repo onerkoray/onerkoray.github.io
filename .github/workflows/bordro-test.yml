@@ -750,6 +750,9 @@ jobs:
         run: node makaleler/bagkur-primi-dusuk-gelirde-ne-kadar-agir/sayi-testi.js
       - name: Mevsimlik çalışan emeklilik yazısının sayıları
         run: node makaleler/mevsimlik-calisan-ne-zaman-emekli-olur/sayi-testi.js
+      # 8 Aralık 2026: kademeli emeklilik teklif metinleri ve basındaki tablo.
+      - name: Kademeli emeklilik teklif tablosu yazısının sayıları
+        run: node makaleler/kademeli-emeklilik-tablosu-teklifler/sayi-testi.js
       # 7 Aralık 2026: 2/4042 kabulünden iki yazı (staj katkısı, GSS silme takvimi).
       - name: Stajyer ücreti ve Devlet katkısı yazısının sayıları
         run: node makaleler/stajyer-ucreti-devlet-katkisi/sayi-testi.js
