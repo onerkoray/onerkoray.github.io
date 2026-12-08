@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/atom.xml</id>
-  <updated>2026-12-08T21:06:17+03:00</updated>
+  <updated>2026-12-08T21:25:29+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -14,7 +14,7 @@
     <link href="https://korayoner.dev/makaleler/kademeli-emeklilik-tablosu-teklifler/"/>
     <id>https://korayoner.dev/makaleler/kademeli-emeklilik-tablosu-teklifler/</id>
     <published>2026-12-08T17:39:11+03:00</published>
-    <updated>2026-12-08T21:06:17+03:00</updated>
+    <updated>2026-12-08T21:25:29+03:00</updated>
     <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
     <summary>Basında dolaşan kademeli emeklilik yaş tablosu TBMM'deki hiçbir teklifte yok. Üç teklif metnini okudum, giriş yılına göre yaşları aynı kariyerde hesapladım.</summary>
   </entry>
@@ -1504,7 +1504,7 @@
     <link href="https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/"/>
     <id>https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/</id>
     <published>2026-09-05T01:00:45+03:00</published>
-    <updated>2026-12-08T17:20:17+03:00</updated>
+    <updated>2026-12-08T21:25:29+03:00</updated>
     <category term="mevzuat" label="Mevzuat"/>
     <summary>Kademeli emeklilik yasalaştı mı? Teklifin TBMM'deki gerçek durumu, kimleri kapsadığı ve 1999-2008 arası sigortalılara şu an uygulanan yaş ve prim gün şartları.</summary>
   </entry>
