@@ -1,18 +1,8 @@
 {
- "guncelleme": "2026-12-04",
+ "guncelleme": "2026-12-08",
  "kaynak": "TCMB gunluk bulten",
  "aciklama": "Doviz satis kuru, 1 birim karsiligi TL.",
  "kayitlar": [
-  {
-   "tarih": "2026-09-07",
-   "USD": 48.4336,
-   "EUR": 56.2864
-  },
-  {
-   "tarih": "2026-09-08",
-   "USD": 48.4598,
-   "EUR": 56.2812
-  },
   {
    "tarih": "2026-09-09",
    "USD": 48.4777,
@@ -317,6 +307,11 @@
    "tarih": "2026-12-04",
    "USD": 50.8999,
    "EUR": 54.9838
+  },
+  {
+   "tarih": "2026-12-07",
+   "USD": 51.0205,
+   "EUR": 55.3512
   }
  ]
 }
