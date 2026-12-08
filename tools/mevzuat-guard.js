@@ -64,7 +64,7 @@ function cli(beklenen, ...argumanlar) {
 }
 
 assert.equal(process.argv.length, 3, "Kullanım: node tools/mevzuat-guard.js <asof-contract>");
-assert.equal(cli(0, "--version").trim(), "asof-contract 0.2.0");
+assert.equal(cli(0, "--version").trim(), "asof-contract 0.3.0");
 
 const geciciKok = fs.realpathSync(os.tmpdir());
 const gecici = fs.mkdtempSync(path.join(geciciKok, "bordro-guard-"));
@@ -88,6 +88,17 @@ try {
   for (const dosya of [baz, aday]) {
     cli(0, "check", dosya, "--cover-from", ilkGun, "--cover-until", bitis, "--known-on", bilgiTarihi);
   }
+  // lint: geçerli ama büyük olasılıkla yanlış tablolar. Birim yazımı
+  // satırdan satıra kayarsa ("TRY/ay" yerine "TRY") guard bunu görmez,
+  // çünkü değer ve birim birlikte değişmiş sayılır; lint karışık birim diye
+  // yakalar. Dönemler arasında boşluk da aynı kapıda kalır.
+  assert.deepEqual(JSON.parse(cli(0, "lint", aday, "--format", "json")), []);
+  const birimHatali = path.join(gecici, "birim.csv");
+  yaz(birimHatali, guncelSatirlar.map(satir => satir[0] === "brut_aylik_tl" && satir[1] === temmuz
+    ? satir.with(6, "TRY") : satir));
+  const birimBulgusu = JSON.parse(cli(4, "lint", birimHatali, "--format", "json"));
+  assert.deepEqual(birimBulgusu.map(b => [b.lint, b.key]), [["mixed-units", "brut_aylik_tl"]]);
+
   const aralik = ["--from", ilkGun, "--until", bitis, "--known-on", bilgiTarihi, "--format", "json"];
   assert.deepEqual(JSON.parse(cli(0, "guard", baz, aday, ...aralik)).changes, []);
 
@@ -121,7 +132,8 @@ try {
     baseline: { value: pek.after.value, unit: pek.after.unit },
     candidate: { value: pek.before.value, unit: pek.before.unit }
   }]);
-  ozet.push("", "Referans karşılaştırması geçti. Haziran SGK tavanının Temmuz'a taşındığı örneği guard 3 koduyla reddetti.");
+  ozet.push("", "Referans karşılaştırması geçti. Haziran SGK tavanının Temmuz'a taşındığı örneği guard 3 koduyla reddetti.",
+    "lint bulgusuz geçti. Temmuz asgari ücret satırında birim \"TRY\" yazılan örneği 4 koduyla reddetti.");
   console.log(ozet.join("\n"));
   if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, ozet.join("\n") + "\n");
 } finally {
