@@ -147,7 +147,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Yazılar: Emeklilik & Sosyal Güvenlik
 
-- [Kademeli emeklilik tablosu hangi teklifte var? Meclis'teki üç metin, basındaki dördüncü tablo](https://korayoner.dev/makaleler/kademeli-emeklilik-tablosu-teklifler/): Basında dolaşan kademeli emeklilik tablosu TBMM'deki hiçbir teklifte yok. Üç teklif metnini okudum: biri yaşı kaldırıyor, biri geri alındı. Aynı kariyerde hesap.
+- [Kademeli emeklilik tablosu hangi teklifte var? Meclis'teki üç metin, basındaki dördüncü tablo](https://korayoner.dev/makaleler/kademeli-emeklilik-tablosu-teklifler/): Basında dolaşan kademeli emeklilik yaş tablosu TBMM'deki hiçbir teklifte yok. Üç teklif metnini okudum, giriş yılına göre yaşları aynı kariyerde hesapladım.
 - [Stajyer ve çırak ücretinin ne kadarını Devlet öder? 2026 hesabı](https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/): 2026'da stajyere en az 8.422,65 TL ödenir. 20'den az çalışanı olan işletmede bunun 5.615,10 TL'sini Devlet karşılar; MESEM öğrencisinde tamamını. Hesap ve tablo.
 - [GSS borcu silindi mi? Her Aralık bir yıl siliniyor, borç son üç yılda](https://korayoner.dev/makaleler/gss-borcu-silindi-mi/): 1 Ocak 2017 öncesi GSS prim borcunu silen madde Genel Kurul'da kabul edildi. Kalan 2017–2026 borcunun %79'u son üç yılda; 2026'da prim ayda 1.981,80 TL.
 - [Mevsimlik çalışan ne zaman emekli olur? Yılda kaç gün prim yeter](https://korayoner.dev/makaleler/mevsimlik-calisan-ne-zaman-emekli-olur/): 25 yaşında ilk kez sigortalı olan biri yılda 136 gün prim öderse 65'te emekli olur; 120 günde 70'e, 90 günde 85'e kayar. Bir ay isteğe bağlı prim farkı kapatır.
