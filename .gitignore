@@ -21,3 +21,6 @@ _kontak/
 
 # Site içi arama dizini: derlemede üretilir (pagefind.yml)
 pagefind/
+
+# Translationum arayüzü Vercel derlemesinde hazırlanır.
+/translationum/

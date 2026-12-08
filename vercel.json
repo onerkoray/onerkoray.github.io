@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node scripts/build-search.mjs",
+  "buildCommand": "node scripts/build-search.mjs && node scripts/build-translationum.mjs",
   "outputDirectory": ".",
   "trailingSlash": true,
   "cleanUrls": false,
@@ -36,6 +36,12 @@
       "source": "/:path+/index.html",
       "destination": "/:path+/",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/translationum/data/:path*",
+      "destination": "https://raw.githubusercontent.com/onerkoray/translationum/7587ebb95bbd6788f31ab23006b816aa659d99f5/site/data/:path*"
     }
   ],
   "headers": [
