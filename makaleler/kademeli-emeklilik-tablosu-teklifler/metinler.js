@@ -14,6 +14,11 @@
  *            kademeli (kadın 49→58, erkek 51→60), gün ve süre şartı aynı.
  *   Basın tablosu — 6.12.2026 tarihli bir haberde "taslak" diye verilen
  *            yaş/gün listesi. TBMM'deki üç metnin hiçbiriyle örtüşmüyor.
+ *            Kaynağı: Emeklilikte Adalet Derneği'nin sitesindeki sunum
+ *            (belgeler sayfası, 9.8.2026), s.5 "Önerilen kademeli yaş ile
+ *            geçiş tablosu". 1999 ile 2000 orada tek satır; on giriş yılının
+ *            hepsinde yaş ve gün aynı (8.12.2026'da sayfa görüntüsüyle okundu).
+ *            Aynı tablo 2009 ve sonrası için 53/55 yaş, 7.200 gün öneriyor.
  *
  * Kariyer varsayımı: 4/a, ilk giriş 20 yaşında, kesintisiz yılda 360 gün,
  * borçlanma yok. Yürürlükteki kural ve gün/süre şartlarının tarihleri sitenin
@@ -43,7 +48,7 @@ var METINLER = {
   t4068: { esas: "2/4068", gelis: "2026-11-16", komisyon: "2026-11-18", iade: "2026-11-24", durum: "GERİ ALINDI",
     satirlar: [[1999, 49, 51], [2000, 50, 52], [2001, 51, 53], [2002, 52, 54], [2003, 53, 55],
       [2004, 54, 56], [2005, 55, 57], [2006, 56, 58], [2007, 57, 59], [2008, 58, 60]] },
-  basin: { tarih: "2026-12-06",
+  basin: { tarih: "2026-12-06", kaynak: "Emeklilikte Adalet Derneği", kaynakTarihi: "2026-08-09", sonrasi2009: [53, 55, 7200],
     satirlar: [[1999, 43, 45, 6400], [2000, 43, 45, 6400], [2001, 44, 46, 6475], [2002, 45, 47, 6550],
       [2003, 46, 48, 6625], [2004, 47, 49, 6700], [2005, 48, 50, 6775], [2006, 49, 51, 6850],
       [2007, 50, 52, 6925], [2008, 51, 53, 7000]] }

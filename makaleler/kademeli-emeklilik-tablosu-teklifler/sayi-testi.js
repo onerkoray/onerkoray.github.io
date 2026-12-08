@@ -139,6 +139,13 @@ t.gecsin("basın grafiği başlığı", "Basındaki tablo, 2002'den sonra her sa
 t.gecsin("yoğunluk grafiği başlığı", "2023 ile 2028 arası; bugünkü kuralda " + yg[0].yurur.slice(0, 4));
 t.dogru("basın grafiği gün farkı 1999", ab[0][3] - a55[0][3] === 150);
 
+/* 10 — Basın tablosunun kaynağı: dernek sunumu (s.5), sayfa görüntüsüyle okundu */
+t.dogru("basın kaynağı dernek, 9 Ağustos 2026", T.basin.kaynak === "Emeklilikte Adalet Derneği" && T.basin.kaynakTarihi === "2026-08-09");
+t.gecsin("kaynak cümlesi", "sunumun 5. sayfası \"Önerilen kademeli yaş ile geçiş tablosu\" başlığını taşıyor");
+t.gecsin("2009 sonrası önerisi", "kadında " + T.basin.sonrasi2009[0] + ", erkekte " + T.basin.sonrasi2009[1] + " yaş ve " + n(T.basin.sonrasi2009[2]) + " gün öneriyor");
+t.gecsin("kaynaklarda sunum", "Emeklilikte Adalet Derneği sunumu");
+t.gecsin("süreç: dernek önerisi", "TBMM kaydı yok · dernek önerisi, Ağustos 2026");
+
 t.gecmesin("tablo uydurmaz: basın satırı teklif diye anılmaz", "taslağa göre");
 
 t.bitir();

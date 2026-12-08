@@ -97,20 +97,20 @@ function surec() {
     g += "</g>";
   });
   var yb = 238;
-  g += "<g><title>Basında " + gunUzun(T.basin.tarih) + " tarihli haberde yayımlanan tablo: TBMM'de karşılığı olan bir esas numarası yok</title>";
+  g += "<g><title>Basında " + gunUzun(T.basin.tarih) + " tarihli haberde yayımlanan tablo: " + T.basin.kaynak + " önerisi (" + gunUzun(T.basin.kaynakTarihi) + "); TBMM'de esas numarası yok</title>";
   g += yazi(0, yb + 5, "Basın tablosu", "deger kt-basin-ad");
   g += '<rect class="durum-yok" x="' + (x(0) - 10) + '" y="' + (yb - 13) + '" width="' + (x(4) - x(0) + 20) + '" height="26" rx="13"/>';
-  g += yazi((x(0) + x(4)) / 2, yb + 4.5, "TBMM kaydı yok · " + gunKisa(T.basin.tarih) + " haberi, kaynak gösterilmemiş", "durum-yazi", "middle");
+  g += yazi((x(0) + x(4)) / 2, yb + 4.5, "TBMM kaydı yok · dernek önerisi, " + ayAd(T.basin.kaynakTarihi), "durum-yazi", "middle");
   g += "</g>";
 
   var svg = kap("kt-surec", W, H, "Üç teklif ve basın tablosu, yasama aşamaları üzerinde",
     "2/2755: " + gunUzun(T.t2755.gelis) + " geldi, " + gunUzun(T.t2755.komisyon) + " komisyona havale edildi, " + n(bekle55) + " gündür komisyonda. " +
     "2/3988: " + gunUzun(T.t3988.gelis) + " geldi, " + gunUzun(T.t3988.komisyon) + " havale edildi, komisyonda. " +
     "2/4068: " + gunUzun(T.t4068.gelis) + " geldi, " + gunUzun(T.t4068.komisyon) + " havale edildi, " + gunUzun(T.t4068.iade) + " geri alındı. " +
-    "Basındaki tablonun TBMM kaydı yok. Hiçbiri komisyonda görüşülmedi.", g);
+    "Basındaki tablonun TBMM kaydı yok; kaynağı " + T.basin.kaynak + " önerisi. Hiçbiri komisyonda görüşülmedi.", g);
   return sekil("kt-surec", "Üç teklifin hiçbiri komisyon görüşmesine ulaşmadı",
     "TBMM kaydındaki adımlar, " + gunUzun(M.SORGU) + ". Dolu nokta: gerçekleşen adım ve tarihi.", svg,
-    "Kaynak: TBMM kanun teklifi kayıtları 2/2755, 2/3988 ve 2/4068; Gelen Kâğıtlar. Basın tablosu: " + gunUzun(T.basin.tarih) + " tarihli haber.");
+    "Kaynak: TBMM kanun teklifi kayıtları 2/2755, 2/3988 ve 2/4068; Gelen Kâğıtlar. Basın tablosu: " + T.basin.kaynak + " sunumu, s.5 (" + gunUzun(T.basin.kaynakTarihi) + "); " + gunUzun(T.basin.tarih) + " tarihli haberde taslak diye verildi.");
 }
 
 /* ------------------------------------------------ 2. basın ile 2/2755 */
@@ -157,7 +157,7 @@ function basin() {
     fark.map(function (r) { return r.yil + ": teklif " + r.yas55 + " yaş " + n(r.gun55) + " gün, tablo " + r.yasB + " yaş " + n(r.gunB) + " gün"; }).join("; ") + ".", g);
   return sekil("kt-basin", "Basındaki tablo, 2002'den sonra her satırda 2/2755'ten iki yaş ve 75 gün fazla istiyor",
     "Kadın emeklilik yaşı, ilk giriş yılına göre. Alttaki satır, tablonun istediği prim gününün teklif metninden farkı. Erkekte iki seri de iki yaş yukarıda; farklar aynı.", svg,
-    "Kaynak: TBMM teklif metni 2/2755 (madde, a–j bentleri); basın tablosu " + gunUzun(T.basin.tarih) + " tarihli haber. 2000 satırında teklifin (b) bendi esas alındı.");
+    "Kaynak: TBMM teklif metni 2/2755 (madde, a–j bentleri); basındaki tablo " + T.basin.kaynak + " sunumu, s.5 (" + gunUzun(T.basin.kaynakTarihi) + "). 2000 satırında teklifin (b) bendi esas alındı.");
 }
 
 /* ------------------------------------------------ 3. 2/3988, yoğunluk */
