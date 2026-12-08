@@ -501,14 +501,17 @@ jobs:
         run: |
           set -euo pipefail
           work="$(mktemp -d "$RUNNER_TEMP/bordro-asof.XXXXXX")"
-          archive=asof-contract-v0.2.0-linux-x86_64.tar.gz
+          # Özet bu dosyada sabit: sürümün kendi SHA256SUMS dosyasına
+          # güvenmek, sürüm değiştirilirse aynı yerden gelen özete güvenmek
+          # olurdu. Hazır Action bu yüzden kullanılmıyor.
+          archive=asof-contract-v0.3.0-linux-x86_64.tar.gz
           curl --fail --location --proto '=https' --proto-redir '=https' \
             --retry 3 --connect-timeout 10 --max-time 90 \
-            "https://github.com/onerkoray/asof-contract/releases/download/v0.2.0/$archive" \
+            "https://github.com/onerkoray/asof-contract/releases/download/v0.3.0/$archive" \
             --output "$work/$archive"
           (
             cd "$work"
-            printf '%s  %s\n' d6157b99e93862de900400ef0a4d809e0e1dac1cc9fcdf52f4bf609d8ef08595 "$archive" | sha256sum --check --strict
+            printf '%s  %s\n' 2a19678cb70be515cfff2ea236f8b10a514d44014b5f26ac237bb0045142a953 "$archive" | sha256sum --check --strict
             tar -xzf "$archive" ./asof-contract
           )
           node tools/mevzuat-guard.js "$work/asof-contract"
