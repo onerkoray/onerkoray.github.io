@@ -16,11 +16,11 @@
  ],
  "sayaclar": {
   "arac": 64,
-  "makale": 85,
+  "makale": 86,
   "metodoloji": 10,
   "grafik": 2,
   "sayfa": 13,
-  "indekslenebilir": 175
+  "indekslenebilir": 176
  },
  "sayfalar": [
   {
@@ -503,7 +503,7 @@
    "type": "sayfa",
    "parent": null,
    "title": "Koray Öner — Turkish Payroll, Tax and Pension Tools",
-   "description": "Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 85 tested articles and 11 papers with a DOI.",
+   "description": "Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 86 tested articles and 11 papers with a DOI.",
    "category": null,
    "published": "2026-10-20T07:35:08+03:00",
    "updated": "2026-12-08",
@@ -1185,7 +1185,7 @@
    "type": "sayfa",
    "parent": null,
    "title": "Çalışma Dizini: Araçlar, Yazılar ve Yayınlar",
-   "description": "Koray Öner'in çalışmaları tek yerde: 64 hesaplama aracı, 85 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
+   "description": "Koray Öner'in çalışmaları tek yerde: 64 hesaplama aracı, 86 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
    "category": null,
    "published": "2026-09-29T17:59:13+03:00",
    "updated": "2026-12-08",
@@ -2361,8 +2361,8 @@
    "description": "Kademeli emeklilik yasalaştı mı? Teklifin TBMM'deki gerçek durumu, kimleri kapsadığı ve 1999-2008 arası sigortalılara şu an uygulanan yaş ve prim gün şartları.",
    "category": "mevzuat",
    "published": "2026-09-05T01:00:45+03:00",
-   "updated": "2026-11-11",
-   "updatedAt": "2026-11-11T06:28:17+03:00",
+   "updated": "2026-12-08",
+   "updatedAt": "2026-12-08T17:20:17+03:00",
    "image": "https://korayoner.dev/images/makale/kademeli-emeklilik-son-durum.png",
    "imageTitle": "Kademeli Emeklilik Son Durum 2026 — Koray Öner",
    "related": [
@@ -2373,6 +2373,22 @@
     "https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/",
     "https://korayoner.dev/makaleler/"
    ],
+   "noindex": false
+  },
+  {
+   "url": "https://korayoner.dev/makaleler/kademeli-emeklilik-tablosu-teklifler/",
+   "dosya": "makaleler/kademeli-emeklilik-tablosu-teklifler/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "Kademeli Emeklilik Tablosu Hangi Teklifte Var?",
+   "description": "Basında dolaşan kademeli emeklilik tablosu TBMM'deki hiçbir teklifte yok. Üç teklif metnini okudum: biri yaşı kaldırıyor, biri geri alındı. Aynı kariyerde hesap.",
+   "category": "emeklilik-sosyal-guvenlik",
+   "published": "2026-12-08T17:39:11+03:00",
+   "updated": "2026-12-08",
+   "updatedAt": "2026-12-08T17:39:11+03:00",
+   "image": "https://korayoner.dev/images/makale/kademeli-emeklilik-tablosu-teklifler.png",
+   "imageTitle": "Kademeli Emeklilik Tablosu Hangi Teklifte Var? — Koray Öner",
+   "related": [],
    "noindex": false
   },
   {
@@ -3091,8 +3107,8 @@
    "description": "Yeni torba yasada ne var? Kasım'da iki çok konulu teklif geldi: 2/4042 3 Aralık'ta Genel Kurul'da kabul edildi, yayım bekliyor. 2026'da çıkan kanunlar ve takvim.",
    "category": "mevzuat",
    "published": "2026-09-05T02:57:58+03:00",
-   "updated": "2026-12-07",
-   "updatedAt": "2026-12-07T06:34:26+03:00",
+   "updated": "2026-12-08",
+   "updatedAt": "2026-12-08T17:20:17+03:00",
    "image": "https://korayoner.dev/images/makale/torba-yasa-ne-var-ne-yok.png",
    "imageTitle": "Torba Yasa 2026-2027: Ne Var, Ne Yok — Koray Öner",
    "related": [

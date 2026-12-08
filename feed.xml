@@ -3,10 +3,37 @@
   <channel>
     <title>Koray Öner — Araçlar ve Yazılar</title>
     <link>https://korayoner.dev/</link>
-    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 85 yazı.</description>
+    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 86 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 08 Dec 2026 02:57:20 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 14:39:11 GMT</lastBuildDate>
+    <item>
+      <title>Kademeli Emeklilik Tablosu Hangi Teklifte Var?</title>
+      <link>https://korayoner.dev/makaleler/kademeli-emeklilik-tablosu-teklifler/</link>
+      <guid>https://korayoner.dev/makaleler/kademeli-emeklilik-tablosu-teklifler/</guid>
+      <pubDate>Tue, 08 Dec 2026 14:39:11 GMT</pubDate>
+      <dcterms:modified>2026-12-08T17:39:11+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>Basında dolaşan kademeli emeklilik tablosu TBMM'deki hiçbir teklifte yok. Üç teklif metnini okudum: biri yaşı kaldırıyor, biri geri alındı. Aynı kariyerde hesap.</description>
+    </item>
+    <item>
+      <title>Kademeli Emeklilik Son Durum 2026</title>
+      <link>https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/</link>
+      <guid>https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/</guid>
+      <pubDate>Fri, 04 Sep 2026 22:00:45 GMT</pubDate>
+      <dcterms:modified>2026-12-08T17:20:17+03:00</dcterms:modified>
+      <category>Mevzuat</category>
+      <description>Kademeli emeklilik yasalaştı mı? Teklifin TBMM'deki gerçek durumu, kimleri kapsadığı ve 1999-2008 arası sigortalılara şu an uygulanan yaş ve prim gün şartları.</description>
+    </item>
+    <item>
+      <title>Torba Yasa 2026-2027: Ne Var, Ne Yok</title>
+      <link>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</link>
+      <guid>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</guid>
+      <pubDate>Fri, 04 Sep 2026 23:57:58 GMT</pubDate>
+      <dcterms:modified>2026-12-08T17:20:17+03:00</dcterms:modified>
+      <category>Mevzuat</category>
+      <description>Yeni torba yasada ne var? Kasım'da iki çok konulu teklif geldi: 2/4042 3 Aralık'ta Genel Kurul'da kabul edildi, yayım bekliyor. 2026'da çıkan kanunlar ve takvim.</description>
+    </item>
     <item>
       <title>TCMB Döviz Kurları — 7 Aralık 2026</title>
       <link>https://korayoner.dev/doviz-kurlari/</link>
@@ -51,15 +78,6 @@
       <dcterms:modified>2026-12-07T07:05:30+03:00</dcterms:modified>
       <category>Emeklilik &amp; Sosyal Güvenlik</category>
       <description>2/4042 sayılı teklif: 2017 öncesi 60/g GSS borcu silinecek, kadın ve genç istihdamı teşviki 2028'e uzayacak. Teşvik asgari ücrette ayda 6.523,43 TL.</description>
-    </item>
-    <item>
-      <title>Torba Yasa 2026-2027: Ne Var, Ne Yok</title>
-      <link>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</link>
-      <guid>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</guid>
-      <pubDate>Fri, 04 Sep 2026 23:57:58 GMT</pubDate>
-      <dcterms:modified>2026-12-07T06:34:26+03:00</dcterms:modified>
-      <category>Mevzuat</category>
-      <description>Yeni torba yasada ne var? Kasım'da iki çok konulu teklif geldi: 2/4042 3 Aralık'ta Genel Kurul'da kabul edildi, yayım bekliyor. 2026'da çıkan kanunlar ve takvim.</description>
     </item>
     <item>
       <title>Doğum Parası Ne Kadar? 24 Haftalık İzin Hesabı</title>
@@ -357,15 +375,6 @@
       <dcterms:modified>2026-11-11T07:00:23+03:00</dcterms:modified>
       <category>Emeklilik &amp; Sosyal Güvenlik</category>
       <description>Gençlere ayda 19 bin TL maaş değil: kamu kurumunda katılınan her gün için 1.375 TL. Kimler alır, ayda kaç gün, emekliliğe sayılır mı ve programlar nerede.</description>
-    </item>
-    <item>
-      <title>Kademeli Emeklilik Son Durum 2026</title>
-      <link>https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/</link>
-      <guid>https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/</guid>
-      <pubDate>Fri, 04 Sep 2026 22:00:45 GMT</pubDate>
-      <dcterms:modified>2026-11-11T06:28:17+03:00</dcterms:modified>
-      <category>Mevzuat</category>
-      <description>Kademeli emeklilik yasalaştı mı? Teklifin TBMM'deki gerçek durumu, kimleri kapsadığı ve 1999-2008 arası sigortalılara şu an uygulanan yaş ve prim gün şartları.</description>
     </item>
     <item>
       <title>2025 Kesin Hesabı: Bütçe ve Borç Sınırı</title>
