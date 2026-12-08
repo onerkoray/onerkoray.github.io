@@ -17,7 +17,10 @@ var t = S.yazi(__dirname);
 
 var AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 function ay(d) { return AY[+d.slice(5, 7) - 1] + " " + d.slice(0, 4); }
-function hucre(s, k) { return ay(s[k]) + " (" + s[k + "Yasi"] + ")"; }
+var AY3 = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
+function ayKisa(d) { return AY3[+d.slice(5, 7) - 1] + " " + d.slice(0, 4); }
+/* Tablo hücresi: kalın yaş, kısa ay; şart sorgu gününde dolmuşsa işaret ve gizli yazı. */
+function hucre(s, k) { return s[k + "Yasi"] + " " + ayKisa(s[k]) + (k !== "yurur" && s[k] <= M.SORGU ? " ✓ , şart dolmuş" : ""); }
 function n(x) { return x.toLocaleString("tr-TR"); }
 var T = M.METINLER;
 
@@ -116,11 +119,26 @@ t.dogru("title ≤60", title.length <= 60, title.length);
 t.dogru("description ≤165", desc.length <= 165, desc.length);
 var jl = JSON.parse(t.html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/)[1]);
 var sss = jl["@graph"].filter(function (g) { return g["@type"] === "FAQPage"; })[0].mainEntity;
-t.dogru("dört SSS", sss.length === 4);
+t.dogru("beş SSS", sss.length === 5);
 sss.forEach(function (q) {
   t.gecsin("SSS soru " + q.name, q.name);
   t.gecsin("SSS cevap " + q.name, q.acceptedAnswer.text);
 });
+/* 9 — Giriş yılına göre 2/2755 yaşı (SSS), grafik başlıkları */
+var EK = { 2003: "'te", 2004: "'te", 2005: "'te", 2006: "'da", 2007: "'de", 2008: "'de" };
+t.dogru("1999-2002 kadın 43", a55.slice(0, 4).every(function (r) { return r[1] === 43; }) && a55[4][1] !== 43);
+t.gecsin("SSS 1999-2002", "kadında 1999-2002 girişlerinde " + a55[0][1]);
+a55.slice(4).forEach(function (r) { t.gecsin("SSS " + r[0], r[0] + EK[r[0]] + " " + r[1]); });
+t.dogru("erkek her yıl iki yaş fazla", a55.every(function (r) { return r[2] - r[1] === 2; }));
+t.gecsin("SSS erkek uçları", "iki yaş fazlası (" + a55[0][2] + "'ten " + a55[9][2] + "'e)");
+t.gecsin("SSS gün uçları", "Prim günü " + n(a55[0][3]) + "'den " + n(a55[9][3]) + "'e");
+var bek = Math.round((Date.parse(M.SORGU) - Date.parse(T.t2755.komisyon)) / 864e5);
+t.gecsin("süreç: 2/2755 bekleme", "komisyonda, " + n(bek) + " gündür");
+t.gecsin("süreç başlığı", "Üç teklifin hiçbiri komisyon görüşmesine ulaşmadı");
+t.gecsin("basın grafiği başlığı", "Basındaki tablo, 2002'den sonra her satırda 2/2755'ten iki yaş ve 75 gün fazla istiyor");
+t.gecsin("yoğunluk grafiği başlığı", "2023 ile 2028 arası; bugünkü kuralda " + yg[0].yurur.slice(0, 4));
+t.dogru("basın grafiği gün farkı 1999", ab[0][3] - a55[0][3] === 150);
+
 t.gecmesin("tablo uydurmaz: basın satırı teklif diye anılmaz", "taslağa göre");
 
 t.bitir();

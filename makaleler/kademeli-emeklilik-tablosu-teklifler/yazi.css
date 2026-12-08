@@ -1,0 +1,54 @@
+/* Kademeli emeklilik tablosu yazısı: gövde grafikleri ve iki büyük tablo.
+   Görselleri tools/kademe-teklif-gorselleri.js yazar. Renk yalnız --dv-*
+   tokenlarından; seri sırası kapakla aynı: 2/2755 --dv-1, basın tablosu
+   --dv-2, 2/3988 --dv-3, geri alınan 2/4068 soluk. Yazı metin tokenında. */
+
+/* ---- Grafikler ------------------------------------------------------ */
+.kt-grafik svg .kt-halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.kt-grafik svg .kt-s1 { --kt-renk: var(--dv-1); }
+.kt-grafik svg .kt-s3 { --kt-renk: var(--dv-3); }
+.kt-grafik svg .kt-geri { --kt-renk: var(--dv-mute); }
+.kt-grafik svg .kt-yol { fill: none; stroke: var(--kt-renk); stroke-width: 3; stroke-linecap: round; }
+.kt-grafik svg .kt-bekle { fill: none; stroke: var(--kt-renk); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.kt-grafik svg .kt-nokta { fill: var(--kt-renk); stroke: var(--bg); stroke-width: 2; }
+.kt-grafik svg .kt-bos { fill: var(--bg); stroke: var(--kt-renk); stroke-width: 1.5; stroke-dasharray: 2 2; }
+.kt-grafik svg .kt-cikis { fill: var(--dv-loss); }
+.kt-grafik svg .kt-geri .durum-yazi { fill: var(--dv-loss-ink); }
+.kt-grafik svg .kt-geri .deger { fill: var(--text-muted); }
+.kt-grafik svg .kt-basin-ad { fill: var(--dv-2-ink); }
+
+.kt-grafik svg .kt-s1-dolu { fill: var(--dv-1); stroke: var(--bg); stroke-width: 1.5; }
+.kt-grafik svg .kt-s2-halka { fill: none; stroke: var(--dv-2); stroke-width: 2.5; }
+.kt-grafik svg .kt-bag { fill: none; stroke: var(--dv-mute); stroke-width: 2; }
+.kt-grafik svg .kt-fark { font-size: 12px; }
+
+.kt-grafik svg .kt-cubuk { fill: var(--dv-3); }
+.kt-grafik svg .kt-bugunku { fill: none; stroke: var(--text); stroke-width: 1.5; }
+
+/* Hover: çizimdeki bir öğe öne çıkar, ötekiler geri çekilir. Hareket yok. */
+@media (hover: hover) {
+  .kt-grafik svg g[class], .kt-grafik svg g:not([class]) { transition: opacity .15s ease; }
+  .kt-grafik svg:has(g > title):hover g:has(> title):not(:hover) { opacity: .45; }
+}
+
+/* ---- Tablolar ------------------------------------------------------- */
+.kt-anahtar { margin: 1.5rem 0 1rem; font-size: var(--step--1); line-height: 1.6; color: var(--text-muted); }
+.kt-anahtar .kt-yas { color: var(--text); }
+.kt-anahtar-tik { display: inline-block; }
+
+:root main:has(.ed-article-hero) table.kt-tablo :is(th, td) { white-space: nowrap; vertical-align: baseline; }
+:root main:has(.ed-article-hero) table.kt-tablo tbody th { font-weight: 600; }
+.kt-yas { font-size: 1.0625rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+.kt-ay { font-size: .8125rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.kt-tik { margin-left: .3rem; font-size: .8125rem; font-weight: 700; color: var(--dv-gain-ink); }
+
+/* Bugünkü kural: karşılaştırmanın sabit noktası. */
+:root main:has(.ed-article-hero) table.kt-tablo :is(th, td).kt-bugun {
+  background: var(--surface-2);
+  padding-left: .75rem; padding-right: .75rem;
+}
+:root main:has(.ed-article-hero) table.kt-tablo thead th.kt-bugun { color: var(--text); }
+/* Geri alınan teklif: okunur, ama masada değil. */
+:root main:has(.ed-article-hero) table.kt-tablo td.kt-geri .kt-yas { color: var(--text-muted); font-weight: 500; }
+/* Şartı bugün dolmuş hücre: yazıyla ve işaretle söylenir, zemin yalnız destek. */
+:root main:has(.ed-article-hero) table.kt-tablo td.kt-dolmus { background: color-mix(in srgb, var(--dv-gain) 11%, transparent); }

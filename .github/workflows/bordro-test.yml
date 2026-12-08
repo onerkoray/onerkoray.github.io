@@ -753,6 +753,8 @@ jobs:
       # 8 Aralık 2026: kademeli emeklilik teklif metinleri ve basındaki tablo.
       - name: Kademeli emeklilik teklif tablosu yazısının sayıları
         run: node makaleler/kademeli-emeklilik-tablosu-teklifler/sayi-testi.js
+      - name: Kademeli emeklilik teklif yazısının grafik ve tabloları modülle aynı
+        run: node tools/kademe-teklif-gorselleri.js --check
       # 7 Aralık 2026: 2/4042 kabulünden iki yazı (staj katkısı, GSS silme takvimi).
       - name: Stajyer ücreti ve Devlet katkısı yazısının sayıları
         run: node makaleler/stajyer-ucreti-devlet-katkisi/sayi-testi.js
