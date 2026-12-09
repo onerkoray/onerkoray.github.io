@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 86 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 08 Dec 2026 18:25:29 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 00:02:41 GMT</lastBuildDate>
+    <item>
+      <title>TCMB Döviz Kurları — 8 Aralık 2026</title>
+      <link>https://korayoner.dev/doviz-kurlari/</link>
+      <guid>https://korayoner.dev/doviz-kurlari/</guid>
+      <pubDate>Fri, 04 Sep 2026 19:11:41 GMT</pubDate>
+      <dcterms:modified>2026-12-09T00:02:41+00:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>8 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 51,05 TL, euro 55,41 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.</description>
+    </item>
     <item>
       <title>Kademeli Emeklilik Son Durum 2026</title>
       <link>https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/</link>
@@ -33,15 +42,6 @@
       <dcterms:modified>2026-12-08T17:20:17+03:00</dcterms:modified>
       <category>Mevzuat</category>
       <description>Yeni torba yasada ne var? Kasım'da iki çok konulu teklif geldi: 2/4042 3 Aralık'ta Genel Kurul'da kabul edildi, yayım bekliyor. 2026'da çıkan kanunlar ve takvim.</description>
-    </item>
-    <item>
-      <title>TCMB Döviz Kurları — 7 Aralık 2026</title>
-      <link>https://korayoner.dev/doviz-kurlari/</link>
-      <guid>https://korayoner.dev/doviz-kurlari/</guid>
-      <pubDate>Fri, 04 Sep 2026 19:11:41 GMT</pubDate>
-      <dcterms:modified>2026-12-08T02:57:20+00:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>7 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 51,02 TL, euro 55,35 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.</description>
     </item>
     <item>
       <title>GSS Borcu Silindi mi? 2017 Öncesi ve Sonrası</title>
