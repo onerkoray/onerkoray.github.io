@@ -397,7 +397,7 @@ PAGE = """<!DOCTYPE html>
   <meta name="description" content="{tarih_metin} tarihli TCMB resmî döviz kurları: dolar {usd_satis} TL, euro {eur_satis} TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.">
   <meta name="author" content="Koray Öner">
   <link rel="author" href="https://github.com/onerkoray">
-  <meta name="theme-color" content="#0e7c66" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">

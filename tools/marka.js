@@ -4,8 +4,9 @@
  *
  * Site sahibinin verdiği taslaktan: üç sütun yükselir, tepeleri eğik; altlarından
  * sağa doğru kalkan bir eğri geçer ve sütunları aynı çizgiden keser. Okuması:
- * brüt, kesintiler ve net; hesap ilerledikçe büyüyen birikim. Renkler sitenin
- * paletinden: mürekkep zemin, kâğıt sütunlar, marka yeşili eğri.
+ * brüt, kesintiler ve net; hesap ilerledikçe büyüyen birikim. Çizim aynı;
+ * renk ve kap 10 Aralık 2026'da asof ve Translationum logolarının ailesine
+ * alındı: koyu zemin, 7/32 köşe, indigo sütunlar, amber eğri.
  *
  * ÇIKTI
  *   logo.svg (64x64) ve kök favicon sembolü (--sembol). tools/favikon.py sembolü
@@ -21,9 +22,9 @@ var fs = require("fs");
 var path = require("path");
 var KOK = path.dirname(__dirname);
 
-/* Renkler style.css'ten: --text (zemin), --bg (sütun), --marka (eğri).
+/* Renkler style.css'ten: --logo-zemin, --marka (sütun), --marka-2 (eğri).
    tools/favikon-test.js aynı üçünü favicon.svg'de arar. */
-var RENK = { zemin: "#17201d", sutun: "#f5f7f6", egri: "#0e7c66" };
+var RENK = { zemin: "#14171d", sutun: "#7d93f0", egri: "#c88626" };
 
 /* Çizim taslağın kendi koordinatlarında (yaklaşık 454 x 392 birimlik kutu). */
 var KUTU = { x: 543, y: 256, w: 454, h: 392 };
@@ -82,7 +83,7 @@ function logo() {
     "    @media (prefers-reduced-motion: reduce) { .lg-s, .lg-e, .lg-isik { animation: none } }\n" +
     "  </style>\n" +
     '  <g transform="scale(2)">\n' +
-    '    <rect width="32" height="32" rx="2" fill="' + RENK.zemin + '"/>\n' +
+    '    <rect width="32" height="32" rx="7" fill="' + RENK.zemin + '"/>\n' +
     '    <g transform="translate(4 ' + f(3 + ty) + ") scale(" + f(olcek) + ") translate(-" + KUTU.x + " -" + KUTU.y + ')">\n' +
     "      <defs>" + clip +
     '<linearGradient id="lg-ig"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
@@ -95,10 +96,10 @@ function logo() {
 
 function main() {
   var hedef = path.join(KOK, "logo.svg"), yeni = logo();
-  if (process.argv.indexOf("--sembol") !== -1) { process.stdout.write(sembol()); return 0; }
+  if (process.argv.indexOf("--sembol") !== -1) { process.stdout.write(sembol(RENK.sutun)); return 0; }
   if (process.argv.indexOf("--check") !== -1) {
     var fav = fs.readFileSync(path.join(KOK, "favicon.svg"), "utf8");
-    if (!fs.existsSync(hedef) || fs.readFileSync(hedef, "utf8") !== yeni || fav.indexOf(sembol()) === -1) {
+    if (!fs.existsSync(hedef) || fs.readFileSync(hedef, "utf8") !== yeni || fav.indexOf(sembol(RENK.sutun)) === -1) {
       console.error("  logo.svg ya da favicon.svg üreteçle aynı değil");
       console.log("Düzeltmek için: node tools/marka.js, sonra python tools/favikon.py ve python tools/ikon.py");
       return 1;

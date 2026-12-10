@@ -42,10 +42,10 @@
 .vk-ilk { border-color: color-mix(in srgb, var(--text) 35%, var(--border)); box-shadow: var(--shadow); }
 .vk-ad { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--text-muted); flex-wrap: wrap; }
 .vk-ad i, .vk-lejant i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--dv-mute); flex: none; }
-.vk-rozet { font-size: .7rem; font-weight: 600; letter-spacing: .03em; text-transform: uppercase; color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; }
+.vk-rozet { font-size: .8rem; font-weight: 600; color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 1px 7px; }
 .vk-deger { font-size: 1.3rem; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
 .vk-ilk .vk-deger { font-size: 1.5rem; }
-.vk-satir { font-size: .78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.vk-satir { font-size: .8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .vk-arti { color: var(--dv-gain-ink); }
 .vk-eksi { color: var(--dv-loss-ink); }
 
@@ -101,7 +101,7 @@
   padding: .55rem .7rem; border: 1px solid var(--border); border-radius: 2px;
   background: color-mix(in srgb, var(--surface) 94%, transparent);
   box-shadow: 0 8px 24px rgba(16, 24, 20, .12);
-  font: 500 .76rem/1.45 var(--font-mono); color: var(--text); font-variant-numeric: tabular-nums;
+  font: 500 .8rem/1.45 var(--font-mono); color: var(--text); font-variant-numeric: tabular-nums;
 }
 .gr-ipucu[hidden] { display: none; }
 .gr-ipucu b { display: block; font-weight: 700; margin-bottom: .2rem; }
@@ -134,7 +134,7 @@
 .veri-tablo { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
 .veri-tablo caption { text-align: left; font-size: .8rem; color: var(--text-muted); padding-bottom: .4rem; }
 .veri-tablo th, .veri-tablo td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-.veri-tablo thead th { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
+.veri-tablo thead th { font-size: .8rem; font-weight: 600; color: var(--text-muted); }
 .veri-tablo tbody th { font-weight: 600; white-space: nowrap; }
 .veri-tablo .sayi { text-align: right; white-space: nowrap; }
 .veri-tablo small { color: var(--text-muted); font-size: .78em; }

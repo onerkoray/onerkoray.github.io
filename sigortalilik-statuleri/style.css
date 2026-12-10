@@ -33,7 +33,7 @@
   padding: 1.4rem 1.4rem 1.2rem; background: var(--surface);
   border: 1px solid var(--border); border-top: 3px solid var(--text);
 }
-.sb-etiket { margin: 0; font: 600 var(--type-label)/1.4 var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-muted); }
+.sb-etiket { margin: 0; font: 600 var(--type-label)/1.4 var(--font-body); color: var(--text-muted); }
 .sb-statu { margin: .2rem 0 0; font: 800 clamp(2.6rem, 2rem + 2.5vw, 3.6rem)/1 var(--font-display); letter-spacing: -.04em; }
 .sb-ad { margin: .35rem 0 .9rem; font-weight: 700; font-size: var(--type-card-title); }
 .sb-gerekce { margin: 0; padding-left: 1.1rem; color: var(--text-muted); }
@@ -91,7 +91,7 @@
 
 .sd-liste { display: grid; gap: 1.5rem; margin: 1rem 0 2.5rem; }
 .sd-statu { padding: clamp(1.1rem, 2.5vw, 1.75rem); background: var(--surface); border: 1px solid var(--border); scroll-margin-top: 6rem; }
-.sd-ust { margin: 0; font: 600 var(--type-label)/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+.sd-ust { margin: 0; font: 600 var(--type-label)/1.4 var(--font-body); color: var(--text-muted); }
 .sd-statu h3 { margin: .35rem 0 .5rem; font-size: clamp(1.3rem, 1.1rem + 1vw, 1.7rem); letter-spacing: -.02em; }
 .sd-statu h4 { margin: 1.4rem 0 .5rem; font-size: var(--type-card-description); }
 .sd-statu > p, .sd-statu > ul { max-inline-size: 70ch; }
@@ -100,7 +100,7 @@
 .sd-eyt { --c: var(--dv-1); }
 .sd-gecis { --c: var(--dv-2); }
 .sd-yeni { --c: var(--dv-3); }
-.sd-donem-ad { margin: 0 0 .6rem; font: 600 var(--type-label)/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.sd-donem-ad { margin: 0 0 .6rem; font: 600 var(--type-label)/1.4 var(--font-body); color: var(--text-muted); }
 .sd-prim { margin-top: 1rem; padding: .8rem 1rem; background: var(--surface-2); }
 .sd-git { margin: 1rem 0 0; font-weight: 600; font-size: var(--type-metadata); }
 

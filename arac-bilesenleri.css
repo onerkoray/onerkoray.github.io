@@ -1,8 +1,8 @@
 /* Sonuç yüzeyi v1: yalnız opt-in pilotlar. Eski araçların genel sınıflarını
    yeniden tanımlamak, taşıma tamamlanmadan onların görünümünü değiştirirdi. */
 :root {
-  --rs-radius: 2px;
-  --rs-value-size: clamp(2rem, 4vw, 3rem);
+  --rs-radius: var(--radius-card);
+  --rs-value-size: clamp(1.75rem, 3vw, 2.25rem);
   --rs-secondary-size: clamp(1.25rem, 2vw, 1.5rem);
   --rs-label-size: .75rem;
   --rs-gap: clamp(1rem, 2vw, 1.5rem);
@@ -12,8 +12,8 @@
 @media(prefers-color-scheme:dark) {
   :root:not([data-theme]):has(body.rs-tool) {
     color-scheme:dark;
-    --bg:#0b0d10; --surface:#14181d; --surface-2:#1b2027;
-    --border:#2a313a; --text:#eef1f4; --text-muted:#a4adb6;
+    --bg:#0b0d10; --surface:#14171d; --surface-2:#1b1f27;
+    --border:#262a31; --border-2:#373c45; --text:#e6e8eb; --text-muted:#9aa1ab;
   }
 }
 .rs-tool .calc { padding-top:1rem; }
@@ -33,16 +33,16 @@
 .rs-tool [hidden] { display:none !important; }
 .rs-tool .byline { margin-bottom:2rem; }
 .rs-tool .faq-list { display:grid; gap:.75rem; }
-.rs-tool .faq details { border:1px solid var(--border); padding:.5rem 1rem; border-radius:2px; }
+.rs-tool .faq details { border:1px solid var(--border); padding:.5rem 1rem; border-radius:var(--radius); }
 .rs-tool .faq summary { cursor:pointer; padding:.5rem 0; font-weight:650; }
-.rs-tool .disclaimer,.rs-tool .formula { padding:1rem; background:var(--surface-2); border-left:2px solid var(--border); }
+.rs-tool .disclaimer,.rs-tool .formula { padding:1rem; background:var(--surface); border:1px solid var(--border); border-radius:var(--rs-radius); }
 .rs-tool .tax-table,.rs-tool .brackets { border-collapse:collapse; width:100%; }
 .rs-tool .tax-table :is(th,td),.rs-tool .brackets :is(th,td) { padding:.6rem; text-align:left; border-bottom:1px solid var(--border); }
 .rs-tool .table-wrap { overflow-x:auto; }
 /* Sonuç sabit kalır: tutar bir düğme değildir. */
 .rs-tool .rs-surface { margin-top:1.5rem; padding:var(--rs-gap); background:var(--surface); border:1px solid var(--border); border-radius:var(--rs-radius); box-shadow:none; transform:none; }
 .rs-tool .rs-surface h3 { font-size:1.1rem; line-height:1.4; margin:1.5rem 0 .75rem; }
-.rs-tool .rs-eyebrow { font:500 var(--rs-label-size)/1.5 var(--font-mono); text-transform:uppercase; letter-spacing:.08em; margin:0 0 .5rem; color:var(--text-muted); }
+.rs-tool .rs-eyebrow { font:500 var(--rs-label-size)/1.5 var(--font-body); margin:0 0 .5rem; color:var(--text-muted); }
 .rs-tool .rs-answer { padding-bottom:1.25rem; border-bottom:1px solid var(--border); }
 .rs-tool .rs-number { display:block; font:750 var(--rs-value-size)/1.15 var(--font-display); letter-spacing:-.025em; color:var(--text); overflow-wrap:anywhere; }
 .rs-tool .rs-unit { font-size:1rem; letter-spacing:0; white-space:nowrap; }
@@ -79,7 +79,7 @@
 .rs-tool .rs-table caption { text-align:left; padding:.75rem 0; font-weight:650; color:var(--text); }
 .rs-tool .rs-table :is(th,td) { padding:.75rem .6rem; text-align:right; border-bottom:1px solid var(--border); white-space:nowrap; }
 .rs-tool .rs-table th:first-child { text-align:left; }
-.rs-tool .rs-table thead th { font:500 .75rem var(--font-mono); color:var(--text-muted); }
+.rs-tool .rs-table thead th { font:500 .8rem var(--font-mono); color:var(--text-muted); }
 .rs-tool .rs-table .rs-event { background:color-mix(in srgb,var(--dv-2) 10%,var(--surface)); }
 .rs-tool .rs-event-label { display:block; font-size:.7rem; font-weight:500; color:var(--text-muted); }
 .rs-tool .rs-time { list-style:none; padding:0; margin:1rem 0; }

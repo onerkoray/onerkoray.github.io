@@ -12,7 +12,7 @@
  * (#4b64ae çivit / #ca653c kiremit / #33a182 petrol — krem ve koyu zeminde
  * bütün kontroller PASS; 8 Kasım 2026'da Excel varsayılanı gibi duran
  * mavi-turuncu-yeşilin yerine geldi).
- * Marka yeşili #0e7c66 kategorik seri olarak KULLANILMAZ: kroma tabanının
+ * Marka rengi (indigo #2b47b5) kategorik seri olarak KULLANILMAZ: kroma tabanının
  * altında kalıyor ve veri işareti olarak gri okunuyor. Tek serili grafiklerde
  * ise ayırt etme sorunu olmadığı ve kontrastı daha iyi olduğu için kullanılır.
  *
@@ -52,11 +52,12 @@ var OTV = require(path.join(__dirname, "..", "otv-hesaplama", "tarife.js"));
 var BORDRO = require(path.join(__dirname, "..", "bordro", "parametreler.js"));
 
 var R = {
-  zemin: "#f7f5f0",
-  murekkep: "#17201d",
-  ikincil: "#56605c",
-  izgara: "#e2ddd2",
-  marka: "#0e7c66",     // tek serili işaretler
+  /* 10 Aralık 2026: site paletiyle aynı (beyaz zemin, indigo tek seri). */
+  zemin: "#ffffff",
+  murekkep: "#111318",
+  ikincil: "#5e6470",
+  izgara: "#e6e8ec",
+  marka: "#2b47b5",     // tek serili işaretler
   s1: "#4b64ae",        // kategorik 1 — çivit
   s2: "#ca653c",        // kategorik 2 — kiremit
   s3: "#33a182"         // kategorik 3 — petrol
@@ -2393,7 +2394,7 @@ function pesinTaksitGrafigi() {
 function pesinTaksitTakvimSvg() {
   var p = require(path.join(KOK, "makaleler", "pesin-indirim-mi-taksit-mi", "hesap.js")).ornek();
   var W = 800, H = 340, s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Altı taksitin ilki bugün veya bir ay sonra alınır; toplam aynı fakat zaman çizelgesi farklıdır">';
-  s += '<style>text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}</style><rect width="800" height="340" fill="' + R.zemin + '"/><rect width="8" height="340" fill="' + R.marka + '"/>';
+  s += '<style>text{font-family:Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}</style><rect width="800" height="340" fill="' + R.zemin + '"/><rect width="8" height="340" fill="' + R.marka + '"/>';
   s += '<text x="36" y="43" font-size="21" font-weight="700" fill="' + R.murekkep + '">Aynı toplam, farklı ödeme başlangıcı</text>';
   [0, 1].forEach(function (ilk, satir) {
     var yy = 113 + satir * 123, renk = ilk ? R.s1 : R.s2;
@@ -3324,15 +3325,15 @@ var KAPAKLAR = {
       var son = 100000 * Math.pow(1.02, 12);
       return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="Varsayımsal karşılaştırmada aylık net yüzde 2 eşik noktası">' +
         '<text x="24" y="30" font-size="16" fill="#56605c">100.000 TL · 12 ay · örnek senaryo</text>' +
-        '<text x="24" y="89" font-size="46" font-weight="800" fill="#17201d">Eşik: aylık net %2</text>' +
+        '<text x="24" y="89" font-size="46" font-weight="800" fill="#111318">Eşik: aylık net %2</text>' +
         '<text x="24" y="120" font-size="17" fill="#56605c">İki yolun son birikimi: ' + nf0.format(son) + ' TL</text>' +
         '<path d="M50 167 H550" stroke="#b9c9c2" stroke-width="3"/>' +
-        '<circle cx="70" cy="167" r="6" fill="#0e7c66"/><circle cx="300" cy="167" r="9" fill="#17201d"/><circle cx="530" cy="167" r="6" fill="#205dab"/>' +
+        '<circle cx="70" cy="167" r="6" fill="#2b47b5"/><circle cx="300" cy="167" r="9" fill="#111318"/><circle cx="530" cy="167" r="6" fill="#205dab"/>' +
         '<rect x="24" y="196" width="171" height="96" rx="12" fill="#e3efe8"/>' +
         '<rect x="214" y="196" width="171" height="96" rx="12" fill="#e8e7e1"/>' +
         '<rect x="404" y="196" width="171" height="96" rx="12" fill="#e4ebf6"/>' +
-        '<g font-size="30" font-weight="800" text-anchor="middle"><text x="109" y="235" fill="#0e7c66">%1</text><text x="299" y="235" fill="#17201d">%2</text><text x="489" y="235" fill="#205dab">%3</text></g>' +
-        '<g font-size="17" font-weight="600" text-anchor="middle" fill="#17201d"><text x="109" y="268">Kapatma önde</text><text x="299" y="268">Eşit sonuç</text><text x="489" y="268">Mevduat önde</text></g>' +
+        '<g font-size="30" font-weight="800" text-anchor="middle"><text x="109" y="235" fill="#2b47b5">%1</text><text x="299" y="235" fill="#111318">%2</text><text x="489" y="235" fill="#205dab">%3</text></g>' +
+        '<g font-size="17" font-weight="600" text-anchor="middle" fill="#111318"><text x="109" y="268">Kapatma önde</text><text x="299" y="268">Eşit sonuç</text><text x="489" y="268">Mevduat önde</text></g>' +
         '<text x="24" y="337" font-size="15" fill="#56605c">Serbest kalan taksitler biriktirilir. Getiriler varsayımsaldır.</text></svg>';
     }
   },
@@ -3576,7 +3577,7 @@ var KART_SABLON =
   "*{margin:0;padding:0;box-sizing:border-box}" +
   "html,body{width:800px;height:500px;overflow:hidden}" +
   "body{background:" + R.zemin + ";color:" + R.murekkep + ";" +
-  'font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;' +
+  'font-family:Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;' +
   "display:flex;align-items:center;justify-content:center;padding:30px 34px;position:relative}" +
   ".serit{position:absolute;left:0;top:0;bottom:0;width:8px;background:" + R.marka + "}" +
   "svg{width:100%;height:auto}" +
@@ -3587,11 +3588,11 @@ var SABLON =
   "*{margin:0;padding:0;box-sizing:border-box}" +
   "html,body{width:1200px;height:630px;overflow:hidden}" +
   "body{background:" + R.zemin + ";color:" + R.murekkep + ";" +
-  'font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;' +
+  'font-family:Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;' +
   "display:flex;align-items:center;gap:36px;padding:48px 56px;position:relative}" +
   ".sol{width:432px;flex:none}" +
   ".kicker{font-size:19px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:" + R.marka + ";margin-bottom:20px}" +
-  ".baslik{font-family:Georgia,\"Times New Roman\",serif;font-size:{fs}px;line-height:1.1;letter-spacing:-.02em;font-weight:700}" +
+  ".baslik{font-family:Inter,\"Segoe UI\",sans-serif;font-size:{fs}px;line-height:1.1;letter-spacing:-.02em;font-weight:700}" +
   ".alt{margin-top:20px;font-size:21px;line-height:1.45;color:" + R.ikincil + "}" +
   ".sag{flex:1;display:flex;align-items:center;justify-content:center}" +
   ".sag svg{width:100%;height:auto}" +
@@ -4126,9 +4127,8 @@ function kartSvg(slug) {
   var govde = ic.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "").replace(/font-weight="800"/g, 'font-weight="650"');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img"' +
     (etiket ? ' aria-label="' + etiket[1] + '"' : "") + ">" +
-    "<style>text{font-family:\"Segoe UI\",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}</style>" +
+    "<style>text{font-family:Inter,\"Segoe UI\",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}</style>" +
     '<rect width="800" height="500" fill="' + R.zemin + '"/>' +
-    '<rect width="4" height="500" fill="' + R.marka + '"/>' +
     '<svg x="34" y="30" width="732" height="440" viewBox="' + vb[1] + '">' + govde + "</svg></svg>\n";
 }
 
@@ -4188,9 +4188,8 @@ function issizlikEsikSvg() {
   var ic = issizlikHakEsikleri();
   var govde = ic.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "").replace(/font-weight="800"/g, 'font-weight="650"');
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" role="img" aria-label="600, 900 ve 1080 prim gününde ödenek süresi sırasıyla 6, 8 ve 10 aya çıkar">' +
-    '<style>text{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}</style>' +
+    '<style>text{font-family:Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}</style>' +
     '<rect width="800" height="400" fill="' + R.zemin + '"/>' +
-    '<rect width="8" height="400" fill="' + R.marka + '"/>' +
     '<svg x="34" y="30" width="732" height="340" viewBox="0 0 600 280">' + govde + '</svg></svg>\n';
 }
 

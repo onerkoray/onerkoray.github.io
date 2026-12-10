@@ -60,20 +60,24 @@ function token(ad) {
   var m = css.match(new RegExp("--" + ad + ":\\s*(#[0-9a-f]{3,8})", "i"));
   return m ? m[1].toLowerCase() : null;
 }
-var MUREKKEP = token("text");      // #17201d
-var KAGIT = token("bg");           // #f5f7f6
-var VURGU = token("marka");        // #0e7c66, paletten bağımsız marka yeşili
-dogru("--text okundu", !!MUREKKEP, String(MUREKKEP));
-dogru("--bg okundu", !!KAGIT, String(KAGIT));
-dogru("--marka okundu", !!VURGU, String(VURGU));
+var MUREKKEP = token("logo-zemin");   // #14171d
+var KAGIT = token("logo-sembol");     // #e7e9ee
+var MARKA = token("marka");           // #7d93f0, paletten bağımsız
+var VURGU = token("marka-2");         // #c88626, kök logodaki eğri
+dogru("--logo-zemin okundu", !!MUREKKEP, String(MUREKKEP));
+dogru("--logo-sembol okundu", !!KAGIT, String(KAGIT));
+dogru("--marka okundu", !!MARKA, String(MARKA));
+dogru("--marka-2 okundu", !!VURGU, String(VURGU));
 
 var ornek = oku("favicon.svg");
-dogru("kap rengi --text ile aynı", ornek.indexOf("fill: " + MUREKKEP) >= 0,
-  "favicon.svg kap rengi style.css --text ile eşleşmiyor");
-dogru("sembol rengi --bg ile aynı", ornek.indexOf("stroke: " + KAGIT) >= 0,
-  "favicon.svg sembol rengi style.css --bg ile eşleşmiyor");
-dogru("vurgu rengi --marka ile aynı", ornek.indexOf('fill="' + VURGU + '"') >= 0,
-  "favicon.svg vurgu rengi style.css --marka ile eşleşmiyor");
+dogru("kap rengi --logo-zemin ile aynı", ornek.indexOf("fill: " + MUREKKEP) >= 0,
+  "favicon.svg kap rengi style.css --logo-zemin ile eşleşmiyor");
+dogru("sembol rengi --logo-sembol ile aynı", ornek.indexOf("stroke: " + KAGIT) >= 0,
+  "favicon.svg sembol rengi style.css --logo-sembol ile eşleşmiyor");
+dogru("sütun rengi --marka ile aynı", ornek.indexOf('stroke="' + MARKA + '"') >= 0,
+  "favicon.svg sütun rengi style.css --marka ile eşleşmiyor");
+dogru("eğri rengi --marka-2 ile aynı", ornek.indexOf('fill="' + VURGU + '"') >= 0,
+  "favicon.svg eğri rengi style.css --marka-2 ile eşleşmiyor");
 
 /* Favicon marka işaretidir: okurun seçtiği palet onu yeniden boyamaz
    (7 Ekim 2026). Statik dosya tek doğru. */
@@ -87,7 +91,7 @@ bizim.forEach(function (p) {
   var s = oku(p);
   var sorun = [];
   if (s.indexOf('viewBox="0 0 32 32"') < 0) sorun.push("viewBox 32 değil");
-  if (s.indexOf('rx="2"') < 0) sorun.push("köşe 2px değil");
+  if (s.indexOf('rx="7"') < 0) sorun.push("köşe 7/32 değil");
   if (s.indexOf("prefers-color-scheme: dark") < 0) sorun.push("koyu tema yok");
   if (s.indexOf('class="fv-vurgu"') < 0) sorun.push("vurgu çubuğu yok");
   if (s.indexOf('aria-label="') < 0) sorun.push("aria-label yok");

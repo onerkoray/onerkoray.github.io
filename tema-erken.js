@@ -12,8 +12,8 @@
     if (tema === "light" || tema === "dark" || tema === "auto") kok.setAttribute("data-theme", tema);
     var renk = localStorage.getItem("onerkoray.accent");
     /* Eski paletten kalan seçim ilk boyamada da en yakın tona gider. */
-    renk = { mavi: "lacivert", gul: "bordo" }[renk] || renk;
-    /* Varsayılan grafit (öznitelik yok); diğer üç ton öznitelikle gelir. */
-    if (renk === "yesil" || renk === "lacivert" || renk === "bordo") kok.setAttribute("data-accent", renk);
+    renk = { gul: "bordo" }[renk] || renk;
+    /* Varsayılan indigo (öznitelik yok); diğer üç ton öznitelikle gelir. */
+    if (renk === "yesil" || renk === "grafit" || renk === "bordo") kok.setAttribute("data-accent", renk);
   } catch (e) { /* depolama kapalıysa varsayılan tema kalır */ }
 })();

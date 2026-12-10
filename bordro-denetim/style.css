@@ -52,8 +52,6 @@
   padding: 0 .4rem;
   font-weight: 650;
   font-size: var(--step--1);
-  letter-spacing: .02em;
-  text-transform: uppercase;
   color: var(--text-muted);
 }
 
@@ -92,8 +90,6 @@
 }
 .bd-sebepler h4 {
   font-size: var(--step--1);
-  text-transform: uppercase;
-  letter-spacing: .04em;
   color: var(--text-muted);
   margin: 1.1rem 0 .3rem;
 }

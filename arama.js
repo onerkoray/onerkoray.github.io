@@ -254,10 +254,8 @@ function baslat() {
       ac(a);
     });
   });
-  /* Dar ekranda menü ikinci satırda yatay kayar ve "Ara" sağda gizli kalır
-     (teknik denetim, 25 Ekim 2026: 390 pikselde görünmüyor). Başlığa tema
-     düğmesi kılığında bir arama düğmesi; görünürlüğü style.css'te, yalnız
-     menünün kaydığı genişlikte. */
+  /* Üst çubuktaki arama kutusu: komut paletini açar. Kutu varken menüdeki
+     "Ara" gizlenir (style.css bölüm 17). */
   const ust = document.querySelector(".site-header .header-inner");
   const tema = ust && ust.querySelector("#themeToggle");
   if (tema && !ust.querySelector(".ara-dugme") && location.pathname !== "/ara/") {
@@ -267,7 +265,7 @@ function baslat() {
     b.setAttribute("aria-label", en ? "Search the site" : "Sitede ara");
     b.setAttribute("aria-haspopup", "dialog");
     b.setAttribute("aria-keyshortcuts", "Control+K Meta+K /");
-    b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="theme-toggle-label">' + (en ? "Search" : "Ara") + '</span>';
+    b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="theme-toggle-label">' + (en ? "Search tools and articles" : "Araç, makale ya da konu ara") + '</span><kbd aria-hidden="true">' + (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K") + '</kbd>';
     b.addEventListener("click", () => ac(b));
     ust.insertBefore(b, ust.querySelector(".palette") || tema);
   }

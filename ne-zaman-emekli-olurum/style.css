@@ -28,7 +28,7 @@
   display: inline-grid; place-items: center; inline-size: 1.7rem; block-size: 1.7rem; border-radius: 50%;
   font: 700 .8rem/1 var(--font-mono); color: var(--brand-contrast, #fff); background: var(--brand);
 }
-.em-istege { font: 500 .75rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.em-istege { font: 500 .8rem/1 var(--font-body); color: var(--text-muted); }
 .em-grid { display: grid; gap: .9rem 1rem; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 .em-genis { grid-column: 1 / -1; }
 .em-alan { display: flex; flex-direction: column; gap: .35rem; min-inline-size: 0; }
@@ -47,7 +47,7 @@
   transition: opacity .2s ease;
 }
 .em-sonuc.em-bayat { opacity: .45; }
-.em-ust { margin: 0; font: 600 .72rem/1.3 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+.em-ust { margin: 0; font: 600 .8rem/1.3 var(--font-body); color: var(--text-muted); }
 .em-cevap {
   margin: .3rem 0 0; font: 800 clamp(2.1rem, 1.6rem + 2.2vw, 3rem)/1.05 var(--font-display);
   letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--dv-1-ink); text-wrap: balance;
@@ -57,7 +57,7 @@
 
 .em-rozet {
   display: inline-block; padding: .12rem .5rem; border-radius: 999px; margin-right: .25rem;
-  font: 700 .72rem/1.4 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap;
+  font: 700 .8rem/1.4 var(--font-body); white-space: nowrap;
 }
 .em-iyi { color: var(--dv-gain-ink); background: color-mix(in srgb, var(--dv-gain) 16%, transparent); }
 .em-uyar { color: var(--dv-loss-ink); background: color-mix(in srgb, var(--dv-loss) 14%, transparent); }
@@ -91,7 +91,7 @@
 .em-kosullar dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
 .em-kosullar .em-bag-satir { border-bottom: 2px solid var(--text); }
 .em-kosullar .em-bag-satir :is(dt, dd) { color: var(--text); font-weight: 700; }
-.em-kucuk { font-size: .78rem; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.em-kucuk { font-size: .8rem; font-weight: 500; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .em-dayanak { margin: .7rem 0 0; font-size: .8rem; color: var(--text-muted); line-height: 1.45; }
 .em-aylik { margin: .7rem 0 0; line-height: 1.5; font-size: .92rem; }
 .em-aylik:empty, .em-dayanak:empty { display: none; }

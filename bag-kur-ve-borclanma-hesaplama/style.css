@@ -20,7 +20,7 @@
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
 .sp-bolum { margin: 1.2rem 0 0; padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); }
-.sp-bolum legend { padding: 0 .4rem; font-weight: 650; font-size: var(--step--1); letter-spacing: .02em; text-transform: uppercase; color: var(--text-muted); }
+.sp-bolum legend { padding: 0 .4rem; font-weight: 650; font-size: var(--step--1); color: var(--text-muted); }
 .sp-not { margin: 1rem 0 0; }
 .sp-kunye { font-size: var(--step--1); }
 

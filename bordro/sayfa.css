@@ -205,14 +205,14 @@ section[aria-labelledby="deney"] { padding-block: 2.5rem 3rem; }
 }
 .bi-pusula-bas { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem;
   padding-bottom: .9rem; border-bottom: 1px dashed var(--border); }
-.bi-pusula-ust { margin: 0; font: 600 .7rem/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+.bi-pusula-ust { margin: 0; font: 600 .8rem/1.4 var(--font-body); color: var(--text-muted); }
 .bi-pusula-bas h3 { margin: 0; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .bi-ozet { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 0; margin: 0; }
 .bi-ozet div { padding: 1rem 1rem 1rem 0; }
 .bi-ozet div + div { padding-left: 1rem; border-left: 1px solid var(--border); }
-.bi-ozet dt { font: 600 .7rem/1.3 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.bi-ozet dt { font: 600 .8rem/1.3 var(--font-body); color: var(--text-muted); }
 .bi-ozet dd { margin: .4rem 0 0; font: 700 1.15rem/1.2 var(--font-display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.bi-ozet-alt { display: block; margin-top: .3rem; font: 500 .78rem/1.3 var(--font-body); color: var(--text-muted); letter-spacing: 0; }
+.bi-ozet-alt { display: block; margin-top: .3rem; font: 500 .8rem/1.3 var(--font-body); color: var(--text-muted); letter-spacing: 0; }
 .bi-ozet .bi-ozet-ana dd { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); color: var(--dv-1-ink); letter-spacing: -.01em; }
 .bi-serit { display: flex; gap: 2px; height: 12px; border-radius: 3px; overflow: hidden; }
 .bi-serit span { display: block; height: 100%; min-width: 2px; }
@@ -230,11 +230,11 @@ section[aria-labelledby="deney"] { padding-block: 2.5rem 3rem; }
 .bi-tablo caption { text-align: left; font-size: .8rem; color: var(--text-muted); padding-bottom: .4rem; }
 .bi-tablo :is(th, td) { padding: var(--tablo-pad-y) var(--tablo-pad-x); border-bottom: 1px solid var(--border); text-align: left; }
 .bi-tablo :is(th, td):first-child { padding-left: 0; }
-.bi-tablo thead th { font: 600 var(--type-table-head)/1.3 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); }
+.bi-tablo thead th { font: 600 var(--type-table-head)/1.3 var(--font-body); color: var(--text-muted); }
 .bi-tablo tbody th { font-weight: 500; }
 .bi-tablo .sayi { text-align: right; white-space: nowrap; }
 .bi-tablo .bi-grup th {
-  padding-top: 1rem; font: 600 .7rem/1.3 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+  padding-top: 1rem; font: 600 .8rem/1.3 var(--font-body);
   color: var(--text-muted); border-bottom-color: var(--text);
 }
 .bi-tablo .bi-toplam :is(th, td) { font-weight: 700; border-bottom: 2px solid var(--text); }
@@ -242,7 +242,7 @@ section[aria-labelledby="deney"] { padding-block: 2.5rem 3rem; }
 .bi-adim-bas, .bi-adim { width: 3rem; text-align: center !important; padding-right: 0 !important; }
 .bi-adim a {
   display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%;
-  border: 1px solid var(--border); font: 600 .72rem/1 var(--font-mono); color: var(--text-muted); text-decoration: none;
+  border: 1px solid var(--border); font: 600 .8rem/1 var(--font-mono); color: var(--text-muted); text-decoration: none;
 }
 .bi-adim a:hover { border-color: var(--brand); color: var(--brand-strong); }
 
@@ -260,7 +260,7 @@ section[aria-labelledby="deney"] { padding-block: 2.5rem 3rem; }
 .bi-ay:hover:not(:disabled) { border-color: var(--border); }
 .bi-ay[aria-pressed="true"] { border-color: var(--text); background: var(--bg); }
 .bi-ay:disabled { cursor: default; opacity: .45; }
-.bi-ay-deger { font: 600 .66rem/1.2 var(--font-mono); color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.bi-ay-deger { font: 600 .8rem/1.2 var(--font-mono); color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bi-ay[aria-pressed="true"] .bi-ay-deger { color: var(--dv-1-ink); }
 .bi-ay-kol { position: relative; width: 70%; max-width: 30px; height: 96px; display: flex; align-items: flex-end;
   border-bottom: 1px solid var(--border); }
@@ -268,9 +268,9 @@ section[aria-labelledby="deney"] { padding-block: 2.5rem 3rem; }
 .bi-ay[aria-pressed="true"] .bi-ay-dolgu { background: var(--dv-1); }
 .bi-ay-dilim {
   position: absolute; top: -2px; left: 50%; transform: translateX(-50%);
-  font: 700 .62rem/1 var(--font-mono); color: var(--dv-2-ink); background: var(--surface); padding: 1px 2px;
+  font: 700 .8rem/1 var(--font-mono); color: var(--dv-2-ink); background: var(--surface); padding: 1px 2px;
 }
-.bi-ay-ad { font: 500 .72rem/1 var(--font-mono); color: var(--text-muted); }
+.bi-ay-ad { font: 500 .8rem/1 var(--font-mono); color: var(--text-muted); }
 
 /* kümülatif matrah */
 .bi-dilim-serit { display: flex; height: 34px; margin-bottom: 1.6rem; border-left: 1px solid var(--text); }
@@ -280,8 +280,8 @@ section[aria-labelledby="deney"] { padding-block: 2.5rem 3rem; }
 }
 .bi-dilim-dolu { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, var(--dv-2) 30%, var(--surface)); }
 .bi-dilim-etkin .bi-dilim-dolu { background: color-mix(in srgb, var(--dv-2) 55%, var(--surface)); border-right: 2px solid var(--dv-2-ink); }
-.bi-dilim-oran { position: absolute; z-index: 1; left: .4rem; top: 50%; transform: translateY(-50%); font: 700 .74rem/1 var(--font-mono); color: var(--text); }
-.bi-dilim-sinir { position: absolute; right: 0; top: calc(100% + .35rem); transform: translateX(50%); font: 500 .66rem/1 var(--font-mono); color: var(--text-muted); white-space: nowrap; }
+.bi-dilim-oran { position: absolute; z-index: 1; left: .4rem; top: 50%; transform: translateY(-50%); font: 700 .8rem/1 var(--font-mono); color: var(--text); }
+.bi-dilim-sinir { position: absolute; right: 0; top: calc(100% + .35rem); transform: translateX(50%); font: 500 .8rem/1 var(--font-mono); color: var(--text-muted); white-space: nowrap; }
 .bi-dilim:last-child .bi-dilim-sinir { transform: none; }
 
 .bi-kod summary { cursor: pointer; padding-block: .5rem; min-height: 44px; display: flex; align-items: center; }

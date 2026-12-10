@@ -107,10 +107,8 @@
   min-width: 0;
 }
 .field-group legend {
-  font-size: .78rem;
+  font-size: .8rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .06em;
   opacity: .7;
   padding: 0 6px;
 }

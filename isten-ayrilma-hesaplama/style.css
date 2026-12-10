@@ -16,10 +16,8 @@
   min-width: 0;
 }
 .field-group legend {
-  font-size: .78rem;
+  font-size: .8rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .06em;
   opacity: .7;
   padding: 0 6px;
 }
@@ -103,8 +101,6 @@
 table.detail tbody tr.row-head th {
   padding-top: 18px;
   font-size: var(--type-table-head);
-  text-transform: uppercase;
-  letter-spacing: .05em;
   opacity: .65;
   border-bottom-color: transparent;
 }
@@ -141,10 +137,8 @@ table.detail tbody tr.row-head td { border-bottom-color: transparent; }
 .tl-item:last-child { padding-bottom: 0; }
 .tl-date {
   display: block;
-  font-size: .78rem;
+  font-size: .8rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .05em;
   opacity: .65;
 }
 .tl-body h4 { margin: 2px 0 0; font-size: var(--step-0); }

@@ -5,7 +5,7 @@
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 4px 20px;
 }
-.panel-q .muted-note { display: block; font-size: .75rem; opacity: .92; }
+.panel-q .muted-note { display: block; font-size: .8rem; opacity: .92; }
 /* Metin girdisi ve acilir kutu AYNI kurali paylasiyor: select icin ayri
    kural olmadiginda tarayici varsayilaniyla ciziliyor ve uzun etiketin
    yanina satir ici akiyordu -- ayni izgarada iki farkli hizalama. */
@@ -30,7 +30,7 @@
 }
 .sum-label { font-size: .8rem; opacity: .75; }
 .sum-value { font-size: 1.25rem; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.sum-note { font-size: .75rem; opacity: .72; }
+.sum-note { font-size: .8rem; opacity: .72; }
 .sum-card--lead { outline: 2px solid var(--brand); outline-offset: -2px; }
 
 /* İki yöntem yan yana. Kazanan kart marka rengiyle işaretleniyor —
@@ -56,7 +56,7 @@
   display: flex; align-items: center; gap: .5rem; flex-wrap: wrap;
 }
 .kg-rozet {
-  font: 500 .64rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+  font: 500 .8rem var(--font-body);
   padding: .15rem .5rem; border-radius: 999px;
   background: var(--brand); color: var(--brand-contrast, #fff);
 }
@@ -64,12 +64,12 @@
   margin: 0; font: 700 1.6rem/1.1 var(--font-display);
   letter-spacing: -.02em; color: var(--text); font-variant-numeric: normal;
 }
-.kg-alt { margin: .15rem 0 .9rem; font-size: .75rem; color: var(--text-muted); }
+.kg-alt { margin: .15rem 0 .9rem; font-size: .8rem; color: var(--text-muted); }
 .kg-dokum { margin: 0; padding: .8rem 0 0; border-top: 1px solid var(--border); }
 .kg-dokum > div { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .4rem; }
-.kg-dokum dt { font-size: .78rem; color: var(--text-muted); }
+.kg-dokum dt { font-size: .8rem; color: var(--text-muted); }
 .kg-dokum dd { margin: 0; font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.kg-aciklama { margin: .7rem 0 0; font-size: .74rem; line-height: 1.55; color: var(--text-muted); }
+.kg-aciklama { margin: .7rem 0 0; font-size: .8rem; line-height: 1.55; color: var(--text-muted); }
 
 .kg-takvim {
   margin: 1.25rem 0 0; padding: .95rem 1.2rem;
@@ -79,11 +79,11 @@
 }
 .kg-takvim p { margin: 0; }
 .kg-takvim-bas {
-  font: 500 .66rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase;
+  font: 500 .8rem var(--font-body);
   color: var(--brand-strong); margin-bottom: .35rem !important;
 }
 .kg-uyari, .kg-notlar {
-  margin: 1rem 0 0; font-size: .78rem; line-height: 1.65; color: var(--text-muted);
+  margin: 1rem 0 0; font-size: .8rem; line-height: 1.65; color: var(--text-muted);
 }
 .kg-notlar { padding-inline-start: 1.1rem; }
 .kg-notlar li { margin-bottom: .35rem; }

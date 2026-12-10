@@ -1,7 +1,7 @@
 /* Borç mu, Birikim mi — araca özgü stiller */
 
 .field-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 4px 20px; }
-.panel-q .muted-note { display: block; font-size: .75rem; opacity: .92; }
+.panel-q .muted-note { display: block; font-size: .8rem; opacity: .92; }
 #dagitim-form input[type="text"], #dagitim-form select {
   font: inherit; font-size: var(--type-form-control); color: var(--text); max-width: 100%;
 }
@@ -16,7 +16,7 @@
 .dm-ekle:hover { background: var(--surface-note); }
 .dm-tablo-sarmal { overflow-x: auto; }
 .dm-girdi { width: 100%; border-collapse: collapse; }
-.dm-girdi thead th { text-align: left; padding: .4rem .5rem; font-size: .72rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
+.dm-girdi thead th { text-align: left; padding: .4rem .5rem; font-size: .8rem; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
 .dm-girdi td { padding: .3rem .5rem; }
 .dm-girdi .dm-ad { min-width: 150px; }
 .dm-girdi .dm-bakiye, .dm-girdi .dm-faiz { width: 130px; }
@@ -30,7 +30,7 @@
   border: 1px solid var(--brand); border-radius: var(--radius-card);
   background: var(--surface-note);
 }
-.dm-hero-etiket { margin: 0 0 .3rem; font: 500 .66rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brand-strong); }
+.dm-hero-etiket { margin: 0 0 .3rem; font: 500 .8rem var(--font-body); color: var(--brand-strong); }
 .dm-hero-deger { margin: 0; font: 700 2.4rem/1.05 var(--font-display); letter-spacing: -.02em; color: var(--text); }
 .dm-hero-not { margin: .5rem 0 0; font-size: .86rem; line-height: 1.6; color: var(--text-muted); }
 
@@ -39,7 +39,7 @@
   margin: 1.4rem 0 0; padding: 1.25rem 1.4rem;
   border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface);
 }
-.dm-grafik figcaption { font-size: .78rem; font-weight: 650; margin-bottom: .9rem; }
+.dm-grafik figcaption { font-size: .8rem; font-weight: 650; margin-bottom: .9rem; }
 .dm-bar-alan { position: relative; }
 .dm-barlar { list-style: none; margin: 0; padding: 0; }
 .dm-bar-satir { display: grid; grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr) 5.5rem; align-items: center; gap: .7rem; margin-bottom: .65rem; }
@@ -48,7 +48,7 @@
 .dm-bar { display: block; height: 100%; width: var(--w); background: var(--brand); border-radius: 0 4px 4px 0; }
 .dm-bar-mevduat { background: var(--text-muted); }
 .dm-bar-deger { text-align: right; font-size: .82rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-.dm-bar-deger small { display: block; font-size: .68rem; font-weight: 400; color: var(--text-muted); }
+.dm-bar-deger small { display: block; font-size: .8rem; font-weight: 400; color: var(--text-muted); }
 .dm-bar-deger small.dm-negatif { color: #b34806; }
 :root[data-theme="dark"] .dm-bar-deger small.dm-negatif { color: #f5843c; }
 @media (prefers-color-scheme: dark) { :root[data-theme="auto"] .dm-bar-deger small.dm-negatif { color: #f5843c; } }
@@ -60,11 +60,11 @@
   left: calc(8.5rem + .7rem + (100% - 8.5rem - 5.5rem - 1.4rem) * var(--enf) / 100);
   border-inline-start: 2px dashed var(--text-muted); opacity: .75;
 }
-.dm-enf-not { margin: .6rem 0 0; font-size: .73rem; line-height: 1.55; color: var(--text-muted); }
+.dm-enf-not { margin: .6rem 0 0; font-size: .8rem; line-height: 1.55; color: var(--text-muted); }
 
 /* Dağıtım — aracın "plan" çıktısı. */
 .dm-dagitim { margin: 1.4rem 0 0; padding: 1.25rem 1.4rem; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
-.dm-dagitim-bas { margin: 0 0 .9rem; font: 500 .66rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brand-strong); }
+.dm-dagitim-bas { margin: 0 0 .9rem; font: 500 .8rem var(--font-body); color: var(--brand-strong); }
 .dm-dagitim ol { margin: 0; padding: 0; list-style: none; counter-reset: dm; }
 .dm-kalem { padding: .8rem 0 .85rem; border-top: 1px solid var(--border); }
 .dm-kalem:first-child { border-top: 0; padding-top: 0; }
@@ -72,7 +72,7 @@
 .dm-kalem-ad { font-weight: 650; font-size: .9rem; }
 .dm-kalem-tutar { font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .dm-tur-borc .dm-kalem-tutar { color: var(--brand-strong); }
-.dm-kalem-gerekce { display: block; margin-top: .3rem; font-size: .78rem; line-height: 1.6; color: var(--text-muted); }
+.dm-kalem-gerekce { display: block; margin-top: .3rem; font-size: .8rem; line-height: 1.6; color: var(--text-muted); }
 
 .dm-kuyruk, .dm-ucuz {
   margin: 1rem 0 0; padding: .9rem 1.15rem;
@@ -83,11 +83,11 @@
 .dm-ucuz { border-inline-start-color: var(--brand); background: var(--surface-note); }
 
 .dm-fon, .dm-kiyas { margin: 1.2rem 0 0; padding: 1.15rem 1.4rem; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
-.dm-fon-bas, .dm-kiyas-bas { margin: 0 0 .4rem; font: 500 .66rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--brand-strong); }
+.dm-fon-bas, .dm-kiyas-bas { margin: 0 0 .4rem; font: 500 .8rem var(--font-body); color: var(--brand-strong); }
 .dm-fon-durum { margin: 0; font-size: 1.05rem; font-weight: 650; font-variant-numeric: tabular-nums; }
-.dm-tamam { font-size: .74rem; font-weight: 500; color: var(--brand-strong); }
-.dm-acik { font-size: .74rem; font-weight: 500; color: var(--text-muted); }
-.dm-fon-not, .dm-kiyas-not { margin: .4rem 0 0; font-size: .78rem; line-height: 1.6; color: var(--text-muted); }
+.dm-tamam { font-size: .8rem; font-weight: 500; color: var(--brand-strong); }
+.dm-acik { font-size: .8rem; font-weight: 500; color: var(--text-muted); }
+.dm-fon-not, .dm-kiyas-not { margin: .4rem 0 0; font-size: .8rem; line-height: 1.6; color: var(--text-muted); }
 .dm-kiyas-deger { margin: 0; font: 700 1.6rem/1.1 var(--font-display); letter-spacing: -.02em; }
 
 @media (max-width: 700px) {
@@ -95,7 +95,7 @@
   .dm-girdi, .dm-girdi tbody, .dm-satir, .dm-girdi td { display: block; width: 100%; }
   .dm-satir { border: 1px solid var(--border); border-radius: 12px; padding: .6rem .7rem; margin-bottom: .8rem; background: var(--surface); }
   .dm-girdi td { padding: .3rem 0; display: flex; align-items: center; gap: .6rem; }
-  .dm-girdi td::before { content: attr(data-l); flex: none; width: 7.5rem; font-size: .74rem; color: var(--text-muted); }
+  .dm-girdi td::before { content: attr(data-l); flex: none; width: 7.5rem; font-size: .8rem; color: var(--text-muted); }
   .dm-girdi .dm-ad, .dm-girdi .dm-bakiye, .dm-girdi .dm-faiz { flex: 1 1 auto; width: auto; min-width: 0; }
   .dm-bar-satir { grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) 4.6rem; gap: .5rem; }
   .dm-enf-cizgi { left: calc(6.5rem + .5rem + (100% - 6.5rem - 4.6rem - 1rem) * var(--enf) / 100); }

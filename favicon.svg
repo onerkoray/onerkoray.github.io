@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Koray Öner">
   <style>
-    .fv-kap { fill: #17201d }
-    .fv-sem { stroke: #f5f7f6 }
+    .fv-kap { fill: #14171d }
+    .fv-sem { stroke: #e7e9ee }
     @media (prefers-color-scheme: dark) {
-      .fv-kap { fill: #e8eceb }
-      .fv-sem { stroke: #14181d }
+      .fv-kap { fill: #1f242d }
+      .fv-sem { stroke: #e7e9ee }
     }
   </style>
-  <rect class="fv-kap" width="32" height="32" rx="2"/>
+  <rect class="fv-kap" width="32" height="32" rx="7"/>
   <g class="fv-sem" transform="translate(4 3)" fill="none" stroke-width="2.4"
-     stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 2.639) scale(0.053) translate(-543 -256)"><defs><clipPath id="km-k"><path d="M543 626Q860 568 997 383L997 200H500V626Z"/></clipPath><clipPath id="km-0"><path d="M594 508L689 453V700H594Z"/></clipPath><clipPath id="km-1"><path d="M722 433L824 376V700H722Z"/></clipPath><clipPath id="km-2"><path d="M859 327L997 257V700H859Z"/></clipPath></defs><g clip-path="url(#km-k)"><path d="M641.5 443V700" stroke-width="101" stroke-linecap="butt" clip-path="url(#km-0)"/><path d="M773 366V700" stroke-width="108" stroke-linecap="butt" clip-path="url(#km-1)"/><path d="M928 247V700" stroke-width="144" stroke-linecap="butt" clip-path="url(#km-2)"/></g><path class="fv-vurgu" d="M543 648Q800 640 965 598Q997 590 997 560V405Q860 590 543 648Z" fill="#0e7c66" stroke="none"/></g></g>
+     stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 2.639) scale(0.053) translate(-543 -256)"><defs><clipPath id="km-k"><path d="M543 626Q860 568 997 383L997 200H500V626Z"/></clipPath><clipPath id="km-0"><path d="M594 508L689 453V700H594Z"/></clipPath><clipPath id="km-1"><path d="M722 433L824 376V700H722Z"/></clipPath><clipPath id="km-2"><path d="M859 327L997 257V700H859Z"/></clipPath></defs><g clip-path="url(#km-k)" stroke="#7d93f0"><path d="M641.5 443V700" stroke-width="101" stroke-linecap="butt" clip-path="url(#km-0)"/><path d="M773 366V700" stroke-width="108" stroke-linecap="butt" clip-path="url(#km-1)"/><path d="M928 247V700" stroke-width="144" stroke-linecap="butt" clip-path="url(#km-2)"/></g><path class="fv-vurgu" d="M543 648Q800 640 965 598Q997 590 997 560V405Q860 590 543 648Z" fill="#c88626" stroke="none"/></g></g>
 </svg>

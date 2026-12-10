@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Araç ÖTV Hesaplama 2026 — Anahtar Teslim Fiyat">
   <style>
-    .fv-kap { fill: #17201d }
-    .fv-sem { stroke: #f5f7f6 }
+    .fv-kap { fill: #14171d }
+    .fv-sem { stroke: #e7e9ee }
     @media (prefers-color-scheme: dark) {
-      .fv-kap { fill: #e8eceb }
-      .fv-sem { stroke: #14181d }
+      .fv-kap { fill: #1f242d }
+      .fv-sem { stroke: #e7e9ee }
     }
   </style>
-  <rect class="fv-kap" width="32" height="32" rx="2"/>
+  <rect class="fv-kap" width="32" height="32" rx="7"/>
   <g class="fv-sem" transform="translate(4 3)" fill="none" stroke-width="2.4"
      stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v7l9 9a1.4 1.4 0 0 0 2 0l7-7a1.4 1.4 0 0 0 0-2z"/><circle cx="8" cy="8" r="1.2"/></g>
-  <rect class="fv-vurgu" x="4" y="27.5" width="24" height="3" rx="1.5" fill="#0e7c66"/>
+  <rect class="fv-vurgu" x="4" y="27.5" width="24" height="3" rx="1.5" fill="#7d93f0"/>
 </svg>

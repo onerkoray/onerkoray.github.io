@@ -5,7 +5,7 @@
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 4px 20px;
 }
-.panel-q .muted-note { display: block; font-size: .75rem; opacity: .92; }
+.panel-q .muted-note { display: block; font-size: .8rem; opacity: .92; }
 #mesai-form input[type="text"], #mesai-form select {
   font: inherit; font-size: var(--type-form-control);
   color: inherit;
@@ -29,7 +29,7 @@
 }
 .sum-label { font-size: .8rem; opacity: .75; }
 .sum-value { font-size: 1.25rem; letter-spacing: -0.01em; }
-.sum-note { font-size: .75rem; opacity: .72; }
+.sum-note { font-size: .8rem; opacity: .72; }
 
 .table-scroll { overflow-x: auto; margin-top: 20px; }
 table.payroll { width: 100%; border-collapse: collapse; font-size: .9rem; }
@@ -71,8 +71,7 @@ table.payroll.aylik tbody tr.net-up > * {
 table.payroll.aylik tbody tr.bracket-jump > * { background: var(--surface-2); }
 .ay-isaret {
   margin-left: .45rem;
-  font-size: .7rem; font-weight: 600;
-  letter-spacing: .06em; text-transform: uppercase;
+  font-size: .8rem; font-weight: 600;
   color: var(--text-muted);
 }
 

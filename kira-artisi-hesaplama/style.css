@@ -5,7 +5,7 @@
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 4px 20px;
 }
-.panel-q .muted-note { display: block; font-size: .75rem; opacity: .92; }
+.panel-q .muted-note { display: block; font-size: .8rem; opacity: .92; }
 #kira-form input[type="text"], #kira-form select {
   font: inherit; font-size: var(--type-form-control);
   color: inherit;
@@ -29,7 +29,7 @@
 }
 .sum-label { font-size: .8rem; opacity: .75; }
 .sum-value { font-size: 1.25rem; letter-spacing: -0.01em; }
-.sum-note { font-size: .75rem; opacity: .72; }
+.sum-note { font-size: .8rem; opacity: .72; }
 .table-note { margin-top: 10px; display: block; }
 
 .formula {
@@ -81,7 +81,7 @@
 .veri-tablo { width: 100%; border-collapse: collapse; font-size: .88rem; font-variant-numeric: tabular-nums; }
 .veri-tablo caption { text-align: left; font-size: .8rem; color: var(--text-muted); padding-bottom: .4rem; }
 .veri-tablo th, .veri-tablo td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-.veri-tablo thead th { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); }
+.veri-tablo thead th { font-size: .8rem; font-weight: 600; color: var(--text-muted); }
 .veri-tablo tbody th { font-weight: 600; white-space: nowrap; }
 .veri-tablo .sayi { text-align: right; white-space: nowrap; }
 .veri-tablo small { color: var(--text-muted); font-size: .78em; }
@@ -120,7 +120,7 @@
   padding: .55rem .7rem; border: 1px solid var(--border); border-radius: 2px;
   background: color-mix(in srgb, var(--surface) 94%, transparent);
   box-shadow: 0 8px 24px rgba(16, 24, 20, .12);
-  font: 500 .76rem/1.45 var(--font-mono); color: var(--text); font-variant-numeric: tabular-nums;
+  font: 500 .8rem/1.45 var(--font-mono); color: var(--text); font-variant-numeric: tabular-nums;
 }
 .gr-ipucu[hidden] { display: none; }
 .gr-ipucu b { display: block; font-weight: 700; margin-bottom: .2rem; letter-spacing: .02em; }

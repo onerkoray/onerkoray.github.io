@@ -49,24 +49,24 @@
 
   /* ---- Renk paleti seçici (header'a otomatik eklenir) ---- */
   var ACCENT_KEY = "onerkoray.accent";
-  /* Kurumsal set (7 Ekim 2026). Eski seçimler en yakın tona taşınır;
-     karşılığı olmayan (mor, turuncu) varsayılan yeşile döner. */
-  var VARSAYILAN_ACCENT = "grafit";
+  /* 10 Aralık 2026: varsayılan indigo (asof ve Translationum ile aynı).
+     Eski seçimler en yakın tona taşınır; karşılığı olmayan varsayılana döner. */
+  var VARSAYILAN_ACCENT = "indigo";
   var ACCENTS = [
+    ["indigo", "#2b47b5", "İndigo"],
     ["grafit", "#3d4b5c", "Grafit"],
     ["yesil", "#0e7c66", "Yeşil"],
-    ["lacivert", "#1f4e8c", "Lacivert"],
     ["bordo", "#8e2b3d", "Bordo"]
   ];
-  var accentLabelsEn = { grafit: "Graphite", yesil: "Green", lacivert: "Navy", bordo: "Burgundy" };
-  var ESKI_ACCENT = { mavi: "lacivert", gul: "bordo" };
+  var accentLabelsEn = { indigo: "Indigo", grafit: "Graphite", yesil: "Green", bordo: "Burgundy" };
+  var ESKI_ACCENT = { mavi: "indigo", lacivert: "indigo", gul: "bordo" };
   function kayitliAccent() {
     var r = localStorage.getItem(ACCENT_KEY) || VARSAYILAN_ACCENT;
     if (ESKI_ACCENT[r]) { r = ESKI_ACCENT[r]; localStorage.setItem(ACCENT_KEY, r); }
     return ACCENTS.some(function (a) { return a[0] === r; }) ? r : VARSAYILAN_ACCENT;
   }
   /* Favicon paletle boyanmaz: logo ve favicon marka işaretidir, okurun
-     seçtiği renkten bağımsız olarak yeşil kalır (style.css --marka). */
+     seçtiği renkten bağımsızdır (style.css --marka). */
 
   function applyAccent(name) {
     name = name || VARSAYILAN_ACCENT;
@@ -97,6 +97,28 @@
     var themeBtn = headerInner.querySelector("#themeToggle");
     headerInner.insertBefore(pal, themeBtn);
     applyAccent(kayitliAccent());
+    if (themeBtn) {
+      themeBtn.insertAdjacentHTML("beforebegin", en ? '<a class="theme-toggle" href="/hakkimda/" hreflang="tr">TR</a>' : '<a class="theme-toggle" href="/en/" hreflang="en" aria-label="English">EN</a>');
+      themeBtn.insertAdjacentHTML("afterend", '<a class="theme-toggle ust-bag--git" href="https://github.com/onerkoray" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>');
+    }
+  }
+
+  /* Sol menünün alt grupları (geniş ekran). Genel menü statiktir
+     (tools/menu.py); bunlar kısayoldur, betiksiz açılışta eksikleri duyulmaz. */
+  var yan = document.querySelector(".site-nav");
+  if (yan && !en && !yan.querySelector(".yan-ek")) {
+    var grup = function (baslik, ogeler) {
+      return '<div class="yan-ek"><h2>' + baslik + "</h2><ul>" + ogeler.map(function (o) {
+        var burada = o[1] === location.pathname ? ' aria-current="page"' : "";
+        return '<li><a href="' + o[1] + '"' + burada + ">" + o[0] + "</a></li>";
+      }).join("") + "</ul></div>";
+    };
+    yan.insertAdjacentHTML("beforeend",
+      grup("Konular", [["Maaş ve çalışma hayatı", "/rehber/#bordro"], ["SGK ve emeklilik", "/rehber/#sgk"],
+        ["Vergi ve mali takvim", "/rehber/#vergi"], ["Hane ve işletme finansı", "/rehber/#finans"]]) +
+      grup("Sık kullanılan", [["Brüt–net maaş", "/maas-hesaplama/"], ["Ne zaman emekli olurum?", "/ne-zaman-emekli-olurum/"],
+        ["İşten ayrılma paketi", "/isten-ayrilma-hesaplama/"], ["Kira artışı", "/kira-artisi-hesaplama/"], ["Mali takvim", "/mali-takvim/"]]) +
+      '<p class="yan-imza">Veri sitesi: <a href="https://veri.korayoner.dev/">Türkiye Verisi</a></p>');
   }
 
   var palToggle = document.querySelector(".palette-toggle");

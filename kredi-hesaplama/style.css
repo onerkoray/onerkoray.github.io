@@ -5,7 +5,7 @@
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 4px 20px;
 }
-.panel-q .muted-note { display: block; font-size: .75rem; opacity: .92; }
+.panel-q .muted-note { display: block; font-size: .8rem; opacity: .92; }
 #kredi-form input[type="text"] {
   font: inherit; font-size: var(--type-form-control);
   color: inherit;
@@ -29,7 +29,7 @@
 }
 .sum-label { font-size: .8rem; opacity: .75; }
 .sum-value { font-size: 1.25rem; letter-spacing: -0.01em; }
-.sum-note { font-size: .75rem; opacity: .72; }
+.sum-note { font-size: .8rem; opacity: .72; }
 
 .plan { margin-top: 16px; }
 .plan summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
@@ -84,7 +84,7 @@ tr.net-up > th, tr.net-up > td {
 .alan input:focus-visible, .alan select:focus-visible {
   outline: 2px solid var(--focus); outline-offset: 1px;
 }
-.alan-not { font-size: .78rem; color: var(--text-muted); line-height: 1.45; }
+.alan-not { font-size: .8rem; color: var(--text-muted); line-height: 1.45; }
 
 /* Birim etiketi girdinin içinde durur: "250.000 TL" tek bir kutu gibi okunur */
 .girdi-son { display: flex; align-items: stretch; }
@@ -124,12 +124,12 @@ tr.net-up > th, tr.net-up > td {
 }
 .ymo-taraf { display: grid; gap: .15rem; }
 .ymo-etiket {
-  font-size: .72rem; font-weight: 700; text-transform: uppercase;
-  letter-spacing: .06em; color: var(--text-muted);
+  font-size: .8rem; font-weight: 700;
+ color: var(--text-muted);
 }
 .ymo-deger { font-size: var(--step-2); font-variant-numeric: tabular-nums; line-height: 1.1; }
 .ymo-gercek .ymo-deger { color: var(--brand-strong); }
-.ymo-not { font-size: .78rem; color: var(--text-muted); }
+.ymo-not { font-size: .8rem; color: var(--text-muted); }
 .ymo-ok { font-size: var(--step-2); color: var(--text-muted); }
 .ymo-aciklama {
   grid-column: 1 / -1; margin: 0; font-size: var(--step--1);

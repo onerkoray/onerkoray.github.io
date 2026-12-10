@@ -33,7 +33,7 @@
   max-width: 14rem;
 }
 .muted-note {
-  font-size: 0.78rem;
+  font-size: .8rem;
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -75,10 +75,10 @@
   border-inline-start: 3px solid var(--brand);
   background: var(--surface-note);
 }
-.sum-label { font-size: 0.78rem; color: var(--text-muted); }
+.sum-label { font-size: .8rem; color: var(--text-muted); }
 .sum-value { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
 .sum-card--lead .sum-value { font-size: 1.5rem; }
-.sum-note { font-size: 0.75rem; color: var(--text-muted); }
+.sum-note { font-size: .8rem; color: var(--text-muted); }
 
 /* Karar kutusu: aracın cevabı önce bu, sayılar sonra.
    .legal-note ile AYNI dili konuşuyor; ayrı bir kutu dili icat edilmedi. */

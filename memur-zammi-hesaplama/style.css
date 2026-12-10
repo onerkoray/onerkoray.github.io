@@ -35,7 +35,7 @@
 .alan-grid input:focus-visible, .alan-grid select:focus-visible {
   outline: 2px solid var(--focus); outline-offset: 2px;
 }
-.alan-grid small { font-weight: 400; font-size: .75rem; color: var(--text-muted); line-height: 1.4; }
+.alan-grid small { font-weight: 400; font-size: .8rem; color: var(--text-muted); line-height: 1.4; }
 
 /* ------------------------------ sonuç kartı ------------------------------ */
 /* Aracın iddiası tek bir sayıda duruyor: reel getiri. En belirgin öğe o. */
@@ -49,8 +49,7 @@
   background: color-mix(in srgb, #c0392b 9%, var(--surface));
 }
 .reel-etiket {
-  margin: 0 0 .25rem; font-size: .75rem; font-weight: 700;
-  text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted);
+  margin: 0 0 .25rem; font-size: .8rem; font-weight: 700; color: var(--text-muted);
 }
 .reel-deger {
   margin: 0; font-size: clamp(1.7rem, 4.5vw, 2.3rem); font-weight: 800;

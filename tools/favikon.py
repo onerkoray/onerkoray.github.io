@@ -63,14 +63,15 @@ import sys
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KAYNAK = os.path.join(KOK, "tools", "card-icons.json")
 
-# style.css'teki --text / --bg değerleri. Burada değişirse favicon sitenin
-# geri kalanından ayrışır.
-MUREKKEP = "#17201d"
-KAGIT = "#f5f7f6"
-KOYU_MUREKKEP = "#e8eceb"
-KOYU_KAGIT = "#14181d"
-VARSAYILAN_VURGU = "#0e7c66"      # style.css --marka (yeşil; paletten bağımsız)
-YARICAP = 2                        # editoryal katmanla aynı
+# style.css'teki --logo-zemin / --logo-sembol değerleri. Burada değişirse
+# favicon sitenin geri kalanından ayrışır. 10 Aralık 2026: asof ve
+# Translationum logolarıyla aynı aile; kap iki temada da koyudur.
+MUREKKEP = "#14171d"
+KAGIT = "#e7e9ee"
+KOYU_MUREKKEP = "#1f242d"
+KOYU_KAGIT = "#e7e9ee"
+VARSAYILAN_VURGU = "#7d93f0"      # style.css --marka (indigo; paletten bağımsız)
+YARICAP = 7                        # 32'lik kapta aile köşesi
 
 # KeyMint 2026-09-13'te bu listeden CIKARILDI. Ayri urun muamelesi
 # goruyordu ama pratikte "eski kalmis bir site" gibi duruyordu: kendi stil

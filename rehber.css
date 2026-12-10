@@ -5,7 +5,7 @@
 
 .konu-rehberi { padding-block: 0; border-block: 1px solid var(--rule); background: var(--surface); }
 .konu-rehberi .wrap {
-  width: min(100% - var(--page-gutter), 1360px);
+  width: min(100% - var(--page-gutter), var(--wrap));
   padding-block: clamp(1.25rem, 2.6vw, 2.5rem);
 }
 .home-page .konu-rehberi .hero-quick { margin-top: 1rem; }
@@ -31,7 +31,7 @@
 
 .rehber-hero { padding-block: clamp(2rem, 5vw, 4rem) clamp(1.6rem, 4vw, 3rem); }
 .rehber-hero h1 {
-  max-width: 19ch; margin: 0; font-size: var(--step-4);
+  max-width: 32ch; margin: 0; font-size: var(--type-page-title);
   line-height: 1.07; letter-spacing: -.04em;
 }
 .rehber-hero .lede { max-width: 62ch; }

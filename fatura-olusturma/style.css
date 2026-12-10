@@ -33,8 +33,9 @@
 .fatura-duzen > * { min-width: 0; }
 /* Oran ters kurulmustu: cok sayida denetim tasiyan duzenleyiciye 5/12,
    sabit genislikli bir belgeye 7/12 veriliyordu. Duzenleyici artik genis olan.
-   Esik 1180'den 1280'e cikti: altinda tek sutun daha iyi calisiyor. */
-@media (min-width: 1280px) {
+   Esik 1180'den 1280'e, sol menu gelince 1500'e cikti (10 Aralik 2026):
+   altinda tek sutun daha iyi calisiyor. */
+@media (min-width: 1500px) {
   .fatura-duzen { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
   /* Düzenleyici uzun, belge kısa: sayfa aşağı kaydıkça sağ sütun boş kalıyordu.
      Belge yapışkan olunca girdi ile sonucu aynı anda görüyorsunuz — bu aracın

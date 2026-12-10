@@ -9,7 +9,7 @@
 .mt-icerik > p { margin: 0; }
 .mt-ad { color: var(--text); }
 .mt-icerik > p + p { margin-top: .25rem; color: var(--text-muted); }
-.mt-tur { margin-left: .35rem; font: 500 var(--type-label, .75rem)/1 var(--font-mono); color: var(--text-muted); }
+.mt-tur { margin-left: .35rem; font: 500 var(--type-label, .8rem)/1 var(--font-mono); color: var(--text-muted); }
 .mt-sirada .mt-gun { color: var(--brand-strong); }
 .mt-bekleyen { margin: .75rem 0 2.5rem; padding-left: 1.1rem; }
 .mt-bekleyen li + li { margin-top: .5rem; }
@@ -22,8 +22,8 @@
 .mt-kartlar { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; }
 .mt-kart { padding: 1.25rem 1.4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-control, 10px); }
 .mt-kart p { margin: 0; }
-.mt-etiket { font: 500 var(--type-label, .75rem)/1.3 var(--font-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); }
-.mt-sayi { margin-top: .35rem !important; font-size: clamp(2.6rem, 6vw, 3.6rem); font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--text); }
+.mt-etiket { font: 500 var(--type-label, .8rem)/1.3 var(--font-body); color: var(--text-muted); }
+.mt-sayi { margin-top: .35rem !important; font-size: 2.25rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--text); }
 .mt-birim { font-size: 1rem; font-weight: 500; color: var(--text-muted); }
 .mt-ilk-ad { margin-top: .5rem !important; font-weight: 650; }
 .mt-ilk-alt { margin-top: .2rem !important; font-size: var(--type-metadata, .85rem); color: var(--text-muted); }
@@ -44,7 +44,7 @@
 .mt-cizgi.mt-tur-vergi, .mt-tur-vergi::before { background: var(--dv-2); }
 .mt-cizgi.mt-tur-yururluk, .mt-tur-yururluk::before { background: var(--dv-3); }
 .mt-sonuk { opacity: .14; }
-.mt-serit-ad { font: 500 var(--type-label, .75rem)/1 var(--font-mono); text-align: center; }
+.mt-serit-ad { font: 500 var(--type-label, .8rem)/1 var(--font-mono); text-align: center; }
 .mt-tur::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .3em; border-radius: 1px; }
 .mt-lejant { display: flex; flex-wrap: wrap; gap: .25rem .9rem; margin: .6rem 0 0; font-size: var(--type-metadata, .85rem); }
 .mt-lejant .mt-tur { margin-left: 0; }

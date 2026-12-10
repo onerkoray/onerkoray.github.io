@@ -8,7 +8,7 @@
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 .pi-grid .panel-q { margin: 0; }
-.panel-q .muted-note { display: block; font-size: .75rem; opacity: .92; }
+.panel-q .muted-note { display: block; font-size: .8rem; opacity: .92; }
 .panel-q label { display: block; font-weight: 600; font-size: .82rem; margin-bottom: .3rem; }
 #pi-form input[type="text"], #pi-form select {
   font: inherit; font-size: var(--type-form-control); color: var(--text); max-width: 100%;
@@ -45,8 +45,8 @@
   background: var(--surface-note);
 }
 .pi-etiket {
-  margin: 0 0 .3rem; font: 500 .66rem var(--font-mono);
-  letter-spacing: .08em; text-transform: uppercase; color: var(--brand-strong);
+  margin: 0 0 .3rem; font: 500 .8rem var(--font-body);
+ color: var(--brand-strong);
 }
 .pi-tutar {
   margin: 0; font: 700 2.3rem/1.05 var(--font-display);

@@ -1,11 +1,6 @@
 /* Ana sayfa katmanı — başlık küçülmesi, mikro dokunuşlar */
 
 
-/* ---- Header: küçülme ---- */
-.site-header .header-inner { transition: padding .22s ease; }
-.site-header.is-shrunk .header-inner { padding-block: .35rem; }
-
-
 /* ---- Hareket azaltma / mobil ---- */
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
@@ -32,7 +27,7 @@ html { scroll-behavior: smooth; }
   box-shadow: 0 2px 12px rgba(16,24,20,.05), inset 0 0 60px color-mix(in srgb, var(--brand) 5%, transparent);
   border-radius: var(--radius);
 }
-.tech-panel__eyebrow{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin:0;color:var(--brand-strong)}
+.tech-panel__eyebrow{font-size:11px;font-weight:600;margin:0;color:var(--brand-strong)}
 .tech-panel__intro{font-size:13px;line-height:1.5;margin:5px 0 0;color:var(--text-muted)}
 .tech-panel__intro strong{font-weight:600;color:var(--text)}
 .lang-wrap{position:relative}
@@ -60,7 +55,7 @@ html { scroll-behavior: smooth; }
 .lang-tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);
   border:5px solid transparent;border-top-color:color-mix(in srgb, var(--brand) 35%, var(--border))}
 .tech-group{border-top:1px solid color-mix(in srgb, var(--border) 70%, transparent);padding-top:9px}
-.tech-group h3{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin:0 0 7px;color:var(--text-muted)}
+.tech-group h3{font-size:10.5px;font-weight:600;margin:0 0 7px;color:var(--text-muted)}
 .tech-tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .tech-tags li{font-size:12px;padding:4px 10px;border-radius:99px;border:1px solid var(--border);
   background:color-mix(in srgb, var(--surface) 80%, transparent);color:var(--text);cursor:default;
@@ -240,11 +235,6 @@ html { scroll-behavior: smooth; }
 }
 /* Home surface hierarchy: restrained accent tints, consistent interactive edges. */
 @media screen {
-  .home-page .hero {
-    background:
-      radial-gradient(ellipse at 90% 10%, color-mix(in srgb, var(--brand) 9%, transparent), transparent 55%),
-      linear-gradient(180deg, var(--surface), var(--bg));
-  }
   .home-page .hero .eyebrow { color: var(--brand-strong); font-weight: 650; letter-spacing: .08em; }
   .home-page .hero-actions { gap: .85rem; }
   .home-page .hero-actions .btn:not(.btn-primary) {
@@ -304,26 +294,20 @@ html { scroll-behavior: smooth; }
 @media screen {
   .home-page .chips {
     width: fit-content; max-width: 100%; padding: .35rem; gap: .3rem;
-    border: 1px solid var(--border); border-radius: 18px;
-    background: color-mix(in srgb, var(--surface-2) 65%, var(--surface));
+    border: 1px solid var(--border); border-radius: var(--radius-card);
+    background: var(--surface);
   }
   .home-page .chip {
     display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
     border: 1px solid transparent; border-radius: 12px; padding: .55rem .85rem;
-    background: transparent; color: var(--text-muted); letter-spacing: .035em;
+    background: transparent; color: var(--text-muted); letter-spacing: 0;
     transition: background .3s ease, color .3s ease, border-color .3s ease, box-shadow .3s ease;
-  }
-  .home-page .chip::before {
-    content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%;
-    background: currentColor; opacity: 0; transition: opacity .3s ease;
   }
   .home-page .chip:hover { background: var(--surface); color: var(--brand-strong); }
   .home-page .chip[aria-pressed="true"] {
-    color: var(--brand-strong); background: var(--surface);
-    border-color: color-mix(in srgb, var(--brand) 30%, var(--border));
-    box-shadow: 0 2px 6px color-mix(in srgb, var(--text) 6%, transparent);
+    color: var(--brand-strong); background: color-mix(in srgb, var(--brand) 11%, var(--bg));
+    border-color: transparent; box-shadow: none;
   }
-  .home-page .chip[aria-pressed="true"]::before { opacity: 1; }
   .home-page .project-card {
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
@@ -367,7 +351,7 @@ html { scroll-behavior: smooth; }
   .home-page .project-card:is(:hover,:focus-within) .project-body h3 a { color: var(--brand-strong); }
   .home-page .project-body > p:not(.card-badges):not(.project-links) { font-size: var(--type-card-description); line-height: var(--leading-body); }
   .home-page .project-links { padding-top: .9rem; }
-  .home-page .project-links a:first-child { gap: .65rem; letter-spacing: .035em; }
+  .home-page .project-links a:first-child { gap: .65rem; letter-spacing: 0; }
   .home-page .project-links a:first-child::after {
     display: inline-grid; place-items: center; width: 1.55rem; height: 1.55rem;
     border-radius: 50%; background: color-mix(in srgb, var(--brand) 9%, var(--surface));
@@ -382,7 +366,7 @@ html { scroll-behavior: smooth; }
 }
 @media screen and (max-width: 560px) {
   .home-page .chips { width: 100%; border-radius: 14px; }
-  .home-page .chip { flex: 1 1 auto; font-size: .75rem; padding-inline: .6rem; }
+  .home-page .chip { flex: 1 1 auto; font-size: .8rem; padding-inline: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root .home-page .project-card .karo::before { animation: none; }

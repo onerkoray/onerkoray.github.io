@@ -1,7 +1,7 @@
 /* Borç Kapatma Planı — araca özgü stiller */
 
 .bp-butce .panel-q { max-width: 420px; }
-.panel-q .muted-note { display: block; font-size: .75rem; opacity: .92; }
+.panel-q .muted-note { display: block; font-size: .8rem; opacity: .92; }
 #borc-form input[type="text"], #borc-form select {
   font: inherit; font-size: var(--type-form-control); color: var(--text); max-width: 100%;
 }
@@ -21,7 +21,7 @@
 .bp-tablo-sarmal { overflow-x: auto; }
 .bp-girdi { width: 100%; border-collapse: collapse; }
 .bp-girdi thead th {
-  text-align: left; padding: .4rem .5rem; font-size: .72rem; font-weight: 600;
+  text-align: left; padding: .4rem .5rem; font-size: .8rem; font-weight: 600;
   color: var(--text-muted); white-space: nowrap;
 }
 .bp-girdi td { padding: .3rem .5rem; vertical-align: middle; }
@@ -44,8 +44,8 @@
 }
 .bp-hero { border-color: var(--brand); background: var(--surface-note); }
 .bp-hero-etiket, .bp-tasarruf-etiket {
-  margin: 0 0 .3rem; font: 500 .66rem var(--font-mono);
-  letter-spacing: .08em; text-transform: uppercase; color: var(--brand-strong);
+  margin: 0 0 .3rem; font: 500 .8rem var(--font-body);
+ color: var(--brand-strong);
 }
 .bp-hero-deger {
   margin: 0; font: 700 2.3rem/1.05 var(--font-display); letter-spacing: -.02em; color: var(--text);
@@ -69,18 +69,18 @@
   display: flex; align-items: center; gap: .45rem; flex-wrap: wrap;
 }
 .bp-rozet {
-  font: 500 .6rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+  font: 500 .8rem var(--font-body);
   padding: .12rem .45rem; border-radius: 999px;
   background: var(--brand); color: var(--brand-contrast, #fff);
 }
 .bp-tutar { margin: 0; font: 700 1.45rem/1.1 var(--font-display); letter-spacing: -.02em; }
 .bp-asla { color: var(--text-muted); font-size: 1.15rem; }
-.bp-alt { margin: .1rem 0 .8rem; font-size: .74rem; color: var(--text-muted); }
+.bp-alt { margin: .1rem 0 .8rem; font-size: .8rem; color: var(--text-muted); }
 .bp-dokum { margin: 0; padding: .7rem 0 0; border-top: 1px solid var(--border); }
 .bp-dokum > div { display: flex; justify-content: space-between; gap: .8rem; margin-bottom: .35rem; }
-.bp-dokum dt { font-size: .76rem; color: var(--text-muted); }
+.bp-dokum dt { font-size: .8rem; color: var(--text-muted); }
 .bp-dokum dd { margin: 0; font-size: .8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
-.bp-aciklama { margin: .6rem 0 0; font-size: .72rem; line-height: 1.5; color: var(--text-muted); }
+.bp-aciklama { margin: .6rem 0 0; font-size: .8rem; line-height: 1.5; color: var(--text-muted); }
 
 .bp-fark {
   margin: 1rem 0 0; padding: .85rem 1.1rem;
@@ -94,7 +94,7 @@
   border: 1px solid var(--border); border-radius: var(--radius-card);
   background: var(--surface);
 }
-.bp-grafik-kutu figcaption { font-size: .78rem; font-weight: 650; margin-bottom: .7rem; }
+.bp-grafik-kutu figcaption { font-size: .8rem; font-weight: 650; margin-bottom: .7rem; }
 .bp-grafik { display: block; width: 100%; height: auto; font-family: var(--font-body); }
 .bp-izgara line { stroke: var(--border); stroke-width: 1; }
 .bp-cizgi { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
@@ -104,7 +104,7 @@
 .bp-eksen { font-size: 11px; fill: var(--text-muted); }
 .bp-lejant {
   display: flex; flex-wrap: wrap; gap: .35rem 1.1rem;
-  margin-top: .7rem; font-size: .75rem; color: var(--text-muted);
+  margin-top: .7rem; font-size: .8rem; color: var(--text-muted);
 }
 .bp-lejant-oge { display: inline-flex; align-items: center; gap: .4rem; }
 .bp-nokta { width: .6rem; height: .6rem; border-radius: 2px; flex: none; }
@@ -115,8 +115,8 @@
   border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface);
 }
 .bp-takvim-bas {
-  margin: 0 0 .8rem; font: 500 .66rem var(--font-mono);
-  letter-spacing: .08em; text-transform: uppercase; color: var(--brand-strong);
+  margin: 0 0 .8rem; font: 500 .8rem var(--font-body);
+ color: var(--brand-strong);
 }
 .bp-takvim ol { margin: 0; padding: 0; list-style: none; }
 .bp-takvim li {
@@ -126,11 +126,11 @@
 .bp-takvim li:first-child { border-top: 0; }
 .bp-sira-no {
   flex: none; width: 1.6rem; height: 1.6rem; border-radius: 50%;
-  display: grid; place-items: center; font-size: .72rem; font-weight: 700;
+  display: grid; place-items: center; font-size: .8rem; font-weight: 700;
   background: var(--surface-2); color: var(--text);
 }
 .bp-sira-ad { flex: 1 1 auto; font-weight: 600; }
-.bp-sira-ay { flex: none; font-size: .78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.bp-sira-ay { flex: none; font-size: .8rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
 .bp-uyari {
   margin: 1.2rem 0 0; padding: .95rem 1.2rem;
@@ -149,7 +149,7 @@
   .bp-girdi td { padding: .3rem 0; display: flex; align-items: center; gap: .6rem; }
   .bp-girdi td::before {
     content: attr(data-l); flex: none; width: 8.5rem;
-    font-size: .74rem; color: var(--text-muted);
+    font-size: .8rem; color: var(--text-muted);
   }
   .bp-girdi .bp-ad, .bp-girdi .bp-bakiye, .bp-girdi .bp-faiz,
   .bp-girdi .bp-ek, .bp-girdi .bp-tur { flex: 1 1 auto; width: auto; min-width: 0; }

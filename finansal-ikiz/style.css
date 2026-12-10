@@ -18,7 +18,7 @@
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
 .fi-grid .panel-q { margin: 0; }
-.panel-q .muted-note { display: block; font-size: .75rem; opacity: .92; }
+.panel-q .muted-note { display: block; font-size: .8rem; opacity: .92; }
 .panel-q label { display: block; font-weight: 600; font-size: .82rem; margin-bottom: .3rem; }
 #fi-form input[type="text"], #fi-form select {
   font: inherit; font-size: var(--type-form-control); color: var(--text); max-width: 100%;
@@ -57,7 +57,7 @@
 .fi-tablo-sarmal { overflow-x: auto; }
 .fi-girdi { width: 100%; border-collapse: collapse; }
 .fi-girdi thead th {
-  text-align: left; padding: .4rem .5rem; font-size: .72rem; font-weight: 600;
+  text-align: left; padding: .4rem .5rem; font-size: .8rem; font-weight: 600;
   color: var(--text-muted); white-space: nowrap;
 }
 .fi-girdi td { padding: .3rem .5rem; vertical-align: middle; }
@@ -120,8 +120,8 @@
   background: var(--surface-note);
 }
 .fi-etiket {
-  margin: 0 0 .3rem; font: 500 .66rem var(--font-mono);
-  letter-spacing: .08em; text-transform: uppercase; color: var(--brand-strong);
+  margin: 0 0 .3rem; font: 500 .8rem var(--font-body);
+ color: var(--brand-strong);
 }
 .fi-buyuk {
   margin: 0; font: 700 2.3rem/1.05 var(--font-display);
@@ -138,12 +138,12 @@
   padding: 1rem 1.15rem; border: 1px solid var(--border);
   border-radius: var(--radius-card); background: var(--surface);
 }
-.fi-kutu-ad { margin: 0 0 .25rem; font-size: .78rem; font-weight: 650; }
+.fi-kutu-ad { margin: 0 0 .25rem; font-size: .8rem; font-weight: 650; }
 .fi-kutu-deger {
   margin: 0; font: 700 1.4rem/1.1 var(--font-display);
   letter-spacing: -.02em; font-variant-numeric: tabular-nums;
 }
-.fi-kutu-alt { margin: .35rem 0 0; font-size: .78rem; color: var(--text-muted); line-height: 1.55; }
+.fi-kutu-alt { margin: .35rem 0 0; font-size: .8rem; color: var(--text-muted); line-height: 1.55; }
 
 /* Uyarı kutusu: tükenme gibi gerçek bir bulgu için. Süs değil. */
 .fi-uyari {
@@ -176,8 +176,8 @@
 .fi-sayim-3 { color: var(--dv-3-ink); border-color: var(--dv-3); }
 .fi-sayim-0 { color: var(--dv-2-ink); border-color: var(--dv-2); }
 .fi-sayim-ufuk { font-size: .8rem; font-weight: 600; color: var(--text-muted); }
-.fi-sayim small { display: block; font: 500 .58rem var(--font-mono);
-  letter-spacing: .06em; text-transform: uppercase; margin-top: .15rem; }
+.fi-sayim small { display: block; font: 500 .8rem var(--font-body);
+ margin-top: .15rem; }
 
 @media (max-width: 560px) {
   .fi-hedef { grid-template-columns: 1fr; }
@@ -201,17 +201,17 @@
   padding: .55rem .55rem; border-bottom: 1px solid var(--border);
   text-align: right; font-variant-numeric: tabular-nums;
 }
-.kl-tablo thead th { color: var(--text-muted); font-weight: 600; font-size: .75rem; }
+.kl-tablo thead th { color: var(--text-muted); font-weight: 600; font-size: .8rem; }
 .kl-tablo thead th:first-child, .kl-tablo tbody th { text-align: left; }
 .kl-tablo tbody th { font-weight: 600; }
 .kl-tablo tbody th small {
-  display: block; font-weight: 400; font-size: .72rem;
+  display: block; font-weight: 400; font-size: .8rem;
   color: var(--text-muted); line-height: 1.5; margin-top: .15rem;
   max-width: 34ch;
 }
 /* Iki ayri kazanan iki ayri rozetle: tek bir "kazanan" riski gizlerdi. */
 .kl-rozet {
-  font: 500 .58rem var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+  font: 500 .8rem var(--font-body);
   padding: .1rem .4rem; border-radius: 999px; margin-inline-start: .4rem;
   white-space: nowrap; border: 1px solid var(--border);
 }
@@ -241,7 +241,7 @@
   padding: .5rem .55rem; border-bottom: 1px solid var(--border);
   text-align: right; font-variant-numeric: tabular-nums;
 }
-.fi-duyarlilik thead th { color: var(--text-muted); font-weight: 600; font-size: .75rem; }
+.fi-duyarlilik thead th { color: var(--text-muted); font-weight: 600; font-size: .8rem; }
 .fi-duyarlilik thead th:first-child, .fi-duyarlilik tbody th { text-align: left; }
 .fi-duyarlilik tbody th { font-weight: 600; }
 .fi-cubuk-h { width: 130px; min-width: 130px; }

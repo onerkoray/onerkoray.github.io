@@ -42,7 +42,7 @@
   transition: opacity .2s ease;
 }
 .dy-sonuc.dy-bayat { opacity: .45; }
-.dy-ust { margin: 0; font: 600 .72rem/1.3 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+.dy-ust { margin: 0; font: 600 .8rem/1.3 var(--font-body); color: var(--text-muted); }
 .dy-cevap {
   margin: .3rem 0 0; font: 800 clamp(2.4rem, 1.8rem + 2.6vw, 3.4rem)/1 var(--font-display);
   letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--dv-1-ink);
@@ -54,7 +54,7 @@
 .dy-hedef-sonuc { margin: 0; line-height: 1.5; font-variant-numeric: tabular-nums; }
 .dy-rozet {
   display: inline-block; padding: .12rem .5rem; border-radius: 999px; margin-right: .25rem;
-  font: 700 .72rem/1.4 var(--font-mono); letter-spacing: .04em; text-transform: uppercase;
+  font: 700 .8rem/1.4 var(--font-body);
 }
 .dy-iyi { color: var(--dv-gain-ink); background: color-mix(in srgb, var(--dv-gain) 16%, transparent); }
 .dy-kotu { color: var(--dv-loss-ink); background: color-mix(in srgb, var(--dv-loss) 16%, transparent); }

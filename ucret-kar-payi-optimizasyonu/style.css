@@ -31,7 +31,7 @@
 .alan-grid input:focus-visible, .alan-grid select:focus-visible {
   outline: 2px solid var(--focus); outline-offset: 2px;
 }
-.alan-grid small { font-weight: 400; font-size: .75rem; color: var(--text-muted); line-height: 1.4; }
+.alan-grid small { font-weight: 400; font-size: .8rem; color: var(--text-muted); line-height: 1.4; }
 .kutu-grid { display: grid; gap: .55rem; margin-block-start: .8rem; }
 .kutu-grid label {
   display: flex; align-items: flex-start; gap: .55rem;
@@ -45,8 +45,7 @@
   border-radius: 2px; padding: 1rem 1.15rem; margin-block-end: 1rem;
 }
 .optimum-etiket {
-  margin: 0 0 .25rem; font-family: var(--font-mono); font-size: .7rem; font-weight: 500;
-  text-transform: uppercase; letter-spacing: .1em; color: var(--text-muted);
+  margin: 0 0 .25rem; font-family: var(--font-body); font-size: .8rem; font-weight: 500; color: var(--text-muted);
 }
 .optimum-deger {
   margin: 0; font-size: clamp(1.7rem, 4.6vw, 2.3rem); font-weight: 800;
@@ -63,8 +62,7 @@
   background: color-mix(in srgb, #b8860b 9%, var(--surface));
   border-radius: 2px; font-size: .84rem; line-height: 1.55;
 }
-.esik-uyari b { display: block; font-family: var(--font-mono); font-size: .72rem;
-  text-transform: uppercase; letter-spacing: .09em; margin-block-end: .3rem; }
+.esik-uyari b { display: block; font-family: var(--font-body); font-size: .8rem; margin-block-end: .3rem; }
 .esik-uyari[hidden] { display: none; }
 
 .ozet-liste { margin: 0; display: grid; gap: 1px; }

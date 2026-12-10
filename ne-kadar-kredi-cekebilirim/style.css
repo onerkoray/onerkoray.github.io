@@ -20,7 +20,7 @@
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
 .kl-bolum { margin: 1.2rem 0 0; padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius-sm); }
-.kl-bolum legend { padding: 0 .4rem; font-weight: 650; font-size: var(--step--1); letter-spacing: .02em; text-transform: uppercase; color: var(--text-muted); }
+.kl-bolum legend { padding: 0 .4rem; font-weight: 650; font-size: var(--step--1); color: var(--text-muted); }
 .kl-not { margin: 1rem 0 0; }
 .kl-kunye { font-size: var(--step--1); }
 

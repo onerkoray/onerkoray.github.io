@@ -23,7 +23,7 @@
 .be-highlight p { margin-bottom: 0; font-size: .92rem; }
 .be-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
 .be-metrics div { padding: 1rem; border: 1px solid var(--border); }
-.be-metrics dt { font-size: .78rem; color: var(--text-muted); }
+.be-metrics dt { font-size: .8rem; color: var(--text-muted); }
 .be-metrics dd { margin: .5rem 0 0; font-size: 1.2rem; font-weight: 700; overflow-wrap: anywhere; }
 .be-callout { padding: 1rem; border-block: 1px solid var(--border); font-size: .9rem; line-height: 1.65; }
 .be-legend { display: flex; flex-wrap: wrap; gap: 1.2rem; font-size: .85rem; }
