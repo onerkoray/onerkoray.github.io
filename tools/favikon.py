@@ -211,9 +211,9 @@ def uret():
         if not yerel_favicon_kullaniyor(slug):
             continue
         cikti[slug] = ciz(baslik(slug) or tanim["ad"], tanim["svg"])
-    # Kök marka: "Yükselen sütunlar" (28 Kasım 2026; öncesinde "Ö halkası",
-    # "Tavan" ve </>). Sembol tools/marka.js'ten gelir; vurgu rengi sembolün
-    # içindeki eğridir, alt çubuk yok. Elle değiştirme.
+    # Kök marka: "K" (10 Aralık 2026; öncesinde "Yükselen sütunlar", "Tavan",
+    # "Ö halkası" ve </>). Sembol tools/marka.js'ten gelir; vurgu rengi sembolün
+    # içindeki alt koldur, alt çubuk yok. Elle değiştirme.
     sem = subprocess.run(["node", os.path.join(KOK, "tools", "marka.js"), "--sembol"],
                          capture_output=True, check=True).stdout.decode("utf-8")
     cikti[""] = ciz("Koray Öner", sem, cubuk=False)

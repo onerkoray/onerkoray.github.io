@@ -118,7 +118,7 @@
         ["Vergi ve mali takvim", "/rehber/#vergi"], ["Hane ve işletme finansı", "/rehber/#finans"]]) +
       grup("Sık kullanılan", [["Brüt–net maaş", "/maas-hesaplama/"], ["Ne zaman emekli olurum?", "/ne-zaman-emekli-olurum/"],
         ["İşten ayrılma paketi", "/isten-ayrilma-hesaplama/"], ["Kira artışı", "/kira-artisi-hesaplama/"], ["Mali takvim", "/mali-takvim/"]]) +
-      '<p class="yan-imza">Veri sitesi: <a href="https://veri.korayoner.dev/">Türkiye Verisi</a></p>');
+      '<p class="yan-imza"><a href="https://veri.korayoner.dev/">Türkiye Verisi</a> · <a href="https://asof.korayoner.dev/">asof</a> · <a href="https://translationum.korayoner.dev/">Translationum</a></p>');
   }
 
   var palToggle = document.querySelector(".palette-toggle");

@@ -45,6 +45,7 @@ Kullanim:
     python tools/make-og.py --kontrast      # palet kontrast raporu
 """
 
+import base64
 import glob
 import html
 import io
@@ -73,35 +74,35 @@ CHROME_CANDIDATES = [
 # Onceki surum bunun tersiydi (koyu zemin, beyaz yazi, dort duraklı
 # gradyan). Acik zemin akista daha az yoruyor ve buyuk rakami one
 # cikariyor; ayrica gradyan olmadigi icin kart her boyutta ayni okunuyor.
-ZEMIN = "#F4F1E9"      # sicak kirik beyaz
-MUREKKEP = "#17201D"   # siyaha yakin fume — baslik ve rakam
-IKINCIL = "#5A625C"    # soru, aciklama, kunye
-SOLUK = "#727972"      # alan adi — zeminde 3,96 kontrast
-HAT = "#DDD6C6"        # ince kural
-NOTR = "#C6BFAE"       # cubuktaki kesinti dilimi (vurgu DEGIL: veri degil)
+ZEMIN = "#FFFFFF"      # site zemini
+MUREKKEP = "#111318"   # siyaha yakin fume — baslik ve rakam
+IKINCIL = "#5E6470"    # soru, aciklama, kunye
+SOLUK = "#5E6470"      # alan adi — ikincil ile ayni
+HAT = "#E2E4E9"        # ince kural
+NOTR = "#C9CDD5"       # cubuktaki kesinti dilimi (vurgu DEGIL: veri degil)
 
 # Aile -> vurgu. Renk bilgi tasisin diye sayfa turune bagli, hash'e degil.
 AILE_VURGU = {
-    "bordro":   "#0E6657",   # maas, tazminat, bordro motoru — turkuaz
-    "vergi":    "#7A1F2B",   # KDV, MTV, OTV, gumruk — bordo
-    "finans":   "#1B3A6B",   # kredi, mevduat, kira, doviz — lacivert
+    "bordro":   "#2B47B5",   # maas, tazminat, bordro motoru — indigo
+    "vergi":    "#965800",   # KDV, MTV, OTV, gumruk — kehribar
+    "finans":   "#2B47B5",   # kredi, mevduat, kira, doviz — indigo
     "guvenlik": "#1F6B8C",   # KeyMint ailesi — arduvaz mavisi
-    "gunluk":   "#A8521F",   # yuzde, birim, yas, final — sicak turuncu
-    "canli":    "#3F6E33",   # deprem, hiz testi — koyu yesil
-    "marka":    "#0E6657",   # kapak ve kurumsal sayfalar
-    "yazi":     "#5B3A66",   # makaleler bolumu — koyu mor
+    "gunluk":   "#2B47B5",   # yuzde, birim, yas, final — indigo
+    "canli":    "#2B47B5",   # canli veri — indigo
+    "marka":    "#2B47B5",   # kapak ve kurumsal sayfalar
+    "yazi":     "#2B47B5",   # makaleler bolumu — indigo
 }
 
 # Kartin ust satirindaki kunye. Aileyi okura anlatan tek kelime obegi.
 AILE_KUNYE = {
-    "bordro":   "MAAŞ VE BORDRO",
-    "vergi":    "VERGİ HESAPLAMA",
-    "finans":   "FİNANS HESAPLAMA",
+    "bordro":   "Maaş ve bordro",
+    "vergi":    "Vergi hesaplama",
+    "finans":   "Finans hesaplama",
     "guvenlik": "GÜVENLİK ARAÇLARI",
     "gunluk":   "GÜNLÜK ARAÇLAR",
-    "canli":    "CANLI VERİ",
-    "marka":    "KORAYONER.DEV",
-    "yazi":     "MAKALELER",
+    "canli":    "Canlı veri",
+    "marka":    "korayoner.dev",
+    "yazi":     "Makaleler",
 }
 
 
@@ -111,9 +112,25 @@ AILE_KUNYE = {
 # yapisi korunuyor: eski kayitlar bozulmasin, ileride gerekirse
 # baska bir yerde kullanilabilsin.
 SPEC = {
- "koray-oner-kapak": ("", "Ücretsiz açık kaynak", "web araçları",
-   "Hesaplayıcılar, dönüştürücüler, üreteçler ve günlük hayatı kolaylaştıran pratik araçlar.",
+ "koray-oner-kapak": ("", "Bordro, sosyal güvenlik", "ve finans",
+   "Türkiye için hesaplama araçları, mevzuat yazıları ve araştırmalar.",
    ["Açık kaynak", "Üyeliksiz"], "marka"),
+
+ "nakit-koprusu": ("nakit-koprusu", "Nakit Köprüsü", "",
+   "Kâr var, nakit ne zaman gelir? 12 aylık tahsilat, ödeme ve işletme sermayesi.",
+   [], "finans"),
+
+ "kart-borcu-rotasi": ("kredi-karti-borcu-hesaplama", "Kart Borcu", "Rotası",
+   "Aynı borç, üç ödeme yolu: asgari ödeme, aylık bütçe ve hedef tarih.",
+   [], "finans"),
+
+ "basabas-hesaplama": ("basabas-hesaplama", "Başabaş Noktası", "Hesaplama",
+   "Komisyon dahil başabaş adedi, hedef kâr ve gerekli satış fiyatı.",
+   [], "finans"),
+
+ "diyagramlar": ("diyagramlar", "Diyagramlar", "",
+   "İşverenin 100 lirası, yıl içinde net maaş ve kredi taksiti; sitenin motorlarından.",
+   [], "marka"),
 
  "bordro": ("bordro", "Bordro", "Motoru",
    "Maaş hesaplarının açık çekirdeği: 2020-2026 parametreleri, metodoloji ve değişiklik günlüğü.",
@@ -510,31 +527,32 @@ def kontrast_raporu():
 
 SAYFA = string.Template("""<!DOCTYPE html>
 <html lang="tr"><head><meta charset="UTF-8"><style>
+$yuzler
   html,body{margin:0;padding:0;background:$zemin}
   body{width:1200px;height:630px;overflow:hidden}
   svg{display:block}
-  /* TEK AILE, IKI AGIRLIK. Sistem grotesk yigini — site de ayni
-     yigini kullaniyor, kart ile sayfa ayni yazi tipinde okunuyor. */
-  text{font-family:"Segoe UI Variable Display","Segoe UI",Inter,
-       "Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;fill:$murekkep}
-  .kunye{font-size:15px;font-weight:700;letter-spacing:.18em;fill:$vurgu}
+  /* TEK AILE: Inter, sitenin /yazi/ klasorunden gomulu; kart ile
+     sayfa ayni yazi tipinde okunur. */
+  text{font-family:Inter,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:500;fill:$murekkep}
+  .kunye{font-size:24px;font-weight:600;fill:$vurgu}
   .soru{font-size:32px;fill:$ikincil}
-  .cevap{font-size:$punto;font-weight:800;letter-spacing:-.035em}
+  .cevap{font-size:$punto;font-weight:700;letter-spacing:-.035em}
   .birim{font-size:52px;font-weight:700;fill:$ikincil;letter-spacing:-.02em}
   .satir{font-size:20px;fill:$ikincil;font-variant-numeric:tabular-nums}
-  .baslik{font-size:${bpunto}px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .baslik{font-size:${bpunto}px;font-weight:650;letter-spacing:-.03em;line-height:1}
   .vurgulu{fill:$vurgu}
   .aciklama{font-size:24px;fill:$ikincil}
-  .imza{font-size:15px;font-weight:700;letter-spacing:.2em;fill:$ikincil}
-  .alan{font-size:15px;font-weight:500;letter-spacing:.06em;fill:$soluk}
+  .imza{font-size:20px;font-weight:600}
+  .alan{font-size:18px;font-weight:500;fill:$soluk}
 </style></head><body>
 <svg width="1200" height="630" viewBox="0 0 1200 630"
      xmlns="http://www.w3.org/2000/svg" role="img" aria-label="$alt">
   <rect width="1200" height="630" fill="$zemin"/>
 $govde
   <line x1="64" y1="556" x2="1136" y2="556" stroke="$hat" stroke-width="1"/>
-  <text class="imza" x="64" y="588">KORAY ÖNER</text>
-  <text class="alan" x="1136" y="588" text-anchor="end">$url</text>
+  <g transform="translate(64 566)">$logo</g>
+  <text class="imza" x="108" y="590">Koray Öner</text>
+  <text class="alan" x="1136" y="590" text-anchor="end">$url</text>
 </svg>
 </body></html>""")
 
@@ -641,7 +659,24 @@ def belge(ad, spec, vurgu, rakam=None):
     return SAYFA.substitute(
         zemin=ZEMIN, murekkep=MUREKKEP, ikincil=IKINCIL, soluk=SOLUK,
         hat=HAT, vurgu=vurgu, punto="%dpx" % punto, bpunto=_bpunto(ust, alt),
-        govde=govde, url=url, alt=_e(alt_metin))
+        yuzler=_yuzler(), logo=_logo(), govde=govde, url=url, alt=_e(alt_metin))
+
+
+def _yuzler():
+    """Inter, sitenin kendi dosyalarindan data URI olarak."""
+    out = []
+    for ad, aralik in (("latin-ext", "U+0100-024F,U+1E00-1EFF,U+20A0-20CF"), ("latin", "U+0000-00FF,U+0131,U+2000-206F")):
+        yol = os.path.join(ROOT, "yazi", "inter-%s-wght-normal.woff2" % ad)
+        b = base64.b64encode(io.open(yol, "rb").read()).decode("ascii")
+        out.append("@font-face{font-family:Inter;font-weight:100 900;src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:%s}" % (b, aralik))
+    return "\n".join(out)
+
+
+def _logo():
+    """logo.svg'nin durağan hali, 32 px."""
+    s = io.open(os.path.join(ROOT, "logo.svg"), encoding="utf-8").read()
+    ic = re.sub(r"<style>.*?</style>", "", s[s.index(">") + 1:s.rindex("</svg>")], flags=re.S)
+    return '<g transform="scale(.5)">%s</g>' % ic
 
 
 def _bpunto(ust, alt):
@@ -697,6 +732,10 @@ def find_chrome():
     return None
 
 
+# Dosya adı "-koray-oner" eki taşımayanlar.
+EKSIZ = {"koray-oner-kapak", "kart-borcu-rotasi"}
+
+
 def render(chrome, ad, doc):
     tmp = tempfile.mkdtemp(prefix="og-")
     try:
@@ -713,7 +752,7 @@ def render(chrome, ad, doc):
             print("   HATA:", r.stderr.decode("utf-8", "replace")[:200])
             return False
         dest = os.path.join(
-            OUT, ad + ("-koray-oner.png" if ad != "koray-oner-kapak" else ".png"))
+            OUT, ad + (".png" if ad in EKSIZ else "-koray-oner.png"))
         shutil.copyfile(out, dest)
         print("   %-52s %6d bayt" % (os.path.basename(dest), os.path.getsize(dest)))
         return True

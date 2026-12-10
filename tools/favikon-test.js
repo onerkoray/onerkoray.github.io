@@ -63,7 +63,7 @@ function token(ad) {
 var MUREKKEP = token("logo-zemin");   // #14171d
 var KAGIT = token("logo-sembol");     // #e7e9ee
 var MARKA = token("marka");           // #7d93f0, paletten bağımsız
-var VURGU = token("marka-2");         // #c88626, kök logodaki eğri
+var VURGU = token("marka-2");         // #c88626, kök logodaki alt kol
 dogru("--logo-zemin okundu", !!MUREKKEP, String(MUREKKEP));
 dogru("--logo-sembol okundu", !!KAGIT, String(KAGIT));
 dogru("--marka okundu", !!MARKA, String(MARKA));
@@ -74,10 +74,10 @@ dogru("kap rengi --logo-zemin ile aynı", ornek.indexOf("fill: " + MUREKKEP) >= 
   "favicon.svg kap rengi style.css --logo-zemin ile eşleşmiyor");
 dogru("sembol rengi --logo-sembol ile aynı", ornek.indexOf("stroke: " + KAGIT) >= 0,
   "favicon.svg sembol rengi style.css --logo-sembol ile eşleşmiyor");
-dogru("sütun rengi --marka ile aynı", ornek.indexOf('stroke="' + MARKA + '"') >= 0,
-  "favicon.svg sütun rengi style.css --marka ile eşleşmiyor");
-dogru("eğri rengi --marka-2 ile aynı", ornek.indexOf('fill="' + VURGU + '"') >= 0,
-  "favicon.svg eğri rengi style.css --marka-2 ile eşleşmiyor");
+dogru("üst kol rengi --marka ile aynı", ornek.indexOf('stroke="' + MARKA + '"') >= 0,
+  "favicon.svg üst kol rengi style.css --marka ile eşleşmiyor");
+dogru("alt kol rengi --marka-2 ile aynı", ornek.indexOf('stroke="' + VURGU + '"') >= 0,
+  "favicon.svg alt kol rengi style.css --marka-2 ile eşleşmiyor");
 
 /* Favicon marka işaretidir: okurun seçtiği palet onu yeniden boyamaz
    (7 Ekim 2026). Statik dosya tek doğru. */

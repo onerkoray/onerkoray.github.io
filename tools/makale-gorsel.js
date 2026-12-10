@@ -1678,7 +1678,7 @@ function anahtarKutu(x, renk, metin, kesik) {
 }
 function baslikSatirlari(baslik, alt, etiket) {
   return '<svg viewBox="0 0 600 360" width="600" height="360" role="img" aria-label="' + etiket + '">' +
-    '<text x="24" y="34" font-size="18" font-weight="700" font-family="Georgia,\'Times New Roman\',serif" fill="' + R.murekkep + '">' + esc(baslik) + "</text>" +
+    '<text x="24" y="34" font-size="18" font-weight="700"  fill="' + R.murekkep + '">' + esc(baslik) + "</text>" +
     '<text x="24" y="56" font-size="13" fill="' + R.ikincil + '">' + esc(alt) + "</text>";
 }
 function ayKisa(a) {
@@ -2394,7 +2394,7 @@ function pesinTaksitGrafigi() {
 function pesinTaksitTakvimSvg() {
   var p = require(path.join(KOK, "makaleler", "pesin-indirim-mi-taksit-mi", "hesap.js")).ornek();
   var W = 800, H = 340, s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="Altı taksitin ilki bugün veya bir ay sonra alınır; toplam aynı fakat zaman çizelgesi farklıdır">';
-  s += '<style>text{font-family:Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}</style><rect width="800" height="340" fill="' + R.zemin + '"/><rect width="8" height="340" fill="' + R.marka + '"/>';
+  s += '<style>text{font-family:Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif}</style><rect width="800" height="340" fill="' + R.zemin + '"/>';
   s += '<text x="36" y="43" font-size="21" font-weight="700" fill="' + R.murekkep + '">Aynı toplam, farklı ödeme başlangıcı</text>';
   [0, 1].forEach(function (ilk, satir) {
     var yy = 113 + satir * 123, renk = ilk ? R.s1 : R.s2;
@@ -3579,9 +3579,8 @@ var KART_SABLON =
   "body{background:" + R.zemin + ";color:" + R.murekkep + ";" +
   'font-family:Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;' +
   "display:flex;align-items:center;justify-content:center;padding:30px 34px;position:relative}" +
-  ".serit{position:absolute;left:0;top:0;bottom:0;width:8px;background:" + R.marka + "}" +
   "svg{width:100%;height:auto}" +
-  "</style></head><body><div class=\"serit\"></div>{svg}</body></html>";
+  "</style></head><body>{svg}</body></html>";
 
 var SABLON =
   '<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><style>' +
@@ -3591,16 +3590,15 @@ var SABLON =
   'font-family:Inter,"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;' +
   "display:flex;align-items:center;gap:36px;padding:48px 56px;position:relative}" +
   ".sol{width:432px;flex:none}" +
-  ".kicker{font-size:19px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:" + R.marka + ";margin-bottom:20px}" +
+  ".kicker{font-size:22px;font-weight:600;color:" + R.marka + ";margin-bottom:20px}" +
   ".baslik{font-family:Inter,\"Segoe UI\",sans-serif;font-size:{fs}px;line-height:1.1;letter-spacing:-.02em;font-weight:700}" +
   ".alt{margin-top:20px;font-size:21px;line-height:1.45;color:" + R.ikincil + "}" +
   ".sag{flex:1;display:flex;align-items:center;justify-content:center}" +
   ".sag svg{width:100%;height:auto}" +
   ".imza{position:absolute;left:60px;bottom:40px;font-size:17px;font-weight:600;color:" + R.ikincil + "}" +
   ".imza b{color:" + R.murekkep + "}" +
-  ".serit{position:absolute;left:0;top:0;bottom:0;width:10px;background:" + R.marka + "}" +
   "</style></head><body>" +
-  '<div class="serit"></div>' +
+  '' +
   '<div class="sol"><p class="kicker">{kicker}</p><h1 class="baslik">{baslik}</h1>' +
   '<p class="alt">{alt}</p></div>' +
   '<div class="sag">{svg}</div>' +
@@ -4214,6 +4212,13 @@ function afisHtml(slug) {
 function uret(chrome, slug, kart) {
   var k = KAPAKLAR[slug];
   var doc = kart ? KART_SABLON.replace("{svg}", k.cizim()) : afisHtml(slug);
+
+  /* PNG'de de sitenin yazı tipi: Inter, /yazi/ klasöründen gömülü. */
+  var yuz = ["latin-ext|U+0100-024F,U+1E00-1EFF,U+20A0-20CF", "latin|U+0000-00FF,U+0131,U+2000-206F"].map(function (x) {
+    var p = x.split("|"), b = fs.readFileSync(path.join(__dirname, "..", "yazi", "inter-" + p[0] + "-wght-normal.woff2")).toString("base64");
+    return "@font-face{font-family:Inter;font-weight:100 900;src:url(data:font/woff2;base64," + b + ") format('woff2');unicode-range:" + p[1] + "}";
+  }).join("");
+  doc = doc.replace("<style>", "<style>" + yuz);
 
   var tmp = fs.mkdtempSync(path.join(os.tmpdir(), "makale-"));
   var src = path.join(tmp, "k.html");
