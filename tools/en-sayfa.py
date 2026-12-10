@@ -61,6 +61,7 @@ def modul(ad, dosya):
 
 
 H = modul("hakkimda_rakamlar", "hakkimda-rakamlar.py")
+D = modul("calisma_dizini", "calisma-dizini.py")  # açık kaynak proje listesi ve logolar
 
 
 def oku(p):
@@ -325,6 +326,21 @@ def govde():
     </section>''' % (len(yy), len(yazilim), "" if len(yazilim) == 1 else "s", len(tum),  "".join(
         '<li><time datetime="%s">%s</time><a href="https://doi.org/%s" rel="noopener" lang="tr">%s</a></li>' % (
             c["tarih"], tarih_en(c["tarih"]), c["doi"], kacis(c["baslik"])) for c in yy)))
+
+    p.append('''
+    <section id="projects" class="hk-bolum" aria-labelledby="projects-title">
+      <div class="wrap">
+        <header class="hk-bas">
+          <p class="hk-etiket">Open source</p>
+          <h2 id="projects-title">Software projects</h2>
+          <p>Each runs in the browser at its own address, with nothing sent off the page; the source is on GitHub.</p>
+        </header>
+        <ul class="kd-projeler">%s
+        </ul>
+      </div>
+    </section>''' % "".join(
+        '\n          <li><span class="kd-proje-logo" aria-hidden="true">%s</span><a href="%s" rel="noopener"><strong>%s</strong></a><span>%s <a href="https://github.com/%s" rel="noopener">Source</a></span></li>' % (
+            D.logo(pr["isaret"]), pr["adres"], kacis(pr["ad"]), kacis(pr["en"]), pr["depo"]) for pr in D.PROJELER))
 
     p.append('''
     <section id="elsewhere" class="hk-bolum" aria-labelledby="elsewhere-title">
