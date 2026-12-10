@@ -46,13 +46,13 @@
 .rota-axis { fill: var(--text-muted); font: 11px var(--font-mono); }
 .rota-line { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .rota-line--min { stroke: #b66c36; stroke-dasharray: 7 5; }
-.rota-line--plan { stroke: #0e7c66; }
+.rota-line--plan { stroke: var(--brand); }
 .rota-end--min { fill: #b66c36; }
-.rota-end--plan { fill: #0e7c66; }
+.rota-end--plan { fill: var(--brand); }
 .rota-legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem; color: var(--text-muted); font-size: .8rem; }
 .rota-chart-note { margin: .6rem .4rem 0; color: var(--text-muted); font-size: .8rem; text-align: center; }
 .rota-dot { display: inline-block; width: 10px; height: 10px; margin-right: .3rem; border-radius: 50%; }
-.rota-dot.min { background: #b66c36; }.rota-dot.plan { background: #0e7c66; }
+.rota-dot.min { background: #b66c36; }.rota-dot.plan { background: var(--brand); }
 .rota-table-scroll { overflow-x: auto; margin-top: 1rem; }
 .rota-results table { width: 100%; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
 .rota-results th, .rota-results td { padding: .72rem .52rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }

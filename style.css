@@ -2202,7 +2202,7 @@ h1, h2, h3, h4 { text-wrap: balance; font-weight: 600; }
 .btn { padding: .5rem .95rem; min-height: 36px; font-size: 13.5px; font-weight: 500; border-radius: 8px; }
 :root .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
 :root .btn-primary:hover { background: color-mix(in srgb, var(--text) 86%, var(--bg)); color: var(--bg); }
-:root .eyebrow { margin-bottom: .5rem; text-transform: none; letter-spacing: 0; font: 500 12px/1.4 var(--font-mono); color: var(--text-muted); }
+:root .eyebrow { margin-bottom: .5rem; text-transform: none; letter-spacing: 0; font: 500 13px/1.4 var(--font-body); color: var(--text-muted); }
 .lede { font-size: 1.0625rem; }
 .hero h1 { max-width: 32ch; }
 .yerel-menu { background: var(--bg); }
@@ -2213,4 +2213,3 @@ h1, h2, h3, h4 { text-wrap: balance; font-weight: 600; }
 .calc [role="tabpanel"] + .year-row { margin-top: 14px; }
 :root .project-links a { font-weight: 500; letter-spacing: 0; text-decoration: none; }
 :root .project-links a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
-

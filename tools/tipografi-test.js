@@ -5,7 +5,7 @@
  * 2026-09-29 (ikinci tur): giriş kutusu 26, buton 26, tablo 27 farklı
  * görünümdeydi. Artık kutu --control-h ve --radius-control, ana/ikincil
  * eylem sitenin .btn'i (yüksekliği örnek bir .btn'den ölçülür), seçici
- * düğme .secim/.tab/.sekme (--secim-h, hap köşe), veri tablosu
+ * düğme .secim/.tab/.sekme (--secim-h, --radius-control), veri tablosu
  * --tablo-pad-y ve tabular rakam, grafik yazısı --font-mono ve ≥10,5 px.
  *
  * NEDEN TARAYICIDA
@@ -83,10 +83,10 @@ var OLC = "(" + function () {
     if (e.tagName === "INPUT" && /^(checkbox|radio|range|hidden|color|submit|button|reset|file|image)$/.test(e.type)) return;
     sina(e, [H.kontrol], "kutu");
   });
-  /* Büyük harfli tbody başlık hücresi bir grup başlığıdır ("KIDEM TAZMİNATI"):
+  /* tr.row-head içindeki tbody başlığı bir grup başlığıdır ("KIDEM TAZMİNATI"):
      rolü thead ile aynı, ölçeği de. */
   main.querySelectorAll("td, tbody th, tfoot th").forEach(function (e) {
-    var grup = e.tagName === "TH" && getComputedStyle(e).textTransform === "uppercase";
+    var grup = e.tagName === "TH" && !!e.closest("tr.row-head");
     sina(e, grup ? [H.baslik] : [H.tablo], grup ? "grup başlığı" : "hücre");
   });
   main.querySelectorAll("thead th").forEach(function (e) { sina(e, [H.baslik], "başlık"); });
@@ -116,7 +116,7 @@ var OLC = "(" + function () {
   main.querySelectorAll(".secim, .tab, .sekme").forEach(function (e) {
     if (!gorunur(e)) return;
     var b = e.getBoundingClientRect(), c = getComputedStyle(e);
-    geo(e, "seçici", Math.abs(b.height - G.secim) < 1.1 && parseFloat(c.borderTopLeftRadius) >= 20, b.height + "px, köşe " + c.borderTopLeftRadius);
+    geo(e, "seçici", Math.abs(b.height - G.secim) < 1.1 && Math.abs(parseFloat(c.borderTopLeftRadius) - G.kose) < 0.6, b.height + "px, köşe " + c.borderTopLeftRadius);
   });
   main.querySelectorAll("table").forEach(function (t) {
     if (!gorunur(t) || t.querySelector("input, select")) return;

@@ -20,15 +20,14 @@
   min-width: 0;
 }
 .cmp-card.is-best {
-  border-color: rgba(14,124,102,.55);
-  box-shadow: 0 0 0 1px rgba(14,124,102,.25);
+  border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 25%, transparent);
 }
 .cmp-flag {
   position: absolute;
   top: -10px;
   left: 14px;
-  background: #0e7c66;
-  color: #fff;
+  background: var(--brand); color: var(--brand-contrast);
   font-size: .8rem;
   font-weight: 700;
   padding: 3px 9px;
@@ -42,7 +41,7 @@
   font-variant-numeric: tabular-nums;
   line-height: 1.15;
 }
-.cmp-card.is-best .cmp-net { color: var(--brand-strong, #0e7c66); }
+.cmp-card.is-best .cmp-net { color: var(--brand-strong); }
 .cmp-sub { margin: 2px 0 10px; font-size: .8rem; opacity: .7; }
 .cmp-meta { display: grid; gap: 4px; margin: 0; font-size: .8rem; }
 .cmp-meta > div { display: flex; justify-content: space-between; gap: 10px; }
@@ -68,9 +67,9 @@ table.cmp-table tbody tr.row-head td { border-bottom-color: transparent; }
 /* 0.4'te kontrast 2.41 idi — gercek icerik, dekoratif degil. */
 table.cmp-table .na { opacity: .7; }
 table.cmp-table td.win {
-  background: rgba(14,124,102,.12);
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
   font-weight: 700;
-  color: var(--brand-strong, #0e7c66);
+  color: var(--brand-strong);
 }
 table.cmp-table td.win-name { text-align: left; font-weight: 600; white-space: normal; }
 @media (prefers-color-scheme: dark) {
@@ -91,7 +90,7 @@ table.cmp-table td.win-name { text-align: left; font-weight: 600; white-space: n
   background: var(--surface, rgba(127,127,127,.04));
   min-width: 0;
 }
-.note-card.is-best { border-color: rgba(14,124,102,.45); }
+.note-card.is-best { border-color: color-mix(in srgb, var(--brand) 45%, transparent); }
 .note-card h4 { margin: 0 0 8px; font-size: var(--step--1); font-weight: 700; }
 .note-card ul { margin: 0; padding-left: 1.1rem; font-size: .84rem; line-height: 1.55; opacity: .82; }
 .note-card li { margin-bottom: 6px; }

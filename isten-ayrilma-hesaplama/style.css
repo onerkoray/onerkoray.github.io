@@ -95,7 +95,7 @@
 .right-none { margin: 0; font-size: 1.05rem; font-weight: 600; opacity: .55; }
 .right-note { margin: 4px 0 0; font-size: .82rem; opacity: .72; line-height: 1.45; }
 
-.sum-card--ana { border-color: rgba(14, 124, 102, .45); }
+.sum-card--ana { border-color: color-mix(in srgb, var(--brand) 45%, transparent); }
 
 /* ---- döküm tablosu ---- */
 table.detail tbody tr.row-head th {
@@ -132,7 +132,7 @@ table.detail tbody tr.row-head td { border-bottom-color: transparent; }
   height: 16px;
   border-radius: 50%;
   background: var(--bg, #f6f4ef);
-  border: 3px solid #0e7c66;
+  border: 3px solid var(--brand);
 }
 .tl-item:last-child { padding-bottom: 0; }
 .tl-date {
@@ -147,7 +147,7 @@ table.detail tbody tr.row-head td { border-bottom-color: transparent; }
   font-size: 1.1rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--brand-strong, #0e7c66);
+  color: var(--brand-strong);
 }
 .tl-detail { margin: 4px 0 0; font-size: .86rem; opacity: .75; line-height: 1.5; }
 

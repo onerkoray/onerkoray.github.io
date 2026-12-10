@@ -157,8 +157,8 @@ function kontrast(a, b) {
 }
 var koyuYazi = (/--brand: var\(--accent-bright\);[^}]*?--brand-contrast: (#[0-9a-fA-F]{6})/.exec(css) || [])[1];
 dogru("koyu temada marka yazısı tanımlı", !!koyuYazi);
-var paletler = [["grafit", /:root[^{]*\{[^}]*?--accent: (#[0-9a-fA-F]{6})[^}]*?--accent-bright: (#[0-9a-fA-F]{6})/.exec(css)]];
-["yesil", "lacivert", "bordo"].forEach(function (p) {
+var paletler = [["indigo (varsayılan)", /:root[^{]*\{[^}]*?--accent: (#[0-9a-fA-F]{6})[^}]*?--accent-bright: (#[0-9a-fA-F]{6})/.exec(css)]];
+["grafit", "yesil", "bordo"].forEach(function (p) {
   paletler.push([p, new RegExp('data-accent="' + p + '"\\]\\s*\\{[^}]*?--accent:\\s*(#[0-9a-fA-F]{6})[^}]*?--accent-bright:\\s*(#[0-9a-fA-F]{6})').exec(css)]);
 });
 paletler.forEach(function (p) {
