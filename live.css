@@ -235,7 +235,6 @@ html { scroll-behavior: smooth; }
 }
 /* Home surface hierarchy: restrained accent tints, consistent interactive edges. */
 @media screen {
-  .home-page .hero .eyebrow { color: var(--brand-strong); font-weight: 650; letter-spacing: .08em; }
   .home-page .hero-actions { gap: .85rem; }
   .home-page .hero-actions .btn:not(.btn-primary) {
     background: color-mix(in srgb, var(--surface) 75%, transparent);

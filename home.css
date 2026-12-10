@@ -328,7 +328,7 @@
 /* ---- Kahraman (11 Kasım 2026): metin + canlı net maaş aleti. Kutular yerine
    tek alet; sık kullanılanlar ve son eklenenler ince bağlantı satırları. ---- */
 :root .home-page .hero-inner {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 38rem);
   gap: clamp(1.5rem, 4vw, 4rem) clamp(1.5rem, 5vw, 4.5rem); align-items: center;
 }
 .home-page .hero-quick { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; }
