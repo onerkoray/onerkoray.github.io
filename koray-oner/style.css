@@ -87,3 +87,14 @@
   .kd-buyume, .kd-grafik figcaption { direction: ltr; }
   .kd-buyume { min-width: 620px; }
 }
+
+/* açık kaynak projeler: *.korayoner.dev logoları (site-kit ile aynı) */
+.kd-projeler { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 2rem; }
+.kd-projeler li { display: grid; grid-template-columns: 22px 1fr; gap: .15rem .75rem; align-items: start; align-content: start; padding: .8rem 0; border-bottom: 1px solid var(--border); }
+.kd-proje-logo { grid-row: span 2; padding-top: .1rem; }
+.kd-proje-logo svg { display: block; border-radius: 5px; }
+.kd-projeler li > a { color: var(--text); text-decoration: none; }
+.kd-projeler li > a:hover { color: var(--brand-strong); text-decoration: underline; }
+.kd-projeler li > span:not(.kd-proje-logo) { font-size: var(--type-metadata); color: var(--text-muted); }
+.kd-veri-hatti { margin: 1.25rem 0 0; font-size: var(--step--1); color: var(--text-muted); }
+.kd-veri-hatti strong { color: var(--text); }

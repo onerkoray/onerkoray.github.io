@@ -46,6 +46,48 @@ ALANLAR = [
 ]
 
 
+# Açık kaynak projeler: *.korayoner.dev sayfaları. Logolar ve adresler
+# onerkoray/onerkoray site-kit/kit.mjs FAMILY listesiyle aynıdır; orada
+# değişince burada da değiştir.
+def logo(isaret):
+    return '<svg viewBox="0 0 32 32" width="22" height="22"><rect width="32" height="32" rx="7" fill="#14171d"/>%s</svg>' % isaret
+
+LOGO_CEKIRDEK = logo('<g transform="translate(4 3)" fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.3 20V6" stroke="#8b919a"/><path d="M10.6 13.2 18 6" stroke="#7d93f0"/><path d="M14.6 16.8 18 20" stroke="#c88626"/></g>')  # sitenin K işareti
+
+PROJELER = [
+    {"ad": "asof", "en": "Effective-dated rules, as they were known.", "adres": "https://asof.korayoner.dev/", "depo": "onerkoray/asof-contract",
+     "aciklama": "Geçerlilik ve bilgi tarihli kural tabloları: bir gün hangi değer geçerliydi, başka bir gün bilindiği hâliyle.",
+     "isaret": '<path d="M7 25V7M7 25h18" stroke="#8b919a" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="11" y="15" width="7" height="6" rx="1.5" fill="#7d93f0"/><rect x="18" y="10" width="6" height="5" rx="1.5" fill="#c88626"/>'},
+    {"ad": "blastmap", "en": "Which popular sites fail when a DNS, CDN or hosting provider does; measured weekly.", "adres": "https://blastmap.korayoner.dev/", "depo": "onerkoray/blastmap",
+     "aciklama": "Bir DNS, CDN ya da barındırma sağlayıcısı çökerse en popüler sitelerden hangilerinin düştüğü; her hafta ölçülür.",
+     "isaret": '<circle cx="16" cy="16" r="10" fill="none" stroke="#8b919a" stroke-width="2"/><circle cx="16" cy="16" r="5.5" fill="none" stroke="#c88626" stroke-width="2"/><circle cx="16" cy="16" r="2" fill="#7d93f0"/>'},
+    {"ad": "ClaimTrace", "en": "Links published numbers to their data and flags the ones that went stale.", "adres": "https://claimtrace.korayoner.dev/", "depo": "onerkoray/claimtrace",
+     "aciklama": "Yayımlanmış metindeki rakamları verisine bağlar, verisiyle artık uyuşmayanları bulur.",
+     "isaret": '<path d="M7 10h11M7 16h8M7 22h11" stroke="#8b919a" stroke-width="2.2" stroke-linecap="round" fill="none"/><circle cx="23" cy="16" r="4" fill="none" stroke="#c88626" stroke-width="2.2"/><path d="M15 16h4" stroke="#c88626" stroke-width="2.2"/>'},
+    {"ad": "CloakDB", "en": "Masked, foreign-key-consistent test data for PostgreSQL, MySQL, MariaDB and SQL Server.", "adres": "https://cloakdb.korayoner.dev/", "depo": "onerkoray/cloakdb",
+     "aciklama": "Test ortamı için maskelenmiş, yabancı anahtarları tutarlı veri; PostgreSQL, MySQL, MariaDB ve SQL Server.",
+     "isaret": '<circle cx="16" cy="16" r="9" fill="none" stroke="#7d93f0" stroke-width="3"/><circle cx="16" cy="16" r="3" fill="#c88626"/>'},
+    {"ad": "Config Replay", "en": "What an upgrade changes in the defaults when your configuration does not.", "adres": "https://config-replay.korayoner.dev/", "depo": "onerkoray/config-replay",
+     "aciklama": "Ayarlarınız aynı kalırken bir sürüm yükseltmesinin varsayılanlarda değiştirdikleri.",
+     "isaret": '<rect x="6" y="8" width="9" height="16" rx="2" fill="#7d93f0"/><rect x="17" y="8" width="9" height="16" rx="2" fill="none" stroke="#c88626" stroke-width="2"/>'},
+    {"ad": "Locale Cases", "en": "Portable test cases for Turkish search, case mapping, Unicode and UTF-8 CSV.", "adres": "https://locale-cases.korayoner.dev/", "depo": "onerkoray/locale-cases",
+     "aciklama": "Türkçe arama, büyük-küçük harf, Unicode ve UTF-8 CSV için taşınabilir test vakaları.",
+     "isaret": '<circle cx="11" cy="8.6" r="1.9" fill="#e7e9ee"/><rect x="9.5" y="12" width="3" height="12" rx="1.2" fill="#e7e9ee"/><rect x="19.5" y="14" width="3" height="10" rx="1.2" fill="#c88626"/>'},
+    {"ad": "Stunt", "en": "Production-shaped data without production data: a masked, certified slice.", "adres": "https://stunt.korayoner.dev/", "depo": "onerkoray/stuntdb",
+     "aciklama": "Üretim verisi olmadan üretim biçimli veri: maskelenmiş, sertifikalı bir kesit.",
+     "isaret": '<rect x="6" y="7" width="13" height="15" rx="2.5" fill="#e7e9ee"/><rect x="13" y="11" width="13" height="15" rx="2.5" fill="none" stroke="#7d93f0" stroke-width="2" stroke-dasharray="3 2.4"/>'},
+    {"ad": "Translationum", "en": "Who translated which book, from which language, from open national-library catalogues.", "adres": "https://translationum.korayoner.dev/", "depo": "onerkoray/translationum",
+     "aciklama": "Hangi kitabı kim, hangi dilden çevirdi: ulusal kütüphanelerin açık kataloglarından.",
+     "isaret": '<clipPath id="kd-tr"><rect x="7" y="7" width="18" height="18" rx="4"/></clipPath><g clip-path="url(#kd-tr)"><path d="M7 7h18L7 25z" fill="#7d93f0"/><path d="M25 7v18H7z" fill="#c88626"/></g><rect x="13" y="13" width="6" height="6" rx="1.5" fill="#14171d"/>'},
+    {"ad": "trueup", "en": "Compares two databases row by row and plans the fixes you choose as SQL.", "adres": "https://trueup.korayoner.dev/", "depo": "onerkoray/trueup",
+     "aciklama": "İki veritabanını satır satır karşılaştırır; seçtiğiniz düzeltmeleri SQL olarak hazırlar.",
+     "isaret": '<path d="M7 9.5h6.5M7 14h9M7 18.5h6M7 23h9" stroke="#8b919a" stroke-width="2" stroke-linecap="round" fill="none"/><path d="m16.5 17.5 3.5 3.5 6-8" stroke="#c88626" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'},
+    {"ad": "wordtrail", "en": "Where words come from and how they travelled, from Wiktionary.", "adres": "https://wordtrail.korayoner.dev/", "depo": "onerkoray/wordtrail",
+     "aciklama": "Sözcüklerin kökeni ve diller arası yolculuğu, Vikisözlük'ten çıkarılmış bir köken ağında.",
+     "isaret": '<path d="M8 24C10 16 15 18 16 12S22 7 24 8" fill="none" stroke="#7d93f0" stroke-width="2.4" stroke-linecap="round"/><circle cx="8" cy="24" r="2.6" fill="#c88626"/><circle cx="24" cy="8" r="2.6" fill="#e7e9ee"/>'},
+]
+
+
 def modul(ad, dosya):
     spec = importlib.util.spec_from_file_location(ad, os.path.join(KOK, "tools", dosya))
     m = importlib.util.module_from_spec(spec)
@@ -286,18 +328,18 @@ def govde():
 
     p.append('''
     <section class="content kd-bolum" id="acik-kaynak" aria-labelledby="ak-title">
-      <div class="wrap kd-iki">
-        <div>
-          <h2 id="ak-title">Açık kaynak</h2>
-          <p><strong>%s</strong> · Bordro ve finans hesaplama kütüphanesi.</p>
-          <p><a href="https://www.npmjs.com/package/%s" rel="noopener">npm</a> · <a href="https://github.com/onerkoray/hesap-cekirdegi" rel="noopener">GitHub</a></p>
-        </div>
-        <div>
-          <h2 id="veri-title">Resmî veri hatları</h2>
-          <p><a href="../grafikler/">Ekonomi grafikleri ve kaynakları</a> · <a href="https://veri.korayoner.dev/">Veri kataloğu ve açık API</a></p>
-        </div>
+      <div class="wrap">
+        <h2 id="ak-title">Açık kaynak</h2>
+        <p class="kd-aciklama">Hesap çekirdeği bu sitenin araçlarını çalıştırır. Diğerleri İngilizce, uluslararası projelerdir: her biri kendi adresinde tarayıcıda çalışır, kaynağı GitHub'dadır.</p>
+        <ul class="kd-projeler">
+          <li><span class="kd-proje-logo" aria-hidden="true">%s</span><a href="https://github.com/onerkoray/hesap-cekirdegi" rel="noopener"><strong>%s</strong></a><span>Bordro ve finans hesaplama kütüphanesi. <a href="https://www.npmjs.com/package/%s" rel="noopener">npm</a></span></li>
+%s
+        </ul>
+        <p class="kd-veri-hatti"><strong id="veri-title">Resmî veri hatları:</strong> <a href="../grafikler/">Ekonomi grafikleri ve kaynakları</a> · <a href="https://veri.korayoner.dev/">Veri kataloğu ve açık API</a></p>
       </div>
-    </section>''' % (ad_c, ad_c))
+    </section>''' % (LOGO_CEKIRDEK, ad_c, ad_c, "\n".join(
+        '          <li lang="en"><span class="kd-proje-logo" aria-hidden="true">%s</span><a href="%s" rel="noopener"><strong>%s</strong></a><span lang="tr">%s <a href="https://github.com/%s" rel="noopener">Kaynak</a></span></li>' % (
+            logo(pr["isaret"]), pr["adres"], kacis(pr["ad"]), kacis(pr["aciklama"]), pr["depo"]) for pr in PROJELER)))
 
     p.append(harita())
 
@@ -386,6 +428,9 @@ def json_ld(ar, yz, yy):
     for y in yz:
         ogeler.append({"@type": "Article", "headline": y["baslik"], "url": "https://korayoner.dev/" + y["yol"],
                        "datePublished": y["tarih"], "author": {"@id": KISI}})
+    for pr in PROJELER:
+        ogeler.append({"@type": "SoftwareSourceCode", "name": pr["ad"], "url": pr["adres"],
+                       "codeRepository": "https://github.com/" + pr["depo"], "inLanguage": "en", "author": {"@id": KISI}})
     for c in yy:
         ogeler.append({"@type": c.get("schemaTur", "ScholarlyArticle"), "headline": c["baslik"], "url": "https://doi.org/" + c["doi"],
                        "datePublished": c["tarih"], "author": {"@id": KISI}})
