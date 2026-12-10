@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "6c6ce642ddd90a15",
+  "version": "6746dce6e85103ab",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -14,9 +14,9 @@ self.offlineRelease = {
     "/tema-erken.js?v=6d6ecbf6",
     "/arama.js?v=4ee193a8",
     "/rehber.css?v=f773f08d",
-    "/favicon.ico?v=c8366721",
-    "/favicon.svg?v=4fd72856",
-    "/apple-touch-icon.png?v=18be0a8e",
+    "/favicon.ico?v=c7ea52e1",
+    "/favicon.svg?v=e7c7291b",
+    "/apple-touch-icon.png?v=04362640",
     "/manifest.webmanifest",
     "/style.css?v=2630a04e",
     "/yazi/inter-latin-wght-normal.woff2",
@@ -26,7 +26,7 @@ self.offlineRelease = {
     "/live.css?v=dfc18218",
     "/makaleler/editoryal.css?v=2d280867",
     "/home.css?v=bca7473c",
-    "/logo.svg?v=d8677457",
+    "/logo.svg?v=f0f1b6e0",
     "/images/koray-oner-portre-360.webp",
     "/images/makale/torba-yasa-ne-var-ne-yok-kart.svg",
     "/images/makale/kademeli-emeklilik-son-durum-kart.svg",
@@ -34,7 +34,7 @@ self.offlineRelease = {
     "/images/makale/torba-teklif-gss-borcu-istihdam-tesviki-kart.svg",
     "/images/makale/stajyer-ucreti-devlet-katkisi-kart.svg",
     "/images/koray-oner-portre.jpg",
-    "/script.js?v=ff0424f6",
+    "/script.js?v=9a8ffe22",
     "/live.js?v=5740cf9e",
     "/bordro/parametreler.js?v=c65ed265",
     "/bordro/motor.js?v=2de19617",
