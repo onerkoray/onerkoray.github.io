@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "5ce53ba40f28dbb4",
+  "version": "6c6ce642ddd90a15",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -18,14 +18,14 @@ self.offlineRelease = {
     "/favicon.svg?v=4fd72856",
     "/apple-touch-icon.png?v=18be0a8e",
     "/manifest.webmanifest",
-    "/style.css?v=0dcfbcb9",
+    "/style.css?v=2630a04e",
     "/yazi/inter-latin-wght-normal.woff2",
     "/yazi/inter-latin-ext-wght-normal.woff2",
     "/yazi/jetbrains-mono-latin-wght-normal.woff2",
     "/yazi/jetbrains-mono-latin-ext-wght-normal.woff2",
-    "/live.css?v=02254d1a",
+    "/live.css?v=dfc18218",
     "/makaleler/editoryal.css?v=2d280867",
-    "/home.css?v=55122a68",
+    "/home.css?v=bca7473c",
     "/logo.svg?v=d8677457",
     "/images/koray-oner-portre-360.webp",
     "/images/makale/torba-yasa-ne-var-ne-yok-kart.svg",
