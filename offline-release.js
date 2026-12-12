@@ -1,12 +1,14 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "fca9d98e92af0c20",
+  "version": "b4cf88fe13a4b755",
   "pages": [
     "/",
     "/maas-hesaplama/",
     "/kdv-hesaplama/",
     "/kidem-tazminati-hesaplama/",
-    "/kredi-hesaplama/"
+    "/kredi-hesaplama/",
+    "/isten-ayrilma-hesaplama/",
+    "/ne-zaman-emekli-olurum/"
   ],
   "assets": [
     "/",
@@ -24,7 +26,7 @@ self.offlineRelease = {
     "/yazi/jetbrains-mono-latin-wght-normal.woff2",
     "/yazi/jetbrains-mono-latin-ext-wght-normal.woff2",
     "/live.css?v=dfc18218",
-    "/makaleler/editoryal.css?v=2d280867",
+    "/makaleler/editoryal.css?v=ae7a0109",
     "/home.css?v=bca7473c",
     "/logo.svg?v=f0f1b6e0",
     "/images/koray-oner-portre-360.webp",
@@ -38,7 +40,7 @@ self.offlineRelease = {
     "/live.js?v=5740cf9e",
     "/bordro/parametreler.js?v=c65ed265",
     "/bordro/motor.js?v=2de19617",
-    "/offline.js?v=2e6e4715",
+    "/offline.js?v=81ba0877",
     "/home.js?v=41cf33a5",
     "/maas-hesaplama/",
     "/maas-hesaplama/favicon.svg?v=3a70d32f",
@@ -63,6 +65,19 @@ self.offlineRelease = {
     "/kredi-hesaplama/style.css?v=d8915db8",
     "/kredi-hesaplama/hesap.js?v=15e5fae2",
     "/kredi-hesaplama/script.js?v=01bc16a8",
+    "/isten-ayrilma-hesaplama/",
+    "/isten-ayrilma-hesaplama/favicon.svg?v=9a51d320",
+    "/maas-hesaplama/style.css?v=10ce4693",
+    "/isten-ayrilma-hesaplama/style.css?v=45fc0fc0",
+    "/finans/cikis-aktarim.js?v=8c49c0fd",
+    "/isten-ayrilma-hesaplama/script.js?v=16999366",
+    "/ne-zaman-emekli-olurum/",
+    "/ne-zaman-emekli-olurum/favicon.svg?v=ac32b3ef",
+    "/ne-zaman-emekli-olurum/style.css?v=390b8e22",
+    "/bordro/sgk-prim.js?v=b4899b33",
+    "/bordro/emeklilik-parametreleri.js?v=8f8b9c51",
+    "/ne-zaman-emekli-olurum/hesap.js?v=6b8c308f",
+    "/ne-zaman-emekli-olurum/script.js?v=0fedf0da",
     "/ana-araclar.json"
   ]
 };

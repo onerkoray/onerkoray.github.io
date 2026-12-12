@@ -13,7 +13,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [Diyagramlar](https://korayoner.dev/diyagramlar/): İşverenin 100 lirası nereye gidiyor, net maaş yıl içinde neden düşüyor, kredi taksitinin ne kadarı faiz? Sitenin hesap motorlarından çizilen dört diyagram.
 - [Araştırma](https://korayoner.dev/yayinlar/): Koray Öner'in DOI'li çalışmaları (vergi kaması, dilim kayması, emeklilik, banka kârlılığı, hanehalkı bütçesi), dayandıkları veri ve yöntem, açık kaynak kod.
 - [Mali Takvim](https://korayoner.dev/mali-takvim/): Enflasyon açıklamaları, Ocak ve Temmuz zamları, MTV, emlak ve gelir vergisi son günleri. Hangi tarihin hangi hesabı değiştirdiği, takvime eklenebilir.
-- [Ocak 2027 panosu](https://korayoner.dev/ocak-2027/): Emekli ve memur zammı, asgari ücret, vergi dilimleri, SGK tavanı, en düşük emekli aylığı: her kalem kesin mi, senaryo mu, bekleniyor mu? Veri geldikçe kendili
+- [Ocak 2027 panosu](https://korayoner.dev/ocak-2027/): Emekli ve memur zammı, asgari ücret, vergi dilimleri, SGK tavanı, en düşük emekli aylığı: her kalem kesin mi, senaryo mu, bekleniyor mu?
 - [Yayın ilkeleri](https://korayoner.dev/yayin-ilkeleri/): Finansal araç ve makalelerin kapsamı, resmî kaynakları, hesaplama kontrolleri ve düzeltme kayıtları. Koray Öner yayın ilkeleri ve iletişim.
 - [Hakkımda](https://korayoner.dev/hakkimda/): Koray Öner kimdir? Serbest çalışan yazılım geliştirici. Bordro ve vergi araçlarındaki her sayıyı yasal parametreden türetip her değişiklikte yeniden doğruluyor.
 - [Koray Öner — Turkish Payroll, Tax and Pension Tools](https://korayoner.dev/en/): Koray Öner (Koray Oner), software developer in Türkiye: 64 free calculators for Turkish payroll, tax and pensions, 86 tested articles and 11 papers with a DOI.
