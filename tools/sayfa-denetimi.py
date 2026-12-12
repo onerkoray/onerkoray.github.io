@@ -16,6 +16,10 @@ Denetlenenler:
   5. Görsellerde alt ve width/height (CLS)
   6. Tek h1 ve başlık seviyesi atlaması
   7. Sitemap ile gerçek sayfaların örtüşmesi
+  8. Küçük baş/gövde tutarsızlıkları (12 Aralık 2026 dış denetiminden):
+     kesik description, aynı adrese iki alternate, ana sayfa çapasına giden
+     yazar bağlantısı, ekran okuyucudan gizlenmiş bağlantı içindeki
+     açıklamalı görsel
 
 Kullanım:
     python tools/sayfa-denetimi.py          # bulguları listele
@@ -29,6 +33,7 @@ import os
 import re
 import sys
 import glob
+import posixpath
 from html.parser import HTMLParser
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -267,11 +272,35 @@ def main():
                 bulgu("DESCRIPTION UZUN", p, "%d karakter (ust %d)" % (len(dt), DESC_UST))
             elif len(dt) < DESC_ALT:
                 bulgu("DESCRIPTION KISA", p, "%d karakter (alt %d)" % (len(dt), DESC_ALT))
+            # Kelime ortasında kesilmiş açıklama ("... Veri geldikçe kendili")
+            # uzunluk sınırından geçer; cümle bitişiyle yakalanır.
+            if dt and not re.search(r'[.!?…)\]"”»]$', dt):
+                bulgu("DESCRIPTION KESIK", p, "..." + dt[-40:])
             aciklamalar.setdefault(dt, []).append(p)
 
         # 4) canonical
         if not re.search(r'<link rel="canonical"', s):
             bulgu("CANONICAL YOK", p)
+
+        # 8) küçük tutarsızlıklar
+        # hreflang çiftleri ayrı: tr ve x-default aynı adresi gösterebilir.
+        # Göreli adres sayfanın yerine göre çözülür; ../atom.xml = /atom.xml.
+        alt_href = []
+        for tag in re.findall(r'<link rel="alternate"[^>]*>', s):
+            h = re.search(r'\shref="([^"]+)"', tag)
+            if not h or "hreflang=" in tag:
+                continue
+            h = re.sub(r"^https://korayoner\.dev", "", h.group(1))
+            if not h.startswith("/"):
+                h = posixpath.normpath(posixpath.join("/" + posixpath.dirname(p), h))
+            alt_href.append(h)
+        for h, adet in collections.Counter(alt_href).items():
+            if adet > 1:
+                bulgu("ALTERNATE TEKRAR", p, "%s (%d kez)" % (h, adet))
+        if re.search(r'href="[^"]*#about"[^>]*rel="author"', s):
+            bulgu("YAZAR BAGLANTISI", p, "rel=author ana sayfa çapasına gidiyor; hakkimda/ olmalı")
+        for m in re.finditer(r'<a\b[^>]*aria-hidden="true"[^>]*>\s*<img\b[^>]*\balt="([^"]+)"', s):
+            bulgu("GIZLI ALT METIN", p, m.group(1)[:60])
 
         # 5) görseller
         for tag in re.findall(r"<img\b[^>]*>", s):

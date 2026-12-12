@@ -93,7 +93,7 @@ function tabloBlok() {
   function tablo(cins, ad) {
     var t = T[cins];
     return [
-      '<div class="em-tablo-kap">',
+      '<div class="em-tablo-kap" role="region" tabindex="0" aria-label="Gün şartı tablosu: ' + ad + '">',
       "<table>",
       "<caption>" + ad + ": " + t.sure + " yıl sigortalılık ve aşağıdaki gün. 23 Mayıs 2002'deki sigortalılık süresine göre.</caption>",
       '<thead><tr><th scope="col">Bent</th><th scope="col">23.5.2002\'deki süre, en az</th><th scope="col" class="sayi">Prim günü</th><th scope="col" class="sayi">EYT öncesi yaş</th></tr></thead>',

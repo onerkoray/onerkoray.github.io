@@ -90,7 +90,14 @@
 }
 .ed-figure { overflow: hidden; border-radius: var(--radius-inset); margin: 0; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  a:hover .ed-cover, .ed-item:hover .ed-cover { transform: scale(1.02); }
+  .ed-lead:hover .ed-cover, .ed-item:hover .ed-cover { transform: scale(1.02); }
+}
+/* Kartın tamamı: görsel bağlantı içinde değil (alt metni ekran okuyucuya
+   açık kalsın diye); tıklama alanı başlık bağlantısının katmanıyla karta
+   yayılır. Tek bağlantı, tek sekme durağı. */
+.ed-lead, .ed-item { position: relative; }
+.ed-lead .ed-title a::after, .ed-item .ed-title a::after {
+  content: ""; position: absolute; inset: 0; z-index: 1;
 }
 @media (prefers-reduced-motion: reduce) {
   .ed-cover, .ed-tumu a, .ed-tumu a::after { transition: none; transform: none; }

@@ -416,6 +416,13 @@
     var metin = el.textContent, hedef = parseFloat(metin.replace(/\./g, "").replace(",", "."));
     var ondalik = (metin.split(",")[1] || "").length;
     if (!isFinite(hedef)) return;
+    /* Ekran okuyucu ara değerleri değil son değeri duysun: sayan rakam
+       gizlenir, yanına aynı metni taşıyan görünmez bir eş konur. */
+    var es = document.createElement("span");
+    es.className = "visually-hidden";
+    es.textContent = metin;
+    el.setAttribute("aria-hidden", "true");
+    el.parentNode.insertBefore(es, el.nextSibling);
     var bas = null, sure = 1800;
     function kare(z) {
       if (bas === null) bas = z;

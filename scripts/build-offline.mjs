@@ -5,7 +5,8 @@ import { join } from "node:path";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://korayoner.dev";
-const pages = ["/", "/maas-hesaplama/", "/kdv-hesaplama/", "/kidem-tazminati-hesaplama/", "/kredi-hesaplama/"];
+const pages = ["/", "/maas-hesaplama/", "/kdv-hesaplama/", "/kidem-tazminati-hesaplama/", "/kredi-hesaplama/",
+  "/isten-ayrilma-hesaplama/", "/ne-zaman-emekli-olurum/"];
 const urls = new Set();
 const digest = createHash("sha256");
 

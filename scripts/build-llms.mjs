@@ -1,8 +1,11 @@
 #!/usr/bin/env node
 /*
- * /llms.txt — sitenin dil modelleri için özeti (llmstxt.org biçimi),
- * content.json'dan. Dizine açık her araç, yazı ve yöntem sayfası adı, adresi
- * ve tek cümlelik açıklamasıyla; kategori sırası manifestteki gibi.
+ * /llms.txt — sitenin dil modelleri için kısa özeti (llmstxt.org biçimi):
+ * dizin sayfaları, ana sayfada öne çıkan araçlar (data-one), son yazılar ve
+ * tam dizine yönlendirme. 47 KB'lık tek dosya bazı okuyucularda kesiliyordu.
+ * /llms-full.txt — dizine açık her araç, yazı ve yöntem sayfası adı, adresi
+ * ve tek cümlelik açıklamasıyla, kategori sırası manifestteki gibi; sonunda
+ * bordro motorunun son yılı. İkisi de content.json'dan.
  *
  * Kullanım:
  *   node scripts/build-llms.mjs           # yaz
@@ -31,10 +34,9 @@ function ad(s) {
 const tek = (x) => String(x || "").replace(/\s+/g, " ").trim();
 const satir = (s) => "- [" + ad(s) + "](" + s.url + ")" + (s.description ? ": " + tek(s.description) : "");
 
-export function llms() {
-  const acik = M.sayfalar.filter((s) => !s.noindex);
+function bas() {
   const n = M.sayaclar;
-  const out = [
+  return [
     "# Koray Öner — korayoner.dev",
     "",
     "> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. " +
@@ -43,6 +45,39 @@ export function llms() {
     "Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değiştikçe sayfalar güncellenir; her sayfanın güncelleme tarihi site haritasında (" + M.site + "/sitemap.xml) ve akışlarda aynıdır. Yazar ve sorumlu: Koray Öner.",
     ""
   ];
+}
+
+/* Kısa özet. Öne çıkan araçlar elle listelenmez: ana sayfadaki data-one
+   kartlarının sırası neyse o. */
+const DIZINLER = ["/araclar/", "/makaleler/", "/bordro/", "/grafikler/", "/diyagramlar/", "/yayinlar/",
+  "/mali-takvim/", "/ocak-2027/", "/yayin-ilkeleri/", "/hakkimda/", "/en/"];
+const SON_YAZI = 10;
+export function llms() {
+  const acik = M.sayfalar.filter((s) => !s.noindex);
+  const byUrl = Object.fromEntries(acik.map((s) => [s.url, s]));
+  const bul = (yol) => {
+    const s = byUrl[M.site + yol];
+    if (!s) throw new Error("llms.txt: dizine açık sayfa bulunamadı: " + yol);
+    return s;
+  };
+  const ana = readFileSync(join(KOK, "index.html"), "utf8");
+  const one = [...ana.matchAll(/<li class="project-card[^"]*" data-one[^>]*>[\s\S]*?<a [^>]*href="([^"]+)"/g)]
+    .map((m) => "/" + m[1].replace(/^\.?\//, ""));
+  if (one.length < 6) throw new Error("llms.txt: ana sayfada öne çıkan araç bulunamadı (" + one.length + ")");
+  const yazilar = acik.filter((s) => s.type === "makale").sort((a, b) => (a.published < b.published ? 1 : -1));
+  return bas().concat(
+    "## Dizinler", "", ...DIZINLER.map((y) => satir(bul(y))), "",
+    "## Öne çıkan araçlar", "", ...one.map((y) => satir(bul(y))), "",
+    "## Son yazılar", "", ...yazilar.slice(0, SON_YAZI).map(satir), "",
+    "## Tam dizin", "",
+    "- [llms-full.txt](" + M.site + "/llms-full.txt): " + M.sayaclar.arac + " aracın ve " + M.sayaclar.makale +
+      " yazının tamamı, kategoriye göre, açıklamalarıyla; bordro motorunun son yılındaki asgari ücret ve SGK tavanı.",
+    "- [Site haritası](" + M.site + "/sitemap.xml)", "").join("\n");
+}
+
+function tamListe() {
+  const acik = M.sayfalar.filter((s) => !s.noindex);
+  const out = bas();
   for (const [k, adi] of Object.entries(M.kategoriler)) {
     const ar = acik.filter((s) => s.type === "arac" && !s.parent && s.category === k);
     if (ar.length) out.push("## Araçlar: " + adi, "", ...ar.map(satir), "");
@@ -82,7 +117,7 @@ function llmsTam() {
     "- [Ocak 2027 durum panosu](" + M.site + "/ocak-2027/)",
     ""
   ];
-  return llms() + "\n" + referans.join("\n");
+  return tamListe() + "\n" + referans.join("\n");
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

@@ -124,12 +124,13 @@ def meta(y, kok):
 
 def figure(y, onek, kok, sizes):
     return (
+        # Görsel bağlantı içinde değil: alt metni grafiğin verisini taşıyor ve
+        # ekran okuyucuya açık kalmalı. Kartın tamamı başlık bağlantısının
+        # ::after katmanıyla tıklanır (editoryal.css, "kartın tamamı").
         '            <figure class="ed-figure">\n'
-        '              <a href="%s%s/" tabindex="-1" aria-hidden="true">\n'
         '                <img class="ed-cover" src="%s%s" width="800" height="500"\n'
         '                     sizes="%s" alt="%s" loading="lazy" decoding="async">\n'
-        "              </a>\n"
-        "            </figure>\n" % (onek, y["slug"], kok, y["gorsel"], sizes, y["alt"])
+        "            </figure>\n" % (kok, y["gorsel"], sizes, y["alt"])
     )
 
 

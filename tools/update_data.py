@@ -408,7 +408,6 @@ PAGE = """<!DOCTYPE html>
        kok markaya dusmuyor. favikon-test bunu denetliyor. -->
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
-  <link rel="alternate" type="application/atom+xml" title="Koray Öner — Yeni Araçlar" href="../atom.xml">
 
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Koray Öner">
