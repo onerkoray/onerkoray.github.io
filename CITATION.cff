@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Site kodu için bu kaydı kullanın. Bir makale için yazar, başlık, sayfa adresi ve yayın tarihini ayrıca belirtin."
+title: "korayoner.dev"
+type: software
+authors:
+  - family-names: "Öner"
+    given-names: "Koray"
+    orcid: "https://orcid.org/0009-0005-8730-3577"
+repository-code: "https://github.com/onerkoray/onerkoray.github.io"
+url: "https://korayoner.dev/"
+license: MIT
+abstract: "Koray Öner’in kişisel sitesi. Türkiye’de bordro, sosyal güvenlik, vergi ve finans için açık hesaplama araçları, makaleler ve araştırmalar."
