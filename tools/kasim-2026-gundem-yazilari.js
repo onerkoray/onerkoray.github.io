@@ -140,7 +140,7 @@ function raporGovde() {
       ["2026 sonu tahmini", yp(H[2026]), y1(R.reel(P.faiz, H[2026]))],
       ["2027 sonu tahmini", yp(H[2027]), y1(ex)]]) + "\n" +
     "<p>Geçmişe göre ölçülen (<em>ex post</em>) reel faiz, bugünkü faizin geçen yılın enflasyonuna göre konumunu söyler. Para politikasının duruşu için bakılan ise ileriye dönük (<em>ex ante</em>) reel faizdir: borç alan ve verenin önündeki yıl için beklediği enflasyona göre. Enflasyon düşerken ikisi arasındaki fark büyür. Aylık seyri <a href=\"https://veri.korayoner.dev/hesap/reel-politika-faizi\">Türkiye Verisi'ndeki reel politika faizi</a> sayfasında BIS verisiyle izlenebilir.</p>\n" +
-    "<p>Faiz " + gun(P.tarih) + "'de " + yp(P.onceki) + "'den " + yp(P.faiz) + "'ya indirildi; bir sonraki karar " + gun(P.sonraki) + "'da. TCMB, adımların enflasyonun gidişatına göre toplantı bazında belirleneceğini söylüyor. Faiz indirilirse ileriye dönük reel faiz, tahmin aynı kaldıkça yaklaşık aynı ölçüde daralır.</p>");
+    "<p>Faiz " + gun(P.tarih) + "'de " + yp(P.onceki) + "'den " + yp(P.faiz) + "'ya indirildi; " + gun(P.sabit.tarih) + " toplantısında " + yp(P.sabit.faiz) + "'da sabit tutuldu. TCMB, adımların enflasyonun gidişatına göre toplantı bazında belirleneceğini söylüyor. Faiz indirilirse ileriye dönük reel faiz, tahmin aynı kaldıkça yaklaşık aynı ölçüde daralır.</p>");
 
   out.push('<h2 id="hane">Hane bütçesi için ne demek?</h2>\n' +
     "<p><strong>Maaş.</strong> 2026 sonundan 2028 sonuna kadar alım gücünü korumak için gereken toplam artış eski ara hedeflere göre " + y1(fe - 100) + " idi; yeni ara hedeflere göre " + y1(fy - 100) + ". Bu, ücret ve emekli aylığı pazarlıklarında bakılacak eşiğin yükseldiği anlamına geliyor.</p>\n" +
@@ -160,6 +160,7 @@ function raporGovde() {
   out.push('<h2 id="kaynaklar">Kaynaklar</h2>\n<ul>' +
     '<li><a href="https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Yayinlar/Raporlar/Enflasyon+Raporu/2026/Enflasyon+Raporu+2026+-+IV" rel="noopener">TCMB Enflasyon Raporu 2026-IV</a>, Bölüm 3 "Orta Vadeli Öngörüler", s.' + R.RAPOR.sayfa + '</li>' +
     '<li><a href="https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/duyurular/basin/2026/duy2026-45" rel="noopener">PPK basın duyurusu ' + P.duyuru + '</a>, ' + gun(P.tarih) + '</li>' +
+    '<li><a href="https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/duyurular/basin/2026/duy2026-53" rel="noopener">PPK basın duyurusu ' + P.sabit.duyuru + '</a>, ' + gun(P.sabit.tarih) + ': oranlar sabit</li>' +
     '<li><a href="https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Temel+Faaliyetler/Para+Politikasi/PPK/2026" rel="noopener">TCMB 2026 PPK takvimi</a></li>' +
     "<li>Mevduat stopajı: GİB, GVK geçici 67. madde rehberi (sitenin varlık karşılaştırma motoru)</li>" +
     '<li>Aylık reel politika faizi: <a href="https://veri.korayoner.dev/hesap/reel-politika-faizi">Türkiye Verisi</a> (BIS politika faizi ve TÜFE)</li></ul>');
@@ -167,7 +168,7 @@ function raporGovde() {
   out.push("<h2>Sık sorulan sorular</h2>\n" +
     "<details><summary>TCMB 2027 sonu enflasyon tahmini kaç?</summary><p>" + gun(R.RAPOR.tarih) + " tarihli Enflasyon Raporu'nda 2027 sonu tahmini " + yp(H[2027]) + "; ara hedef de " + yp(A.yeni[2027]) + "'e yükseltildi. 2026 sonu tahmini " + yp(H[2026]) + ".</p></details>\n" +
     "<details><summary>Reel faiz pozitif mi?</summary><p>Evet. Politika faizi " + yp(P.faiz) + "; ekim TÜFE'sine göre reel faiz " + y1(ep) + ", TCMB'nin 2027 tahminine göre " + y1(ex) + ".</p></details>\n" +
-    "<details><summary>Bir sonraki faiz kararı ne zaman?</summary><p>" + gun(P.sonraki) + ". Karar sonrasında bu yazının hesapları yeni faizle güncellenir.</p></details>");
+    "<details><summary>10 Aralık faiz kararı ne oldu?</summary><p>" + gun(P.sabit.tarih) + " toplantısında politika faizi " + yp(P.sabit.faiz) + "'da sabit tutuldu; yazıdaki hesaplar bu faizle geçerli. 2027 toplantı tarihleri TCMB'nin PPK takviminde.</p></details>");
   return out.join("\n\n");
 }
 

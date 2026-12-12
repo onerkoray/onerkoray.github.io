@@ -11,7 +11,9 @@
  *     (korundu), 2027 %15 → %21, 2028 %9 → %13,5; tahmin aralığı paylaşımına
  *     ER 2026-II'den beri ara verildi.
  *   PPK basın duyurusu 2026-45 (22 Ekim 2026): bir hafta vadeli repo %37 → %36;
- *     gecelik borç verme %39, borç alma %34,5. Sonraki PPK: 10 Aralık 2026.
+ *     gecelik borç verme %39, borç alma %34,5.
+ *   PPK basın duyurusu 2026-53 (10 Aralık 2026): üç oran da sabit (%36,
+ *     %39, %34,5). 12 Aralık 2026'da TCMB sayfasından okundu.
  *   Mevduat stopajı: finans/varlik-motoru.js (GİB rehberi; 6 aya kadar vade).
  *
  * Lisans: MIT — Koray Öner, https://korayoner.dev/
@@ -23,7 +25,8 @@
   "use strict";
 
   var RAPOR = { ad: "Enflasyon Raporu 2026-IV", tarih: "2026-11-12", sayfa: "59–61" };
-  var PPK = { tarih: "2026-10-22", duyuru: "2026-45", faiz: 36, onceki: 37, borcVerme: 39, borcAlma: 34.5, sonraki: "2026-12-10" };
+  var PPK = { tarih: "2026-10-22", duyuru: "2026-45", faiz: 36, onceki: 37, borcVerme: 39, borcAlma: 34.5, sonraki: "2026-12-10",
+              sabit: { tarih: "2026-12-10", duyuru: "2026-53", faiz: 36 } };
   var EKIM_TUFE = 29.8;
   var TAHMIN = { 2026: 29.5, 2027: 21, 2028: 13.5, 2029: 9, ortaVade: 5 };
   var ARA_HEDEF = { yeni: { 2026: 24, 2027: 21, 2028: 13.5 }, eski: { 2026: 24, 2027: 15, 2028: 9 } };

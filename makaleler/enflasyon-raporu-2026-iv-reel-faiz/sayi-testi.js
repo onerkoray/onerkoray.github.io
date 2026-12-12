@@ -19,7 +19,8 @@ function yakin(a, b) { return Math.abs(a - b) < 1e-9; }
 
 /* 1 — Birincil rakamlar (ER 2026-IV s.59–61; PPK 2026-45). */
 t.dogru("politika faizi 36, önce 37", M.PPK.faiz === 36 && M.PPK.onceki === 37);
-t.dogru("sonraki PPK 10 Aralık", M.PPK.sonraki === "2026-12-10");
+t.dogru("10 Aralık PPK: %36 sabit", M.PPK.sabit.tarih === "2026-12-10" && M.PPK.sabit.faiz === M.PPK.faiz && M.PPK.sabit.duyuru === "2026-53");
+t.gecsin("sabit karar sayfada", "10 Aralık 2026 toplantısında %36'da sabit tutuldu");
 t.dogru("ekim TÜFE 29,8", M.EKIM_TUFE === 29.8);
 t.dogru("tahminler", M.TAHMIN[2026] === 29.5 && M.TAHMIN[2027] === 21 && M.TAHMIN[2028] === 13.5 && M.TAHMIN[2029] === 9 && M.TAHMIN.ortaVade === 5);
 t.dogru("ara hedefler", M.ARA_HEDEF.yeni[2026] === 24 && M.ARA_HEDEF.yeni[2027] === 21 && M.ARA_HEDEF.yeni[2028] === 13.5 &&
