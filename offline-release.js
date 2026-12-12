@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "9876350422465aee",
+  "version": "fca9d98e92af0c20",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -31,8 +31,8 @@ self.offlineRelease = {
     "/images/makale/iskur-19-bin-tl-gercekte-ne-kart.svg",
     "/images/makale/torba-yasa-ne-var-ne-yok-kart.svg",
     "/images/makale/torba-teklif-gss-borcu-istihdam-tesviki-kart.svg",
+    "/images/makale/enflasyon-raporu-2026-iv-reel-faiz-kart.svg",
     "/images/makale/stajyer-ucreti-devlet-katkisi-kart.svg",
-    "/images/makale/gss-borcu-silindi-mi-kart.svg",
     "/images/koray-oner-portre.jpg",
     "/script.js?v=9a8ffe22",
     "/live.js?v=5740cf9e",
