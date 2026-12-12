@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "01d95a372b4b9b1b",
+  "version": "9876350422465aee",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -28,11 +28,11 @@ self.offlineRelease = {
     "/home.css?v=bca7473c",
     "/logo.svg?v=f0f1b6e0",
     "/images/koray-oner-portre-360.webp",
+    "/images/makale/iskur-19-bin-tl-gercekte-ne-kart.svg",
     "/images/makale/torba-yasa-ne-var-ne-yok-kart.svg",
-    "/images/makale/kademeli-emeklilik-son-durum-kart.svg",
-    "/images/makale/kademeli-emeklilik-tablosu-teklifler-kart.svg",
     "/images/makale/torba-teklif-gss-borcu-istihdam-tesviki-kart.svg",
     "/images/makale/stajyer-ucreti-devlet-katkisi-kart.svg",
+    "/images/makale/gss-borcu-silindi-mi-kart.svg",
     "/images/koray-oner-portre.jpg",
     "/script.js?v=9a8ffe22",
     "/live.js?v=5740cf9e",

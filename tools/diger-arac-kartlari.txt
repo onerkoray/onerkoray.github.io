@@ -129,7 +129,7 @@
               <p>Günde 1.375 TL'lik cep harçlığının başlangıç tarihinize göre ay ay dökümü: 140 gün sınırının
               dolduğu gün, toplam tutar, hane geliri şartı ve emekliliğe sayılmayan günler.</p>
               <p class="project-links"><a href="iskur-genclik-programi-hesaplama/">Aracı aç</a> · <a href="makaleler/iskur-19-bin-tl-gercekte-ne/">19 bin TL gerçekte ne?</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-10-06">6 Ekim 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-12">12 Aralık 2026</time></p>
             </div>
           </li>
 <li class="project-card reveal" data-cat="maas" data-tags="bağkur primi 2026 bağ-kur hesaplama isteğe bağlı sigorta primi gss primi askerlik borçlanması doğum borçlanması sgk prim">

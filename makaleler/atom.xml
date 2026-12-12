@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/makaleler/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/makaleler/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/makaleler/atom.xml</id>
-  <updated>2026-12-08T21:25:29+03:00</updated>
+  <updated>2026-12-12T15:47:48+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -24,9 +24,9 @@
     <link href="https://korayoner.dev/makaleler/gss-borcu-silindi-mi/"/>
     <id>https://korayoner.dev/makaleler/gss-borcu-silindi-mi/</id>
     <published>2026-12-07T07:27:25+03:00</published>
-    <updated>2026-12-07T07:27:25+03:00</updated>
+    <updated>2026-12-12T15:47:48+03:00</updated>
     <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
-    <summary>1 Ocak 2017 öncesi GSS prim borcunu silen madde Genel Kurul'da kabul edildi. Kalan 2017–2026 borcunun %79'u son üç yılda; 2026'da prim ayda 1.981,80 TL.</summary>
+    <summary>1 Ocak 2017 öncesi GSS prim borcu 7599 sayılı Kanunla 10 Aralık'ta silindi. Kalan 2017–2026 borcunun %79'u son üç yılda; 2026'da prim ayda 1.981,80 TL.</summary>
   </entry>
 
   <entry>
@@ -34,7 +34,7 @@
     <link href="https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/"/>
     <id>https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/</id>
     <published>2026-12-07T07:27:25+03:00</published>
-    <updated>2026-12-07T07:27:25+03:00</updated>
+    <updated>2026-12-12T15:47:48+03:00</updated>
     <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
     <summary>2026'da stajyere en az 8.422,65 TL ödenir. 20'den az çalışanı olan işletmede bunun 5.615,10 TL'sini Devlet karşılar; MESEM öğrencisinde tamamını. Hesap ve tablo.</summary>
   </entry>
@@ -120,13 +120,13 @@
   </entry>
 
   <entry>
-    <title>Torba Teklifte SGK: GSS Borcu ve Teşvik</title>
+    <title>Torba Kanunda SGK: GSS Borcu ve Teşvik</title>
     <link href="https://korayoner.dev/makaleler/torba-teklif-gss-borcu-istihdam-tesviki/"/>
     <id>https://korayoner.dev/makaleler/torba-teklif-gss-borcu-istihdam-tesviki/</id>
     <published>2026-11-23T10:22:43+03:00</published>
-    <updated>2026-12-07T07:05:30+03:00</updated>
+    <updated>2026-12-12T15:47:48+03:00</updated>
     <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
-    <summary>2/4042 sayılı teklif: 2017 öncesi 60/g GSS borcu silinecek, kadın ve genç istihdamı teşviki 2028'e uzayacak. Teşvik asgari ücrette ayda 6.523,43 TL.</summary>
+    <summary>7599 sayılı Kanun: 2017 öncesi 60/g GSS borcu silindi, kadın ve genç istihdamı teşviki 2028'e uzadı. Teşvik asgari ücrette ayda 6.523,43 TL.</summary>
   </entry>
 
   <entry>
@@ -290,11 +290,11 @@
   </entry>
 
   <entry>
-    <title>İŞKUR'dan 19 Bin TL: Gerçekte Ne Ödeniyor?</title>
+    <title>İŞKUR 19 Bin TL Maaş Değil: Günde 1.375 TL, Ayda Ne Kadar?</title>
     <link href="https://korayoner.dev/makaleler/iskur-19-bin-tl-gercekte-ne/"/>
     <id>https://korayoner.dev/makaleler/iskur-19-bin-tl-gercekte-ne/</id>
     <published>2026-10-06T07:05:16+03:00</published>
-    <updated>2026-11-11T07:00:23+03:00</updated>
+    <updated>2026-12-12T15:47:47+03:00</updated>
     <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
     <summary>Gençlere ayda 19 bin TL maaş değil: kamu kurumunda katılınan her gün için 1.375 TL. Kimler alır, ayda kaç gün, emekliliğe sayılır mı ve programlar nerede.</summary>
   </entry>
@@ -850,13 +850,13 @@
   </entry>
 
   <entry>
-    <title>Torba Yasa 2026-2027: Ne Var, Ne Yok</title>
+    <title>Torba Yasa Çıktı mı? 7599 Sayılı Kanun ve Bekleyenler</title>
     <link href="https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/"/>
     <id>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</id>
     <published>2026-09-05T02:57:58+03:00</published>
-    <updated>2026-12-08T17:20:17+03:00</updated>
+    <updated>2026-12-12T15:47:48+03:00</updated>
     <category term="mevzuat" label="Mevzuat"/>
-    <summary>Yeni torba yasada ne var? Kasım'da iki çok konulu teklif geldi: 2/4042 3 Aralık'ta Genel Kurul'da kabul edildi, yayım bekliyor. 2026'da çıkan kanunlar ve takvim.</summary>
+    <summary>Torba yasa çıktı mı? 2/4042, 7599 sayılı Kanun olarak 10 Aralık'ta Resmî Gazete'de yayımlandı; 2/4054 komisyonda. 2026'da çıkan kanunlar ve takvim.</summary>
   </entry>
 
   <entry>

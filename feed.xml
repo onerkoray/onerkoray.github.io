@@ -6,7 +6,61 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 86 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 12 Dec 2026 06:31:10 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 12:47:48 GMT</lastBuildDate>
+    <item>
+      <title>GSS Borcu Silindi mi? 2017 Öncesi ve Sonrası</title>
+      <link>https://korayoner.dev/makaleler/gss-borcu-silindi-mi/</link>
+      <guid>https://korayoner.dev/makaleler/gss-borcu-silindi-mi/</guid>
+      <pubDate>Mon, 07 Dec 2026 04:27:25 GMT</pubDate>
+      <dcterms:modified>2026-12-12T15:47:48+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>1 Ocak 2017 öncesi GSS prim borcu 7599 sayılı Kanunla 10 Aralık'ta silindi. Kalan 2017–2026 borcunun %79'u son üç yılda; 2026'da prim ayda 1.981,80 TL.</description>
+    </item>
+    <item>
+      <title>Stajyer Maaşı 2026: Devlet Katkısı Ne Kadar?</title>
+      <link>https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/</link>
+      <guid>https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/</guid>
+      <pubDate>Mon, 07 Dec 2026 04:27:25 GMT</pubDate>
+      <dcterms:modified>2026-12-12T15:47:48+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>2026'da stajyere en az 8.422,65 TL ödenir. 20'den az çalışanı olan işletmede bunun 5.615,10 TL'sini Devlet karşılar; MESEM öğrencisinde tamamını. Hesap ve tablo.</description>
+    </item>
+    <item>
+      <title>Torba Kanunda SGK: GSS Borcu ve Teşvik</title>
+      <link>https://korayoner.dev/makaleler/torba-teklif-gss-borcu-istihdam-tesviki/</link>
+      <guid>https://korayoner.dev/makaleler/torba-teklif-gss-borcu-istihdam-tesviki/</guid>
+      <pubDate>Mon, 23 Nov 2026 07:22:43 GMT</pubDate>
+      <dcterms:modified>2026-12-12T15:47:48+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>7599 sayılı Kanun: 2017 öncesi 60/g GSS borcu silindi, kadın ve genç istihdamı teşviki 2028'e uzadı. Teşvik asgari ücrette ayda 6.523,43 TL.</description>
+    </item>
+    <item>
+      <title>Torba Yasa Çıktı mı? 7599 Sayılı Kanun ve Bekleyenler</title>
+      <link>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</link>
+      <guid>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</guid>
+      <pubDate>Fri, 04 Sep 2026 23:57:58 GMT</pubDate>
+      <dcterms:modified>2026-12-12T15:47:48+03:00</dcterms:modified>
+      <category>Mevzuat</category>
+      <description>Torba yasa çıktı mı? 2/4042, 7599 sayılı Kanun olarak 10 Aralık'ta Resmî Gazete'de yayımlandı; 2/4054 komisyonda. 2026'da çıkan kanunlar ve takvim.</description>
+    </item>
+    <item>
+      <title>İŞKUR Gençlik Programı Maaşı Ne Kadar? Günde 1.375 TL</title>
+      <link>https://korayoner.dev/iskur-genclik-programi-hesaplama/</link>
+      <guid>https://korayoner.dev/iskur-genclik-programi-hesaplama/</guid>
+      <pubDate>Tue, 06 Oct 2026 04:05:16 GMT</pubDate>
+      <dcterms:modified>2026-12-12T15:47:47+03:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>İŞKUR Gençlik Programı ve NEET İşgücü Uyum Programı: günde 1.375 TL, ay ay ne kadar, 140 gün sınırı ne zaman dolar, hane geliri şartı ve emeklilik primi.</description>
+    </item>
+    <item>
+      <title>İŞKUR 19 Bin TL Maaş Değil: Günde 1.375 TL, Ayda Ne Kadar?</title>
+      <link>https://korayoner.dev/makaleler/iskur-19-bin-tl-gercekte-ne/</link>
+      <guid>https://korayoner.dev/makaleler/iskur-19-bin-tl-gercekte-ne/</guid>
+      <pubDate>Tue, 06 Oct 2026 04:05:16 GMT</pubDate>
+      <dcterms:modified>2026-12-12T15:47:47+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>Gençlere ayda 19 bin TL maaş değil: kamu kurumunda katılınan her gün için 1.375 TL. Kimler alır, ayda kaç gün, emekliliğe sayılır mı ve programlar nerede.</description>
+    </item>
     <item>
       <title>TCMB Döviz Kurları — 11 Aralık 2026</title>
       <link>https://korayoner.dev/doviz-kurlari/</link>
@@ -35,33 +89,6 @@
       <description>Basında dolaşan kademeli emeklilik yaş tablosu TBMM'deki hiçbir teklifte yok. Üç teklif metnini okudum, giriş yılına göre yaşları aynı kariyerde hesapladım.</description>
     </item>
     <item>
-      <title>Torba Yasa 2026-2027: Ne Var, Ne Yok</title>
-      <link>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</link>
-      <guid>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</guid>
-      <pubDate>Fri, 04 Sep 2026 23:57:58 GMT</pubDate>
-      <dcterms:modified>2026-12-08T17:20:17+03:00</dcterms:modified>
-      <category>Mevzuat</category>
-      <description>Yeni torba yasada ne var? Kasım'da iki çok konulu teklif geldi: 2/4042 3 Aralık'ta Genel Kurul'da kabul edildi, yayım bekliyor. 2026'da çıkan kanunlar ve takvim.</description>
-    </item>
-    <item>
-      <title>GSS Borcu Silindi mi? 2017 Öncesi ve Sonrası</title>
-      <link>https://korayoner.dev/makaleler/gss-borcu-silindi-mi/</link>
-      <guid>https://korayoner.dev/makaleler/gss-borcu-silindi-mi/</guid>
-      <pubDate>Mon, 07 Dec 2026 04:27:25 GMT</pubDate>
-      <dcterms:modified>2026-12-07T07:27:25+03:00</dcterms:modified>
-      <category>Emeklilik &amp; Sosyal Güvenlik</category>
-      <description>1 Ocak 2017 öncesi GSS prim borcunu silen madde Genel Kurul'da kabul edildi. Kalan 2017–2026 borcunun %79'u son üç yılda; 2026'da prim ayda 1.981,80 TL.</description>
-    </item>
-    <item>
-      <title>Stajyer Maaşı 2026: Devlet Katkısı Ne Kadar?</title>
-      <link>https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/</link>
-      <guid>https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/</guid>
-      <pubDate>Mon, 07 Dec 2026 04:27:25 GMT</pubDate>
-      <dcterms:modified>2026-12-07T07:27:25+03:00</dcterms:modified>
-      <category>Emeklilik &amp; Sosyal Güvenlik</category>
-      <description>2026'da stajyere en az 8.422,65 TL ödenir. 20'den az çalışanı olan işletmede bunun 5.615,10 TL'sini Devlet karşılar; MESEM öğrencisinde tamamını. Hesap ve tablo.</description>
-    </item>
-    <item>
       <title>Bordro Motoru — Metodoloji ve Parametreler</title>
       <link>https://korayoner.dev/bordro/</link>
       <guid>https://korayoner.dev/bordro/</guid>
@@ -69,15 +96,6 @@
       <dcterms:modified>2026-12-07T07:05:30+03:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>Koray Öner'in maaş araçlarını çalıştıran açık bordro motoru: 2020-2026 vergi dilimleri, asgari ücret, SGK tavanı, istisnalar, hesap adımları ve değişiklik günlüğü.</description>
-    </item>
-    <item>
-      <title>Torba Teklifte SGK: GSS Borcu ve Teşvik</title>
-      <link>https://korayoner.dev/makaleler/torba-teklif-gss-borcu-istihdam-tesviki/</link>
-      <guid>https://korayoner.dev/makaleler/torba-teklif-gss-borcu-istihdam-tesviki/</guid>
-      <pubDate>Mon, 23 Nov 2026 07:22:43 GMT</pubDate>
-      <dcterms:modified>2026-12-07T07:05:30+03:00</dcterms:modified>
-      <category>Emeklilik &amp; Sosyal Güvenlik</category>
-      <description>2/4042 sayılı teklif: 2017 öncesi 60/g GSS borcu silinecek, kadın ve genç istihdamı teşviki 2028'e uzayacak. Teşvik asgari ücrette ayda 6.523,43 TL.</description>
     </item>
     <item>
       <title>Doğum Parası Ne Kadar? 24 Haftalık İzin Hesabı</title>
@@ -368,15 +386,6 @@
       <description>4/a'da emeklilik için aranan gün girişe göre 3.600 ile 7.200 arası. 2025'te SSK emeklilerinin %48,6'sı 58/60 yaş altında, çoğu 1999 öncesi kurala tabi.</description>
     </item>
     <item>
-      <title>İŞKUR'dan 19 Bin TL: Gerçekte Ne Ödeniyor?</title>
-      <link>https://korayoner.dev/makaleler/iskur-19-bin-tl-gercekte-ne/</link>
-      <guid>https://korayoner.dev/makaleler/iskur-19-bin-tl-gercekte-ne/</guid>
-      <pubDate>Tue, 06 Oct 2026 04:05:16 GMT</pubDate>
-      <dcterms:modified>2026-11-11T07:00:23+03:00</dcterms:modified>
-      <category>Emeklilik &amp; Sosyal Güvenlik</category>
-      <description>Gençlere ayda 19 bin TL maaş değil: kamu kurumunda katılınan her gün için 1.375 TL. Kimler alır, ayda kaç gün, emekliliğe sayılır mı ve programlar nerede.</description>
-    </item>
-    <item>
       <title>2025 Kesin Hesabı: Bütçe ve Borç Sınırı</title>
       <link>https://korayoner.dev/makaleler/kesin-hesap-2025-sayistay/</link>
       <guid>https://korayoner.dev/makaleler/kesin-hesap-2025-sayistay/</guid>
@@ -537,15 +546,6 @@
       <dcterms:modified>2026-10-07T08:25:09+03:00</dcterms:modified>
       <category>Emeklilik &amp; Sosyal Güvenlik</category>
       <description>1999 ve 2008 reformları ile 2023 düzenlemesi emekliliği nasıl değiştirdi? Aynı kariyer, üç kural: emeklilik yaşı, prim yılı ve aylık bağlama oranı, kanundan ölçüldü.</description>
-    </item>
-    <item>
-      <title>İŞKUR Gençlik Programı Ödeme Hesaplama</title>
-      <link>https://korayoner.dev/iskur-genclik-programi-hesaplama/</link>
-      <guid>https://korayoner.dev/iskur-genclik-programi-hesaplama/</guid>
-      <pubDate>Tue, 06 Oct 2026 04:05:16 GMT</pubDate>
-      <dcterms:modified>2026-10-06T07:11:17+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>İŞKUR Gençlik Programı ve NEET İşgücü Uyum Programı: günde 1.375 TL, ay ay ne kadar, 140 gün sınırı ne zaman dolar, hane geliri şartı ve emeklilik primi.</description>
     </item>
     <item>
       <title>Fatura ve Teklif Oluşturma Merkezi</title>

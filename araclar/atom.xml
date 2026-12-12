@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/araclar/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/araclar/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/araclar/atom.xml</id>
-  <updated>2026-12-12T06:31:10+00:00</updated>
+  <updated>2026-12-12T15:47:47+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -40,11 +40,11 @@
   </entry>
 
   <entry>
-    <title>İŞKUR Gençlik Programı Ödeme Hesaplama</title>
+    <title>İŞKUR Gençlik Programı Maaşı Ne Kadar? Günde 1.375 TL</title>
     <link href="https://korayoner.dev/iskur-genclik-programi-hesaplama/"/>
     <id>https://korayoner.dev/iskur-genclik-programi-hesaplama/</id>
     <published>2026-10-06T07:05:16+03:00</published>
-    <updated>2026-10-06T07:11:17+03:00</updated>
+    <updated>2026-12-12T15:47:47+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>İŞKUR Gençlik Programı ve NEET İşgücü Uyum Programı: günde 1.375 TL, ay ay ne kadar, 140 gün sınırı ne zaman dolar, hane geliri şartı ve emeklilik primi.</summary>
   </entry>
