@@ -25,7 +25,7 @@ t.yakin("günlük 1.375", gun, 1375, 0);
 t.gecsin("günlük", "1.375 TL");
 t.yakin("19.250 = 14 gün", 14 * gun, 19250, 0);
 t.gecsin("19.250 TL", tl(14 * gun));
-t.gecsin("<title> günlük tutar", "Maaş Değil: Günde " + tl(gun) + ", Ayda Ne Kadar?");
+htmlde("<title> günlük tutar motordan", "<title>İŞKUR 19 Bin TL Maaş Değil: Günde " + tl(gun) + " | Koray Öner</title>");
 t.gecsin("14 günün karşılığı", "19.250 TL ayda 14 günün karşılığı");
 t.gecsin("15 gün", "15 gün katılıp " + tl(15 * gun));
 t.gecsin("12 gün", "12 gün katılıp " + tl(12 * gun));
