@@ -74,7 +74,10 @@ t.dogru("meta en az ve devlet", meta.indexOf(S.tl(enAz) + " TL") >= 0 && meta.in
 var og = /<meta property="og:description" content="([^"]*)"/.exec(t.html)[1];
 t.dogru("og işletme ve pay", og.indexOf(S.tl(kc.isletme) + " TL") >= 0 && og.indexOf("%" + pk + "'si") >= 0, og);
 
-/* 8 — Sitenin kuralı: kişi ve parti adı yok; kanun yayımlanmadan "yürürlükte" denmez. */
+/* 8 — Sitenin kuralı: kişi ve parti adı yok; uzatma kararı yayımlanmadan "ödeniyor" denmez. */
+t.dogru("7599, RG 10 Aralık 2026", K.TEKLIF.kanun === "7599" && K.TEKLIF.rg === "2026-12-10");
 t.dogru("kişi/parti adı yok", !/AK Parti|\bMHP\b|\bCHP\b|\bDEM\b|İYİ Parti|Milletvekili [A-ZÇĞİÖŞÜ]/.test(t.html));
-t.gecsin("yayım durumu", "7 Aralık 2026 itibarıyla Resmî Gazete'de yayımlanmadı");
+t.gecsin("yayım durumu", "Madde 10 Aralık 2026'da, 14 Eylül 2026'dan geçerli olmak üzere yürürlüğe girdi");
+t.gecsin("uzatma kararı durumu", "12 Aralık 2026'ya kadar Resmî Gazete'de 2026-2027 eğitim yılı için böyle bir karar yayımlanmadı");
+t.dogru("eski bekleme dili kalmadı", !/yayımlanmadı\. Yayımlanınca|kanunun yayımına|Genel Kurul'da kabul edilen/.test(t.html));
 t.bitir();

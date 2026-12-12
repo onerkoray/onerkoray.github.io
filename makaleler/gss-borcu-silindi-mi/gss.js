@@ -18,9 +18,10 @@
  *     2017 de %3 × 1.777,50 TL olarak alınır.
  *   Silme maddeleri: geçici 100 (27/12/2023, 7491/56) 1/1/2014 öncesi;
  *     geçici 105 (25/12/2024, 7537/26) 1/1/2015 öncesi; geçici 111
- *     (24/12/2025, 7571/29) 1/1/2016 öncesi; 2/4042 teklif m.10 (Genel
- *     Kurul kabulü 3/12/2026) 1/1/2017 öncesi. Hepsinde ödenmiş prim iade
- *     ve mahsup edilmez.
+ *     (24/12/2025, 7571/29) 1/1/2016 öncesi; geçici 114 (3/12/2026, 7599/10;
+ *     RG 10/12/2026, 33456, yayımı tarihinde yürürlükte) 1/1/2017 öncesi.
+ *     Hepsinde ödenmiş prim iade ve mahsup edilmez. 7599'u 12 Aralık 2026'da
+ *     Resmî Gazete metninden okudum (2/4042 teklifinin kanunlaşmış hali).
  *   Asgari ücret: 2016–2019 sgk-idari-para-cezasi-hesaplama/hesap.js
  *     (ESKI_ASGARI), 2020 ve sonrası bordro/parametreler.js.
  *
@@ -43,7 +44,7 @@
     { kanun: "7491", kabul: "2023-12-27", madde: "geçici 100", kesim: 2014 },
     { kanun: "7537", kabul: "2024-12-25", madde: "geçici 105", kesim: 2015 },
     { kanun: "7571", kabul: "2025-12-24", madde: "geçici 111", kesim: 2016 },
-    { kanun: "2/4042 teklif m.10", kabul: "2026-12-03", madde: "teklifte geçici 114", kesim: 2017, teklif: true }
+    { kanun: "7599", kabul: "2026-12-03", madde: "geçici 114", kesim: 2017, rg: "2026-12-10" }
   ];
 
   function kurus(n) { return Math.round(n * 100 + 1e-9) / 100; }

@@ -1,12 +1,16 @@
 /*!
- * 2/4042 esas numaralı kanun teklifinin (TBMM, 12/11/2026) SGK maddeleri:
+ * 7599 sayılı Kanunun (TBMM'de 2/4042 esas numaralı teklif, 12/11/2026) SGK maddeleri:
  * hesaplar ve kaynak künyeleri. Saf modül; yazının gövdesi
  * tools/kasim-2026-gundem-yazilari.js, sınaması sayi-testi.js.
  *
- * KAYNAKLAR (23 Kasım 2026'da okundu; kabul 7 Aralık 2026'da işlendi)
- *   Genel Kurul kabulü: Anadolu Ajansı, 3 Aralık 2026. Yatırım fonlarıyla
- *     ilgili madde 13 çıkarıldı; SGK maddeleri haberde teklifteki içerikle.
- *     7 Aralık 2026 itibarıyla Resmî Gazete'de yok (4–7 Aralık fihristleri).
+ * KAYNAKLAR (23 Kasım 2026'da okundu; kabul 7 Aralık, yayım 12 Aralık 2026'da işlendi)
+ *   7599 sayılı Kanun: Resmî Gazete 10/12/2026, sayı 33456; kabul 3/12/2026.
+ *     14 madde: teklifin yatırım fonlarıyla ilgili 13. maddesi Genel Kurul'da
+ *     çıkarıldı. SGK maddeleri teklifteki numara ve içerikle yayımlandı:
+ *     m.2 (3308 geçici 12), m.3 (4447 geçici 10/12: 31/12/2025 → 31/12/2028,
+ *     31/12/2026 → 31/12/2029), m.10 (5510 geçici 114). Yürürlük m.13:
+ *     m.2 14/9/2026'dan geçerli, diğerleri yayımı tarihinde.
+ *   Genel Kurul kabulü: Anadolu Ajansı, 3 Aralık 2026.
  *   Teklif metni ve gerekçesi: cdn.tbmm.gov.tr, Dönem 28, Yasama Yılı 5,
  *     Esas No 2/4042, Başkanlığa geliş 12/11/2026. Madde 2 (3308 geçici 12),
  *     Madde 3 (4447 geçici 10), Madde 10 (5510'a geçici madde 114),
@@ -33,13 +37,14 @@
   var GSS_60G_ORANI = Y.sigortalilik.gssOrani;            // %6, asgari ücret üzerinden (2026)
 
   var TEKLIF = {
-    esasNo: "2/4042", gelis: "2026-11-12", maddeSayisi: 15, durum: "Genel Kurulda kabul edildi",
-    kabul: "2026-12-03", cikarilanMadde: 13, rgKontrol: "2026-12-07",
+    esasNo: "2/4042", gelis: "2026-11-12", maddeSayisi: 15, durum: "Resmî Gazete'de yayımlandı",
+    kabul: "2026-12-03", cikarilanMadde: 13,
+    kanun: "7599", rg: "2026-12-10", rgSayi: 33456, kanunMaddeSayisi: 14,
     tesvikBitisEski: "2025-12-31", tesvikYetkiEski: "2026-12-31",   // 4447 g.10 onikinci fıkra (7495 s.K.)
-    tesvikBitisYeni: "2028-12-31", tesvikYetkiYeni: "2029-12-31",   // teklif m.3
+    tesvikBitisYeni: "2028-12-31", tesvikYetkiYeni: "2029-12-31",   // 7599 m.3
     cbKarari: { no: 10769, rg: "2025-12-25", bitis: "2026-12-31" }, // mevcut uzatma
-    gssKesim: "2017-01-01", gssMadde: "5510 geçici madde 114 (teklif m.10)",
-    stajYuruluk: "2026-09-14"                                       // teklif m.14/a
+    gssKesim: "2017-01-01", gssMadde: "5510 geçici madde 114 (7599 m.10)",
+    stajYuruluk: "2026-09-14"                                       // 7599 m.13/a
   };
 
   /* 4447 geçici 10, ikinci fıkra: destek süresi (ay). */

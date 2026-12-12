@@ -76,11 +76,12 @@ t.dogru("SSS JSON-LD'de", t.html.indexOf('"text": "Aylık ' + S.tl(elle(2026, 1)
 /* 6 — Silme takvimi */
 var kes = G.SILMELER.map(function (s) { return s.kesim; }).join(",");
 t.dogru("kesimler 2014–2017, her yıl bir", kes === "2014,2015,2016,2017", kes);
-t.dogru("kanunlar", G.SILMELER.map(function (s) { return s.kanun.split(" ")[0]; }).join(",") === "7491,7537,7571,2/4042");
+t.dogru("kanunlar", G.SILMELER.map(function (s) { return s.kanun.split(" ")[0]; }).join(",") === "7491,7537,7571,7599");
 t.gecsin("tablo 7491", "27 Aralık 2023 7491 geçici 100 1 Ocak 2014 öncesi");
 t.gecsin("tablo 7537", "25 Aralık 2024 7537 geçici 105 1 Ocak 2015 öncesi");
 t.gecsin("tablo 7571", "24 Aralık 2025 7571 geçici 111 1 Ocak 2016 öncesi");
-t.gecsin("tablo teklif", "3 Aralık 2026 2/4042 teklif m.10 (yayım bekleniyor) teklifte geçici 114 1 Ocak 2017 öncesi");
+t.gecsin("tablo 7599", "3 Aralık 2026 7599 geçici 114 1 Ocak 2017 öncesi");
+t.dogru("7599 Resmî Gazete tarihi modülde", G.SILMELER[3].rg === "2026-12-10", G.SILMELER[3].rg);
 
 /* 7 — Meta */
 var meta = /<meta name="description" content="([^"]*)"/.exec(t.html)[1];
@@ -90,5 +91,6 @@ t.dogru("og toplam", og.indexOf(S.tl(top) + " TL") >= 0 && og.indexOf("%" + son3
 
 /* 8 — Kural: kişi/parti adı yok; yayım durumu açık. */
 t.dogru("kişi/parti adı yok", !/AK Parti|\bMHP\b|\bCHP\b|\bDEM\b|İYİ Parti|Milletvekili [A-ZÇĞİÖŞÜ]/.test(t.html));
-t.gecsin("yayım durumu", "7 Aralık itibarıyla yayımlanmadı");
+t.gecsin("yayım durumu", "7599 sayılı Kanun 10 Aralık 2026'da Resmî Gazete'de yayımlandı ve aynı gün yürürlüğe girdi");
+t.dogru("eski bekleme dili kalmadı", !/yayım bekleniyor|yayımlanmadı|yayımlandığı gün yürürlüğe girer/.test(t.html));
 t.bitir();

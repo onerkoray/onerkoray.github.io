@@ -3061,8 +3061,8 @@ var KAPAKLAR = {
   },
   "torba-teklif-gss-borcu-istihdam-tesviki": {
     kicker: "Sosyal güvenlik",
-    baslik: "Torba teklifte SGK",
-    alt: "İstihdam teşviki 2028'e uzuyor, 2017 öncesi GSS borcu siliniyor",
+    baslik: "Torba kanunda SGK",
+    alt: "İstihdam teşviki 2028'e uzadı, 2017 öncesi GSS borcu silindi",
     cizim: torbaTesvikMaliyet
   },
   "enflasyon-raporu-2026-iv-reel-faiz": {
@@ -3386,13 +3386,13 @@ var KAPAKLAR = {
   },
   "torba-yasa-ne-var-ne-yok": {
     kicker: "Mevzuat",
-    baslik: "Torba yasada ne var, ne yok?",
+    baslik: "Torba yasa çıktı mı?",
     alt: "Beklenti ile yürürlükteki hükmü ayırmak",
     cizim: function () {
       return durumIsareti([
-        { durum: "yok", baslik: "Yeni torba kanun teklifi", alt: "Henüz sunulmadı" },
+        { durum: "var", baslik: "7599", alt: "10 Aralık 2026'da yürürlüğe girdi" },
         { durum: "var", baslik: "7582 · 7589 · 7590", alt: "2026 yazında yürürlüğe girdi" },
-        { durum: "bekliyor", baslik: "Yasama yılı", alt: "1 Ekim 2026'da açılıyor" }
+        { durum: "bekliyor", baslik: "2/4054", alt: "1 Aralık sorgusunda komisyonda" }
       ]);
     }
   },

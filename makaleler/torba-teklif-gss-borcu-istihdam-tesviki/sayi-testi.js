@@ -64,8 +64,11 @@ t.dogru("tablo maliyet", t.html.indexOf(v2(m0) + " TL") >= 0 && t.html.indexOf(v
 t.dogru("süre tablosu 48 ay", t.html.indexOf('<td class="num">48 ay</td><td class="num">' + tl(48 * tes) + ' TL</td><td class="num">54 ay, ' + tl(54 * tes) + " TL</td>") >= 0);
 t.gecsin("GSS kişi", "2.199.869");
 t.gecsin("GSS toplam", tl(5627666000) + " TL");
-t.gecsin("kabul hâli", "Genel Kurul'da kabul edildi, henüz yürürlükte değil.");
-t.gecsin("yayım durumu", "7 Aralık 2026 itibarıyla Resmî Gazete'de yayımlanmadı");
+t.dogru("7599 künyesi", K.kanun === "7599" && K.rg === "2026-12-10" && K.rgSayi === 33456 && K.kanunMaddeSayisi === K.maddeSayisi - 1);
+t.gecsin("yürürlük hâli", "Yürürlükte.");
+t.gecsin("yayım durumu", "7599 sayılı Kanun olarak 10 Aralık 2026'da Resmî Gazete'de yayımlandı");
+t.dogru("eski bekleme dili kalmadı", !/henüz yürürlükte değil|henüz Resmî Gazete'de yok|yayımlanmadı\. SGK|yayımlanınca/.test(t.html));
+t.dogru("Resmî Gazete kaynağı", t.html.indexOf("https://www.resmigazete.gov.tr/eskiler/2026/12/20261210-1.htm") >= 0);
 t.gecmesin("eski komisyon cümlesi", "komisyon aşamasında");
 t.gecsin("iade yok", "ödenmiş olan geri verilmiyor");
 t.gecsin("6824", "6824 sayılı Kanun");
@@ -82,4 +85,4 @@ t.dogru("standfirst", t.html.indexOf("%" + v1(dus * 100) + " düşürüyor; GSS'
 t.dogru("kişi/parti adı yok", !/AK Parti|\bMHP\b|\bCHP\b|\bDEM\b|İYİ Parti|Milletvekili [A-ZÇĞİÖŞÜ]|Işıkhan|Şimşek|Erdoğan/.test(t.html));
 t.dogru("birincil kaynak", t.html.indexOf("https://cdn.tbmm.gov.tr/") >= 0);
 
-t.bitir("Kaynak: TBMM 2/4042 teklif metni, 4447 s.K. geçici m.10, 5510 s.K. m.60/1-g, 2026 bordro parametreleri.");
+t.bitir("Kaynak: 7599 sayılı Kanun (RG 10.12.2026), TBMM 2/4042 teklif metni, 4447 s.K. geçici m.10, 5510 s.K. m.60/1-g, 2026 bordro parametreleri.");

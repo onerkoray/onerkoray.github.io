@@ -15,11 +15,12 @@
  *               personelde en az ücretin 2/3'ü, 20 ve üzeri personelde 1/3'ü;
  *               MEM programında tamamı. İşsizlik Sigortası Fonundan.
  *               Kamu kurumlarına ödenmez. Uzatma yetkisi "on" eğitim yılı.
- *   2/4042 esas numaralı teklif m.2 ve m.14/a: "on" → "her defasında bir
+ *   7599 sayılı Kanun m.2 ve m.13/a (kabul 3/12/2026; RG 10/12/2026, 33456;
+ *     TBMM'de 2/4042 esas numaralı teklif): "on" → "her defasında bir
  *     eğitim ve öğretim yılı olmak üzere on beş"; usul ve esas yetkisi
  *     Bakanlık ve İŞKUR'dan Cumhurbaşkanına; 14/9/2026'dan geçerli olmak
- *     üzere yayımı tarihinde. Genel Kurul'da 3 Aralık 2026'da kabul edildi
- *     (AA, 3 Aralık 2026); 7 Aralık itibarıyla Resmî Gazete'de yok.
+ *     üzere yayımı tarihinde. 11 ve 12 Aralık 2026 Resmî Gazete fihristlerinde
+ *     2026-2027 eğitim yılı için uzatma kararı yok (12 Aralık'ta okundu).
  *   5510 sayılı Kanun m.5/1-b (öğrencilere uygulanan sigorta kolları),
  *     m.81/1-d (%6: %1 kısa vadeli + %5 GSS).
  *   Asgari ücret ve işveren oranları: bordro/parametreler.js (tek kaynak).
@@ -39,8 +40,8 @@
   var PRIM_MATRAH = 0.50, PRIM_KISA = 0.01, PRIM_GSS = 0.05;
 
   var TEKLIF = {
-    esasNo: "2/4042", madde: 2, eskiYetki: 10, yeniYetki: 15,
-    gecerlilik: "2026-09-14", kabul: "2026-12-03"
+    esasNo: "2/4042", kanun: "7599", madde: 2, eskiYetki: 10, yeniYetki: 15,
+    gecerlilik: "2026-09-14", kabul: "2026-12-03", rg: "2026-12-10", uzatmaKontrol: "2026-12-12"
   };
 
   function kurus(n) { return Math.round(n * 100 + 1e-9) / 100; }
