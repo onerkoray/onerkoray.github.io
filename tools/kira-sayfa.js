@@ -89,7 +89,7 @@ function sss(d) {
       ayDa(d.sonrakiYenilemeAyi) + " yenilenen kiralara uygulanacak oran, " + M.ayAdi(d.sonrakiVeriAyi) +
       " enflasyon verisiyle birlikte " + tarihUzun(d.sonrakiAciklama) + " tarihinde TÜİK tarafından açıklanacak. Bu sayfa aynı gün güncellenir."],
     ["Kira artışında %25 sınırı hâlâ geçerli mi?",
-      "Hayır. Konut kiralarındaki %25 sınırı 11 Haziran 2022 – 30 Haziran 2024 arasında yenilenen sözleşmelerde uygulandı (7409 ve 7456 sayılı Kanunlar). 1 Temmuz 2024'ten bu yana tek sınır 12 aylık TÜFE ortalamasıdır."],
+      "Hayır. Konut kiralarındaki %25 sınırı 11 Haziran 2022 – 1 Temmuz 2024 arasında (iki tarih dahil) yenilenen sözleşmelerde uygulandı (7409 ve 7456 sayılı Kanunlar). 2 Temmuz 2024'ten bu yana tek sınır 12 aylık TÜFE ortalamasıdır."],
     ["İş yeri kirasında artış sınırı var mı?",
       "Evet. Çatılı iş yeri kiralarında da artış 12 aylık TÜFE ortalamasını aşamaz (TBK m.344). %25 sınırı iş yerlerinde hiç uygulanmadı."],
     ["Ev sahibi TÜFE'nin üzerinde zam isteyebilir mi?",

@@ -655,6 +655,26 @@ jobs:
       - name: Doğum parası yazısının görselleri güncel mi
         run: node tools/dogum-yazisi.js --check
 
+      # Ocak 2027 kira yazısı: endeks TCMB TÜFE serisinden zincirlenir ve
+      # TÜİK'in açıkladığı oranlarla sınanır (kira.js). Aralık 2026 TÜFE'si
+      # seriye girdiği gün test bilerek kırılır: yazı kesin orana çekilir.
+      - name: Ocak 2027 kira yazısının sayıları
+        run: node makaleler/ocak-2027-kira-artis-orani/sayi-testi.js
+
+      - name: Ocak 2027 kira yazısının görselleri güncel mi
+        run: node tools/kira-2027-yazisi.js --check
+
+      # Eski/yeni kiracı yazısı: TCMB Yeni Kiracı Kira Endeksi anlık görüntüsü
+      # (ykke.js, tools/ykke-guncelle.py yazar) ve kira motoru (makas.js).
+      - name: Yeni Kiracı Kira Endeksi anlık görüntüsü tutarlı mı
+        run: python tools/ykke-guncelle.py --check
+
+      - name: Eski ve yeni kiracı yazısının sayıları
+        run: node makaleler/eski-kiraci-yeni-kiraci-kira-farki/sayi-testi.js
+
+      - name: Eski ve yeni kiracı yazısının görselleri güncel mi
+        run: node tools/kira-makas-yazisi.js --check
+
       # İŞKUR "19 bin TL" yazısı: tutar ve takvim aracın çekirdeğinden, program
       # göstergeleri GÜÇ anlık görüntüsünden (guc.js). Aynı üreteç aracın
       # sayfa alanlarını ve SSS yapısal verisini de yazar.

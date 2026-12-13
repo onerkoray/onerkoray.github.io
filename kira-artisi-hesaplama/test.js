@@ -72,7 +72,8 @@ dogru("Mayıs 2022 oranı %25'ten büyük (sınır sınaması boş geçmiyor)", 
 esit("11 Haziran 2022 konut: %25", uyg("2022-06-11", "konut").uygulanan, 25);
 esit("11 Haziran 2022 iş yeri: sınır yok", uyg("2022-06-11", "isyeri").uygulanan, mayis22);
 esit("30 Haziran 2024 konut: %25", uyg("2024-06-30", "konut").uygulanan, 25);
-esit("1 Temmuz 2024 konut: %65,07", uyg("2024-07-01", "konut").uygulanan, 65.07);
+esit("1 Temmuz 2024 konut: %25 (Geçici m.2, \"bu tarihler dâhil\")", uyg("2024-07-01", "konut").uygulanan, 25);
+esit("2 Temmuz 2024 konut: %65,07", uyg("2024-07-02", "konut").uygulanan, 65.07);
 esit("Ocak 2023 iş yeri: %72,31", uyg("2023-01-02", "isyeri").uygulanan, 72.31);
 dogru("sınırlı dönemde dayanak 7409/7456", /7409/.test(uyg("2023-03-01", "konut").dayanak));
 dogru("sınır dışında dayanak TBK m.344/1", /344/.test(uyg("2025-03-01", "konut").dayanak));
@@ -110,7 +111,17 @@ console.log("Kira geçmişi zinciri");
   esit("uygulanan oranlar", g.yenilemeler.map(function (r) { return r.uygulanan; }).join(","), oranlar.join(","));
   esit("bugünkü yasal azami kira ayrı döngüyle aynı", g.guncelKira, kira);
   esit("beşinci yıl sonu", g.besYil, "2026-09-01");
-  esit("on yıl sonu", g.onYil, "2031-09-01");
+  /* TBK m.347/1: on yıllık uzama sözleşme süresinden SONRA başlar.
+     1 yıllık sözleşme 2021-09-01: uzama 2032-09-01'de biter, izleyen
+     uzama yılının sonu 2033-09-01, bildirim üç ay önce. (13 Aralık 2026'ya
+     kadar burada 2031-09-01 bekleniyordu: belirsiz süreli kuralıydı.) */
+  esit("on yıllık uzama sonu (1 yıllık sözleşme)", g.uzamaSonu, "2032-09-01");
+  esit("en erken sebepsiz fesih", g.enErkenFesih, "2033-09-01");
+  esit("fesih bildirimi en geç", g.bildirimSon, "2033-06-01");
+  var bs = M.feshTakvimi("2021-09-01", "belirsiz");
+  esit("belirsiz süreli: başlangıçtan on yıl", bs.onYil, "2031-09-01");
+  esit("3 yıllık sözleşme: uzama sonu 13. yıl", M.feshTakvimi("2021-09-01", 3).uzamaSonu, "2034-09-01");
+  esit("31 Ağustos başlangıcında bildirim ay sonuna sıkışır", M.feshTakvimi("2021-08-31", 1).bildirimSon, "2033-05-31");
   esit("sıradaki yenileme 2027-09-01", g.sonraki && g.sonraki.tarih, "2027-09-01");
   if (K.sonAy < "2027-08") dogru("  oranı bekleniyor, tahmin yok", g.sonraki.bekleniyor === true && g.sonraki.uygulanan === undefined);
   var g2 = M.gecmis({ baslangic: "2026-03-10", kira: 30000, tur: "konut", sozlesme: null, bugun: "2026-09-27" });

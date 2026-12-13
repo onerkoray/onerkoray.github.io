@@ -10,16 +10,26 @@
  *
  * Konut kiralarında geçici %25 sınırı: 7409 sayılı Kanun (RG 11.06.2022)
  * 11 Haziran 2022'den, 7456 sayılı Kanun ile uzatılarak 1 Temmuz 2024'e
- * kadar yenilenen konut kiralarında. 1 Temmuz 2024 ve sonrası yalnız TÜFE.
+ * kadar (iki uç dahil: TBK Geçici m.1 ve m.2, "bu tarihler dâhil") yenilenen
+ * konut kiralarında. 2 Temmuz 2024 ve sonrası yalnız TÜFE. 13 Aralık 2026'ya
+ * kadar 1 Temmuz 2024 yenilemesi sınır dışı sayılıyordu; kanun metni dahil diyor.
  * Çatılı iş yerlerinde %25 sınırı hiç uygulanmadı.
  *
  * Sözleşmede daha düşük bir oran yazıyorsa o uygulanır; daha yüksekse
  * yasal tavana indirilir.
  *
  * TBK m.344/3: beş yılı aşan kira ilişkisinde, beşinci yılın sonundan
- * sonra bedel hakimce hakkaniyete göre belirlenebilir. TBK m.347: on yıllık
- * uzama süresi dolunca kiraya veren gerekçesiz fesih hakkı kazanır. Motor
- * bu iki tarihi hesaplar; hakim tespitinin tutarını HESAPLAMAZ.
+ * sonra bedel hakimce hakkaniyete göre belirlenebilir. Motor bu tarihi
+ * hesaplar; hakim tespitinin tutarını HESAPLAMAZ.
+ *
+ * TBK m.347/1 (belirli süreli sözleşme): on yıllık uzama süresi SÖZLEŞME
+ * SÜRESİ BİTTİKTEN SONRA başlar. Bir yıllık sözleşmede uzama başlangıçtan
+ * on bir yıl sonra biter; kiraya veren bundan sonra "bu süreyi izleyen her
+ * uzama yılının bitiminden en az üç ay önce" bildirerek sözleşmeye sebep
+ * göstermeden son verebilir. En erken sona erme başlangıçtan on iki yıl
+ * sonradır. 13 Aralık 2026'ya kadar motor uzama sonunu başlangıç + 10 yıl
+ * hesaplıyordu; bu, m.347/2'deki BELİRSİZ süreli sözleşmenin kuralıdır
+ * ("kiranın başlangıcından on yıl geçtikten sonra"). Düzeltildi.
  *
  * VERİ
  * ----
@@ -67,9 +77,28 @@
     var sonGun = new Date(Date.UTC(y, m, 0)).getUTCDate();
     return y + "-" + iki(m) + "-" + iki(Math.min(g, sonGun));
   }
+  /* Tarihe k ay ekler; ayın son gününü aşmaz. */
+  function tarihAyEkle(tarih, k) {
+    var p = tarih.split("-"), t = +p[0] * 12 + (+p[1] - 1) + k, y = Math.floor(t / 12), m = t % 12 + 1;
+    var sonGun = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    return y + "-" + iki(m) + "-" + iki(Math.min(+p[2], sonGun));
+  }
+
+  /* TBK m.347 takvimi. sure: belirli süreli sözleşmenin yıl sayısı (vars. 1);
+     0 ya da "belirsiz": belirsiz süreli sözleşme. */
+  function feshTakvimi(baslangic, sure) {
+    if (sure === 0 || sure === "belirsiz") {
+      return { belirsiz: true, uzamaSonu: null, onYil: yildonumu(baslangic, 10),
+        enErkenFesih: null, bildirimSon: null };
+    }
+    var s = sure > 0 ? Math.round(sure) : 1;
+    var fesih = yildonumu(baslangic, s + 11);
+    return { belirsiz: false, sure: s, uzamaSonu: yildonumu(baslangic, s + 10), onYil: yildonumu(baslangic, s + 10),
+      enErkenFesih: fesih, bildirimSon: tarihAyEkle(fesih, -3) };
+  }
 
   function sinirUygulanir(tarih, tur) {
-    return tur === "konut" && tarih >= SINIR25.bas && tarih < SINIR25.bit;
+    return tur === "konut" && tarih >= SINIR25.bas && tarih <= SINIR25.bit;
   }
 
   /* Tek yenileme: o tarihte yenilenen kiraya uygulanacak azami oran.
@@ -108,7 +137,7 @@
 
   /* Başlangıçtan bugüne yenileme zinciri. Varsayım: her yenilemede yasal
      azami (ya da daha düşük sözleşme oranı) uygulandı; kira kuruşa yuvarlanır.
-     o = { baslangic, kira, tur, sozlesme, bugun } */
+     o = { baslangic, kira, tur, sozlesme, bugun, sure } — sure: sözleşme yılı (vars. 1) */
   function gecmis(o) {
     var kira = kurus(+o.kira), satirlar = [], k = 1, sonraki = null;
     while (k < 60) {
@@ -121,13 +150,17 @@
       kira = r.yeniKira;
       k++;
     }
+    var f = feshTakvimi(o.baslangic, o.sure == null ? 1 : o.sure);
     return {
       yenilemeler: satirlar,
       guncelKira: kira,
       ilkKira: kurus(+o.kira),
       toplamArtis: kira / (+o.kira) - 1,
       besYil: yildonumu(o.baslangic, 5),
-      onYil: yildonumu(o.baslangic, 10),
+      onYil: f.onYil,                     // belirli sürelide uzama sonu
+      uzamaSonu: f.uzamaSonu,
+      enErkenFesih: f.enErkenFesih,
+      bildirimSon: f.bildirimSon,
       sonraki: sonraki
     };
   }
@@ -154,6 +187,7 @@
   return {
     SINIR25: SINIR25, oran: oran, yeniKira: yeniKira, gecmis: gecmis, tablo: tablo, durum: durum,
     veriAyi: veriAyi, yenilemeAyi: yenilemeAyi, aciklamaTarihi: aciklamaTarihi, yildonumu: yildonumu,
-    sinirUygulanir: sinirUygulanir, ayAdi: ayAdi, ayEkle: ayEkle, kurus: kurus
+    sinirUygulanir: sinirUygulanir, ayAdi: ayAdi, ayEkle: ayEkle, kurus: kurus,
+    feshTakvimi: feshTakvimi, tarihAyEkle: tarihAyEkle
   };
 });

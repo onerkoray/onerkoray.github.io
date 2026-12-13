@@ -101,7 +101,8 @@
       kart("Toplam artış", "×" + sayi(1 + g.toplamArtis, 2), "ilk kiranın katı") +
       kart("Beşinci yıl sonu", tarihUzun(g.besYil), besYilGecti ?
         "geçti: yeni dönem kirası hakimce belirlenebilir (TBK m.344/3)" : "sonrasında hakim tespiti mümkün (TBK m.344/3)") +
-      kart("On yıllık uzama sonu", tarihUzun(g.onYil), "kiraya veren gerekçesiz fesih hakkı kazanır (TBK m.347)") +
+      kart("On yıllık uzama sonu", tarihUzun(g.uzamaSonu), "1 yıllık sözleşmede. Kiraya veren sebep göstermeden en erken " +
+        tarihUzun(g.enErkenFesih) + "'te sona erdirebilir; bildirim en geç " + tarihUzun(g.bildirimSon) + " (TBK m.347)") +
       "</div>" +
       (satir ? '<div class="table-scroll"><table class="veri-tablo kira-tablo"><caption>Yenileme zinciri: her yıldönümünde yasal azami oran</caption>' +
         '<thead><tr><th scope="col">Yenileme</th><th scope="col">Veri ayı</th><th scope="col" class="sayi">Uygulanan oran</th><th scope="col" class="sayi">Yeni kira</th></tr></thead>' +

@@ -53,6 +53,8 @@ KISA = {
     "yayinlar": "Araştırma",
     "makaleler/bes-devlet-katkisi-ne-kadar-degerli": "Devlet Katkısı Değerli mi?",
     "makaleler/torba-yasa-beklenti-tutuyor-mu": "Beklentiler Tuttu mu?",
+    "makaleler/ocak-2027-kira-artis-orani": "Ocak 2027 kira artışı",
+    "makaleler/eski-kiraci-yeni-kiraci-kira-farki": "Eski ve yeni kiracı farkı",
     "pesin-mi-taksit-mi": "Peşin mi, Taksit mi?",
     "yatirim-fizibilite-hesaplama": "Yatırım Fizibilitesi",
     "finansal-ikiz": "Finansal İkiz",

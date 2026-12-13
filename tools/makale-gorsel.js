@@ -2998,7 +2998,80 @@ function tmsKaldiracCubuk() {
   return s + "</svg>";
 }
 
+/* Ocak 2027 kira artışı: Kasım'a kadar açıklanan oranlar ve Aralık penceresi (yazının kira.js'inden). */
+var KR27 = require(path.join(KOK, "makaleler", "ocak-2027-kira-artis-orani", "kira.js"));
+var KR27KM = require(path.join(KOK, "finans", "kira-motoru.js"));
+function kira2027Pencere() {
+  var pn = KR27.pencere(), sr = KR27.seri().filter(function (r) { return r.ay >= "2025-01"; });
+  if (Math.round(pn.altOran * 100) !== 3104 || Math.round(pn.ustOran * 100) !== 3154 || sr[sr.length - 1].kira !== 31.13) throw new Error("kira 2027 kapağı yazıyla ayrıştı");
+  var SOL = 58, SAG = 470, UST = 100, ALT = 292, Y0 = 25, Y1 = 60;
+  var n = sr.length + 1;
+  function x(i) { return SOL + (SAG - SOL) * i / (n - 1); }
+  function y(v) { return ALT - (ALT - UST) * (v - Y0) / (Y1 - Y0); }
+  function yz(v) { return v.toFixed(2).replace(".", ","); }
+  function yen(ay) { return ayKisa(KR27KM.ayEkle(ay, 1)); }   // veri ayı → yenileme ayı
+  var s = baslikSatirlari("Ocak 2027 kira artışı %" + yz(pn.altOran).slice(0, 4) + " ile %" + yz(pn.ustOran).slice(0, 4) + " arasında",
+    "Yenilenen kiraya uygulanabilecek azami artış, %, yenileme ayına göre",
+    "Yenilenen kiraya uygulanan azami artış " + yen(sr[0].ay) + " yenilemesinde %" + yz(sr[0].kira) + ", " + yen(sr[sr.length - 1].ay) + " yenilemesinde %" + yz(sr[sr.length - 1].kira) +
+      "; Ocak 2027 için Aralık enflasyonu son 24 ayın aylık uçlarında kalırsa %" + yz(pn.altOran) + " ile %" + yz(pn.ustOran));
+  s += anahtarKutu(24, R.marka, "açıklanan oran") + anahtarKutu(150, R.s2, "Ocak 2027 penceresi");
+  s += izgaraY(SOL, SAG, y, [25, 35, 45, 55], function (v) { return "%" + v; });
+  s += '<polyline fill="none" stroke="' + R.marka + '" stroke-width="2.4" stroke-linejoin="round" points="' +
+    sr.map(function (r, i) { return x(i).toFixed(1) + "," + y(r.kira).toFixed(1); }).join(" ") + '"/>';
+  var son = sr.length - 1;
+  s += '<circle cx="' + x(0).toFixed(1) + '" cy="' + y(sr[0].kira).toFixed(1) + '" r="4" fill="' + R.marka + '" stroke="' + R.zemin + '" stroke-width="2"/>';
+  s += '<text x="' + (x(0) + 8).toFixed(1) + '" y="' + (y(sr[0].kira) - 8).toFixed(1) + '" font-size="13" font-weight="800" fill="' + R.murekkep + '">%' + yz(sr[0].kira) + " · " + yen(sr[0].ay) + "</text>";
+  s += '<circle cx="' + x(son).toFixed(1) + '" cy="' + y(sr[son].kira).toFixed(1) + '" r="4" fill="' + R.marka + '" stroke="' + R.zemin + '" stroke-width="2"/>';
+  s += '<text x="' + (x(son) - 6).toFixed(1) + '" y="' + (y(sr[son].kira) + 24).toFixed(1) + '" font-size="13" font-weight="800" fill="' + R.murekkep + '" text-anchor="end">%' + yz(sr[son].kira) + " · " + yen(sr[son].ay) + "</text>";
+  var xo = x(n - 1), ya = y(pn.altOran), yu = y(pn.ustOran);
+  s += '<rect x="' + (xo - 7).toFixed(1) + '" y="' + (yu - 3).toFixed(1) + '" width="14" height="' + Math.max(6, ya - yu + 6).toFixed(1) + '" rx="3" fill="' + R.s2 + '"/>';
+  s += '<text x="' + (xo + 12).toFixed(1) + '" y="' + (yu - 4).toFixed(1) + '" font-size="13" font-weight="800" fill="' + R.murekkep + '">Oca 2027</text>';
+  s += '<text x="' + (xo + 12).toFixed(1) + '" y="' + (yu + 12).toFixed(1) + '" font-size="12" fill="' + R.ikincil + '">%' + yz(pn.altOran) + "–" + yz(pn.ustOran) + "</text>";
+  [0, 5, 11, 17].forEach(function (i) { if (sr[i]) s += altYazi(x(i), ALT + 20, yen(sr[i].ay)); });
+  return s + "</svg>";
+}
+
+/* Yasal azamiyle artan kira / yeni kiracı kirası, başlangıç ayına göre (yazının makas.js'inden). */
+var KMAK = require(path.join(KOK, "makaleler", "eski-kiraci-yeni-kiraci-kira-farki", "makas.js"));
+function kiraMakasKohort() {
+  var ks = KMAK.kohortlar("konut"), ornek = KMAK.kohort(KMAK.ORNEK, "konut"), ilk = ks[0];
+  var sonra = require(path.join(KOK, "tools", "kira-makas-yazisi.js")).sinirSonrasi();
+  if (Math.round(ornek.oran * 100) !== 29 || Math.round(ilk.oran * 100) !== 19 || KMAK.SON !== "2026-10") throw new Error("kira makası kapağı yazıyla ayrıştı");
+  var SOL = 58, SAG = 576, UST = 100, ALT = 292, Y1 = 120;
+  function x(i) { return SOL + (SAG - SOL) * i / (ks.length - 1); }
+  function y(v) { return ALT - (ALT - UST) * v / Y1; }
+  var s = baslikSatirlari("Ocak 2022 kiracısı, yeni kiracı kirasının %" + Math.round(ornek.oran * 100) + "'unu ödüyor",
+    "Yasal azamiyle artan konut kirası ÷ yeni kiracı kirası, Ekim 2026",
+    "Yasal azamiyle artan kira, yeni kiracı kirasının yüzdesi, Ekim 2026: Ocak 2020'de başlayan %" + Math.round(ilk.oran * 100) +
+      ", Ocak 2022'de başlayan %" + Math.round(ornek.oran * 100) + "; Ağustos 2023 ve sonrasında başlayanlar %" + Math.round(sonra.alt.oran * 100) + " ile %" + Math.round(sonra.ust.oran * 100) + " arasında");
+  s += izgaraY(SOL, SAG, y, [0, 30, 60, 90, 120], function (v) { return "%" + v; });
+  s += '<path d="M' + SOL + " " + y(100).toFixed(1) + " H" + SAG + '" stroke="' + R.murekkep + '" stroke-width="1.2" stroke-dasharray="5 4"/>';
+  s += '<text x="' + (SOL + 4) + '" y="' + (y(100) - 6).toFixed(1) + '" font-size="12" fill="' + R.murekkep + '">yeni kiracı kirası = %100</text>';
+  s += '<polyline fill="none" stroke="' + R.marka + '" stroke-width="2.4" stroke-linejoin="round" points="' +
+    ks.map(function (k, i) { return x(i).toFixed(1) + "," + y(k.oran * 100).toFixed(1); }).join(" ") + '"/>';
+  [[0, ilk, "start", 8, 18], [ks.indexOf(ks.filter(function (k) { return k.baslangic === KMAK.ORNEK; })[0]), ornek, "start", 8, 18]].forEach(function (p) {
+    var xi = x(p[0]), yi = y(p[1].oran * 100);
+    s += '<circle cx="' + xi.toFixed(1) + '" cy="' + yi.toFixed(1) + '" r="4.5" fill="' + R.marka + '" stroke="' + R.zemin + '" stroke-width="2"/>';
+    s += '<text x="' + (xi + p[3]).toFixed(1) + '" y="' + (yi + p[4]).toFixed(1) + '" font-size="13" font-weight="800" fill="' + R.murekkep + '">%' + Math.round(p[1].oran * 100) + " · " + ayKisa(p[1].baslangic) + "</text>";
+  });
+  ks.forEach(function (k, i) { if (k.baslangic.slice(5) === "01") s += altYazi(x(i), ALT + 20, k.baslangic.slice(0, 4)); });
+  s += '<text x="' + SOL + '" y="' + (ALT + 40) + '" font-size="11" fill="' + R.ikincil + '">kiranın başladığı ay</text>';
+  return s + "</svg>";
+}
+
 var KAPAKLAR = {
+  "ocak-2027-kira-artis-orani": {
+    kicker: "Kira · TÜFE",
+    baslik: "Ocak 2027 kira artış oranı ne olacak?",
+    alt: "Aralık enflasyonu ne olursa olsun pencere dar: %31,04 ile %31,54",
+    cizim: kira2027Pencere
+  },
+  "eski-kiraci-yeni-kiraci-kira-farki": {
+    kicker: "Kira · Konut",
+    baslik: "Eski kiracıyla yeni kiracı arasındaki kira farkı",
+    alt: "Ocak 2022 kiracısı yasal azamiyle yeni kiracı kirasının %29'unu ödüyor",
+    cizim: kiraMakasKohort
+  },
   "yatirim-stratejisini-sinamak-kac-yil-surer": {
     kicker: "Yatırım · İstatistik",
     baslik: "Bir yatırım stratejisini sınamak kaç yıl sürer?",

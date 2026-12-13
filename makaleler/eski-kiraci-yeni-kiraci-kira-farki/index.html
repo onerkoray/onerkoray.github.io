@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="auto">
+<head>
+  <!-- Ölçüm onay kapısı: onay gelmeden analitik yüklenmez -->
+  <script src="../../onay.js?v=efa24a36" defer></script>
+  <meta charset="UTF-8">
+  <script src="../../tema-erken.js?v=6d6ecbf6"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eski ve Yeni Kiracı Arasındaki Kira Farkı | Koray Öner</title>
+  <meta name="description" content="Ocak 2022'den beri yasal azami artışla oturan kiracı, aynı evin yeni kiracı kirasının %29'unu ödüyor. 70 başlangıç ayının ölçümü, beşinci yıl ve on yıllık uzama takvimi.">
+  <meta name="gecerlilik" content="2027-01-20 | TCMB Yeni Kiracı Kira Endeksi yeni aylarla güncellendi mi (python tools/ykke-guncelle.py)? Ocak 2027 kira artış oranı açıklandıysa Ocak 2022 kiracısının beşinci yıl yenilemesi metne işlenmeli; sayi-testi.js ve node tools/kira-makas-yazisi.js yeniden koşulmalı.">
+  <meta name="author" content="Koray Öner">
+  <link rel="author" href="https://github.com/onerkoray">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/">
+  <!-- AKIS:BASLANGIC -->
+  <!-- AKIS:BITIS -->
+  <!-- ARAMA:BASLANGIC -->
+  <!-- ARAMA:BITIS -->
+
+  <link rel="icon" href="../../favicon.ico?v=c7ea52e1" sizes="32x32">
+  <link rel="icon" href="../favicon.svg?v=65420fa6" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png?v=04362640">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Koray Öner">
+  <meta property="og:title" content="Eski kiracıyla yeni kiracı arasındaki kira farkı">
+  <meta property="og:description" content="Ocak 2022 kiracısı yasal azamiyle 33.406 TL ödüyor; aynı evin yeni kiracı kirası 113.807 TL. İlk yenilemesi %25 sınırından sonraya düşenlerde makas kapanmış.">
+  <meta property="og:url" content="https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://korayoner.dev/images/makale/eski-kiraci-yeni-kiraci-kira-farki.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yasal azamiyle artan konut kirası, yeni kiracı kirasının yüzdesi: Ocak 2020'de başlayan %19, Ocak 2022'de başlayan %29, Ağustos 2023 ve sonrasında başlayanlar %82 ile %109 arasında">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@korayonerdev">
+  <meta name="twitter:creator" content="@korayonerdev">
+  <meta name="twitter:title" content="Eski kiracıyla yeni kiracı arasındaki kira farkı">
+  <meta name="twitter:description" content="2020 başında taşınan kiracı yeni kiracı kirasının %19'unu, Ocak 2022'de taşınan %29'unu ödüyor. Bugünkü hızla makasın kapanması 22 yıl sürer.">
+  <meta name="twitter:image" content="https://korayoner.dev/images/makale/eski-kiraci-yeni-kiraci-kira-farki.png">
+
+  <link rel="stylesheet" href="../../style.css?v=2630a04e">
+  <link rel="stylesheet" href="../editoryal.css?v=ae7a0109">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://korayoner.dev/#website",
+        "url": "https://korayoner.dev/",
+        "name": "Koray Öner",
+        "alternateName": "korayoner.dev",
+        "inLanguage": "tr",
+        "publisher": { "@id": "https://korayoner.dev/#oner-koray" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/",
+        "url": "https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/",
+        "name": "Eski kiracıyla yeni kiracı arasındaki kira farkı",
+        "isPartOf": { "@id": "https://korayoner.dev/#website" },
+        "inLanguage": "tr",
+        "primaryImageOfPage": "https://korayoner.dev/images/makale/eski-kiraci-yeni-kiraci-kira-farki.png"
+      },
+      {
+        "@type": "Article",
+        "@id": "https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/#article",
+        "headline": "Eski kiracıyla yeni kiracı arasındaki kira farkı",
+        "description": "Her yıl yasal azami artışla devam eden konut kirası, aynı evin yeni kiracıya verilecek kirasının yüzde kaçında? 2020'den bu yana 70 başlangıç ayı, TCMB Yeni Kiracı Kira Endeksi ve sitenin kira motoruyla ölçüldü; beşinci yıl ve on yıllık uzama takvimi.",
+        "inLanguage": "tr",
+        "datePublished": "2026-12-13",
+        "dateModified": "2026-12-13",
+        "author": { "@id": "https://korayoner.dev/#oner-koray" },
+        "publisher": { "@id": "https://korayoner.dev/#oner-koray" },
+        "mainEntityOfPage": "https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/",
+        "image": "https://korayoner.dev/images/makale/eski-kiraci-yeni-kiraci-kira-farki.png",
+        "isPartOf": { "@id": "https://korayoner.dev/#website" },
+        "about": [
+          { "@type": "Thing", "name": "Konut kirası" },
+          { "@type": "Thing", "name": "Yeni Kiracı Kira Endeksi" },
+          { "@type": "Thing", "name": "Kira tespit davası" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/#sss",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Eski kiracı ile yeni kiracı arasındaki kira farkı ne kadar?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Kiracının taşındığı tarihe bağlı. Her yıl yasal azami artışı ödemiş bir konut kiracısı, Ekim 2026 itibarıyla aynı evin yeni kiracı kirasının şu kadarını ödüyor: Ocak 2020'de taşındıysa %19, Ocak 2022'de taşındıysa %29, Ağustos 2023 ve sonrasında taşındıysa %82 ile %109 arası." }
+          },
+          {
+            "@type": "Question",
+            "name": "Ev sahibi beş yıl dolunca kirayı piyasa kirasına çekebilir mi?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Taraflar anlaşamazsa kendiliğinden değil, dava yoluyla. Beş yıl dolduktan sonraki kira yılında kirayı hâkim belirler; TÜFE değişimini, kiralananın durumunu ve emsal kiraları birlikte gözetir ve hakkaniyete göre karar verir (TBK m.344/3). Belirlenen kira emsal kiranın aynısı olmak zorunda değildir." }
+          },
+          {
+            "@type": "Question",
+            "name": "Kira tespit davası ne zaman açılmalı?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Dava her zaman açılabilir. Mahkemenin belirlediği kiranın yeni dönemin başından geçerli olması için dava yeni dönemden en geç otuz gün önce açılmalı ya da kiraya veren bu süre içinde kiracıya yazılı bildirimde bulunmuş olmalı ve dava yeni dönemin sonuna kadar açılmalı. Sözleşmede yeni dönemde kiranın artırılacağına ilişkin bir hüküm varsa, yeni dönemin sonuna kadar açılan davada belirlenen kira da dönemin başından geçerlidir (TBK m.345)." }
+          },
+          {
+            "@type": "Question",
+            "name": "Ev sahibi kiracıyı on yıl dolunca çıkarabilir mi?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Belirli süreli sözleşmede on yıllık uzama, sözleşme süresi bittikten sonra başlar. Bir yıllık sözleşmede uzama on birinci yılın sonunda biter; kiraya veren sebep göstermeden en erken on ikinci yılın sonunda, en az üç ay önce yazılı bildirerek sona erdirebilir (TBK m.347). Belirsiz süreli sözleşmede başlangıçtan on yıl geçtikten sonra. İhtiyaç ya da yeniden inşa gibi sebeplere dayanan tahliye davaları bu sürelere bağlı değildir." }
+          },
+          {
+            "@type": "Question",
+            "name": "Yeni Kiracı Kira Endeksi nedir?",
+            "acceptedAnswer": { "@type": "Answer", "text": "TCMB'nin yayımladığı, yeni kiralanan konutların kirasını izleyen endeks (2023=100). Değerleme raporlarındaki kira değerlerinden, konutun niteliklerinin etkisi ayrılarak hesaplanıyor. TÜİK'in kira endeksi ise mevcut kiracıların ödediği kirayı izliyor; kiracılar seyrek değiştiği için yeni kiraları geriden izliyor." }
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://korayoner.dev/#oner-koray",
+        "mainEntityOfPage": { "@id": "https://korayoner.dev/hakkimda/#profilepage" },
+        "name": "Koray Öner",
+        "alternateName": "Koray Oner",
+        "url": "https://korayoner.dev/",
+        "sameAs": [
+          "https://orcid.org/0009-0005-8730-3577",
+          "https://ssrn.com/author=13261728",
+          "https://ideas.repec.org/f/pko1242.html",
+          "https://figshare.com/authors/Koray_ner/26062677",
+          "https://independent.academia.edu/Koray%C3%96ner3",
+          "https://github.com/onerkoray",
+          "https://www.linkedin.com/in/korayoner/",
+          "https://www.xing.com/profile/Koray_Oener015108",
+          "https://osf.io/7y3tn/",
+          "https://www.webofscience.com/wos/author/record/RJD-0222-2026",
+          "https://growkudos.com/profile/Koray_%C3%96ner",
+          "https://www.scienceopen.com/user?vid=db6f9024-218f-4037-983c-3adfa915a742"
+        ]
+      }
+    ]
+  }
+  </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://korayoner.dev/" }, { "@type": "ListItem", "position": 2, "name": "Makaleler", "item": "https://korayoner.dev/makaleler/" }, { "@type": "ListItem", "position": 3, "name": "Kredi & Finans", "item": "https://korayoner.dev/makaleler/#kredi-finans" }, { "@type": "ListItem", "position": 4, "name": "Eski kiracıyla yeni kiracı arasındaki kira farkı", "item": "https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/" }]}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="Koray Öner ana sayfa">
+        <img class="brand-mark" src="../../logo.svg?v=f0f1b6e0" width="32" height="32" alt="" aria-hidden="true">
+        <span class="brand-name">Koray Öner</span>
+      </a>
+      <nav class="site-nav" aria-label="Birincil">
+        <ul>
+          <li><a href="../../araclar/">Araçlar</a></li>
+          <li><a href="../../makaleler/" aria-current="true">Makaleler</a></li>
+          <li><a href="../../grafikler/">Grafikler</a></li>
+          <li><a href="../../bordro/">Bordro Motoru</a></li>
+          <li><a href="../../yayinlar/">Araştırma</a></li>
+          <li><a href="../../hakkimda/">Hakkımda</a></li>
+          <li><a href="../../ara/">Ara</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Temayı değiştir">
+        <span class="theme-toggle-icon" aria-hidden="true"></span>
+        <span class="theme-toggle-label">Sistem</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb wrap" aria-label="Konum">
+      <a href="../../">Ana Sayfa</a> <span aria-hidden="true">›</span>
+      <a href="../../makaleler/">Makaleler</a> <span aria-hidden="true">›</span>
+      <a href="../../makaleler/#kredi-finans">Kredi &amp; Finans</a> <span aria-hidden="true">›</span> Eski kiracıyla yeni kiracı arasındaki kira farkı
+    </nav>
+
+    <section class="ed-article-hero" aria-labelledby="hero-title">
+      <div class="wrap prose">
+        <p class="ed-kicker">Kira · Konut</p>
+        <h1 id="hero-title">Eski kiracıyla yeni kiracı arasındaki kira farkı</h1>
+        <p class="ed-standfirst">Aynı apartmanda aynı büyüklükte iki daire, biri yıllardır aynı kiracıda, öteki geçen ay kiralandı. Kiralar arasındaki fark, eski kiracının ne zaman taşındığına bağlı. <strong>Ocak 2022'de piyasa kirasıyla taşınan ve her yıl yasal azami artışı ödeyen kiracı, Ekim 2026'da aynı evin yeni kiracıya verileceği kiranın %29'unu ödüyor. İlk yenilemesi %25 sınırından sonraya düşen kiracılarda makas kapanmış.</strong></p>
+        <p class="ed-meta">
+          <span class="ed-author"><img src="../../images/koray-oner-portre-360.webp" width="24" height="24" alt="" loading="lazy" decoding="async"><a href="../../hakkimda/">Koray Öner</a></span>
+          <span class="ed-sep" aria-hidden="true">·</span>
+          <time datetime="2026-12-13">13 Aralık 2026</time>
+        </p>
+      </div>
+    </section>
+
+    <section class="content"><div class="wrap prose ed-body">
+          <!-- LEAD-GORSEL:BASLANGIC -->
+          <figure class="ed-veri-gorseli">
+            <img src="../../images/makale/eski-kiraci-yeni-kiraci-kira-farki-kart.svg"
+                 width="800" height="500" decoding="async"
+                 alt="Yasal azamiyle artan konut kirasının aynı evin yeni kiracı kirasına oranı, Ekim 2026, kiranın başladığı aya göre: Ocak 2020'de başlayan %19, Ocak 2022'de başlayan %29; Ağustos 2023 ve sonrasında başlayanlar %82 ile %109 arasında.">
+            <figcaption>Kiracı her yıl yasal azami artışla devam etti, başlangıçta piyasa kirası ödüyordu. Yeni kiracı kirası: TCMB Yeni Kiracı Kira Endeksi, ülke ortalaması.</figcaption>
+          </figure>
+          <!-- LEAD-GORSEL:BITIS -->
+
+      <div class="legal-note verdict">
+        <h2 id="kisa-cevap">Kısa cevap</h2>
+        <p><strong>Kiracı ne kadar eskiyse fark o kadar büyük.</strong> Her yıl yasal azami artışı ödemiş bir konut kiracısı, Ekim 2026'da aynı evin yeni kiracı kirasının şu kadarını ödüyor: Ocak 2020'de taşındıysa %19, Ocak 2022'de taşındıysa %29, Ağustos 2023 ve sonrasında taşındıysa %82 ile %109 arası.</p>
+        <p><strong>Neden?</strong> Haziran 2022 ile Temmuz 2024 arasında konut kiralarına en fazla %25 artış yapılabildi, yeni kiracı kirası ise aynı dönemde katlandı. Ocak 2022'de 10.000 TL olan ev bugün yeni kiracıya 113.807,16 TL'ye verilir; yasal azamiyle artan kira 33.405,99 TL.</p>
+        <p><strong>Kapanır mı?</strong> Yasal yoldan yavaş. Ekim 2026'da yenilenen kiraya en fazla %31,49 artış yapılabiliyordu, yeni kiracı kirası bir yılda %24,50 arttı. İki oran böyle kalırsa Ocak 2022 kiracısının makası 22 yılda kapanır. Bu yüzden belirleyici olan beşinci yıl: anlaşamazlarsa kirayı hâkim belirler.</p>
+      </div>
+
+      <h2 id="tek-ev">Bir ev, iki kira</h2>
+      <p>Ocak 2022'de 10.000 TL ile kiralanmış bir ev düşünelim. Kiracı her Ocak kanunun izin verdiği en yüksek artışı ödüyor. Karşılaştırma için aynı evin her ay yeni bir kiracıya kaç liraya verileceğini TCMB'nin Yeni Kiracı Kira Endeksi'yle izliyoruz.</p>
+<!-- MAKAS-EV:BASLANGIC -->
+<figure class="ed-grafik" aria-labelledby="me-b">
+<p class="ed-grafik-baslik" id="me-b">Aynı ev, iki kira</p>
+<p class="ed-grafik-alt">Ocak 2022'de 10.000 TL ile kiralanan ev, aylık kira, Ocak 2022 – Ekim 2026.</p>
+<div class="ed-grafik-kap"><svg viewBox="0 0 640 290" role="img" aria-labelledby="me-t me-d"><title id="me-t">Ocak 2022'de 10.000 TL ile kiralanan ev: yasal kira ve yeni kiracı kirası</title><desc id="me-d">Yasal azami artışla kira Ocak 2023 12.500,00 TL, Ocak 2024 15.625,00 TL, Ocak 2025 24.767,19 TL, Ocak 2026 33.405,99 TL. Aynı evin yeni kiracı kirası Ekim 2026 113.807,16 TL.</desc><path class="cizgi-1" d="M58 9.5 h16"/><text x="80" y="14">yasal azamiyle artan kira</text><path class="cizgi-2" d="M254 9.5 h16"/><text x="276" y="14">aynı evin yeni kiracı kirası</text><path class="sifir" d="M58 250.0 H532"/><text x="52" y="254.0" text-anchor="end">0</text><path class="izgara" d="M58 214.0 H532"/><text x="52" y="218.0" text-anchor="end">20 bin</text><path class="izgara" d="M58 178.0 H532"/><text x="52" y="182.0" text-anchor="end">40 bin</text><path class="izgara" d="M58 142.0 H532"/><text x="52" y="146.0" text-anchor="end">60 bin</text><path class="izgara" d="M58 106.0 H532"/><text x="52" y="110.0" text-anchor="end">80 bin</text><path class="izgara" d="M58 70.0 H532"/><text x="52" y="74.0" text-anchor="end">100 bin</text><path class="izgara" d="M58 34.0 H532"/><text x="52" y="38.0" text-anchor="end">120 bin</text><text x="58.0" y="268" text-anchor="middle">2022</text><text x="157.8" y="268" text-anchor="middle">2023</text><text x="257.6" y="268" text-anchor="middle">2024</text><text x="357.4" y="268" text-anchor="middle">2025</text><text x="457.2" y="268" text-anchor="middle">2026</text><text class="kucuk" x="532" y="286" text-anchor="end">TL, aylık kira</text><path class="cizgi-2" d="M58.0 232.0 L66.3 231.1 L74.6 229.8 L82.9 227.9 L91.3 225.4 L99.6 223.4 L107.9 221.6 L116.2 219.9 L124.5 217.8 L132.8 216.3 L141.2 214.8 L149.5 213.7 L157.8 210.0 L166.1 207.9 L174.4 204.2 L182.7 201.5 L191.1 198.7 L199.4 194.3 L207.7 188.7 L216.0 182.5 L224.3 177.6 L232.6 174.8 L240.9 173.1 L249.3 171.1 L257.6 167.6 L265.9 163.8 L274.2 161.9 L282.5 159.2 L290.8 154.5 L299.2 150.9 L307.5 147.6 L315.8 140.9 L324.1 137.0 L332.4 131.9 L340.7 128.1 L349.1 125.6 L357.4 119.5 L365.7 117.4 L374.0 115.0 L382.3 109.9 L390.6 105.9 L398.9 101.2 L407.3 97.4 L415.6 91.4 L423.9 88.5 L432.2 85.5 L440.5 82.6 L448.8 80.8 L457.2 74.8 L465.5 72.1 L473.8 68.5 L482.1 65.5 L490.4 62.0 L498.7 57.7 L507.1 54.1 L515.4 49.6 L523.7 45.4 L532.0 45.1"/><path class="cizgi-1" d="M58.0 232.0 H157.8 V227.5 H257.6 V221.9 H357.4 V205.4 H457.2 V189.9 H532.0"/><text class="kucuk" x="161.8" y="243.5">+%25 (sınır)</text><text class="kucuk" x="261.6" y="237.9">+%25 (sınır)</text><text class="kucuk" x="361.4" y="221.4">+%58,51</text><text class="kucuk" x="461.2" y="205.9">+%34,88</text><circle class="nokta-2" cx="532.0" cy="45.1" r="4.5"/><text class="deger" x="541.0" y="49.1">113.807 TL</text><circle class="nokta" cx="532.0" cy="189.9" r="4.5"/><text class="deger" x="541.0" y="193.9">33.406 TL</text><text class="kucuk" x="541.0" y="208.9">%29'u</text></svg></div>
+<figcaption>Kiracı her yıl yasal azami artışı ödedi: iki yıl konuttaki %25 sınırı, sonra on iki aylık TÜFE ortalaması. Aynı evin yeni kiracıya verilecek kirası, TCMB Yeni Kiracı Kira Endeksi'yle 10.000 TL'den 113.807,16 TL'ye çıktı. Endeks ülke ortalamasıdır; tek bir evin kirası değildir.</figcaption>
+</figure>
+<!-- MAKAS-EV:BITIS -->
+      <p>İlk iki yenileme %25 sınırına takıldı: Ocak 2023'te on iki aylık TÜFE ortalaması %72,31, Ocak 2024'te %53,86'ydı. Sonraki iki yıl sınır yoktu ama fark zaten açılmıştı. Kira başlangıçtan bu yana 3,34 kat arttı, aynı evin yeni kiracı kirası 11,38 kat.</p>
+
+      <h2 id="kohortlar">Ne zaman taşındığınıza göre</h2>
+      <p>Aynı hesabı Ocak 2020 ile Ekim 2025 arasındaki her başlangıç ayı için yaptık: 70 ayrı kiracı. Her biri taşındığı ay piyasa kirasıyla başlıyor ve her yıldönümünde yasal azami artışı ödüyor.</p>
+<!-- MAKAS-KOHORT:BASLANGIC -->
+<figure class="ed-grafik" aria-labelledby="mk-b">
+<p class="ed-grafik-baslik" id="mk-b">Kiracı ne zaman taşındıysa makas o kadar açık</p>
+<p class="ed-grafik-alt">Yasal azamiyle artan konut kirası ÷ aynı evin yeni kiracı kirası, Ekim 2026; kiranın başladığı aya göre.</p>
+<div class="ed-grafik-kap"><svg viewBox="0 0 640 286" role="img" aria-labelledby="mk-t mk-d"><title id="mk-t">Yasal azamiyle artan konut kirası, yeni kiracı kirasının yüzde kaçı</title><desc id="mk-d">Ekim 2026 itibarıyla, kiranın başladığı aya göre: Ocak 2020 %19, Ocak 2022 %29; Ağustos 2023 ve sonrasında başlayanlar %82 ile %109 arasında.</desc><path class="sifir" d="M46 246.0 H620"/><text x="40" y="250.0" text-anchor="end">%0</text><path class="izgara" d="M46 192.0 H620"/><text x="40" y="196.0" text-anchor="end">%30</text><path class="izgara" d="M46 138.0 H620"/><text x="40" y="142.0" text-anchor="end">%60</text><path class="izgara" d="M46 84.0 H620"/><text x="40" y="88.0" text-anchor="end">%90</text><path class="izgara" d="M46 30.0 H620"/><text x="40" y="34.0" text-anchor="end">%120</text><text x="46.0" y="264" text-anchor="middle">2020</text><text x="145.8" y="264" text-anchor="middle">2021</text><text x="245.7" y="264" text-anchor="middle">2022</text><text x="345.5" y="264" text-anchor="middle">2023</text><text x="445.3" y="264" text-anchor="middle">2024</text><text x="545.1" y="264" text-anchor="middle">2025</text><text class="kucuk" x="620" y="282" text-anchor="end">kiranın başladığı ay</text><path class="normal" d="M46 66.0 H620"/><text class="kucuk" x="50" y="60.0">yeni kiracı kirası = %100</text><path class="esik" d="M224.9 78.0 V246"/><text class="esik-yazi" x="219.9" y="90.0" text-anchor="end">← beş yılı dolmuş</text><path class="esik" d="M399.6 78.0 V246"/><text class="esik-yazi" x="394.6" y="90.0" text-anchor="end">← ilk yenilemesi %25 sınırında</text><path class="cizgi-1" d="M46.0 212.3 L54.3 211.4 L62.6 210.5 L71.0 209.9 L79.3 208.7 L87.6 206.3 L95.9 209.9 L104.2 197.7 L112.6 197.6 L120.9 197.3 L129.2 208.5 L137.5 208.5 L145.8 208.1 L154.1 207.5 L162.5 206.5 L170.8 205.3 L179.1 203.5 L187.4 201.9 L195.7 205.9 L204.1 192.3 L212.4 190.7 L220.7 189.5 L229.0 200.9 L237.3 197.1 L245.7 193.2 L254.0 191.6 L262.3 189.2 L270.6 184.9 L278.9 179.5 L287.2 175.5 L295.6 172.2 L303.9 143.9 L312.2 138.6 L320.5 136.1 L328.8 160.2 L337.2 159.0 L345.5 152.0 L353.8 149.1 L362.1 142.9 L370.4 139.0 L378.8 135.0 L387.1 128.0 L395.4 118.6 L403.7 62.8 L412.0 52.9 L420.3 49.4 L428.7 95.8 L437.0 94.9 L445.3 91.2 L453.6 87.4 L461.9 87.2 L470.3 85.7 L478.6 80.7 L486.9 78.2 L495.2 75.9 L503.5 67.5 L511.9 63.2 L520.2 57.2 L528.5 99.1 L536.8 97.5 L545.1 91.4 L553.4 89.9 L561.8 87.8 L570.1 82.5 L578.4 78.3 L586.7 73.1 L595.0 69.0 L603.4 62.2 L611.7 58.9 L620.0 55.9"/><circle class="nokta" cx="46.0" cy="212.3" r="4.5"/><text class="deger" x="52.0" y="232.3">%19 · Oca 2020</text><circle class="nokta" cx="245.7" cy="193.2" r="4.5"/><text class="deger" x="251.7" y="213.2">%29 · Oca 2022</text><circle class="nokta" cx="420.3" cy="49.4" r="4.5"/><text class="deger" x="412.3" y="47.4" text-anchor="end">%109 · Eki 2023</text><circle class="nokta" cx="528.5" cy="99.1" r="4.5"/><text class="deger" x="528.5" y="121.1" text-anchor="middle">%82 · Kas 2024</text></svg></div>
+<figcaption>Her nokta, o ay piyasa kirasıyla başlayıp her yıl yasal azami artışla devam eden bir kira. Testere dişleri yenileme ayından geliyor: Ekim'de başlayanların kirası Ekim 2026'da yeni arttı, Kasım'da başlayanlarınki on bir aydır artmadı. Ağustos 2023 ve sonrasında başlayanların ilk yenilemesi %25 sınırından sonraya düştü; onlar %82 ile %109 arasında.</figcaption>
+</figure>
+<!-- MAKAS-KOHORT:BITIS -->
+      <p>70 kiracının 33'ü bugün yeni kiracı kirasının yarısından azını ödüyor. Hepsi Ağustos 2023'ten önce taşınmış; Temmuz 2022'den önce taşınanların hiçbiri %40'a ulaşmıyor. Ağustos 2023'ten önce taşınanların, yani ilk yenilemesi %25 sınırına düşenlerin en yükseği %71.</p>
+      <p>Ağustos 2023 ve sonrasında taşınanlar ise yeni kiracı kirasının %82'si ile %109'u arasında. Bazıları yeni kiracıdan fazla ödüyor: 2025'ten beri yasal üst sınır, yeni kiracı kirasının artışından yüksek. Ekim 2026'da yeni kiracı kirası bir yılda %24,50 arttı; aynı ay yenilenen kiraya uygulanabilecek en yüksek artış %31,49'du.</p>
+
+<!-- MAKAS-TABLO:BASLANGIC -->
+<div class="table-scroll">
+<table class="data-table">
+<caption>Ocak'ta piyasa kirasıyla başlayıp her yıl yasal azami artışla devam eden kira, Ekim 2026. Kat: başlangıçtan bu yana artış. Yeni kiracı kirası TCMB Yeni Kiracı Kira Endeksi'nden, ülke ortalaması.</caption>
+<thead><tr><th scope="col">Başlangıç</th><th scope="col" class="num">Yenileme</th><th scope="col" class="num">Yasal kira</th><th scope="col" class="num">Yeni kiracı kirası</th><th scope="col" class="num">Konut: yeni kiracının yüzde kaçı</th><th scope="col" class="num">İş yeri olsaydı</th><th scope="col">Beşinci yıl</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ocak 2020</th><td class="num">6</td><td class="num">4,49 kat</td><td class="num">24,00 kat</td><td class="num"><strong>%18,7</strong></td><td class="num">%31,7</td><td>doldu (1 Ocak 2025)</td></tr>
+<tr><th scope="row">Ocak 2021</th><td class="num">5</td><td class="num">4,00 kat</td><td class="num">19,00 kat</td><td class="num"><strong>%21,0</strong></td><td class="num">%35,7</td><td>doldu (1 Ocak 2026)</td></tr>
+<tr><th scope="row">Ocak 2022</th><td class="num">4</td><td class="num">3,34 kat</td><td class="num">11,38 kat</td><td class="num"><strong>%29,4</strong></td><td class="num">%49,8</td><td>1 Ocak 2027</td></tr>
+<tr><th scope="row">Ocak 2023</th><td class="num">3</td><td class="num">2,67 kat</td><td class="num">5,11 kat</td><td class="num"><strong>%52,2</strong></td><td class="num">%64,3</td><td>1 Ocak 2028</td></tr>
+<tr><th scope="row">Ocak 2024</th><td class="num">2</td><td class="num">2,14 kat</td><td class="num">2,49 kat</td><td class="num"><strong>%86,0</strong></td><td class="num">%86,0</td><td>1 Ocak 2029</td></tr>
+<tr><th scope="row">Ocak 2025</th><td class="num">1</td><td class="num">1,35 kat</td><td class="num">1,57 kat</td><td class="num"><strong>%85,9</strong></td><td class="num">%85,9</td><td>1 Ocak 2030</td></tr>
+</tbody>
+</table>
+</div>
+<!-- MAKAS-TABLO:BITIS -->
+      <p>İş yerinde %25 sınırı hiç uygulanmadı. Bu yüzden aynı tarihte başlayan iş yeri kirası, konuttan daha az geride: Ocak 2022 başlangıcında %29 yerine %50.</p>
+
+      <h2 id="takvim">Beşinci yıl ve on yıllık uzama</h2>
+      <p>Kiracı ile kiraya veren anlaşamazsa kanun iki tarih koyuyor. Ocak 2022'de bir yıllık sözleşmeyle başlayan kiracı için:</p>
+<!-- MAKAS-TAKVIM:BASLANGIC -->
+<figure class="ed-grafik" aria-labelledby="mt-b">
+<p class="ed-grafik-baslik" id="mt-b">Ocak 2022 kiracısının takvimi</p>
+<p class="ed-grafik-alt">Bir yıllık sözleşme, kiracı çıkmıyor, kiraya veren dava açmıyor.</p>
+<div class="ed-grafik-kap"><svg viewBox="0 0 640 214" role="img" aria-labelledby="mt-t mt-d"><title id="mt-t">Ocak 2022'de bir yıllık sözleşmeyle başlayan konut kiracısının takvimi</title><desc id="mt-d">Yenilemeler: 1 Ocak 2023 %25,00, 1 Ocak 2024 %25,00, 1 Ocak 2025 %58,51, 1 Ocak 2026 %34,88. Beşinci yıl 1 Ocak 2027; dava ya da yazılı bildirim için son gün 2 Aralık 2026. On yıllık uzama 1 Ocak 2033 tarihinde biter; kiraya veren en geç 1 Ekim 2033'de bildirirse 1 Ocak 2034 tarihinde sebep göstermeden sona erdirebilir.</desc><path class="izgara" d="M112.0 24 V180"/><text x="112.0" y="196" text-anchor="middle">2022</text><path class="izgara" d="M194.6 24 V180"/><text x="194.6" y="196" text-anchor="middle">2024</text><path class="izgara" d="M277.1 24 V180"/><text x="277.1" y="196" text-anchor="middle">2026</text><path class="izgara" d="M359.7 24 V180"/><text x="359.7" y="196" text-anchor="middle">2028</text><path class="izgara" d="M442.2 24 V180"/><text x="442.2" y="196" text-anchor="middle">2030</text><path class="izgara" d="M524.8 24 V180"/><text x="524.8" y="196" text-anchor="middle">2032</text><path class="izgara" d="M607.4 24 V180"/><text x="607.4" y="196" text-anchor="middle">2034</text><text class="deger" x="0" y="60">Kira</text><text class="kucuk" x="0" y="75">artış, %</text><path class="sifir" d="M112.0 56 H628.0"/><circle class="nokta" cx="153.3" cy="56" r="4.5"/><text class="kucuk" x="153.3" y="46" text-anchor="middle">25</text><circle class="nokta" cx="194.6" cy="56" r="4.5"/><text class="kucuk" x="194.6" y="46" text-anchor="middle">25</text><circle class="nokta" cx="235.8" cy="56" r="4.5"/><text class="kucuk" x="235.8" y="46" text-anchor="middle">58,51</text><circle class="nokta" cx="277.1" cy="56" r="4.5"/><text class="kucuk" x="277.1" y="46" text-anchor="middle">34,88</text><circle class="calisma" cx="359.7" cy="56" r="4"/><circle class="calisma" cx="401.0" cy="56" r="4"/><circle class="calisma" cx="442.2" cy="56" r="4"/><circle class="calisma" cx="483.5" cy="56" r="4"/><circle class="calisma" cx="566.1" cy="56" r="4"/><rect class="seri-2" x="313.4" y="51" width="10" height="10" rx="1" transform="rotate(45 318.4 56)"/><text class="deger" x="318.4" y="44" text-anchor="middle">5. yıl</text><text class="kucuk" x="318.4" y="78" text-anchor="middle">hâkim belirleyebilir</text><rect class="seri-2" x="519.8" y="51" width="10" height="10" rx="1" transform="rotate(45 524.8 56)"/><text class="deger" x="524.8" y="44" text-anchor="middle">10. yıl</text><text class="kucuk" x="524.8" y="78" text-anchor="middle">hâkim belirleyebilir</text><text class="deger" x="0" y="142">Sözleşme</text><text class="kucuk" x="0" y="157">bir yıllık</text><rect class="seri-1" x="112.0" y="130" width="40.3" height="16" rx="3"/><rect class="seri-3" x="154.3" y="130" width="410.8" height="16" rx="3"/><rect class="calisma" x="567.1" y="131" width="39.3" height="14" rx="3"/><text class="kucuk" x="359.7" y="124" text-anchor="middle">on yıllık uzama: kiraya veren süre bitti diye sona erdiremez</text><text class="kucuk" x="112.0" y="162">süre</text><path class="sifir" d="M607.4 124 V152"/><text class="deger" x="607.4" y="168" text-anchor="end">1 Ocak 2034: en erken sebepsiz fesih</text></svg></div>
+<figcaption>Yuvarlaklar yenileme tarihleri; içi boş olanlar henüz gelmemiş yenilemeler. Beşinci yılda ve sonraki her beş yılda taraflar anlaşamazsa yeni kirayı hâkim belirler (TBK m.344/3). On yıllık uzama, bir yıllık sözleşme süresi bittikten sonra başlar (TBK m.347).</figcaption>
+</figure>
+<!-- MAKAS-TAKVIM:BITIS -->
+      <ul>
+        <li><strong>1 Ocak 2027, beşinci yıl.</strong> Beş yıldan sonra yenilenen sözleşmelerde ve sonraki her beş yılın sonunda, yeni kira yılının kirasını taraflar anlaşamazsa hâkim belirler. Hâkim TÜFE değişimini, kiralananın durumunu ve emsal kiraları birlikte gözetir ve hakkaniyete göre karar verir (TBK m.344/3). Bu kira yıllık TÜFE sınırıyla bağlı değildir; ama emsal kiranın aynısı olmak zorunda da değildir.</li>
+        <li><strong>2 Aralık 2026, dava için kritik tarih.</strong> Mahkemenin belirleyeceği kiranın 1 Ocak 2027'den geçerli olması için dava en geç bu tarihte açılmış ya da kiraya veren bu tarihe kadar kiracıya yazılı artış bildirimi yapmış olmalı; bildirim yapıldıysa dava yeni dönemin sonuna kadar açılabilir. Sözleşmede yeni dönemde kiranın artırılacağına ilişkin bir hüküm varsa, yeni dönemin sonuna kadar açılan davada belirlenen kira da dönemin başından geçerlidir (TBK m.345).</li>
+        <li><strong>1 Ocak 2033, on yıllık uzamanın sonu.</strong> Belirli süreli sözleşmede kiracı çıkmak istemezse sözleşme her yıl kendiliğinden uzar ve kiraya veren süre bitti diye sona erdiremez. On yıllık uzama, sözleşme süresi bittikten sonra başlar: bir yıllık sözleşmede başlangıçtan on bir yıl sonra biter.</li>
+        <li><strong>1 Ocak 2034, en erken sebepsiz fesih.</strong> Uzama süresi bittikten sonra kiraya veren, izleyen her uzama yılının bitiminden en az üç ay önce yazılı bildirerek sebep göstermeden sona erdirebilir: bildirim en geç 1 Ekim 2033 (TBK m.347).</li>
+      </ul>
+      <p>İhtiyaç, yeniden inşa ya da kiracının yazılı tahliye taahhüdü gibi sebeplere dayanan tahliye davaları bu sürelere bağlı değildir. Kendi sözleşme tarihinizle beşinci yıl ve on yıllık uzama tarihlerinizi <a href="../../kira-artisi-hesaplama/">kira artışı hesaplama</a> aracı gösteriyor. Ocak'ta yenilenecek kiranın oranı için <a href="../ocak-2027-kira-artis-orani/">Ocak 2027 kira artış oranı</a> yazısına bakın.</p>
+
+      <h2 id="endeks">Yeni kiracı kirası nasıl ölçülüyor?</h2>
+      <p>TCMB'nin Yeni Kiracı Kira Endeksi, yeni kiralanan konutların kirasını izliyor (2023=100). Kaynağı değerleme raporlarındaki kira değerleri. Konumu, büyüklüğü ve yaşı farklı evlerin karşılaştırılabilmesi için niteliklerin etkisi istatistiksel olarak ayrılıyor; yani endeks aynı nitelikteki bir evin yeni kiracıya kaç liraya verildiğini izliyor. Ocak 2026'da yıllık artışı %34,26'ydı, Ekim 2026'da %24,50.</p>
+      <p>TÜİK'in tüketici fiyat endeksindeki kira kalemi ise mevcut kiracıların ödediği kirayı izliyor. Kiracıların çoğu her yıl değişmediği için o endeks yeni kiraları geriden takip ediyor. Bu yazının sorusu "aynı ev bugün kaça kiralanır" olduğu için yeni kiracı endeksi kullanıldı.</p>
+
+      <h2 id="varsayim">Varsayımlar ve sınırlar</h2>
+      <ul>
+        <li><strong>Ülke ortalaması.</strong> Endeks Türkiye geneli. Tek bir evin, tek bir ilçenin ya da bir ilin kirası farklı seyretmiş olabilir.</li>
+        <li><strong>Başlangıçta piyasa kirası.</strong> Her kiracı taşındığı ay, o ayın yeni kiracı kirasıyla başlıyor. Piyasanın altında ya da üstünde başlayan kirada oran o kadar kayar.</li>
+        <li><strong>Her yıl azami artış.</strong> Kiracı her yıldönümünde kanunun izin verdiği en yüksek artışı ödüyor. Daha az artış yapılmışsa makas daha açık, aradaki pazarlıkla daha fazla artış yapılmışsa daha kapalı.</li>
+        <li><strong>Beşinci yılda dava yok.</strong> Hesap beşinci yıldan sonra da yıllık TÜFE sınırıyla devam ediyor. Beş yılı dolmuş 22 kiracıdan (Ocak 2020 – Ekim 2021) birinin kirasını hâkim belirlediyse o kiracı için oran farklıdır.</li>
+        <li><strong>Değerlendirme ayı Ekim 2026,</strong> endeksin yayımlanan son ayı. Bir yıldan kısa süredir oturan kiracılar dahil edilmedi; henüz yenileme görmediler.</li>
+      </ul>
+
+      <h2 id="kaynaklar">Kaynaklar</h2>
+      <ul>
+        <li>Yeni Kiracı Kira Endeksi (TP.YKKE.TR) — <a href="https://evds3.tcmb.gov.tr/" rel="noopener">TCMB Elektronik Veri Dağıtım Sistemi</a>, 13 Aralık 2026'da çekildi</li>
+        <li>Endeksin yöntemi — <a href="https://tcmbblog.org/wps/wcm/connect/blog/tr/main+menu/analizler/kiralar+icin+yeni+bir+gosterge+yeni+kiraci+kira+endeksi" rel="noopener">TCMB Merkezin Güncesi, “Kiralar İçin Yeni Bir Gösterge: Yeni Kiracı Kira Endeksi”, 17 Şubat 2026</a></li>
+        <li>6098 sayılı Türk Borçlar Kanunu m.344, 345, 347 ve Geçici m.1–2 — <a href="https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6098.pdf" rel="noopener">mevzuat.gov.tr</a></li>
+        <li>Yasal azami artış oranları: TÜİK, on iki aylık ortalamalara göre TÜFE değişimi; sitenin <a href="../../kira-artisi-hesaplama/">kira motoru</a></li>
+      </ul>
+      <p>Kanun metni 13 Aralık 2026'da okundu. Rakamlar yazının kendi modülünden (<code>makas.js</code>) gelir; modül endeks verisini (<code>ykke.js</code>) ve sitenin kira motorunu kullanır. Grafikler, diyagram ve tablo bu modülden çizilir; hepsi otomatik testle denetlenir.</p>
+
+      <h2>Sık sorulan sorular</h2>
+      <details><summary>Eski kiracı ile yeni kiracı arasındaki kira farkı ne kadar?</summary><p>Kiracının taşındığı tarihe bağlı. Her yıl yasal azami artışı ödemiş bir konut kiracısı, Ekim 2026 itibarıyla aynı evin yeni kiracı kirasının şu kadarını ödüyor: Ocak 2020'de taşındıysa %19, Ocak 2022'de taşındıysa %29, Ağustos 2023 ve sonrasında taşındıysa %82 ile %109 arası.</p></details>
+      <details><summary>Ev sahibi beş yıl dolunca kirayı piyasa kirasına çekebilir mi?</summary><p>Taraflar anlaşamazsa kendiliğinden değil, dava yoluyla. Beş yıl dolduktan sonraki kira yılında kirayı hâkim belirler; TÜFE değişimini, kiralananın durumunu ve emsal kiraları birlikte gözetir ve hakkaniyete göre karar verir (TBK m.344/3). Belirlenen kira emsal kiranın aynısı olmak zorunda değildir.</p></details>
+      <details><summary>Kira tespit davası ne zaman açılmalı?</summary><p>Dava her zaman açılabilir. Mahkemenin belirlediği kiranın yeni dönemin başından geçerli olması için dava yeni dönemden en geç otuz gün önce açılmalı ya da kiraya veren bu süre içinde kiracıya yazılı bildirimde bulunmuş olmalı ve dava yeni dönemin sonuna kadar açılmalı. Sözleşmede yeni dönemde kiranın artırılacağına ilişkin bir hüküm varsa, yeni dönemin sonuna kadar açılan davada belirlenen kira da dönemin başından geçerlidir (TBK m.345).</p></details>
+      <details><summary>Ev sahibi kiracıyı on yıl dolunca çıkarabilir mi?</summary><p>Belirli süreli sözleşmede on yıllık uzama, sözleşme süresi bittikten sonra başlar. Bir yıllık sözleşmede uzama on birinci yılın sonunda biter; kiraya veren sebep göstermeden en erken on ikinci yılın sonunda, en az üç ay önce yazılı bildirerek sona erdirebilir (TBK m.347). Belirsiz süreli sözleşmede başlangıçtan on yıl geçtikten sonra. İhtiyaç ya da yeniden inşa gibi sebeplere dayanan tahliye davaları bu sürelere bağlı değildir.</p></details>
+      <details><summary>Yeni Kiracı Kira Endeksi nedir?</summary><p>TCMB'nin yayımladığı, yeni kiralanan konutların kirasını izleyen endeks (2023=100). Değerleme raporlarındaki kira değerlerinden, konutun niteliklerinin etkisi ayrılarak hesaplanıyor. TÜİK'in kira endeksi ise mevcut kiracıların ödediği kirayı izliyor; kiracılar seyrek değiştiği için yeni kiraları geriden izliyor.</p></details>
+    </div></section>
+    <!-- ILGILI:BASLANGIC -->
+    <!-- ILGILI:BITIS -->
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-legal">
+      <p class="muted">© <span id="year">2026</span> Koray Öner · Açık kaynak.</p>
+      <ul class="footer-links" aria-label="Yasal ve kurumsal bağlantılar">
+        <li><a href="../../hakkimda/">Hakkımda</a></li>
+        <li><a href="../">Makaleler</a></li>
+        <li><a href="../../yayinlar/">Araştırma</a></li>
+        <li><a href="../../koray-oner/">Çalışma dizini</a></li>
+        <li><a href="../../iletisim/">İletişim</a></li>
+        <li><a href="../../gizlilik/">Gizlilik Politikası &amp; KVKK</a></li>
+        <li><a href="../../kullanim-kosullari/">Kullanım Koşulları</a></li>
+        <li><a href="/yayin-ilkeleri/">Yayın ilkeleri ve kaynaklar</a></li>
+        <li><a href="https://veri.korayoner.dev/">Türkiye Veri Araştırmaları</a></li>
+      </ul>
+    </div>
+  </footer>
+<script src="../tablo.js?v=bc4525cb" defer></script>
+<script src="../../script.js?v=9a8ffe22" defer></script>
+</body>
+</html>
