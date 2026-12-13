@@ -54,7 +54,7 @@ t.gecsin("pencere standfirst", "Ocak 2027 kira artış oranı " + aralik + " ara
 t.gecsin("pencere kısa cevap", v2(pn.altOran).replace(/^/, "%") + " ile " + yz(pn.ustOran) + " arası.");
 t.gecsin("pencere SSS", "bu oran " + aralik + " arasında olur");
 t.gecsin("pencere tablo", v2(pn.altOran) + "–" + v2(pn.ustOran) + " (beklenen)");
-t.dogru("meta description", t.html.indexOf("en yüksek artış " + aralik + " arasında") !== -1);
+t.dogru("meta description", t.html.indexOf("en yüksek artış " + aralik + " arasında olacak") !== -1);
 
 /* 3 — Duyarlılık: 1 puan Aralık ≈ Kasım endeksi / 12 / 2025 ortalaması. */
 var du = K.duyarlilik();
