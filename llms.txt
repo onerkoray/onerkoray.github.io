@@ -35,8 +35,8 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Son yazılar
 
-- [Ocak 2027 kira artış oranı ne olacak?](https://korayoner.dev/makaleler/ocak-2027-kira-artis-orani/): Ocak 2027'de yenilenen kiraya uygulanabilecek en yüksek artış %31,04 ile %31,54 arasında. Aralık enflasyonu oranı yalnız 0,12 puan oynatıyor. Senaryo tablosu ve örnek kiralar.
-- [Eski kiracıyla yeni kiracı arasındaki kira farkı](https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/): Ocak 2022'den beri yasal azami artışla oturan kiracı, aynı evin yeni kiracı kirasının %29'unu ödüyor. 70 başlangıç ayının ölçümü, beşinci yıl ve on yıllık uzama takvimi.
+- [Ocak 2027 kira artış oranı ne olacak?](https://korayoner.dev/makaleler/ocak-2027-kira-artis-orani/): Ocak 2027'de yenilenen kiraya en yüksek artış %31,04 ile %31,54 arasında olacak. Aralık enflasyonu oranı yalnız 0,12 puan oynatıyor. Senaryolar ve örnek kiralar.
+- [Eski kiracıyla yeni kiracı arasındaki kira farkı](https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/): Ocak 2022'den beri yasal azami artışla oturan kiracı, aynı evin yeni kiracı kirasının %29'unu ödüyor. 70 başlangıç ayı, beşinci yıl ve on yıllık uzama takvimi.
 - [Kademeli emeklilik tablosu hangi teklifte var? Meclis'teki üç metin, basındaki dördüncü tablo](https://korayoner.dev/makaleler/kademeli-emeklilik-tablosu-teklifler/): Basında dolaşan kademeli emeklilik yaş tablosu TBMM'deki hiçbir teklifte yok. Üç teklif metnini okudum, giriş yılına göre yaşları aynı kariyerde hesapladım.
 - [Stajyer ve çırak ücretinin ne kadarını Devlet öder? 2026 hesabı](https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/): 2026'da stajyere en az 8.422,65 TL ödenir. 20'den az çalışanı olan işletmede bunun 5.615,10 TL'sini Devlet karşılar; MESEM öğrencisinde tamamını. Hesap ve tablo.
 - [GSS borcu silindi mi? Her Aralık bir yıl siliniyor, borç son üç yılda](https://korayoner.dev/makaleler/gss-borcu-silindi-mi/): 1 Ocak 2017 öncesi GSS prim borcu 7599 sayılı Kanunla 10 Aralık'ta silindi. Kalan 2017–2026 borcunun %79'u son üç yılda; 2026'da prim ayda 1.981,80 TL.

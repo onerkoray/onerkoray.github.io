@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/atom.xml</id>
-  <updated>2026-12-13T20:07:44+03:00</updated>
+  <updated>2026-12-13T20:31:08+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -14,9 +14,9 @@
     <link href="https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/"/>
     <id>https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/</id>
     <published>2026-12-13T20:07:44+03:00</published>
-    <updated>2026-12-13T20:07:44+03:00</updated>
+    <updated>2026-12-13T20:31:08+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
-    <summary>Ocak 2022'den beri yasal azami artışla oturan kiracı, aynı evin yeni kiracı kirasının %29'unu ödüyor. 70 başlangıç ayının ölçümü, beşinci yıl ve on yıllık uzama takvimi.</summary>
+    <summary>Ocak 2022'den beri yasal azami artışla oturan kiracı, aynı evin yeni kiracı kirasının %29'unu ödüyor. 70 başlangıç ayı, beşinci yıl ve on yıllık uzama takvimi.</summary>
   </entry>
 
   <entry>
@@ -24,9 +24,9 @@
     <link href="https://korayoner.dev/makaleler/ocak-2027-kira-artis-orani/"/>
     <id>https://korayoner.dev/makaleler/ocak-2027-kira-artis-orani/</id>
     <published>2026-12-13T20:07:44+03:00</published>
-    <updated>2026-12-13T20:07:44+03:00</updated>
+    <updated>2026-12-13T20:31:08+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
-    <summary>Ocak 2027'de yenilenen kiraya uygulanabilecek en yüksek artış %31,04 ile %31,54 arasında. Aralık enflasyonu oranı yalnız 0,12 puan oynatıyor. Senaryo tablosu ve örnek kiralar.</summary>
+    <summary>Ocak 2027'de yenilenen kiraya en yüksek artış %31,04 ile %31,54 arasında olacak. Aralık enflasyonu oranı yalnız 0,12 puan oynatıyor. Senaryolar ve örnek kiralar.</summary>
   </entry>
 
   <entry>
