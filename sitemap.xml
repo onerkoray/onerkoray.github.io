@@ -59,7 +59,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/koray-oner/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/hakkimda-koray-oner.jpg</image:loc>
       <image:title>Çalışma Dizini: Araçlar, Yazılar ve Yayınlar — Koray Öner</image:title>
@@ -103,7 +103,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/yayin-ilkeleri/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/bordro-koray-oner.png</image:loc>
       <image:title>Yayın İlkeleri ve Kaynaklar — Koray Öner</image:title>
@@ -391,7 +391,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/kira-artisi-hesaplama/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/kira-artisi-hesaplama-koray-oner.png</image:loc>
       <image:title>Kira Artışı Hesaplama — Aralık 2026: %31,13 — Koray Öner</image:title>
@@ -902,6 +902,14 @@
     </image:image>
   </url>
   <url>
+    <loc>https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <image:image>
+      <image:loc>https://korayoner.dev/images/makale/eski-kiraci-yeni-kiraci-kira-farki.png</image:loc>
+      <image:title>Eski ve Yeni Kiracı Arasındaki Kira Farkı — Koray Öner</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/</loc>
     <lastmod>2026-11-30</lastmod>
     <image:image>
@@ -1163,6 +1171,14 @@
     <image:image>
       <image:loc>https://korayoner.dev/images/makale/ocak-2027-emekli-zammi.png</image:loc>
       <image:title>Ocak 2027 Emekli Zammı Ne Kadar Olacak? — Koray Öner</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://korayoner.dev/makaleler/ocak-2027-kira-artis-orani/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <image:image>
+      <image:loc>https://korayoner.dev/images/makale/ocak-2027-kira-artis-orani.png</image:loc>
+      <image:title>Ocak 2027 Kira Artış Oranı Ne Olacak? — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
