@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://korayoner.dev/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/koray-oner-kapak.png</image:loc>
       <image:title>Koray Öner — Maaş, Vergi ve Finans Hesaplama Araçları</image:title>
@@ -23,10 +23,10 @@
   </url>
   <url>
     <loc>https://korayoner.dev/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/en-koray-oner.png</image:loc>
-      <image:title>Koray Öner — Turkish Payroll, Tax and Pension Tools</image:title>
+      <image:title>Koray Öner — Turkish Payroll, Open Source and Research</image:title>
     </image:image>
   </url>
   <url>
