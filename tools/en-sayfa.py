@@ -115,6 +115,7 @@ def govde():
           <h1 id="hero-title">Koray Öner</h1>
           <p class="lede">Koray Öner (also written Koray Oner) is a freelance software developer in Türkiye. He builds calculators for Turkish payroll, income tax, social security (SGK) and pensions that derive every figure from the legislation in force, and writes the articles that explain the rules behind them.</p>
           <p class="hk-tez">One question sits at the centre of the work: <strong>how do you know a calculation is right?</strong> On this site the answer is a system, not a promise. Every figure is computed from legal parameters, recomputed on every change and published only after it passes its tests. The site is in Turkish; this page is an overview in English.</p>
+          <p><a class="btn btn-ghost" href="https://oss.korayoner.dev/">Explore developer tools and research projects →</a></p>
           <p class="kd-yonlendir">Türkçe: <a href="../hakkimda/" hreflang="tr" lang="tr">Hakkımda</a> · <a href="../koray-oner/" hreflang="tr" lang="tr">Çalışma dizini</a></p>
         </div>
         <figure class="portre hk-portre">
@@ -401,8 +402,8 @@ def blok(s, ad, icerik):
 
 def uret(s):
     g, n_arac, n_yazi, n_yayin = govde()
-    acik = ("Koray Öner (Koray Oner), software developer in Türkiye: %d free calculators for Turkish payroll, "
-            "tax and pensions, %d tested articles and %d papers with a DOI." % (n_arac, n_yazi, n_yayin))
+    acik = ("Koray Öner (Koray Oner) builds %d Turkish payroll, tax and pension calculators, "
+            "open-source database tools and research projects in Türkiye." % n_arac)
     s = blok(s, "EN-GOVDE", g + "\n    ")
     for kalip in (r'(<meta name="description" content=")[^"]*(")', r'(<meta property="og:description" content=")[^"]*(")',
                   r'(<meta name="twitter:description" content=")[^"]*(")'):

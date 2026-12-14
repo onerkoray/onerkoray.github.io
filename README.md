@@ -88,4 +88,4 @@ python -m http.server 8080
 
 ## Lisans
 
-MIT © Koray Öner
+Özgün yazılım kodu [MIT](LICENSE) © Koray Öner. Veri, kişisel metinler ve görseller bu lisansın dışındadır. Üçüncü taraf içerikleri kendi koşullarına tabidir.
