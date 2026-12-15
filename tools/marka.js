@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /*
- * Marka işareti: "K" (10 Aralık 2026).
+ * Marka işareti: "Dilimler" (15 Aralık 2026). Site sahibinin seçimi.
  *
- * asof ve Translationum logolarının ailesinden: koyu zemin, 7/32 köşe, yuvarlak
- * uçlu kalın çizgiler. Gri gövde asof'un ekseni, indigo ve kehribar kollar iki
- * okuma: yükselen brüt, inen kesinti. Öncesinde site sahibinin "Yükselen
- * sütunlar" taslağı vardı (28 Kasım - 10 Aralık 2026); değişikliği site sahibi
- * istedi.
+ * oss.korayoner.dev ailesinden: koyu zemin, 7/32 köşe, dolu bloklar, gri çizgi.
+ * Üç sütun yükselen üç ücret: alttaki blok ele geçen, üstteki kehribar blok
+ * vergi. İlk sütun beyaz ve vergisiz; ücret arttıkça kehribar pay büyür.
+ * Şematiktir, ölçek iddiası taşımaz. Durağandır: öncesindeki K (10-15 Aralık
+ * 2026) açılışta kendini çizerken ilk karede kabı boş bırakıyordu.
  *
  * ÇIKTI
  *   logo.svg (64x64) ve kök favicon sembolü (--sembol). tools/favikon.py sembolü
@@ -22,41 +22,44 @@ var fs = require("fs");
 var path = require("path");
 var KOK = path.dirname(__dirname);
 
-/* Renkler style.css'ten: --logo-zemin, --marka (üst kol), --marka-2 (alt kol).
-   tools/favikon-test.js aynı üçünü favicon.svg'de arar. */
-var RENK = { zemin: "#14171d", govde: "#8b919a", ust: "#7d93f0", alt: "#c88626" };
-var KALINLIK = 4.6;
+/* Renkler style.css'ten: --logo-zemin, --logo-sembol (ilk sütun), --marka (net),
+   --marka-2 (vergi). tools/favikon-test.js aynılarını favicon.svg'de arar. */
+var RENK = { zemin: "#14171d", ilk: "#e7e9ee", taban: "#8b919a", net: "#7d93f0", vergi: "#c88626" };
 
-/* Çizim 24x24 kutuda; 32'lik kaba translate(4 3) ile oturur (tools/favikon.py). */
-var CIZGI = [["govde", "M5.3 20V6"], ["ust", "M10.6 13.2 18 6"], ["alt", "M14.6 16.8 18 20"]];
-
-/* Kök favicon sembolü. Kehribar kol fv-vurgu sınıfını taşır: alt çubuk çizilmez. */
-function sembol() {
-  return '<g stroke-width="' + KALINLIK + '">' + CIZGI.map(function (c) {
-    return "<path" + (c[0] === "alt" ? ' class="fv-vurgu"' : "") + ' d="' + c[1] + '" stroke="' + RENK[c[0]] + '"/>';
-  }).join("") + "</g>";
+/* Dolu blok: 2 birimlik aynı renk kenar köşeyi yuvarlar; görünen ölçü x, y, w, h. */
+function kutu(x, y, w, h, renk, sinif) {
+  return "<rect" + (sinif ? ' class="' + sinif + '"' : "") + ' x="' + (x + 1) + '" y="' + (y + 1) +
+    '" width="' + (w - 2) + '" height="' + (h - 2) + '" rx="1" fill="' + renk + '" stroke="' + renk + '"/>';
 }
 
-/* logo.svg: favicon'un açık temadaki hali, iki kat ölçekte.
-   HAREKET: açılışta gövde yukarı çekilir, kollar sırayla uzar; bir kez, taşmasız.
-   Animasyon yalnız "from" tanımlar: animasyonsuz hal son haldir.
-   "Hareketi azalt" tercihinde hiçbiri oynamaz. Favicon durağandır. */
+/* Çizim 32'lik kabın kendi koordinatlarında; sütunlar tam piksele oturur. */
+function parcalar() {
+  return [
+    '<path d="M6 26h20" stroke="' + RENK.taban + '" stroke-linecap="round"/>',
+    kutu(5, 16, 6, 7, RENK.ilk),
+    kutu(13, 15, 6, 8, RENK.net),
+    kutu(13, 9.5, 6, 4, RENK.vergi),
+    kutu(21, 13.5, 6, 9.5, RENK.net),
+    kutu(21, 5, 6, 7, RENK.vergi, "fv-vurgu")
+  ];
+}
+
+/* Kök favicon sembolü. Şablon sembolü translate(4 3) içine koyar; burada geri alınır.
+   Son vergi bloğu fv-vurgu sınıfını taşır: alt çubuk çizilmez. */
+function sembol() {
+  return '<g transform="translate(-4 -3)" stroke-width="2">' + parcalar().join("") + "</g>";
+}
+
+/* logo.svg: favicon'un açık temadaki hali, iki kat ölçekte. Durağandır: üst çubukta
+   her sayfa açılışında görünür, ilk karede tam olmalı. */
 function logo() {
   return [
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Koray Öner">',
-    "  <!-- K: tools/marka.js üretir, elle düzenleme. -->",
-    "  <style>",
-    "    .lg { stroke-dasharray: 1 2; animation: lg-ciz .5s cubic-bezier(.4,0,.2,1) both }",
-    "    .lg-ust { animation-delay: .25s } .lg-alt { animation-delay: .45s }",
-    "    @keyframes lg-ciz { from { stroke-dashoffset: 1; opacity: 0 } }",
-    "    @media (prefers-reduced-motion: reduce) { .lg { animation: none } }",
-    "  </style>",
-    '  <g transform="scale(2)">',
-    '    <rect width="32" height="32" rx="7" fill="' + RENK.zemin + '"/>',
-    '    <g transform="translate(4 3)" fill="none" stroke-width="' + KALINLIK + '" stroke-linecap="round">'
-  ].concat(CIZGI.map(function (c) {
-    return '      <path class="lg lg-' + c[0] + '" pathLength="1" d="' + c[1] + '" stroke="' + RENK[c[0]] + '"/>';
-  }), ["    </g>", "  </g>", "</svg>", ""]).join("\n");
+    "  <!-- Dilimler: tools/marka.js üretir, elle düzenleme. -->",
+    '  <g transform="scale(2)" fill="none" stroke-width="2">',
+    '    <rect width="32" height="32" rx="7" fill="' + RENK.zemin + '"/>'
+  ].concat(parcalar().map(function (p) { return "    " + p.replace(' class="fv-vurgu"', ""); }),
+    ["  </g>", "</svg>", ""]).join("\n");
 }
 
 function main() {

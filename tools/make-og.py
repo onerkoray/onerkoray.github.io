@@ -134,7 +134,7 @@ SPEC = {
 
  "bordro": ("bordro", "Bordro", "Motoru",
    "Maaş hesaplarının açık çekirdeği: 2020-2026 parametreleri, metodoloji ve değişiklik günlüğü.",
-   ["2020-2026", "252 test", "MIT"], "bordro"),
+   ["2020-2026", "Açık kaynak", "MIT"], "bordro"),
 
  "maas-hesaplama": ("maas-hesaplama", "Brüt Net", "Maaş Hesaplama 2026",
    "Güncel vergi dilimleri, SGK tavanı ve damga vergisiyle ay ay 12 aylık bordro.",
@@ -393,8 +393,8 @@ SPEC = {
    ["Monte Carlo", "Olasılık"], "finans"),
 
  "birikim-metodoloji": ("birikim-hesaplama/metodoloji", "Birikim Hesabı", "Metodolojisi",
-   "Reel getiri neden çıkarmayla değil Fisher denklemiyle bulunur? BES devlet katkısı ve stopaj. 67 test.",
-   ["67 test", "MIT"], "finans"),
+   "Reel getiri neden çıkarmayla değil Fisher denklemiyle bulunur? BES devlet katkısı ve stopaj. 72 test.",
+   ["72 test", "MIT"], "finans"),
 
  "birikim-hesaplama": ("birikim-hesaplama", "BES ve Birikim", "Hesaplama",
    "%45 getiri, %40 enflasyon: kazancınız %5 değil %3,57. Reel getiri, devlet katkısı ve hak kazanma.",

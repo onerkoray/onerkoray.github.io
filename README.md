@@ -2,8 +2,8 @@
 
 Koray Öner'in kişisel sitesi (korayoner.dev) ve açık kaynak proje koleksiyonunun ana giriş noktası.
 
-Modern web teknolojileriyle (HTML, CSS, vanilla JavaScript) geliştirilen; hızlı, erişilebilir
-ve ücretsiz web araçları. Framework yok, bağımlılık yok, derleme adımı yok.
+Modern web teknolojileriyle (HTML, CSS, vanilla JavaScript) geliştirilen; hızlı ve erişilebilir
+hesaplama araçları ve yazılar. Framework yok, bağımlılık yok, derleme adımı yok.
 
 **Canlı:** https://korayoner.dev/
 
@@ -16,6 +16,11 @@ ve ücretsiz web araçları. Framework yok, bağımlılık yok, derleme adımı 
 - **[Kıdem ve İhbar Tazminatı Hesaplama 2026](https://korayoner.dev/kidem-tazminati-hesaplama/)** — güncel tavanla kıdem/ihbar tazminatı.
 - **[Fatura Oluşturma ve PDF İndirme](https://korayoner.dev/fatura-olusturma/)** — proforma fatura, teklif ve fatura taslağı: KDV, satır ve genel iskonto, KDV tevkifatı, tutar yazıyla, VKN/IBAN doğrulaması, dört şablon ve A4 PDF çıktısı.
 - **[KDV Hesaplama](https://korayoner.dev/kdv-hesaplama/)** — KDV dahil/hariç tutar hesaplama.
+- **[Dava Harcı Hesaplama](https://korayoner.dev/dava-harci-hesaplama/)** — peşin harç, karar harcı, gider avansı ve sonuca göre kimin ne ödediği.
+- **[İcra Masrafı Hesaplama](https://korayoner.dev/icra-masrafi-hesaplama/)** — takip aşamasına göre harç, vekâlet ücreti, faiz ve borçlunun ödeyeceği toplam.
+- **[Vekâlet Ücreti Hesaplama](https://korayoner.dev/vekalet-ucreti-hesaplama/)** — hüküm tarihindeki AAÜT'ye göre maktu ve nispi karşı taraf vekâlet ücreti.
+
+Bütün araçlar: [korayoner.dev/araclar](https://korayoner.dev/araclar/) · Yazılar: [korayoner.dev/makaleler](https://korayoner.dev/makaleler/)
 
 Tüm projeler bu tek repoda toplanmıştır; site [korayoner.dev](https://korayoner.dev/) üzerinden yayınlanır.
 
