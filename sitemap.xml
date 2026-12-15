@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://korayoner.dev/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/koray-oner-kapak.png</image:loc>
       <image:title>Koray Öner — Maaş, Vergi ve Finans Hesaplama Araçları</image:title>
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/araclar/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/araclar-koray-oner.png</image:loc>
       <image:title>Hesaplama Araçları: Maaş, Vergi, Kredi — Koray Öner</image:title>
@@ -206,6 +206,14 @@
     </image:image>
   </url>
   <url>
+    <loc>https://korayoner.dev/dava-harci-hesaplama/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://korayoner.dev/images/dava-harci-hesaplama-koray-oner.png</image:loc>
+      <image:title>Dava Harcı Hesaplama 2026 — Koray Öner</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://korayoner.dev/dilim-kaymasi-hesaplama/</loc>
     <lastmod>2026-09-25</lastmod>
     <image:image>
@@ -339,6 +347,14 @@
     <image:image>
       <image:loc>https://korayoner.dev/images/gumruk-vergisi-hesaplama-koray-oner.png</image:loc>
       <image:title>Gümrük Vergisi Hesaplama 2026 — Yurt Dışı — Koray Öner</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://korayoner.dev/icra-masrafi-hesaplama/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://korayoner.dev/images/icra-masrafi-hesaplama-koray-oner.png</image:loc>
+      <image:title>İcra Masrafı Hesaplama 2026 — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
@@ -603,6 +619,14 @@
     <image:image>
       <image:loc>https://korayoner.dev/images/vadeli-mevduat-hesaplama-koray-oner.png</image:loc>
       <image:title>Vadeli Mevduat Faizi Hesaplama 2026 — Koray Öner</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://korayoner.dev/vekalet-ucreti-hesaplama/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://korayoner.dev/images/vekalet-ucreti-hesaplama-koray-oner.png</image:loc>
+      <image:title>Vekâlet Ücreti Hesaplama 2026-2027 (AAÜT) — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
