@@ -2210,6 +2210,7 @@ function gucHedef() {
   var AD = { staj: "Staj desteği", meslek: "Geleceğim Meslekte", genclik: "Gençlik Programı", niup: "NEET Uyum", ilkadim: "İşe İlk Adım" };
   var SOL = 168, SAG = 520, UST = 92, SATIR = 46, MAX = 1.2;
   function x(o) { return SOL + (SAG - SOL) * Math.min(o, MAX) / MAX; }
+  function etiketX(o) { return x(o) < x(1) && x(o) + 50 > x(1) ? x(1) + 8 : x(o) + 8; }
   var ALT = UST + d.length * SATIR;
   var s = baslikSatirlari("Yıllık hedefe ne kadar ulaşıldı?", "GÜÇ programları · yararlanan genç ÷ yıllık hedef · " + GUC.VERI.donem, OZET);
   [0, 0.5, 1].forEach(function (o) {
@@ -2221,7 +2222,7 @@ function gucHedef() {
     s += '<text x="' + (SOL - 12) + '" y="' + (cy - 1) + '" font-size="13" font-weight="700" fill="' + R.murekkep + '" text-anchor="end">' + esc(AD[p.kod]) + "</text>";
     s += '<text x="' + (SOL - 12) + '" y="' + (cy + 15) + '" font-size="12" fill="' + R.ikincil + '" text-anchor="end">' + nf0.format(p.gerceklesen) + " / " + nf0.format(p.hedef) + "</text>";
     if (o > 0) s += '<rect x="' + SOL + '" y="' + (cy - 10) + '" width="' + (x(o) - SOL).toFixed(1) + '" height="20" rx="3" fill="' + R.marka + '"/>';
-    s += '<text x="' + (x(o) + 8).toFixed(1) + '" y="' + (cy + 5) + '" font-size="13" font-weight="800" fill="' + R.murekkep + '">' + "%" + (o * 100).toFixed(1).replace(".", ",") + (o === 0 ? " · başlamadı" : "") + "</text>";
+    s += '<text x="' + etiketX(o).toFixed(1) + '" y="' + (cy + 5) + '" font-size="13" font-weight="800" fill="' + R.murekkep + '">' + "%" + (o * 100).toFixed(1).replace(".", ",") + (o === 0 ? " · başlamadı" : "") + "</text>";
   });
   return s + "</svg>";
 }

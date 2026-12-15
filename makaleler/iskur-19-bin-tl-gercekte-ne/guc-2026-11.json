@@ -1,11 +1,11 @@
 {
  "kaynak": "https://guc.iskur.gov.tr/",
- "okundu": "2026-11-11",
- "donem": "Ekim 2026",
+ "okundu": "2026-12-15",
+ "donem": "Kasım 2026",
  "toplam": {
-  "hizmetSunulan": 725579,
+  "hizmetSunulan": 887965,
   "hedef": 1000000,
-  "isBirligi": 11173,
+  "isBirligi": 12504,
   "ucYilHedef": 3000000,
   "ucYilKaynakMilyar": 472.3
  },
@@ -14,7 +14,7 @@
    "kod": "staj",
    "ad": "Staj desteği",
    "kimler": "Üniversite ve meslek okulu öğrencileri",
-   "gerceklesen": 291608,
+   "gerceklesen": 294295,
    "hedef": 265000,
    "ucYil": 800000,
    "kaynakMilyar": 26.2
@@ -23,7 +23,7 @@
    "kod": "meslek",
    "ad": "Geleceğim Meslekte",
    "kimler": "Meslek lisesi ve meslek yüksekokulu son sınıf öğrencileri",
-   "gerceklesen": 233384,
+   "gerceklesen": 266772,
    "hedef": 250000,
    "ucYil": 750000,
    "kaynakMilyar": null
@@ -32,22 +32,22 @@
    "kod": "genclik",
    "ad": "İŞKUR Gençlik Programı",
    "kimler": "Devlet üniversitesi örgün öğrencileri",
-   "gerceklesen": 133428,
+   "gerceklesen": 255190,
    "hedef": 300000,
    "ucYil": 1000000,
    "kaynakMilyar": 95.8,
-   "kadin": 80672,
-   "not": "2025-2026 öğretim yılı; üç yıllık hedef 2028 sonuna kadar"
+   "kadin": 155295,
+   "not": "Yıllık hedef 300 bin; üç yıllık hedef 2028 sonuna kadar"
   },
   {
    "kod": "niup",
    "ad": "NEET İşgücü Uyum Programı",
    "kimler": "Ne eğitimde ne istihdamda olan gençler",
-   "gerceklesen": 67159,
+   "gerceklesen": 71708,
    "hedef": 150000,
    "ucYil": 450000,
    "kaynakMilyar": 107.3,
-   "kadin": 43611
+   "kadin": 46533
   },
   {
    "kod": "ilkadim",
