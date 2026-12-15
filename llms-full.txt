@@ -185,7 +185,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Yöntem, veri ve grafikler
 
-- [Metodoloji](https://korayoner.dev/birikim-hesaplama/metodoloji/): Reel getiri neden çıkarmayla değil Fisher denklemiyle bulunur? BES devlet katkısı, tavanı, hak kazanma ve stopaj nasıl hesaplanıyor? Formüller ve 67 test.
+- [Metodoloji](https://korayoner.dev/birikim-hesaplama/metodoloji/): Reel getiri neden çıkarmayla değil Fisher denklemiyle bulunur? BES devlet katkısı, tavanı, hak kazanma ve stopaj nasıl hesaplanıyor? Formüller ve 72 test.
 - [Bordro Motoru](https://korayoner.dev/bordro/): Koray Öner'in maaş araçlarını çalıştıran açık bordro motoru: 2020-2026 vergi dilimleri, asgari ücret, SGK tavanı, istisnalar, hesap adımları ve değişiklik günlüğü.
 - [Diyagramlar](https://korayoner.dev/diyagramlar/): İşverenin 100 lirası nereye gidiyor, net maaş yıl içinde neden düşüyor, kredi taksitinin ne kadarı faiz? Sitenin hesap motorlarından çizilen dört diyagram.
 - [Metodoloji](https://korayoner.dev/ev-almak-mi-kiralamak-mi/metodoloji/): Ev almakla kiralamayı dürüst karşılaştırmanın tek kuralı: fark yatırılır. Peşinatın fırsat maliyeti, geri dönmeyen masraflar, başabaş yılı ve 31 test.

@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "d234d5397afc2649",
+  "version": "62e922aad933d82d",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -16,9 +16,9 @@ self.offlineRelease = {
     "/tema-erken.js?v=6d6ecbf6",
     "/arama.js?v=4ee193a8",
     "/rehber.css?v=f773f08d",
-    "/favicon.ico?v=c7ea52e1",
-    "/favicon.svg?v=e7c7291b",
-    "/apple-touch-icon.png?v=04362640",
+    "/favicon.ico?v=8c9cba75",
+    "/favicon.svg?v=a93f7b1e",
+    "/apple-touch-icon.png?v=f37ad915",
     "/manifest.webmanifest",
     "/style.css?v=2630a04e",
     "/yazi/inter-latin-wght-normal.woff2",
@@ -28,7 +28,7 @@ self.offlineRelease = {
     "/live.css?v=dfc18218",
     "/makaleler/editoryal.css?v=ae7a0109",
     "/home.css?v=bca7473c",
-    "/logo.svg?v=f0f1b6e0",
+    "/logo.svg?v=434f8565",
     "/images/koray-oner-portre-360.webp",
     "/images/makale/eski-kiraci-yeni-kiraci-kira-farki-kart.svg",
     "/images/makale/ocak-2027-kira-artis-orani-kart.svg",
