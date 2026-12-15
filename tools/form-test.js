@@ -26,6 +26,7 @@ var BY = require("../bordro/beyanname-motoru.js");
 var C = require("../bordro/cikis.js");
 var T = require("../finans/tufe-serisi.js");
 var V = require("../finans/veri-durumu.js");
+var ARAC_SAYISI = require("../content.json").sayaclar.arac;
 
 var CHROME = process.env.CHROME || [
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -246,7 +247,7 @@ async function main() {
     ok("arama tam katalogda sonuç bulur", /Beyanname/i.test(await js("Array.prototype.map.call(document.querySelectorAll('.project-card[data-tags]:not(.is-hidden) h3'),function(h){return h.textContent}).join('|')")));
     await js("__y('tool-search-input','')");
     await js("document.getElementById('tumu-goster').click()");
-    ok("düğme bütün araçları açar", await js("document.querySelectorAll('.project-card[data-tags]:not(.is-hidden)').length") === 64);
+    ok("düğme bütün araçları açar", await js("document.querySelectorAll('.project-card[data-tags]:not(.is-hidden)').length") === ARAC_SAYISI);
     ok("gündem araçlardan önce", await js("document.getElementById('makaleler').compareDocumentPosition(document.getElementById('projects')) & 4") === 4);
     const takvim = await js("(function(){var today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});var rows=[...document.querySelectorAll('#gn-tarih li[data-tarih]')];return {expected: rows.filter(l=>l.dataset.tarih>=today).slice(0,5).map(l=>l.dataset.tarih),shown: rows.filter(l=>!l.hidden).map(l=>l.dataset.tarih)};})()");
     ok("İstanbul tarihine göre sıradaki en çok beş olay görünüyor", JSON.stringify(takvim.expected) === JSON.stringify(takvim.shown));
