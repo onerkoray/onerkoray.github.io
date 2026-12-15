@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 67 hesaplama aracı ve arkalarındaki mevzuatı anlatan 88 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 15 Dec 2026 13:40:42 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 14:36:52 GMT</lastBuildDate>
+    <item>
+      <title>İŞKUR 19 Bin TL Maaş Değil: Günde 1.375 TL</title>
+      <link>https://korayoner.dev/makaleler/iskur-19-bin-tl-gercekte-ne/</link>
+      <guid>https://korayoner.dev/makaleler/iskur-19-bin-tl-gercekte-ne/</guid>
+      <pubDate>Tue, 06 Oct 2026 04:05:16 GMT</pubDate>
+      <dcterms:modified>2026-12-15T17:36:52+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>Gençlere ayda 19 bin TL maaş değil: kamu kurumunda katılınan her gün için 1.375 TL. Kimler alır, ayda kaç gün, emekliliğe sayılır mı ve programlar nerede.</description>
+    </item>
     <item>
       <title>Dava Harcı Hesaplama 2026</title>
       <link>https://korayoner.dev/dava-harci-hesaplama/</link>
@@ -87,15 +96,6 @@
       <dcterms:modified>2026-12-12T16:02:23+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>TCMB 2027 sonu enflasyon tahmini %21, politika faizi %36: ileriye dönük reel faiz %12,4, geçmişe göre %4,8. Ara hedef yükselişi 2028 fiyat düzeyini %9,6 artırıyor.</description>
-    </item>
-    <item>
-      <title>İŞKUR 19 Bin TL Maaş Değil: Günde 1.375 TL</title>
-      <link>https://korayoner.dev/makaleler/iskur-19-bin-tl-gercekte-ne/</link>
-      <guid>https://korayoner.dev/makaleler/iskur-19-bin-tl-gercekte-ne/</guid>
-      <pubDate>Tue, 06 Oct 2026 04:05:16 GMT</pubDate>
-      <dcterms:modified>2026-12-12T16:02:23+03:00</dcterms:modified>
-      <category>Emeklilik &amp; Sosyal Güvenlik</category>
-      <description>Gençlere ayda 19 bin TL maaş değil: kamu kurumunda katılınan her gün için 1.375 TL. Kimler alır, ayda kaç gün, emekliliğe sayılır mı ve programlar nerede.</description>
     </item>
     <item>
       <title>Torba Yasa Çıktı mı? 7599 Sayılı Kanunda Ne Var</title>
