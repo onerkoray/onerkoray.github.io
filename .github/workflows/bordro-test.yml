@@ -690,6 +690,14 @@ jobs:
       - name: SGK devlet katkısı yazısının sayıları
         run: node makaleler/sgk-devlet-katkisi-kalkti/sayi-testi.js
 
+      # Dava harcı, icra masrafı ve vekâlet ücreti araçları tek çekirdekten:
+      # tarifelerin iç tutarlılığı, mahkeme kararıyla sınama, masrafın iki
+      # taraf arasında eksiksiz bölünmesi; sayfaların rakamı ve SSS verisi.
+      - name: Yargı gideri çekirdeği (harç, icra, AAÜT)
+        run: node finans/yargi-gideri-test.js
+      - name: Yargı gideri sayfaları çekirdekten üretilmiş mi
+        run: node tools/yargi-sayfa.js --check
+
       # SGK idari para cezası (5510 m.102): çekirdek, SGK 2020/8 Genelgesinin
       # on bir sayısal örneğini o yılların asgari ücretiyle yeniden hesaplar;
       # aracın tablosu, SSS yapısal verisi ve yazının rakamları çekirdekten.

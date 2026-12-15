@@ -1,3 +1,36 @@
+<li class="project-card reveal" data-cat="finans" data-tags="dava harcı hesaplama 2026 peşin harç nispi harç maktu harç gider avansı başvurma harcı mahkeme masrafı dava açma ücreti karar ilam harcı istinaf temyiz keşif harcı tüketici">
+            <div class="karo karo--finans" data-karo="dava-harci-hesaplama" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-2.5 6a2.7 2.7 0 0 0 5 0z"/><path d="M19 7l-2.5 6a2.7 2.7 0 0 0 5 0z"/></svg></span></div>
+            <div class="project-body">
+              <h3><a href="dava-harci-hesaplama/">Dava Harcı Hesaplama</a></h3>
+              <p class="card-badges" aria-hidden="true"><span>Yeni</span><span>İki tarafın masrafı</span></p>
+              <p>Dava açarken yatırılacak harç ve gider avansı; dava bitince iki tarafın ödeyeceği masraf, bakiye harç
+              ve karşı vekâlet ücreti, kabul oranına göre.</p>
+              <p class="project-links"><a href="dava-harci-hesaplama/">Aracı aç</a> · <a href="vekalet-ucreti-hesaplama/">Vekâlet ücreti</a></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-15">15 Aralık 2026</time></p>
+            </div>
+          </li>
+<li class="project-card reveal" data-cat="finans" data-tags="icra masrafı hesaplama icra kapatma hesaplama icra takibi ücreti tahsil harcı peşin harç cezaevi harcı icra vekalet ücreti yasal faiz kanuni faiz ilamsız ilamlı kambiyo senet çek dosya borcu haciz">
+            <div class="karo karo--finans" data-karo="icra-masrafi-hesaplama" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M9 17l5-5M9.5 12.5h.01M13.5 16.5h.01"/></svg></span></div>
+            <div class="project-body">
+              <h3><a href="icra-masrafi-hesaplama/">İcra Masrafı Hesaplama</a></h3>
+              <p class="card-badges" aria-hidden="true"><span>Yeni</span><span>Beş aşama</span></p>
+              <p>Takibi açma masrafı ve borcu her aşamada kapatma tutarı: tahsil harcı, vekâlet ücreti, kanuni faiz;
+              alacaklının eline geçen para ve cezaevi harcı.</p>
+              <p class="project-links"><a href="icra-masrafi-hesaplama/">Aracı aç</a> · <a href="dava-harci-hesaplama/">Dava harcı</a></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-15">15 Aralık 2026</time></p>
+            </div>
+          </li>
+<li class="project-card reveal" data-cat="finans" data-tags="vekalet ücreti hesaplama aaüt 2026 2027 avukatlık asgari ücret tarifesi karşı vekalet ücreti avukat ücreti nispi maktu icra vekalet ücreti arabuluculuk tazminat kısmi ret seri dava">
+            <div class="karo karo--finans" data-karo="vekalet-ucreti-hesaplama" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6 16l9.5-9.5a2.1 2.1 0 0 1 3 3L9 19H6z"/><path d="M13.5 8.5l3 3"/></svg></span></div>
+            <div class="project-body">
+              <h3><a href="vekalet-ucreti-hesaplama/">Vekâlet Ücreti Hesaplama</a></h3>
+              <p class="card-badges" aria-hidden="true"><span>Yeni</span><span>Kuralı yazar</span></p>
+              <p>2026-2027 ve 2025-2026 tarifeleriyle iki tarafın avukatı için hükmedilecek ücret; icra ve arabuluculuk
+              ücreti. Hangi kuralın uygulandığı sonuçta yazılı.</p>
+              <p class="project-links"><a href="vekalet-ucreti-hesaplama/">Aracı aç</a> · <a href="icra-masrafi-hesaplama/">İcra masrafı</a></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-15">15 Aralık 2026</time></p>
+            </div>
+          </li>
 <li class="project-card reveal" data-cat="finans" data-tags="kredi kartı borcu kaç ayda biter asgari ödeme faiz hesaplama kart limiti ödeme planı kapatma">
             <div class="karo karo--finans" data-karo="kredi-karti-borcu-hesaplama" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="15" rx="2"/><path d="M2.5 9h19M6 15h4m3-1 2 2 4-4"/></svg></span></div>
             <div class="project-body"><h3><a href="kredi-karti-borcu-hesaplama/">Kart Borcu Rotası</a></h3><p class="card-badges" aria-hidden="true"><span>Yeni</span></p><p>Asgari ödeme, aylık bütçe ve hedef tarih için borcun bitişini, faiz ile vergisini ve ay ay ödeme planını karşılaştırın.</p><p class="project-links"><a href="kredi-karti-borcu-hesaplama/">Borç rotasını hesapla</a> · <a href="kredi-karti-borcu-hesaplama/#yontem">Yöntem</a></p>

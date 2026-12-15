@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="auto">
+<head>
+  <!-- Ölçüm onay kapısı: onay gelmeden analitik yüklenmez -->
+  <script src="../onay.js?v=efa24a36" defer></script>
+  <meta charset="UTF-8">
+  <script src="../tema-erken.js?v=6d6ecbf6"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İcra Masrafı Hesaplama 2026 | Koray Öner</title>
+  <meta name="description" content="İcra takibi açma masrafı ve borcu kapatma tutarı: tahsil harcı, vekâlet ücreti, kanuni faiz ve cezaevi harcı, ödemenin yapıldığı aşamaya göre. 2026 tarifesi.">
+  <meta name="author" content="Koray Öner">
+  <link rel="author" href="https://github.com/onerkoray">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="gecerlilik" content="2027-01-01 | 2027 Harçlar Kanunu Genel Tebliği (31 Aralık RG mükerrer), yeni gider avansı tarifesi ve PTT ücreti finans/yargi-gideri.js'e girildi mi? 2027 kanuni faiz oranı (TCMB'nin 31 Aralık reeskont oranının %80'i) KANUNI_FAIZ listesine eklendi mi? Girildiyse HARC_YILI ilerletilip 'node tools/yargi-sayfa.js' çalıştırılmalı, sayfadaki 2026 ifadeleri güncellenmeli.">
+  <link rel="canonical" href="https://korayoner.dev/icra-masrafi-hesaplama/">
+  <!-- AKIS:BASLANGIC -->
+  <link rel="alternate" type="application/atom+xml" title="Koray Öner — Araçlar ve Yazılar" href="/atom.xml">
+  <link rel="alternate" type="application/atom+xml" title="Koray Öner — Hesaplama Araçları" href="/araclar/atom.xml">
+  <!-- AKIS:BITIS -->
+  <!-- ARAMA:BASLANGIC -->
+  <script type="module" src="/arama.js?v=4ee193a8"></script>
+  <!-- ARAMA:BITIS -->
+
+  <link rel="icon" href="../favicon.ico?v=c7ea52e1" sizes="32x32">
+  <link rel="icon" href="favicon.svg?v=4d4eb28f" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=04362640">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Koray Öner">
+  <meta property="og:title" content="İcra masrafı: borç hangi aşamada kaça kapanır?">
+  <meta property="og:description" content="Ödeme süresi, haciz ve satış aşamalarında borçlunun ödeyeceği tutar ve alacaklının eline geçen: tahsil harcı, vekâlet ücreti ve kanuni faiz birlikte.">
+  <meta property="og:url" content="https://korayoner.dev/icra-masrafi-hesaplama/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://korayoner.dev/images/icra-masrafi-hesaplama-koray-oner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="İcra Masrafı Hesaplama">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@korayonerdev">
+  <meta name="twitter:creator" content="@korayonerdev">
+  <meta name="twitter:title" content="İcra masrafı: borç hangi aşamada kaça kapanır?">
+  <meta name="twitter:description" content="Ödeme süresi, haciz ve satış aşamalarında borçlunun ödeyeceği tutar ve alacaklının eline geçen: tahsil harcı, vekâlet ücreti ve kanuni faiz birlikte.">
+  <meta name="twitter:image" content="https://korayoner.dev/images/icra-masrafi-hesaplama-koray-oner.png">
+
+  <link rel="stylesheet" href="../style.css?v=2630a04e">
+  <link rel="stylesheet" href="../finans/yargi.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "dateModified": "2026-12-15",
+        "image": "https://korayoner.dev/images/icra-masrafi-hesaplama-koray-oner.png",
+        "@id": "https://korayoner.dev/icra-masrafi-hesaplama/#app",
+        "name": "İcra Masrafı Hesaplama",
+        "url": "https://korayoner.dev/icra-masrafi-hesaplama/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "tr",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "TRY"
+        },
+        "author": {
+          "@id": "https://korayoner.dev/#oner-koray"
+        },
+        "publisher": {
+          "@id": "https://korayoner.dev/#oner-koray"
+        },
+        "featureList": "İlamsız, kambiyo ve ilamlı takip; başvurma harcı, binde 5 peşin harç, tebligat, vekâlet pulu; beş ödeme aşamasında tahsil harcı, AAÜT vekâlet ücreti ve süresinde ödeme indirimi; dönem dönem kanuni faiz (2020–2026) ya da kendi oranınız; cezaevi harcı; işçi ilamı ve konut finansmanı kuralları; haciz ve satış işlemi harçları; vazgeçme harcı; kopyalanabilir döküm",
+        "description": "İcra takibini açma masrafını, borçlunun her aşamada ödeyeceği kapatma tutarını ve alacaklının eline geçen parayı 2026 harç tarifesi, AAÜT ve kanuni faizle hesaplar."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Ana Sayfa",
+            "item": "https://korayoner.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Araçlar",
+            "item": "https://korayoner.dev/araclar/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "İcra Masrafı Hesaplama",
+            "item": "https://korayoner.dev/icra-masrafi-hesaplama/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "2026'da icra takibi başlatmak ne kadar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "100.000 TL'lik ilamsız takipte avukatla 1.800 TL: başvurma harcı 732 TL, takip tutarının binde 5'i olan 500 TL peşin harç, tebligat, vekâletname sureti harcı ve vekâlet pulu. İlamlı takipte peşin harç alınmaz."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "İcra borcunu 7 gün içinde ödersem ne kadar kazanırım?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Alacaklı vekilinin ücretinin dörtte birini: 100.000 TL'lik takipte 4.000 TL. Çek ve senet takibinde süre 10 gün. Tahsil harcı bu sürede de alınır."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Tahsil harcını kim öder?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Borçlu. Oran hacizden önce %4,55, hacizden sonra %9,1, satışla %11,38; maaş haczinden kesilen paralarda %4,55. Alacaklının açılışta yatırdığı binde 5 bu harca sayılır."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kanuni faiz 2026'da yüzde kaç?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "31 Temmuz 2026'dan beri yıllık %31, öncesinde %24. Oran artık TCMB'nin bir önceki 31 Aralık'ta uyguladığı reeskont oranının yüzde sekseni (3095 s.K. m.1, 7589 s.K. ile değişik). Takip iki döneme yayılıyorsa araç günleri ayrı oranlarla sayar. Faiz asıl alacağa basit olarak işler."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Cezaevi harcı borçludan alınır mı?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hayır. 2548 sayılı Kanunun 1. maddesi bu %2'lik harcın borçluya yükletilmesine izin vermez; alacaklıya ödenen paradan kesilir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Alacaklı takipten vazgeçerse harç öder mi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Evet. Vazgeçme, o aşamadaki tahsil harcının yarısını doğurur; mal satıldıktan sonra tamamını (Harçlar K. m.23). 100.000 TL'lik takipte hacizden sonra vazgeçmek 4.550 TL."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "İşçi, kazandığı davayı icraya koyarken harç öder mi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hayır. İş mahkemesinin işçi lehine kararında harç baştan istenmez, takip sonunda borçludan alınır (Harçlar K. m.33). Avukatla açılışta kalan 464 TL: tebligat ve vekâlet pulu."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://korayoner.dev/#oner-koray",
+        "mainEntityOfPage": {
+          "@id": "https://korayoner.dev/hakkimda/#profilepage"
+        },
+        "name": "Koray Öner",
+        "url": "https://korayoner.dev/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="calculator-page">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Koray Öner ana sayfa">
+        <img class="brand-mark" src="../logo.svg?v=f0f1b6e0" width="32" height="32" alt="" aria-hidden="true">
+        <span class="brand-name">Koray Öner</span>
+      </a>
+      <nav class="site-nav" aria-label="Birincil">
+        <ul>
+          <li><a href="../araclar/" aria-current="true">Araçlar</a></li>
+          <li><a href="../makaleler/">Makaleler</a></li>
+          <li><a href="../grafikler/">Grafikler</a></li>
+          <li><a href="../bordro/">Bordro Motoru</a></li>
+          <li><a href="../yayinlar/">Araştırma</a></li>
+          <li><a href="../hakkimda/">Hakkımda</a></li>
+          <li><a href="../ara/">Ara</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Temayı değiştir">
+        <span class="theme-toggle-icon" aria-hidden="true"></span>
+        <span class="theme-toggle-label">Sistem</span>
+      </button>
+    </div>
+  </header>
+  <nav class="yerel-menu" aria-label="Bu sayfada">
+    <div class="wrap"><span class="yerel-menu__baslik">Bu sayfada</span><ul><li><a href="#hesapla">Hesapla</a></li><li><a href="#i-son">Aşamalar</a></li><li><a href="#asama">Örnek takip</a></li><li><a href="#alacakli">Alacaklı</a></li><li><a href="#sss">S.S.S.</a></li></ul></div>
+  </nav>
+
+  <main id="main">
+    <nav class="breadcrumb wrap" aria-label="Konum">
+      <a href="../">Ana Sayfa</a> <span aria-hidden="true">›</span>
+      <a href="../araclar/">Araçlar</a> <span aria-hidden="true">›</span> İcra Masrafı Hesaplama
+    </nav>
+
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">492 s.K. · 2004 s.K. · 2026 tarifesi</p>
+        <h1>İcra masrafı hesaplama: takibi açmak ve borcu kapatmak</h1>
+        <p class="lede">
+          100.000 TL'lik bir takibi avukatla açmak alacaklıya <span data-s="iAcilis">1.800 TL</span> tutuyor. Borçlu için belirleyici olan zamanlama:
+          <strong>ödeme emrinden sonraki 7 gün içinde kapatırsa takip masrafı <span data-s="iSureEk">17.686 TL</span>, süreyi geçirirse <span data-s="iOnceEk">21.686 TL</span>,
+          mal haczedilirse <span data-s="iSonraEk">26.236 TL</span></strong>. Araç her aşamanın kapatma tutarını ve alacaklının eline geçeni gösterir.
+        </p>
+        <p class="muted kunye-satiri">
+          Harçlar 2026 tarifesinden, vekâlet ücreti 2026-2027 AAÜT'den, kanuni faiz 3095 s.K. m.1'den ·
+          <a href="../dava-harci-hesaplama/">dava harcı aracı</a> · <a href="../vekalet-ucreti-hesaplama/">vekâlet ücreti aracı</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="hesapla" class="calc" aria-label="İcra masrafı hesaplayıcısı">
+      <div class="wrap">
+        <div class="pc-duzen">
+          <form class="pc-form" id="i-form" novalidate>
+            <fieldset class="pc-grup">
+              <legend><span class="pc-no">1</span> Takip</legend>
+              <div class="pc-grid">
+                <div class="pc-alan pc-genis">
+                  <label for="i-tur">Takip türü</label>
+                  <select id="i-tur">
+                    <option value="ilamsiz" selected>İlamsız takip (fatura, sözleşme, kira, ödünç)</option>
+                    <option value="kambiyo">Çek, senet ya da poliçe (kambiyo)</option>
+                    <option value="ilamli">İlamlı takip (mahkeme kararı)</option>
+                  </select>
+                </div>
+                <div class="pc-alan">
+                  <label for="i-asil">Asıl alacak (TL)</label>
+                  <input type="text" inputmode="decimal" id="i-asil" value="100.000" data-para>
+                </div>
+                <div class="pc-alan">
+                  <label for="i-islemis">Takibe kadar işlemiş faiz (TL)</label>
+                  <input type="text" inputmode="decimal" id="i-islemis" value="0" data-para>
+                </div>
+                <div class="pc-alan">
+                  <label for="i-borclu">Borçlu sayısı</label>
+                  <input type="text" inputmode="numeric" id="i-borclu" value="1">
+                </div>
+                <div class="pc-onaylar">
+                  <div class="pc-alan"><label class="pc-onay"><input type="checkbox" id="i-vekil" checked> Alacaklının avukatı var</label></div>
+                  <div class="pc-alan" data-alan="isci"><label class="pc-onay"><input type="checkbox" id="i-isci" aria-describedby="i-isci-not"> İşçi lehine iş mahkemesi kararı</label><small id="i-isci-not">Harç işçiden baştan istenmez.</small></div>
+                  <div class="pc-alan"><label class="pc-onay"><input type="checkbox" id="i-konut" aria-describedby="i-konut-not"> Alacak konut finansmanından (konut kredisi, rehinli TOKİ alacağı)</label><small id="i-konut-not">Tahsil harcı dörtte bir oranında uygulanır.</small></div>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="pc-grup">
+              <legend><span class="pc-no">2</span> Takipten sonraki faiz</legend>
+              <div class="pc-grid">
+                <div class="pc-alan pc-genis">
+                  <label for="i-faiz">Hangi faiz işliyor?</label>
+                  <select id="i-faiz">
+                    <option value="kanuni" selected>Kanuni faiz (31 Temmuz 2026'dan beri yıllık %31)</option>
+                    <option value="oran">Başka oran (sözleşme, ticari temerrüt)</option>
+                    <option value="yok">Faiz istenmedi</option>
+                  </select>
+                </div>
+                <div class="pc-alan">
+                  <label for="i-bas">Takip tarihi</label>
+                  <input type="date" id="i-bas" value="2026-09-01" min="2020-01-01">
+                </div>
+                <div class="pc-alan">
+                  <label for="i-bit">Ödeme tarihi</label>
+                  <input type="date" id="i-bit" value="2026-12-15" min="2020-01-01">
+                </div>
+                <div class="pc-alan" data-alan="oran">
+                  <label for="i-oran">Yıllık faiz oranı (%)</label>
+                  <input type="text" inputmode="decimal" id="i-oran" value="39,75" data-para aria-describedby="i-oran-not">
+                  <small id="i-oran-not">Ticari işlerde temerrüt faizi, Eylül 2026 tablosunda %39,75.</small>
+                </div>
+              </div>
+            </fieldset>
+            <details class="pc-grup pc-tarihler">
+              <summary><span class="pc-no">3</span> Haciz ve satış masrafı <span class="pc-kucuk">işlem sayısı, kıymet takdiri, yediemin</span></summary>
+              <div class="pc-grid">
+                <div class="pc-alan">
+                  <label for="i-islem">Haciz, teslim ve satış işlemi sayısı</label>
+                  <input type="text" inputmode="numeric" id="i-islem" value="0" aria-describedby="i-islem-not">
+                  <small id="i-islem-not">Her biri için 1.718,80 TL harç.</small>
+                </div>
+                <div class="pc-alan">
+                  <label for="i-diger">Diğer masraflar (TL)</label>
+                  <input type="text" inputmode="decimal" id="i-diger" value="0" data-para aria-describedby="i-diger-not">
+                  <small id="i-diger-not">Kıymet takdiri, ilan, araç, yediemin.</small>
+                </div>
+                <div class="pc-alan">
+                  <label for="i-tebligat">Bir tebligat (TL)</label>
+                  <input type="text" inputmode="decimal" id="i-tebligat" value="300" data-para aria-describedby="i-tebligat-not">
+                  <small id="i-tebligat-not">PTT'nin 1 Ekim 2026 tarifesi.</small>
+                </div>
+              </div>
+            </details>
+            <p class="pc-hata" id="i-hata" role="alert"></p>
+          </form>
+
+          <aside class="pc-sonuc" id="pc-sonuc" aria-live="polite" aria-labelledby="pc-cevap-bas">
+            <div class="pc-ust-satir">
+              <p class="pc-ust" id="pc-cevap-bas">Borçlu kapatmak için öder</p>
+              <span class="pc-rozet pc-iyi">2026 tarifesi</span>
+            </div>
+            <p class="pc-cevap" id="o-borclu">—</p>
+            <p class="pc-alt" id="o-alt"></p>
+            <p class="pc-ust yg-ara">Alacaklı takibi açarken yatırır: <strong id="o-acilis">—</strong></p>
+            <dl class="pc-kalemler" id="o-kalemler"></dl>
+            <p class="pc-not" id="o-not"></p>
+            <div class="pc-dokum">
+              <button type="button" class="btn btn-ghost btn-sm" id="o-kopyala">Dökümü kopyala</button>
+              <span class="pc-kucuk" id="o-kopyala-durum" role="status"></span>
+            </div>
+          </aside>
+        </div>
+
+        <section class="yg-yuzey" id="i-son" aria-labelledby="i-son-bas">
+          <h2 id="i-son-bas">Borç hangi aşamada kapanıyor?</h2>
+          <p>Aşamayı seçin. Satırdaki tutar, alacağın üstüne gelen takip masrafıdır; çubuklar aynı ölçekte.</p>
+          <select id="i-asama" hidden aria-label="Aşama">
+            <option value="surede">Ödeme süresi içinde</option><option value="hacizOnce" selected>Süre geçti</option><option value="maas">Maaş haczi</option><option value="hacizSonra">Hacizden sonra</option><option value="satis">Satış</option>
+          </select>
+          <div class="yg-iki">
+            <div>
+              <ul class="yg-parcalar"><li><span class="yg-kutu yg-k1"></span>Tahsil harcı</li><li><span class="yg-kutu yg-k2"></span>Vekâlet ücreti</li><li><span class="yg-kutu yg-k3"></span>Takip masrafları</li></ul>
+              <ol class="yg-asamalar" id="o-asamalar"></ol>
+            </div>
+            <div aria-live="polite">
+              <h3>Borçlunun hesabı</h3>
+              <dl class="pc-kalemler" id="o-borclu-kalemler"></dl>
+              <h3>Alacaklının hesabı</h3>
+              <dl class="pc-kalemler" id="o-alacakli-kalemler"></dl>
+              <p class="pc-not" id="o-asama-not"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <article class="content">
+      <div class="wrap prose">
+        <h2 id="asama">Her aşamanın faturası ayrı</h2>
+        <p>Tahsil harcı, borcun ödendiği ana göre basamak atlar: hacizden önce <span data-s="iOran1">%4,55</span>, hacizden sonra <span data-s="iOran2">%9,1</span>, mal satılarak <span data-s="iOran3">%11,38</span>. Alacaklının avukatının ücreti de ödeme süresi içinde dörtte üçe iner. 100.000 TL'lik takipte 7 günü kaçırmanın bedeli <span data-s="iFark">4.000 TL</span>; haczi beklemek buna <span data-s="iTahsil1">4.550 TL</span> tahsil harcı daha ekler.</p>
+<!-- ICRA-ASAMA:BASLANGIC -->
+<div class="table-scroll">
+<table class="data-table yg-dilim">
+<caption>100.000 TL'lik ilamsız takip, avukatla; takipten sonraki faiz ve haciz masrafı hariç</caption>
+<thead><tr><th scope="col">Ödeme ne zaman?</th><th scope="col">Tahsil harcı</th><th scope="col">Vekâlet ücreti</th><th scope="col">Borçlunun ödeyeceği</th><th scope="col">Alacaklının eline geçen</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ödeme emrinden sonra 7 gün içinde</th><td>4.550 TL</td><td>12.000 TL</td><td>117.686 TL</td><td>97.836 TL</td></tr>
+<tr><th scope="row">Süre geçti, haciz yok</th><td>4.550 TL</td><td>16.000 TL</td><td>121.686 TL</td><td>97.836 TL</td></tr>
+<tr><th scope="row">Maaş haczinden kesilerek</th><td>4.550 TL</td><td>16.000 TL</td><td>121.686 TL</td><td>97.836 TL</td></tr>
+<tr><th scope="row">Hacizden sonra, satıştan önce</th><td>9.100 TL</td><td>16.000 TL</td><td>126.236 TL</td><td>97.836 TL</td></tr>
+<tr><th scope="row">Mal satılarak</th><td>11.380 TL</td><td>16.000 TL</td><td>128.516 TL</td><td>97.836 TL</td></tr>
+</tbody>
+</table>
+</div>
+<!-- ICRA-ASAMA:BITIS -->
+
+        <h2 id="tutar">Takip masrafı küçük alacakta ağır</h2>
+        <p>Başvurma harcı (<span data-s="iBasvurma">732 TL</span>) ve <span data-s="iVekEsik">78.125 TL</span> sınırına kadar uygulanan maktu <span data-s="iVekMaktu">12.500 TL</span> vekâlet ücreti alacağın büyüklüğüne bakmaz. Alacak küçüldükçe masrafın payı büyür.</p>
+<!-- ICRA-TUTAR:BASLANGIC -->
+<div class="table-scroll">
+<table class="data-table yg-dilim">
+<caption>İlamsız takibi açma ve borçlunun hacizden önce kapatma tutarı, avukatla</caption>
+<thead><tr><th scope="col">Takip tutarı</th><th scope="col">Açılış masrafı</th><th scope="col">Borçlu kapatırken</th><th scope="col">Takip masrafının alacağa oranı</th></tr></thead>
+<tbody>
+<tr><th scope="row">10.000 TL</th><td>1.350 TL</td><td>21.591 TL</td><td>%115,9</td></tr>
+<tr><th scope="row">25.000 TL</th><td>1.425 TL</td><td>39.773,50 TL</td><td>%59,1</td></tr>
+<tr><th scope="row">50.000 TL</th><td>1.550 TL</td><td>65.911 TL</td><td>%31,8</td></tr>
+<tr><th scope="row">100.000 TL</th><td>1.800 TL</td><td>121.686 TL</td><td>%21,7</td></tr>
+<tr><th scope="row">250.000 TL</th><td>2.550 TL</td><td>302.511 TL</td><td>%21</td></tr>
+<tr><th scope="row">1.000.000 TL</th><td>6.300 TL</td><td>1.204.636 TL</td><td>%20,5</td></tr>
+</tbody>
+</table>
+</div>
+<!-- ICRA-TUTAR:BITIS -->
+
+        <h2 id="alacakli">Alacaklının eline neden daha azı geçer?</h2>
+        <p>Borçlunun ödediği toplamın içinde alacaklının, avukatının ve devletin parası var. Alacaklının payından ayrıca %2 cezaevi harcı kesilir. 2548 sayılı Kanun bu harcın borçluya yükletilmesini yasaklar: 100.000 TL'lik tahsilatta <span data-s="iCezaevi">2.000 TL</span> alacaklıdan gider, vekâlet pulu da düşülünce <span data-s="iAlacakli">97.836 TL</span> kalır.</p>
+
+        <h2 id="sss">Sık sorulan sorular</h2>
+        <h3>2026'da icra takibi başlatmak ne kadar?</h3>
+        <p>100.000 TL'lik ilamsız takipte avukatla <span data-s="iAcilis">1.800 TL</span>: başvurma harcı <span data-s="iBasvurma">732 TL</span>, takip tutarının binde 5'i olan <span data-s="iPesin">500 TL</span> peşin harç, tebligat, vekâletname sureti harcı ve vekâlet pulu. İlamlı takipte peşin harç alınmaz.</p>
+        <h3>İcra borcunu 7 gün içinde ödersem ne kadar kazanırım?</h3>
+        <p>Alacaklı vekilinin ücretinin dörtte birini: 100.000 TL'lik takipte <span data-s="iFark">4.000 TL</span>. Çek ve senet takibinde süre 10 gün. Tahsil harcı bu sürede de alınır.</p>
+        <h3>Tahsil harcını kim öder?</h3>
+        <p>Borçlu. Oran hacizden önce <span data-s="iOran1">%4,55</span>, hacizden sonra <span data-s="iOran2">%9,1</span>, satışla <span data-s="iOran3">%11,38</span>; maaş haczinden kesilen paralarda <span data-s="iOranMaas">%4,55</span>. Alacaklının açılışta yatırdığı binde 5 bu harca sayılır.</p>
+        <h3>Kanuni faiz 2026'da yüzde kaç?</h3>
+        <p>31 Temmuz 2026'dan beri yıllık <span data-s="iKanuni">%31</span>, öncesinde <span data-s="iKanuniOnce">%24</span>. Oran artık TCMB'nin bir önceki 31 Aralık'ta uyguladığı reeskont oranının yüzde sekseni (3095 s.K. m.1, 7589 s.K. ile değişik). Takip iki döneme yayılıyorsa araç günleri ayrı oranlarla sayar. Faiz asıl alacağa basit olarak işler.</p>
+        <h3>Cezaevi harcı borçludan alınır mı?</h3>
+        <p>Hayır. 2548 sayılı Kanunun 1. maddesi bu %2'lik harcın borçluya yükletilmesine izin vermez; alacaklıya ödenen paradan kesilir.</p>
+        <h3>Alacaklı takipten vazgeçerse harç öder mi?</h3>
+        <p>Evet. Vazgeçme, o aşamadaki tahsil harcının yarısını doğurur; mal satıldıktan sonra tamamını (Harçlar K. m.23). 100.000 TL'lik takipte hacizden sonra vazgeçmek <span data-s="iVaz">4.550 TL</span>.</p>
+        <h3>İşçi, kazandığı davayı icraya koyarken harç öder mi?</h3>
+        <p>Hayır. İş mahkemesinin işçi lehine kararında harç baştan istenmez, takip sonunda borçludan alınır (Harçlar K. m.33). Avukatla açılışta kalan <span data-s="iIsci">464 TL</span>: tebligat ve vekâlet pulu.</p>
+<!-- SSS:BITIS -->
+
+        <h2>Varsayımlar ve sınırlar</h2>
+        <ul>
+          <li>Borcun tek seferde ödendiği varsayılır. Kısmi ödeme, taahhüt ve itirazla duran takip hesaplanmaz.</li>
+          <li>Tahsil harcı takip tutarından hesaplanır; takipten sonra işleyen faiz harç matrahına girmez (Harçlar K. m.20).</li>
+          <li>Ödeme emri tebliğ edilmeden önceki ödeme için tarifede ayrı kural yok; araç süresinde ödemeyi esas alır.</li>
+          <li>Cezaevi harcı alacak ve faiz üzerinden sayılır. Vekâlet ücreti alacaklının avukatına ait kabul edilir ve alacaklının eline geçen tutara katılmaz.</li>
+          <li>Vekâlet ücreti yürürlükteki tarifeyle hesaplanır. Merkezî Takip Sistemi (abonelik borçları), iflas, rehnin paraya çevrilmesi ve nafaka takibi kapsam dışı.</li>
+          <li>Kanuni faiz tablosu 2020'den başlar. Oran 1 Ocak 2027'de değişebilir; araç 2027 günlerini yeni oran girilene kadar %31 ile sayar ve bunu sonuçta yazar.</li>
+        </ul>
+
+        <h2 id="kaynak-title">Kaynaklar</h2>
+        <ul>
+          <li><a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.492.pdf" rel="noopener">492 sayılı Harçlar Kanunu</a> m.20, 23, 29, 33 ve (1) sayılı tarifenin icra bölümü; 15 Aralık 2026'da okundu</li>
+          <li><a href="https://www.resmigazete.gov.tr/eskiler/2025/12/20251231M5-28.pdf" rel="noopener">98 Seri No'lu Harçlar Kanunu Genel Tebliği</a> (Resmî Gazete, 31 Aralık 2025, 33124 5. mükerrer)</li>
+          <li><a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261103-3.htm" rel="noopener">Avukatlık Asgari Ücret Tarifesi</a> (Resmî Gazete, 3 Kasım 2026, 33419) m.11</li>
+          <li><a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.3095.pdf" rel="noopener">3095 sayılı Kanuni Faiz ve Temerrüt Faizine İlişkin Kanun</a> m.1-3 (m.1, 7589 sayılı Kanunla değişik; yürürlük 31 Temmuz 2026)</li>
+          <li><a href="https://www.uab.gov.tr/media/ky3l5c2s/kanuni-ve-temerrut-faiz-oranlari-20260909.pdf" rel="noopener">Yıllar itibarıyla kanuni ve temerrüt faizi oranları</a>, Ulaştırma ve Altyapı Bakanlığı, 9 Eylül 2026</li>
+          <li><a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.3.2548.pdf" rel="noopener">2548 sayılı Kanun</a> m.1 (cezaevi harcı)</li>
+          <li>2004 sayılı İcra ve İflas Kanunu m.15, 32, 59, 60, 138, 168; PTT Posta ve Telgraf Ücret Tarifesi, 1 Ekim 2026</li>
+        </ul>
+      </div>
+    </article>
+
+    <section class="related">
+      <div class="wrap prose">
+        <h2>İlgili</h2>
+        <ul>
+          <li><a href="../dava-harci-hesaplama/">Dava harcı hesaplama</a></li>
+          <li><a href="../vekalet-ucreti-hesaplama/">Vekâlet ücreti hesaplama</a></li>
+          <li><a href="../gecikme-zammi-hesaplama/">Gecikme zammı hesaplama</a></li>
+          <li><a href="../borc-kapatma-plani/">Borç kapatma planı</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ILGILI:BASLANGIC -->
+    <!-- ILGILI:BITIS -->
+
+  <!-- METODOLOJI-BLOGU:BASLANGIC -->
+  <section class="method" aria-labelledby="metod-title">
+    <div class="wrap">
+      <div class="method-card">
+        <img class="method-portrait" src="../images/koray-oner-portre-360.webp" width="84" height="84"
+             alt="Koray Öner" loading="lazy" decoding="async">
+        <div class="method-body">
+          <h2 id="metod-title">Bu aracı kim yaptı, nasıl hesaplıyor?</h2>
+          <p>Bu aracı <a href="../hakkimda/" rel="author"><strong>Koray Öner</strong></a> geliştirdi ve sürdürüyor. Kullanılan oran ve tutarların dayandığı mevzuat ile resmî kaynaklar bu sayfadaki <em>Kaynaklar</em> bölümünde tek tek belirtilir. Ücret ve bordro hesaplarında kullanılan ortak çekirdek olan <a href="../bordro/">Bordro Motoru</a> ise metodolojisi, parametreleri ve değişiklik günlüğüyle birlikte açık yayımlanır.</p>
+          <p><a href="/yayin-ilkeleri/">Yayın ilkeleri, kapsam ve düzeltmeler</a></p>
+          <dl class="method-meta">
+            <div><dt>Geliştiren</dt><dd><a href="../hakkimda/" rel="author">Koray Öner</a></dd></div>
+            <div><dt>Yöntem</dt><dd>Sayfadaki <em>Kaynaklar</em> bölümü</dd></div>
+            <div><dt>Kaynak kod</dt><dd><a href="https://github.com/onerkoray/hesap-cekirdegi" rel="noopener">GitHub</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- METODOLOJI-BLOGU:BITIS -->
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-legal">
+      <p class="muted">© <span id="year">2026</span> Koray Öner · Açık kaynak. Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.</p>
+      <ul class="footer-links" aria-label="Yasal ve kurumsal bağlantılar">
+        <li><a href="../hakkimda/">Hakkımda</a></li>
+        <li><a href="../makaleler/">Makaleler</a></li>
+        <li><a href="../yayinlar/">Araştırma</a></li>
+        <li><a href="../koray-oner/">Çalışma dizini</a></li>
+        <li><a href="../iletisim/">İletişim</a></li>
+        <li><a href="../gizlilik/">Gizlilik Politikası &amp; KVKK</a></li>
+        <li><a href="../kullanim-kosullari/">Kullanım Koşulları</a></li>
+      <li><a href="/yayin-ilkeleri/">Yayın ilkeleri ve kaynaklar</a></li>
+        <li><a href="https://veri.korayoner.dev/">Türkiye Veri Araştırmaları</a></li>
+        </ul>
+    </div>
+  </footer>
+
+  <script src="../durum.js" defer></script>
+  <script src="../finans/yargi-gideri.js" defer></script>
+  <script src="../finans/yargi-arayuz.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="../script.js?v=9a8ffe22" defer></script>
+</body>
+</html>

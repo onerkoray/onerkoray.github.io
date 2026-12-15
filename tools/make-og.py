@@ -296,6 +296,18 @@ SPEC = {
    "Günde 1.375 TL, 140 gün sınırı, ay ay cep harçlığı ve hane geliri şartı.",
    ["Gençlik ve NEET programı", "Testli takvim"], "bordro"),
 
+ "dava-harci-hesaplama": ("dava-harci-hesaplama", "Dava Harcı", "Hesaplama 2026",
+   "Açılışta yatırılan harç ve avans; dava bitince kimin ne ödeyeceği, kabul oranına göre.",
+   ["492 s.K. 2026 tarifesi", "Kim ne öder?"], "finans"),
+
+ "icra-masrafi-hesaplama": ("icra-masrafi-hesaplama", "İcra Masrafı", "Hesaplama 2026",
+   "Takibi açmak kaça, borcu kapatmak hangi aşamada kaça? Alacaklının eline ne geçer?",
+   ["Tahsil harcı, faiz, vekâlet", "Beş aşama"], "finans"),
+
+ "vekalet-ucreti-hesaplama": ("vekalet-ucreti-hesaplama", "Vekâlet Ücreti", "Hesaplama 2026-2027",
+   "Karşı tarafın avukatına ne ödenir? Nispi, maktu, kısmi ret ve tazminat kuralları tek hesapta.",
+   ["AAÜT 2026-2027", "Kuralı yazar"], "finans"),
+
  "sgk-idari-para-cezasi-hesaplama": ("sgk-idari-para-cezasi-hesaplama", "SGK İdari", "Para Cezası 2026",
    "İşe giriş, işten ayrılış, muhtasar, denetim: tebliğ edilen ceza ve 30 gün ile 15 gün indirimleri.",
    ["5510 m.102", "Genelge örnekleriyle testli"], "bordro"),

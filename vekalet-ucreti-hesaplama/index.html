@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="auto">
+<head>
+  <!-- Ölçüm onay kapısı: onay gelmeden analitik yüklenmez -->
+  <script src="../onay.js?v=efa24a36" defer></script>
+  <meta charset="UTF-8">
+  <script src="../tema-erken.js?v=6d6ecbf6"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vekâlet Ücreti Hesaplama 2026-2027 (AAÜT) | Koray Öner</title>
+  <meta name="description" content="Karşı vekâlet ücreti, icra ve arabuluculuk ücreti: 2026-2027 AAÜT'ye göre nispi ve maktu tutar, kısmi kabul, tazminat ve usulden ret kuralları.">
+  <meta name="author" content="Koray Öner">
+  <link rel="author" href="https://github.com/onerkoray">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="gecerlilik" content="2027-11-01 | Yeni Avukatlık Asgari Ücret Tarifesi (her yıl kasım başında RG) finans/yargi-gideri.js AAUT listesine eklendi mi? Eklendiyse 'node tools/yargi-sayfa.js' çalıştırılmalı, sayfadaki 2026-2027 ifadeleri güncellenmeli.">
+  <link rel="canonical" href="https://korayoner.dev/vekalet-ucreti-hesaplama/">
+  <!-- AKIS:BASLANGIC -->
+  <link rel="alternate" type="application/atom+xml" title="Koray Öner — Araçlar ve Yazılar" href="/atom.xml">
+  <link rel="alternate" type="application/atom+xml" title="Koray Öner — Hesaplama Araçları" href="/araclar/atom.xml">
+  <!-- AKIS:BITIS -->
+  <!-- ARAMA:BASLANGIC -->
+  <script type="module" src="/arama.js?v=4ee193a8"></script>
+  <!-- ARAMA:BITIS -->
+
+  <link rel="icon" href="../favicon.ico?v=c7ea52e1" sizes="32x32">
+  <link rel="icon" href="favicon.svg?v=4d4eb28f" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=04362640">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Koray Öner">
+  <meta property="og:title" content="Vekâlet ücreti: karşı tarafın avukatına ne ödenir?">
+  <meta property="og:description" content="Davanın konusuna, mahkemesine ve karar tarihine göre iki tarafın avukatı için hükmedilecek ücret. Hangi kuralın uygulandığı yazılı.">
+  <meta property="og:url" content="https://korayoner.dev/vekalet-ucreti-hesaplama/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://korayoner.dev/images/vekalet-ucreti-hesaplama-koray-oner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vekâlet Ücreti Hesaplama">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@korayonerdev">
+  <meta name="twitter:creator" content="@korayonerdev">
+  <meta name="twitter:title" content="Vekâlet ücreti: karşı tarafın avukatına ne ödenir?">
+  <meta name="twitter:description" content="Davanın konusuna, mahkemesine ve karar tarihine göre iki tarafın avukatı için hükmedilecek ücret. Hangi kuralın uygulandığı yazılı.">
+  <meta name="twitter:image" content="https://korayoner.dev/images/vekalet-ucreti-hesaplama-koray-oner.png">
+
+  <link rel="stylesheet" href="../style.css?v=2630a04e">
+  <link rel="stylesheet" href="../finans/yargi.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "dateModified": "2026-12-15",
+        "image": "https://korayoner.dev/images/vekalet-ucreti-hesaplama-koray-oner.png",
+        "@id": "https://korayoner.dev/vekalet-ucreti-hesaplama/#app",
+        "name": "Vekâlet Ücreti Hesaplama",
+        "url": "https://korayoner.dev/vekalet-ucreti-hesaplama/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "tr",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "TRY"
+        },
+        "author": {
+          "@id": "https://korayoner.dev/#oner-koray"
+        },
+        "publisher": {
+          "@id": "https://korayoner.dev/#oner-koray"
+        },
+        "featureList": "Avukatlık Asgari Ücret Tarifesi 2026-2027 ve 2025-2026: nispi dilimler, maktu taban, kabul ya da reddedilen tutar sınırı, maddi ve manevi tazminat kuralları, usulden ret, ön incelemeden önce biten dava, arabuluculuk toplantısına katılmama, seri dava, Sigorta Tahkim Komisyonu; icra takibi ve süresinde ödeme; dava şartı arabuluculuk; kural açıklamaları ve kabul oranına göre etkileşimli grafik",
+        "description": "Mahkemenin iki tarafın avukatı için hükmedeceği karşı vekâlet ücretini, icra ve arabuluculuk avukatlık ücretini Avukatlık Asgari Ücret Tarifesine göre hesaplar; uygulanan kuralı yazar."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Ana Sayfa",
+            "item": "https://korayoner.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Araçlar",
+            "item": "https://korayoner.dev/araclar/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Vekâlet Ücreti Hesaplama",
+            "item": "https://korayoner.dev/vekalet-ucreti-hesaplama/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Karşı vekâlet ücreti nedir, kim alır?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Davayı kaybeden tarafın, kazanan tarafın avukatı için ödediği ücrettir; mahkeme kararda hükmeder. Avukatlık Kanunu'nun 164. maddesine göre bu para avukata aittir. Avukatla müvekkil arasındaki sözleşme ücreti bundan ayrıdır."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hangi yılın tarifesi uygulanır?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kararın verildiği gün yürürlükte olan tarife, davanın açıldığı günkü değil (m.21). Bir milyon liralık alacak 2 Kasım 2026'da kabul edilseydi ücret 156.000 TL olurdu, 3 Kasım'dan sonra 158.000 TL."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Asliye hukukta 2026-2027 maktu vekâlet ücreti ne kadar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "62.000 TL; önceki tarifede 45.000 TL idi. Sulh hukukta 40.000 TL, tüketici mahkemesinde 30.000 TL."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "İcra takibinde vekâlet ücreti ne kadar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Takip tutarı 78.125 TL ve altındaysa 12.500 TL, üstündeyse dilimlere göre. Borçlu ödeme süresi içinde öderse dörtte üçü alınır. İcra dairesinde tahliye için 26.000 TL."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Dava usulden reddedilirse ücret değişir mi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Evet. Dava şartı yokluğu ya da husumetten rette ücret, görevli mahkemenin maktu ücretini geçemez (m.7/2). Bir milyon liralık alacak davasında 158.000 TL yerine 62.000 TL."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Arabuluculukta avukatlık ücreti ne kadar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anlaşma olmazsa 10.000 TL. Anlaşma olursa üçüncü kısımdaki nispi ücretin dörtte bir fazlası. Her taraf kendi avukatına öder."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hâkim bu tutarın üstüne çıkabilir mi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Çıkabilir. Tarifedeki tutar alt sınırdır; işin önemine ve harcanan emeğe göre üç katına kadar artırılabilir (m.3). Altına inilemez."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://korayoner.dev/#oner-koray",
+        "mainEntityOfPage": {
+          "@id": "https://korayoner.dev/hakkimda/#profilepage"
+        },
+        "name": "Koray Öner",
+        "url": "https://korayoner.dev/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="calculator-page">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  <header class="site-header" role="banner">
+    <div class="wrap header-inner">
+      <a class="brand" href="../" aria-label="Koray Öner ana sayfa">
+        <img class="brand-mark" src="../logo.svg?v=f0f1b6e0" width="32" height="32" alt="" aria-hidden="true">
+        <span class="brand-name">Koray Öner</span>
+      </a>
+      <nav class="site-nav" aria-label="Birincil">
+        <ul>
+          <li><a href="../araclar/" aria-current="true">Araçlar</a></li>
+          <li><a href="../makaleler/">Makaleler</a></li>
+          <li><a href="../grafikler/">Grafikler</a></li>
+          <li><a href="../bordro/">Bordro Motoru</a></li>
+          <li><a href="../yayinlar/">Araştırma</a></li>
+          <li><a href="../hakkimda/">Hakkımda</a></li>
+          <li><a href="../ara/">Ara</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" id="themeToggle" aria-label="Temayı değiştir">
+        <span class="theme-toggle-icon" aria-hidden="true"></span>
+        <span class="theme-toggle-label">Sistem</span>
+      </button>
+    </div>
+  </header>
+  <nav class="yerel-menu" aria-label="Bu sayfada">
+    <div class="wrap"><span class="yerel-menu__baslik">Bu sayfada</span><ul><li><a href="#hesapla">Hesapla</a></li><li><a href="#v-son">Nasıl bulundu?</a></li><li><a href="#maktu">Maktu</a></li><li><a href="#nispi">Dilimler</a></li><li><a href="#sss">S.S.S.</a></li></ul></div>
+  </nav>
+
+  <main id="main">
+    <nav class="breadcrumb wrap" aria-label="Konum">
+      <a href="../">Ana Sayfa</a> <span aria-hidden="true">›</span>
+      <a href="../araclar/">Araçlar</a> <span aria-hidden="true">›</span> Vekâlet Ücreti Hesaplama
+    </nav>
+
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">AAÜT 2026-2027 · Resmî Gazete 3 Kasım 2026, 33419</p>
+        <h1>Vekâlet ücreti hesaplama: karşı tarafın avukatına ne ödenir?</h1>
+        <p class="lede">
+          Bir milyon liralık alacak davasını tamamen kaybeden, karşı tarafın avukatlık ücreti olarak <strong><span data-s="vAlRet">158.000 TL</span></strong> öder.
+          Aynı tutar maddi tazminat olsaydı <strong><span data-s="vMaRet">62.000 TL</span></strong>. Davanın konusu, mahkemesi ve kararın tarihi sonucu değiştiriyor;
+          araç iki tarafın avukatı için tarifedeki kuralları sırayla uygular ve hangisinin devreye girdiğini yazar.
+        </p>
+        <p class="muted kunye-satiri">
+          Avukatlık Asgari Ücret Tarifesi: 2026-2027 ve 2025-2026 ·
+          <a href="../dava-harci-hesaplama/">dava harcı aracı</a> · <a href="../icra-masrafi-hesaplama/">icra masrafı aracı</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="hesapla" class="calc" aria-label="Vekâlet ücreti hesaplayıcısı">
+      <div class="wrap">
+        <div class="pc-duzen">
+          <form class="pc-form" id="v-form" novalidate>
+            <div class="yg-sekmeler" role="group" aria-label="Hesap türü">
+              <button type="button" class="secim" data-is="dava" aria-pressed="true">Dava</button>
+              <button type="button" class="secim" data-is="icra" aria-pressed="false">İcra takibi</button>
+              <button type="button" class="secim" data-is="arb" aria-pressed="false">Arabuluculuk</button>
+              <select id="v-is" hidden aria-label="Hesap türü"><option value="dava" selected>Dava</option><option value="icra">İcra takibi</option><option value="arb">Arabuluculuk</option></select>
+            </div>
+            <fieldset class="pc-grup" id="v-grup-dava">
+              <legend><span class="pc-no">1</span> Dava</legend>
+              <div class="pc-grid">
+                <div class="pc-alan pc-genis">
+                  <label for="v-konu">Davanın konusu</label>
+                  <select id="v-konu">
+                    <option value="alacak" selected>Para alacağı</option>
+                    <option value="maddi">Maddi tazminat</option>
+                    <option value="manevi">Manevi tazminat</option>
+                    <option value="tasinmaz">Taşınmazın aynı (tapu iptali, tescil, el atma)</option>
+                    <option value="tahliye">Kiracının tahliyesi</option>
+                    <option value="kiraTespit">Kira tespiti</option>
+                    <option value="nafaka">Nafaka</option>
+                    <option value="maktu">Değeri para ile ölçülmeyen dava</option>
+                  </select>
+                </div>
+                <div class="pc-alan pc-genis">
+                  <label for="v-mahkeme">Hangi mahkeme?</label>
+                  <select id="v-mahkeme">
+                    <option value="asliye" selected>Asliye hukuk, ticaret, iş ya da aile</option>
+                    <option value="sulh">Sulh hukuk</option>
+                    <option value="tuketici">Tüketici</option>
+                    <option value="fikri">Fikrî ve sınai haklar</option>
+                    <option value="idare">İdare (tam yargı ve iptal)</option>
+                    <option value="vergi">Vergi</option>
+                    <option value="sigorta">Sigorta Tahkim Komisyonu</option>
+                  </select>
+                </div>
+                <div class="pc-alan" data-alan="istenen">
+                  <label for="v-istenen" id="v-istenen-etiket">Dava değeri (TL)</label>
+                  <input type="text" inputmode="decimal" id="v-istenen" value="1.000.000" data-para>
+                </div>
+                <div class="pc-alan" data-alan="kabul">
+                  <label for="v-kabul">Kabul edilen tutar (TL)</label>
+                  <input type="text" inputmode="decimal" id="v-kabul" value="600.000" data-para>
+                </div>
+                <div class="pc-alan pc-genis" data-alan="kabul">
+                  <div class="yg-surgu">
+                    <label for="v-oran">Kabul oranı</label>
+                    <input type="range" id="v-oran" min="0" max="100" step="1" value="60">
+                    <output id="v-oran-yaz" for="v-oran">%60</output>
+                  </div>
+                </div>
+                <div class="pc-alan pc-genis" data-alan="hukum">
+                  <label for="v-hukum">Karar</label>
+                  <select id="v-hukum">
+                    <option value="kabul" selected>Kabul edildi</option>
+                    <option value="ret">Reddedildi</option>
+                  </select>
+                </div>
+                <div class="pc-onaylar">
+                  <div class="pc-alan" data-alan="durusmali"><label class="pc-onay"><input type="checkbox" id="v-durusmali"> Duruşma yapıldı</label></div>
+                  <div class="pc-alan" data-alan="usulden"><label class="pc-onay"><input type="checkbox" id="v-usulden" aria-describedby="v-usulden-not"> Ret sebebi dava şartı yokluğu ya da husumet</label><small id="v-usulden-not">Ücret maktu tutarla sınırlanır.</small></div>
+                  <div class="pc-alan"><label class="pc-onay"><input type="checkbox" id="v-erken"> Ön inceleme tutanağı imzalanmadan bitti (feragat, kabul, konusuz kalma)</label></div>
+                </div>
+                <div class="pc-alan pc-genis">
+                  <label for="v-katilmayan">Arabuluculuk ilk toplantısına katılmayan</label>
+                  <select id="v-katilmayan">
+                    <option value="" selected>Yok, iki taraf da katıldı</option>
+                    <option value="davaci">Davacı mazeretsiz katılmadı</option>
+                    <option value="davali">Davalı mazeretsiz katılmadı</option>
+                  </select>
+                </div>
+                <div class="pc-alan">
+                  <label for="v-dosya">Seri dava dosya sayısı</label>
+                  <input type="text" inputmode="numeric" id="v-dosya" value="1" aria-describedby="v-dosya-not">
+                  <small id="v-dosya-not">Aynı avukatın toplu açılan benzer davaları.</small>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="pc-grup" id="v-grup-icra" hidden>
+              <legend><span class="pc-no">1</span> İcra takibi</legend>
+              <div class="pc-grid">
+                <div class="pc-alan" data-alan="icraTutar">
+                  <label for="v-asil">Asıl alacak (TL)</label>
+                  <input type="text" inputmode="decimal" id="v-asil" value="150.000" data-para>
+                </div>
+                <div class="pc-alan" data-alan="icraTutar">
+                  <label for="v-islemis">İşlemiş faiz (TL)</label>
+                  <input type="text" inputmode="decimal" id="v-islemis" value="0" data-para>
+                </div>
+                <div class="pc-onaylar">
+                  <div class="pc-alan"><label class="pc-onay"><input type="checkbox" id="v-surede"> Borçlu ödeme süresi içinde ödedi</label></div>
+                  <div class="pc-alan"><label class="pc-onay"><input type="checkbox" id="v-tahliye"> Takip, kiracının tahliyesi için</label></div>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="pc-grup" id="v-grup-arb" hidden>
+              <legend><span class="pc-no">1</span> Dava şartı arabuluculuk</legend>
+              <div class="pc-grid">
+                <div class="pc-alan pc-genis">
+                  <label for="v-anlasma">Sonuç</label>
+                  <select id="v-anlasma">
+                    <option value="evet" selected>Anlaşma oldu</option>
+                    <option value="hayir">Anlaşma olmadı</option>
+                  </select>
+                </div>
+                <div class="pc-alan" data-alan="arbTutar">
+                  <label for="v-tutar">Anlaşılan ya da istenen tutar (TL)</label>
+                  <input type="text" inputmode="decimal" id="v-tutar" value="250.000" data-para>
+                </div>
+                <div class="pc-alan pc-genis" data-alan="arbMahkeme">
+                  <label for="v-arb-mahkeme">Görevli mahkeme</label>
+                  <select id="v-arb-mahkeme">
+                    <option value="asliye" selected>Asliye hukuk, ticaret, iş ya da aile</option>
+                    <option value="sulh">Sulh hukuk</option>
+                    <option value="tuketici">Tüketici</option>
+                    <option value="fikri">Fikrî ve sınai haklar</option>
+                  </select>
+                </div>
+                <div class="pc-onaylar">
+                  <div class="pc-alan"><label class="pc-onay"><input type="checkbox" id="v-parasiz"> Uyuşmazlığın konusu para değil</label></div>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset class="pc-grup">
+              <legend><span class="pc-no">2</span> Tarife</legend>
+              <div class="pc-grid">
+                <div class="pc-alan pc-genis">
+                  <label for="v-tarih">Kararın ya da işin tarihi</label>
+                  <input type="date" id="v-tarih" value="2026-12-15" min="2025-11-04" aria-describedby="v-tarih-not">
+                  <small id="v-tarih-not">Ücret o gün yürürlükteki tarifeden hesaplanır (m.21).</small>
+                </div>
+              </div>
+            </fieldset>
+            <p class="pc-hata" id="v-hata" role="alert"></p>
+          </form>
+
+          <aside class="pc-sonuc" id="pc-sonuc" aria-live="polite" aria-labelledby="o-bas1">
+            <div class="pc-ust-satir">
+              <p class="pc-ust" id="o-bas1">Davalı, davacının avukatı için öder</p>
+              <span class="pc-rozet pc-iyi" id="o-tarife">2026-2027 tarifesi</span>
+            </div>
+            <p class="pc-cevap" id="o-bir">—</p>
+            <div id="o-ikinci">
+              <p class="pc-ust yg-ara" id="o-bas2">Davacı, davalının avukatı için öder</p>
+              <p class="pc-cevap" id="o-iki">—</p>
+            </div>
+            <p class="pc-alt" id="o-alt"></p>
+            <p class="pc-not" id="o-not"></p>
+            <div class="pc-dokum">
+              <button type="button" class="btn btn-ghost btn-sm" id="o-kopyala">Dökümü kopyala</button>
+              <span class="pc-kucuk" id="o-kopyala-durum" role="status"></span>
+            </div>
+          </aside>
+        </div>
+
+        <section class="yg-yuzey" id="v-son" aria-labelledby="v-son-bas">
+          <h2 id="v-son-bas">Bu tutara nasıl varıldı?</h2>
+          <div class="yg-iki">
+            <div aria-live="polite">
+              <h3 id="o-neden1-bas">Davacı avukatının ücreti</h3>
+              <ul class="yg-neden" id="o-neden1"></ul>
+              <div id="o-neden2-kap">
+                <h3>Davalı avukatının ücreti</h3>
+                <ul class="yg-neden" id="o-neden2"></ul>
+              </div>
+            </div>
+            <div id="o-dilim-kap">
+              <h3 id="o-dilim-bas">Dilimler</h3>
+              <dl class="pc-kalemler" id="o-dilim"></dl>
+            </div>
+          </div>
+          <figure class="yg-egri" data-alan="egri">
+            <ul class="yg-gosterge"><li><i></i>Davacının avukatına</li><li><i></i>Davalının avukatına</li></ul>
+            <svg id="v-egri" role="img" aria-label="Kabul oranına göre iki vekâlet ücreti"></svg>
+            <figcaption>Yatay eksen mahkemenin kabul ettiği oran. Grafiğe basıp sürükleyin ya da sürgüyü kullanın.</figcaption>
+          </figure>
+        </section>
+      </div>
+    </section>
+
+    <article class="content">
+      <div class="wrap prose">
+        <h2 id="konu">Aynı para, üç ayrı fatura</h2>
+        <p>Bir milyon lira istenip yüz bin lira kabul edilen bir davayı düşünün. Davacının avukatı için <span data-s="vDavaciOn">62.000 TL</span> hükmedilir. Reddedilen 900.000 TL için davalının avukatına verilecek ücret ise davanın adına bağlı:</p>
+        <ul>
+          <li>Para alacağında <strong><span data-s="vAlOn">143.000 TL</span></strong>: reddedilen tutar üzerinden nispi ücret. Davacı, kazandığından fazlasını karşı tarafın avukatına öder.</li>
+          <li>Maddi tazminatta <strong><span data-s="vMaOn">62.000 TL</span></strong>: davalının ücreti davacınınkini geçemez.</li>
+          <li>Manevi tazminatta <strong><span data-s="vMeOn">0 TL</span></strong>: Anayasa Mahkemesi'nin iptali 14 Aralık 2025'te yürürlüğe girdi, kısmi rette davalı lehine ücret kalmadı.</li>
+        </ul>
+        <p>Yargıtay 3. Hukuk Dairesi, 15 Nisan 2026 tarihli kararında (E.2025/5307, K.2026/2209) manevi tazminat kuralını aynı biçimde uyguladı.</p>
+        <h2 id="maktu">Maktu ücretler</h2>
+        <p>Ücret, konusu para olan davada da kural olarak mahkemenin maktu tutarından az olamaz. İstisnası, kabul ya da reddedilen tutarın bundan küçük olması: 30.000 TL'lik bir alacak davasında <span data-s="vAsliye">62.000 TL</span> değil <span data-s="vYuz">30.000 TL</span> hükmedilir.</p>
+<!-- VEKALET-MAKTU:BASLANGIC -->
+<div class="table-scroll">
+<table class="data-table yg-dilim">
+<caption>Maktu vekâlet ücretleri</caption>
+<thead><tr><th scope="col">Yer</th><th scope="col">4 Kasım 2025 – 2 Kasım 2026</th><th scope="col">3 Kasım 2026'dan sonra</th><th scope="col">Artış</th></tr></thead>
+<tbody>
+<tr><th scope="row">Asliye hukuk, ticaret, iş, aile</th><td>45.000 TL</td><td>62.000 TL</td><td>%37,8</td></tr>
+<tr><th scope="row">Sulh hukuk</th><td>30.000 TL</td><td>40.000 TL</td><td>%33,3</td></tr>
+<tr><th scope="row">Tüketici</th><td>22.500 TL</td><td>30.000 TL</td><td>%33,3</td></tr>
+<tr><th scope="row">Fikrî ve sınai haklar</th><td>55.000 TL</td><td>70.000 TL</td><td>%27,3</td></tr>
+<tr><th scope="row">İdare ve vergi, duruşmasız</th><td>30.000 TL</td><td>40.000 TL</td><td>%33,3</td></tr>
+<tr><th scope="row">İdare ve vergi, duruşmalı</th><td>40.000 TL</td><td>52.000 TL</td><td>%30</td></tr>
+<tr><th scope="row">İcra takibi</th><td>9.000 TL</td><td>12.500 TL</td><td>%38,9</td></tr>
+<tr><th scope="row">İcra dairesinde tahliye</th><td>20.000 TL</td><td>26.000 TL</td><td>%30</td></tr>
+</tbody>
+</table>
+</div>
+<!-- VEKALET-MAKTU:BITIS -->
+
+        <h2 id="nispi">Nispi ücret dilimleri</h2>
+<!-- VEKALET-DILIM:BASLANGIC -->
+<div class="table-scroll">
+<table class="data-table yg-dilim">
+<caption>Konusu para olan işlerde ücret, 2026-2027 tarifesi</caption>
+<thead><tr><th scope="col">Dilim</th><th scope="col">Oran</th><th scope="col">Dilim sonunda toplam ücret</th></tr></thead>
+<tbody>
+<tr><th scope="row">İlk 800.000 TL</th><td>%16</td><td>128.000 TL</td></tr>
+<tr><th scope="row">Sonraki 800.000 TL</th><td>%15</td><td>248.000 TL</td></tr>
+<tr><th scope="row">Sonraki 1.600.000 TL</th><td>%14</td><td>472.000 TL</td></tr>
+<tr><th scope="row">Sonraki 1.600.000 TL</th><td>%13</td><td>680.000 TL</td></tr>
+<tr><th scope="row">Sonraki 2.400.000 TL</th><td>%11</td><td>944.000 TL</td></tr>
+<tr><th scope="row">Sonraki 3.200.000 TL</th><td>%8</td><td>1.200.000 TL</td></tr>
+<tr><th scope="row">Sonraki 4.000.000 TL</th><td>%5</td><td>1.400.000 TL</td></tr>
+<tr><th scope="row">Sonraki 4.800.000 TL</th><td>%3</td><td>1.544.000 TL</td></tr>
+<tr><th scope="row">Sonraki 5.600.000 TL</th><td>%2</td><td>1.656.000 TL</td></tr>
+<tr><th scope="row">24.800.000 TL üstü</th><td>%1</td><td>sınırsız</td></tr>
+</tbody>
+</table>
+</div>
+<!-- VEKALET-DILIM:BITIS -->
+
+        <h2 id="sss">Sık sorulan sorular</h2>
+        <h3>Karşı vekâlet ücreti nedir, kim alır?</h3>
+        <p>Davayı kaybeden tarafın, kazanan tarafın avukatı için ödediği ücrettir; mahkeme kararda hükmeder. Avukatlık Kanunu'nun 164. maddesine göre bu para avukata aittir. Avukatla müvekkil arasındaki sözleşme ücreti bundan ayrıdır.</p>
+        <h3>Hangi yılın tarifesi uygulanır?</h3>
+        <p>Kararın verildiği gün yürürlükte olan tarife, davanın açıldığı günkü değil (m.21). Bir milyon liralık alacak 2 Kasım 2026'da kabul edilseydi ücret <span data-s="vOnce">156.000 TL</span> olurdu, 3 Kasım'dan sonra <span data-s="vSimdi">158.000 TL</span>.</p>
+        <h3>Asliye hukukta 2026-2027 maktu vekâlet ücreti ne kadar?</h3>
+        <p><span data-s="vAsliye">62.000 TL</span>; önceki tarifede <span data-s="vAsliyeOnce">45.000 TL</span> idi. Sulh hukukta <span data-s="vSulh">40.000 TL</span>, tüketici mahkemesinde <span data-s="vTuketici">30.000 TL</span>.</p>
+        <h3>İcra takibinde vekâlet ücreti ne kadar?</h3>
+        <p>Takip tutarı <span data-s="iVekEsik">78.125 TL</span> ve altındaysa <span data-s="vIcra">12.500 TL</span>, üstündeyse dilimlere göre. Borçlu ödeme süresi içinde öderse dörtte üçü alınır. İcra dairesinde tahliye için <span data-s="vTahIcra">26.000 TL</span>.</p>
+        <h3>Dava usulden reddedilirse ücret değişir mi?</h3>
+        <p>Evet. Dava şartı yokluğu ya da husumetten rette ücret, görevli mahkemenin maktu ücretini geçemez (m.7/2). Bir milyon liralık alacak davasında <span data-s="vAlRet">158.000 TL</span> yerine <span data-s="vUsul">62.000 TL</span>.</p>
+        <h3>Arabuluculukta avukatlık ücreti ne kadar?</h3>
+        <p>Anlaşma olmazsa <span data-s="vArb">10.000 TL</span>. Anlaşma olursa üçüncü kısımdaki nispi ücretin dörtte bir fazlası. Her taraf kendi avukatına öder.</p>
+        <h3>Hâkim bu tutarın üstüne çıkabilir mi?</h3>
+        <p>Çıkabilir. Tarifedeki tutar alt sınırdır; işin önemine ve harcanan emeğe göre üç katına kadar artırılabilir (m.3). Altına inilemez.</p>
+<!-- SSS:BITIS -->
+
+        <h2>Varsayımlar ve sınırlar</h2>
+        <ul>
+          <li>İş, aile ve ticaret mahkemelerinde asliye mahkemesi maktusu kullanılır.</li>
+          <li>Ücretin tutarı geçememesi kuralı iki yöne de uygulanır; yıllık tutardan hesaplanan tahliye, nafaka ve kira tespitinde uygulanmaz.</li>
+          <li>Nafaka ya da kira tespiti isteminin reddinde davalı lehine ücret için tarifede açık kural yok. Araç bu durumda tutar üretmez, "kural yok" yazar.</li>
+          <li>Birden çok davacı ya da davalının ayrı ayrı haklı çıkması, karşı dava, ceza davaları, istinaf ve temyizin duruşma ücretleri hesaplanmaz.</li>
+          <li>Avukatın makbuzundaki stopaj ve KDV için <a href="../serbest-meslek-makbuzu-hesaplama/">serbest meslek makbuzu aracına</a> bakın.</li>
+        </ul>
+
+        <h2 id="kaynak-title">Kaynaklar</h2>
+        <ul>
+          <li><a href="https://www.resmigazete.gov.tr/eskiler/2026/11/20261103-3.htm" rel="noopener">Avukatlık Asgari Ücret Tarifesi</a> (Resmî Gazete, 3 Kasım 2026, 33419), ekindeki ücret tablosuyla; 15 Aralık 2026'da okundu</li>
+          <li><a href="https://www.resmigazete.gov.tr/eskiler/2025/11/20251104-9.htm" rel="noopener">2025-2026 tarifesi</a> (Resmî Gazete, 4 Kasım 2025, 33067) ve <a href="https://www.resmigazete.gov.tr/eskiler/2026/01/20260108-19.htm" rel="noopener">tarifenin manevi tazminat kuralını değiştiren düzenleme</a> (Resmî Gazete, 8 Ocak 2026, 33131)</li>
+          <li>1136 sayılı Avukatlık Kanunu m.164, 168, 169</li>
+          <li>6325 sayılı Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu m.18/A-11 (ilk toplantıya katılmayan taraf)</li>
+          <li>Anayasa Mahkemesi, E.2024/29, K.2024/226: HMK m.326/2'nin manevi tazminat davaları yönünden iptali</li>
+          <li>Yargıtay 3. Hukuk Dairesi, E.2025/5307, K.2026/2209, 15 Nisan 2026</li>
+        </ul>
+      </div>
+    </article>
+
+    <section class="related">
+      <div class="wrap prose">
+        <h2>İlgili</h2>
+        <ul>
+          <li><a href="../dava-harci-hesaplama/">Dava harcı hesaplama</a></li>
+          <li><a href="../icra-masrafi-hesaplama/">İcra masrafı hesaplama</a></li>
+          <li><a href="../serbest-meslek-makbuzu-hesaplama/">Serbest meslek makbuzu hesaplama</a></li>
+          <li><a href="../isten-ayrilma-hesaplama/">İşten ayrılma hesaplama</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ILGILI:BASLANGIC -->
+    <!-- ILGILI:BITIS -->
+
+  <!-- METODOLOJI-BLOGU:BASLANGIC -->
+  <section class="method" aria-labelledby="metod-title">
+    <div class="wrap">
+      <div class="method-card">
+        <img class="method-portrait" src="../images/koray-oner-portre-360.webp" width="84" height="84"
+             alt="Koray Öner" loading="lazy" decoding="async">
+        <div class="method-body">
+          <h2 id="metod-title">Bu aracı kim yaptı, nasıl hesaplıyor?</h2>
+          <p>Bu aracı <a href="../hakkimda/" rel="author"><strong>Koray Öner</strong></a> geliştirdi ve sürdürüyor. Kullanılan oran ve tutarların dayandığı mevzuat ile resmî kaynaklar bu sayfadaki <em>Kaynaklar</em> bölümünde tek tek belirtilir. Ücret ve bordro hesaplarında kullanılan ortak çekirdek olan <a href="../bordro/">Bordro Motoru</a> ise metodolojisi, parametreleri ve değişiklik günlüğüyle birlikte açık yayımlanır.</p>
+          <p><a href="/yayin-ilkeleri/">Yayın ilkeleri, kapsam ve düzeltmeler</a></p>
+          <dl class="method-meta">
+            <div><dt>Geliştiren</dt><dd><a href="../hakkimda/" rel="author">Koray Öner</a></dd></div>
+            <div><dt>Yöntem</dt><dd>Sayfadaki <em>Kaynaklar</em> bölümü</dd></div>
+            <div><dt>Kaynak kod</dt><dd><a href="https://github.com/onerkoray/hesap-cekirdegi" rel="noopener">GitHub</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- METODOLOJI-BLOGU:BITIS -->
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrap footer-legal">
+      <p class="muted">© <span id="year">2026</span> Koray Öner · Açık kaynak. Bilgilendirme amaçlıdır; yatırım tavsiyesi değildir.</p>
+      <ul class="footer-links" aria-label="Yasal ve kurumsal bağlantılar">
+        <li><a href="../hakkimda/">Hakkımda</a></li>
+        <li><a href="../makaleler/">Makaleler</a></li>
+        <li><a href="../yayinlar/">Araştırma</a></li>
+        <li><a href="../koray-oner/">Çalışma dizini</a></li>
+        <li><a href="../iletisim/">İletişim</a></li>
+        <li><a href="../gizlilik/">Gizlilik Politikası &amp; KVKK</a></li>
+        <li><a href="../kullanim-kosullari/">Kullanım Koşulları</a></li>
+      <li><a href="/yayin-ilkeleri/">Yayın ilkeleri ve kaynaklar</a></li>
+        <li><a href="https://veri.korayoner.dev/">Türkiye Veri Araştırmaları</a></li>
+        </ul>
+    </div>
+  </footer>
+
+  <script src="../durum.js" defer></script>
+  <script src="../finans/yargi-gideri.js" defer></script>
+  <script src="../finans/yargi-arayuz.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="../script.js?v=9a8ffe22" defer></script>
+</body>
+</html>
