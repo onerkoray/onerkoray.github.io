@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/atom.xml</id>
-  <updated>2026-12-15T16:09:28+03:00</updated>
+  <updated>2026-12-15T16:40:42+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -14,7 +14,7 @@
     <link href="https://korayoner.dev/dava-harci-hesaplama/"/>
     <id>https://korayoner.dev/dava-harci-hesaplama/</id>
     <published>2026-12-15T16:09:28+03:00</published>
-    <updated>2026-12-15T16:09:28+03:00</updated>
+    <updated>2026-12-15T16:40:42+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>Dava açarken yatırılacak harç ve gider avansı, dava sonunda iki tarafın ödeyeceği masraf ve karşı vekâlet ücreti: 2026 tarifesi, kabul oranına göre.</summary>
   </entry>
@@ -24,7 +24,7 @@
     <link href="https://korayoner.dev/icra-masrafi-hesaplama/"/>
     <id>https://korayoner.dev/icra-masrafi-hesaplama/</id>
     <published>2026-12-15T16:09:28+03:00</published>
-    <updated>2026-12-15T16:09:28+03:00</updated>
+    <updated>2026-12-15T16:40:42+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>İcra takibi açma masrafı ve borcu kapatma tutarı: tahsil harcı, vekâlet ücreti, kanuni faiz ve cezaevi harcı, ödemenin yapıldığı aşamaya göre. 2026 tarifesi.</summary>
   </entry>
@@ -34,7 +34,7 @@
     <link href="https://korayoner.dev/vekalet-ucreti-hesaplama/"/>
     <id>https://korayoner.dev/vekalet-ucreti-hesaplama/</id>
     <published>2026-12-15T16:09:28+03:00</published>
-    <updated>2026-12-15T16:09:28+03:00</updated>
+    <updated>2026-12-15T16:40:42+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>Karşı vekâlet ücreti, icra ve arabuluculuk ücreti: 2026-2027 AAÜT'ye göre nispi ve maktu tutar, kısmi kabul, tazminat ve usulden ret kuralları.</summary>
   </entry>
