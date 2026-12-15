@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 64 hesaplama aracı ve arkalarındaki mevzuatı anlatan 88 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 13 Dec 2026 17:31:08 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 10:47:38 GMT</lastBuildDate>
+    <item>
+      <title>TCMB Döviz Kurları — 14 Aralık 2026</title>
+      <link>https://korayoner.dev/doviz-kurlari/</link>
+      <guid>https://korayoner.dev/doviz-kurlari/</guid>
+      <pubDate>Fri, 04 Sep 2026 19:11:41 GMT</pubDate>
+      <dcterms:modified>2026-12-15T10:47:38+00:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>14 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 51,23 TL, euro 55,15 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.</description>
+    </item>
     <item>
       <title>Eski ve Yeni Kiracı Arasındaki Kira Farkı</title>
       <link>https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/</link>
@@ -96,15 +105,6 @@
       <dcterms:modified>2026-12-12T15:47:48+03:00</dcterms:modified>
       <category>Emeklilik &amp; Sosyal Güvenlik</category>
       <description>7599 sayılı Kanun: 2017 öncesi 60/g GSS borcu silindi, kadın ve genç istihdamı teşviki 2028'e uzadı. Teşvik asgari ücrette ayda 6.523,43 TL.</description>
-    </item>
-    <item>
-      <title>TCMB Döviz Kurları — 11 Aralık 2026</title>
-      <link>https://korayoner.dev/doviz-kurlari/</link>
-      <guid>https://korayoner.dev/doviz-kurlari/</guid>
-      <pubDate>Fri, 04 Sep 2026 19:11:41 GMT</pubDate>
-      <dcterms:modified>2026-12-12T06:31:10+00:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>11 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 51,11 TL, euro 55,30 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.</description>
     </item>
     <item>
       <title>Kademeli Emeklilik Son Durum 2026</title>
