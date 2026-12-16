@@ -126,4 +126,17 @@ t.gecsin("en düşük aylık", "23.552 TL");
 var EP = require("../../bordro/emeklilik-parametreleri.js");
 t.dogru("site en düşük aylığı 23.552 kullanıyor", JSON.stringify(EP).indexOf("23552") !== -1);
 
-t.bitir("Kaynak: SGK Mali İstatistikler Ağustos 2026, 7590 s.K.");
+// SGK Eylül bülteninde Tablo 28 ve 31 bin TL, Tablo 30 milyon TL.
+var eylul = require("./sgk-2026-09.json");
+var e = eylul["30"];
+t.yakin("Eylül nakit dengesi", e.K7 - e.K14, e.K24, 0.001);
+[["D40","K10"],["F40","K7"],["H40","K14"],["J40","K24"]].forEach(function (pair) {
+  t.yakin("Tablo 28 ve 30 " + pair[0], eylul["28"][pair[0]] / 1000, e[pair[1]], 0.001);
+});
+t.dogru("Eylül açık finansmanı sıfır", e.K25 === 0);
+t.dogru("Eylül satırı", t.html.includes('Eylül</th><td>' + [e.K8,e.K10,e.K24].map(mlyM).join('</td><td>') + '</td>'));
+[e.K7,e.K14,e.K10,e.K24,z.donemAcik-e.K24,z.gerceklesenKatki+e.K10,z.kalanKatki-e.K10,eylul["31"].B24/1000].forEach(function (x) {
+  t.gecsin("Eylül mali karşılaştırma " + x, mlyM(x) + " milyar TL");
+});
+
+t.bitir("Kaynak: Eylül 2026 ve  SGK Mali İstatistikler Ağustos 2026, 7590 s.K.");

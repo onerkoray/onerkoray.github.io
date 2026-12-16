@@ -129,4 +129,14 @@ t.dogru("dipnot veride", /hesaplama metodunda değişiklik/.test(K.VERI.kaynak.b
 t.gecsin("revizyon notu", "%" + S.yuzde(K.VERI.kaynak.revizyon2024.sigortaliNufusOrani[0], 2) + " ve %" + S.yuzde(K.VERI.kaynak.revizyon2024.sigortaliNufusOrani[1], 2));
 t.dogru("2024'te başka revizyon yok", Object.keys(K.VERI.kaynak.revizyon2024).join() === "sigortaliNufusOrani");
 
-t.bitir("Kaynak: SGK Aylık Bülten, Ağustos 2025 ve 2026");
+// Ağustos dosyası tarihsel karşılaştırma için sabit kalır.
+var eylul = require("../sgk-devlet-katkisi-kalkti/sgk-2026-09.json");
+var sig = eylul["2"], kaps = eylul["3"], mali = eylul["30"];
+t.dogru("Eylül kapsam bileşenleri", kaps.T5 + kaps.T17 + kaps.T26 + kaps.T28 === kaps.T33);
+[sig.N43,sig.N44,sig.M44,sig.N44-sig.N43,sig.M44-sig.N44,kaps.T33,kaps.T33-b.kapsam,kaps.T5-b.aktif,kaps.T26,b.bagimli].forEach(function(x){
+  t.gecsin("Eylül sigorta karşılaştırması " + x, S.tam(x));
+});
+t.gecsin("Eylül katkısı", mlyM(mali.K10) + " milyar TL");
+t.gecsin("Eylül fazlası", mlyM(mali.K24) + " milyar TL");
+
+t.bitir("Kaynak: Eylül 2026 ve  SGK Aylık Bülten, Ağustos 2025 ve 2026");
