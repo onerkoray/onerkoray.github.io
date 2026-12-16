@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 67 hesaplama aracı ve arkalarındaki mevzuatı anlatan 88 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 16 Dec 2026 05:53:16 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 06:31:09 GMT</lastBuildDate>
+    <item>
+      <title>TCMB Döviz Kurları — 15 Aralık 2026</title>
+      <link>https://korayoner.dev/doviz-kurlari/</link>
+      <guid>https://korayoner.dev/doviz-kurlari/</guid>
+      <pubDate>Fri, 04 Sep 2026 19:11:41 GMT</pubDate>
+      <dcterms:modified>2026-12-16T06:31:09+00:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>15 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 51,26 TL, euro 55,03 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.</description>
+    </item>
     <item>
       <title>Emekliye İlave İyileştirme: Ocak 2027 Hesabı</title>
       <link>https://korayoner.dev/makaleler/emekliye-ilave-iyilestirme-ocak-2027/</link>
@@ -69,15 +78,6 @@
       <dcterms:modified>2026-12-15T16:40:42+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Karşı vekâlet ücreti, icra ve arabuluculuk ücreti: 2026-2027 AAÜT'ye göre nispi ve maktu tutar, kısmi kabul, tazminat ve usulden ret kuralları.</description>
-    </item>
-    <item>
-      <title>TCMB Döviz Kurları — 14 Aralık 2026</title>
-      <link>https://korayoner.dev/doviz-kurlari/</link>
-      <guid>https://korayoner.dev/doviz-kurlari/</guid>
-      <pubDate>Fri, 04 Sep 2026 19:11:41 GMT</pubDate>
-      <dcterms:modified>2026-12-15T10:47:38+00:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>14 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 51,23 TL, euro 55,15 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.</description>
     </item>
     <item>
       <title>Eski ve Yeni Kiracı Arasındaki Kira Farkı</title>
