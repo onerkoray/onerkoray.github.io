@@ -22,13 +22,19 @@ const SITE = M.site;
 const oku = (p) => readFileSync(join(KOK, p), "utf8");
 const esc = (x) => String(x).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-/* Araç kategorileri, ana sayfadaki çip sırasıyla. */
-const ARAC_KATEGORI = ["maas-tazminat", "vergi-belge", "kredi-finans"];
-const KAT_ACIKLAMA = {
-  "maas-tazminat": "Brüt-net maaş, bordro, kıdem ve ihbar, işten ayrılma, emeklilik ve SGK hesapları.",
-  "vergi-belge": "Gelir, kira, veraset, ÖTV, MTV ve gümrük vergileri; fatura ve makbuz belgeleri.",
-  "kredi-finans": "Kredi, kart borcu, mevduat, enflasyon, birikim ve yatırım karşılaştırmaları."
-};
+/* Renkler görsel aileyi, konular kullanıcının yapacağı hesabı belirtir. */
+const konular = JSON.parse(oku("tools/arac-konulari.json"));
+const konu = new Map();
+for (const grup of konular) for (const slug of grup.araclar) {
+  if (konu.has(slug)) throw Error("İki konuda araç: " + slug);
+  konu.set(slug, grup);
+}
+function konuKarti(html, slug) {
+  const grup = konu.get(slug);
+  if (!grup) throw Error("Konusu eksik: " + slug);
+  return html.replace(/ data-konu="[^"]*"/g, "").replace(" data-tags=", ' data-konu="' + grup.id + '" data-tags=')
+    .replace('class="project-card reveal"', 'class="project-card"');
+}
 
 /* Ana sayfadaki kart, kendi klasörüne göre. */
 function kartlar() {
@@ -75,12 +81,20 @@ function araclar() {
   /* Ana sayfadaki sıra korunur. */
   const sira = Object.keys(K);
   liste.sort((a, b) => sira.indexOf(a.dosya.split("/")[0]) - sira.indexOf(b.dosya.split("/")[0]));
-  const bolum = ARAC_KATEGORI.map((k) => ({ k, ad: M.kategoriler[k], araclar: liste.filter((a) => a.category === k) }));
+  const bolum = konular.map(({id:k,ad,aciklama}) => ({ k, ad, aciklama, araclar: liste.filter(a=>konu.get(a.dosya.split("/")[0])?.id === k) }));
+  if (konu.size !== liste.length || bolum.some(b=>!b.araclar.length) || bolum.flatMap(b=>b.araclar).length !== liste.length) throw Error("Araç dizini ve konular uyuşmuyor");
+  liste.splice(0, liste.length, ...bolum.flatMap(b=>b.araclar));
   const out = [];
   out.push('        <div class="section-head katalog-bas">',
     '          <h1 id="katalog-baslik">Hesaplama araçları</h1>',
     "          <p>" + liste.length + " araç. Her kartta son güncelleme tarihi ve hesabın nasıl yapıldığını anlatan metodoloji bağlantısı var.</p>",
     "        </div>",
+    '        <nav class="konu-izgara" aria-label="Karşılaştırmalı hesaplar">',
+    '          <a href="../teklif-karsilastirma/"><strong>İki iş teklifi arasında</strong><small>Net ücreti ve yan hakları aynı dönemde karşılaştırın.</small><span class="konu-ok" aria-hidden="true">→</span></a>',
+    '          <a href="../borc-mu-birikim-mi/"><strong>Borcu kapatmak mı, birikim yapmak mı?</strong><small>Faiz maliyetini birikim getirisiyle karşılaştırın.</small><span class="konu-ok" aria-hidden="true">→</span></a>',
+    '          <a href="../ev-almak-mi-kiralamak-mi/"><strong>Satın almak mı, kiralamak mı?</strong><small>Peşinat, taksit ve kira için aynı zaman aralığını kullanın.</small><span class="konu-ok" aria-hidden="true">→</span></a>',
+    '          <a href="../calisma-bicimi-karsilastirma/"><strong>Çalışma biçimini değiştirmek</strong><small>Farklı çalışma biçimlerinde elinize kalan tutarı görün.</small><span class="konu-ok" aria-hidden="true">→</span></a>',
+    '        </nav>',
     '        <nav class="chips katalog-cipler" aria-label="Kategoriler" data-katalog-cipler>',
     '          <a class="chip" href="#tum-araclar" data-bolum="" aria-current="true">Tümü <span class="chip-sayi">' + liste.length + "</span></a>");
   for (const b of bolum) out.push('          <a class="chip" href="#' + b.k + '" data-bolum="' + b.k + '">' + esc(b.ad) + ' <span class="chip-sayi">' + b.araclar.length + "</span></a>");
@@ -88,9 +102,9 @@ function araclar() {
   for (const b of bolum) {
     out.push('        <section class="katalog-bolum" id="' + b.k + '" data-bolum-id="' + b.k + '" aria-labelledby="' + b.k + '-baslik">',
       '          <h2 id="' + b.k + '-baslik">' + esc(b.ad) + ' <span class="katalog-sayi">' + b.araclar.length + " araç</span></h2>",
-      "          <p>" + esc(KAT_ACIKLAMA[b.k]) + "</p>",
+      "          <p>" + esc(b.aciklama) + "</p>",
       '          <ul class="project-grid">');
-    for (const a of b.araclar) out.push(kartUyarla(K[a.dosya.split("/")[0]], a));
+    for (const a of b.araclar) out.push(kartUyarla(konuKarti(K[a.dosya.split("/")[0]], a.dosya.split("/")[0]), a));
     out.push("          </ul>", "        </section>");
   }
   out.push("        </div>");
@@ -362,14 +376,12 @@ export function sayfalar() {
   let h = oku("araclar/index.html");
   h = blok(h, "KATALOG", a.govde);
   h = blok(h, "KATALOG-LD", a.ld);
-  const kart = Object.values(kartlar()).filter((html) => /\bdata-tags=/.test(html.split(">")[0]));
-  const sayilar = { hepsi: kart.length };
-  for (const k of kart) {
-    const cat = k.match(/\bdata-cat="([^"]+)"/)[1];
-    sayilar[cat] = (sayilar[cat] || 0) + 1;
-  }
-  const home = oku("index.html").replace(/<button\b[^>]* data-filter="([^"]+)"[^>]*>/g,
-    (tag, cat) => tag.replace(/ data-adet="\d+"/, "").replace(/>$/, ' data-adet="' + (sayilar[cat] || 0) + '">'));
+  const kart = Object.entries(kartlar()).filter(([,html]) => /\bdata-tags=/.test(html.split(">")[0])).map(([slug,html])=>konuKarti(html,slug));
+  const filters = [{id:"hepsi",ad:"Tümü",araclar:kart}, ...konular].map(({id,ad,araclar}) =>
+    `          <button type="button" class="chip" data-filter="${id}" aria-pressed="${id==="hepsi"}" data-adet="${araclar.length}">${esc(ad)} <span class="chip-sayi">${araclar.length}</span></button>`).join("\n");
+  const home = oku("index.html")
+    .replace(/(<div class="chips" role="group" aria-label="Kategori filtresi">)[\s\S]*?<\/div>/, "$1\n"+filters+"\n        </div>")
+    .replace(/<li class="project-card(?: reveal)?" data-one[^>]*>[\s\S]*?<\/li>/g, html=>konuKarti(html,html.match(/<h3><a href="(?:\.?\/)?([^/"]+)/)[1]));
   const out = {
     "index.html": home,
     "araclar/index.html": h,

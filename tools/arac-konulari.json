@@ -1,0 +1,132 @@
+[
+  {
+    "id": "maas-tazminat",
+    "ad": "Maaş ve bordro",
+    "aciklama": "Brütten nete geçin, teklifleri karşılaştırın veya bordronuzdaki kesintileri denetleyin.",
+    "araclar": [
+      "maas-hesaplama",
+      "asgari-ucret-zam-senaryosu",
+      "bordro-denetim",
+      "dilim-kaymasi-hesaplama",
+      "fazla-mesai-hesaplama",
+      "isveren-maliyeti-hesaplama",
+      "memur-zammi-hesaplama",
+      "prim-ikramiye-vergisi",
+      "reel-maas-hesaplama",
+      "teklif-karsilastirma",
+      "vergi-kamasi-hesaplama",
+      "zam-hesaplama"
+    ]
+  },
+  {
+    "id": "calisma",
+    "ad": "Çalışma ve tazminat",
+    "aciklama": "İşten ayrılma tarihini, tazminatınızı ve işsizlik ödeneğinizi birlikte değerlendirin.",
+    "araclar": [
+      "calisma-bicimi-karsilastirma",
+      "cikis-takvimi",
+      "iskur-genclik-programi-hesaplama",
+      "issizlik-maasi-hesaplama",
+      "isten-ayrilma-hesaplama",
+      "kidem-tazminati-hesaplama"
+    ]
+  },
+  {
+    "id": "emeklilik-sosyal-guvenlik",
+    "ad": "Emeklilik ve SGK",
+    "aciklama": "Emeklilik tarihini, aylığınızı ve borçlanma maliyetini sigortalılık durumunuza göre hesaplayın.",
+    "araclar": [
+      "bag-kur-ve-borclanma-hesaplama",
+      "emekli-ayligi-hesaplama",
+      "emekli-calisan-maas-hesaplama",
+      "emekli-zammi-hesaplama",
+      "ne-zaman-emekli-olurum",
+      "rapor-parasi-hesaplama",
+      "sgk-idari-para-cezasi-hesaplama",
+      "sigortalilik-statuleri"
+    ]
+  },
+  {
+    "id": "vergi-belge",
+    "ad": "Vergi ve belge",
+    "aciklama": "Beyan, vergi ve ödeme tarihlerini kontrol edin. Fatura veya makbuz hazırlayın.",
+    "araclar": [
+      "beyanname-hesaplama",
+      "engelli-arac-otv-istisnasi-hesaplama",
+      "fatura-olusturma",
+      "gecikme-zammi-hesaplama",
+      "gumruk-vergisi-hesaplama",
+      "kdv-hesaplama",
+      "kira-geliri-vergisi-hesaplama",
+      "mali-takvim",
+      "mtv-hesaplama",
+      "otv-hesaplama",
+      "serbest-meslek-makbuzu-hesaplama",
+      "veraset-ve-intikal-vergisi-hesaplama"
+    ]
+  },
+  {
+    "id": "kredi-finans",
+    "ad": "Kredi ve borç",
+    "aciklama": "Kredi maliyetini, taksitleri ve erken kapatma seçeneklerini karşılaştırın.",
+    "araclar": [
+      "borc-kapatma-plani",
+      "borc-mu-birikim-mi",
+      "erken-kapatma-analizi",
+      "faiz-donusturucu",
+      "kredi-hesaplama",
+      "kredi-karti-borcu-hesaplama",
+      "ne-kadar-kredi-cekebilirim",
+      "pesin-mi-taksit-mi"
+    ]
+  },
+  {
+    "id": "birikim",
+    "ad": "Birikim ve alım gücü",
+    "aciklama": "Getiriyi enflasyonla karşılaştırın ve hane bütçenizi farklı koşullarda sınayın.",
+    "araclar": [
+      "altin-mi-dolar-mi-mevduat-mi",
+      "birikim-hesaplama",
+      "doviz-kurlari",
+      "enflasyon-hesaplama",
+      "finansal-emniyet-testi",
+      "finansal-ikiz",
+      "finansal-ozgurluk-hesaplama",
+      "kisisel-enflasyon",
+      "tl-mi-doviz-mi-hesaplama",
+      "vadeli-mevduat-hesaplama"
+    ]
+  },
+  {
+    "id": "konut",
+    "ad": "Konut ve kira",
+    "aciklama": "Kira artışını ve konutun getirisini hesaplayın. Satın alma ile kiralama maliyetini karşılaştırın.",
+    "araclar": [
+      "ev-almak-mi-kiralamak-mi",
+      "kira-artisi-hesaplama",
+      "kira-getirisi-hesaplama"
+    ]
+  },
+  {
+    "id": "isletme",
+    "ad": "İşletme",
+    "aciklama": "Nakit açığını, başabaş noktasını ve yatırım kararlarını inceleyin.",
+    "araclar": [
+      "basabas-hesaplama",
+      "nakit-akisi-analizi",
+      "nakit-koprusu",
+      "ucret-kar-payi-optimizasyonu",
+      "yatirim-fizibilite-hesaplama"
+    ]
+  },
+  {
+    "id": "hukuk",
+    "ad": "Hukuk ve harçlar",
+    "aciklama": "Dava, icra ve vekâlet giderlerini ayrı ayrı hesaplayın.",
+    "araclar": [
+      "dava-harci-hesaplama",
+      "icra-masrafi-hesaplama",
+      "vekalet-ucreti-hesaplama"
+    ]
+  }
+]

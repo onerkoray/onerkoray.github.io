@@ -248,6 +248,9 @@ async function main() {
     await js("__y('tool-search-input','')");
     await js("document.getElementById('tumu-goster').click()");
     ok("düğme bütün araçları açar", await js("document.querySelectorAll('.project-card[data-tags]:not(.is-hidden)').length") === ARAC_SAYISI);
+    ok("sonradan gelen araçlar görünür", await js("[...document.querySelectorAll('.project-card[data-tags]')].every(c=>getComputedStyle(c).opacity==='1' && c.getClientRects().length)"));
+    ok("konu sayaçları görünen kartlarla aynı", await js("[...document.querySelectorAll('.chip[data-filter]')].every(b=>{b.click();const v=[...document.querySelectorAll('.project-card[data-tags]:not(.is-hidden)')];return v.length===Number(b.dataset.adet)&&v.every(c=>b.dataset.filter==='hepsi'||c.dataset.konu===b.dataset.filter)})"));
+    await js("document.querySelector('[data-filter=hepsi]').click()");
     ok("gündem araçlardan önce", await js("document.getElementById('makaleler').compareDocumentPosition(document.getElementById('projects')) & 4") === 4);
     const takvim = await js("(function(){var today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});var rows=[...document.querySelectorAll('#gn-tarih li[data-tarih]')];return {expected: rows.filter(l=>l.dataset.tarih>=today).slice(0,5).map(l=>l.dataset.tarih),shown: rows.filter(l=>!l.hidden).map(l=>l.dataset.tarih)};})()");
     ok("İstanbul tarihine göre sıradaki en çok beş olay görünüyor", JSON.stringify(takvim.expected) === JSON.stringify(takvim.shown));

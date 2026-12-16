@@ -1423,7 +1423,7 @@
             <a class="btn btn-primary" href="#konular">Konu seç</a>
             <a class="btn" href="araclar/" data-arac-sayisi>67 aracı incele</a>
           </div>
-          <p class="home-kimlik"><a href="hakkimda/">Hakkımda</a> <a href="yayinlar/">Araştırmalar</a> <a href="yayin-ilkeleri/#kaynaklar">Kaynaklar</a></p>
+          <p class="home-kimlik"><a href="hakkimda/">Hakkımda</a> <a href="yayinlar/">Araştırmalar</a> <a href="https://research.korayoner.dev/" hreflang="en">Akademik dizin (EN)</a> <a href="yayin-ilkeleri/#kaynaklar">Kaynaklar</a></p>
         </div>
 
         <section class="net-alet" id="net-alet" aria-labelledby="na-baslik">
@@ -1640,7 +1640,7 @@
       <div class="wrap">
         <div class="section-head reveal">
           <h2 id="projects-title">Hesaplama araçları</h2>
-          <p>Aradığınız aracı yazın ya da kategori seçin.</p>
+          <p>Bir konu seçin veya aradığınız hesabı yazın. Katalogda her aracın yöntemine de ulaşabilirsiniz.</p>
         </div>
         <div class="directory-panel">
         <label class="directory-label" for="tool-search-input">Hangi hesabı yapmak istiyorsunuz?</label>
@@ -1650,15 +1650,21 @@
           <button type="button" class="tool-search-clear" id="tool-search-clear" aria-label="Aramayı temizle" hidden>Temizle</button>
         </div>
         <div class="chips" role="group" aria-label="Kategori filtresi">
-          <button type="button" class="chip" data-filter="hepsi" aria-pressed="true" data-adet="67"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></svg>Tümü</button>
-          <button type="button" class="chip" data-filter="maas" aria-pressed="false" data-adet="25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v4h4M8 11h8M8 15h5"/><path d="M15 18h2"/></svg>Maaş &amp; Tazminat</button>
-          <button type="button" class="chip" data-filter="vergi" aria-pressed="false" data-adet="14"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><path d="m15 8-6 8"/></svg>Vergi &amp; Belge</button>
-          <button type="button" class="chip" data-filter="finans" aria-pressed="false" data-adet="28"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 16l5-5 3 2 6-8M16 5h3v3"/></svg>Kredi &amp; Finans</button>
+          <button type="button" class="chip" data-filter="hepsi" aria-pressed="true" data-adet="67">Tümü <span class="chip-sayi">67</span></button>
+          <button type="button" class="chip" data-filter="maas-tazminat" aria-pressed="false" data-adet="12">Maaş ve bordro <span class="chip-sayi">12</span></button>
+          <button type="button" class="chip" data-filter="calisma" aria-pressed="false" data-adet="6">Çalışma ve tazminat <span class="chip-sayi">6</span></button>
+          <button type="button" class="chip" data-filter="emeklilik-sosyal-guvenlik" aria-pressed="false" data-adet="8">Emeklilik ve SGK <span class="chip-sayi">8</span></button>
+          <button type="button" class="chip" data-filter="vergi-belge" aria-pressed="false" data-adet="12">Vergi ve belge <span class="chip-sayi">12</span></button>
+          <button type="button" class="chip" data-filter="kredi-finans" aria-pressed="false" data-adet="8">Kredi ve borç <span class="chip-sayi">8</span></button>
+          <button type="button" class="chip" data-filter="birikim" aria-pressed="false" data-adet="10">Birikim ve alım gücü <span class="chip-sayi">10</span></button>
+          <button type="button" class="chip" data-filter="konut" aria-pressed="false" data-adet="3">Konut ve kira <span class="chip-sayi">3</span></button>
+          <button type="button" class="chip" data-filter="isletme" aria-pressed="false" data-adet="5">İşletme <span class="chip-sayi">5</span></button>
+          <button type="button" class="chip" data-filter="hukuk" aria-pressed="false" data-adet="3">Hukuk ve harçlar <span class="chip-sayi">3</span></button>
         </div>
         <p id="directory-status" class="directory-status" role="status" aria-live="polite" aria-atomic="true">67 araç · kategori seçin veya arayın</p>
         </div>
         <ul class="project-grid">
-<li class="project-card reveal" data-one data-cat="maas" data-tags="brüt net maaş bordro sgk gelir vergisi damga asgari ücret istisna netten brüte 2020 2021 2022 2023 2024 2025 2026 geçmiş yıl agi">
+<li class="project-card" data-one data-cat="maas" data-konu="maas-tazminat" data-tags="brüt net maaş bordro sgk gelir vergisi damga asgari ücret istisna netten brüte 2020 2021 2022 2023 2024 2025 2026 geçmiş yıl agi">
             <div class="karo karo--maas" data-karo="maas-hesaplama" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></span></div>
             <div class="project-body">
               <h3><a href="maas-hesaplama/">Brüt Net Maaş Hesaplama 2026</a></h3>
@@ -1667,7 +1673,7 @@
               <p class="card-updated">Güncellendi: <time datetime="2026-11-29">29 Kasım 2026</time></p>
             </div>
           </li>
-<li class="project-card reveal" data-one data-cat="maas" data-tags="asgari ücret 2027 zam senaryosu net asgari ücret sgk tavanı vergi dilimi yeniden değerleme ocak zammı yüzde kaç">
+<li class="project-card" data-one data-cat="maas" data-konu="maas-tazminat" data-tags="asgari ücret 2027 zam senaryosu net asgari ücret sgk tavanı vergi dilimi yeniden değerleme ocak zammı yüzde kaç">
             <div class="karo karo--maas" data-karo="asgari-ucret-zam-senaryosu" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M9 17l3-3 3 3"/></svg></span></div>
             <div class="project-body">
               <h3><a href="asgari-ucret-zam-senaryosu/">Asgari Ücret Zammı Senaryosu 2027</a></h3>
@@ -1677,7 +1683,7 @@
               <p class="card-updated">Güncellendi: <time datetime="2026-11-06">6 Kasım 2026</time></p>
             </div>
           </li>
-<li class="project-card reveal" data-one data-cat="maas" data-tags="emekli zammı ocak zammı temmuz zammı ssk bağkur zam oranı enflasyon farkı 6 aylık enflasyon tüfe emekli maaşı ne kadar olacak">
+<li class="project-card" data-one data-cat="maas" data-konu="emeklilik-sosyal-guvenlik" data-tags="emekli zammı ocak zammı temmuz zammı ssk bağkur zam oranı enflasyon farkı 6 aylık enflasyon tüfe emekli maaşı ne kadar olacak">
             <div class="karo karo--maas" data-karo="emekli-zammi-hesaplama" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/><path d="M9 18l6-6"/><circle cx="9.5" cy="12.5" r="1"/><circle cx="14.5" cy="17.5" r="1"/></svg></span></div>
             <div class="project-body">
               <h3><a href="emekli-zammi-hesaplama/">Emekli Zammı Hesaplama</a></h3>
@@ -1688,7 +1694,7 @@
               <p class="card-updated">Güncellendi: <time datetime="2026-12-04">4 Aralık 2026</time></p>
             </div>
           </li>
-<li class="project-card reveal" data-one data-cat="maas" data-tags="memur zammı memur maaş zammı memur emeklisi zammı toplu sözleşme enflasyon farkı 6 aylık enflasyon kamu görevlisi ocak zammı temmuz zammı">
+<li class="project-card" data-one data-cat="maas" data-konu="maas-tazminat" data-tags="memur zammı memur maaş zammı memur emeklisi zammı toplu sözleşme enflasyon farkı 6 aylık enflasyon kamu görevlisi ocak zammı temmuz zammı">
             <div class="karo karo--maas" data-karo="memur-zammi-hesaplama" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M9 17l6-6"/><circle cx="9.5" cy="11.5" r="1"/><circle cx="14.5" cy="16.5" r="1"/></svg></span></div>
             <div class="project-body">
               <h3><a href="memur-zammi-hesaplama/">Memur Zammı Hesaplama</a></h3>
@@ -1699,7 +1705,7 @@
               <p class="card-updated">Güncellendi: <time datetime="2026-12-04">4 Aralık 2026</time></p>
             </div>
           </li>
-<li class="project-card reveal" data-one data-cat="maas" data-tags="kıdem ihbar tazminat tavan işten çıkış istifa fesih giydirilmiş ücret">
+<li class="project-card" data-one data-cat="maas" data-konu="calisma" data-tags="kıdem ihbar tazminat tavan işten çıkış istifa fesih giydirilmiş ücret">
             <div class="karo karo--maas" data-karo="kidem-tazminati-hesaplama" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></span></div>
             <div class="project-body">
               <h3><a href="kidem-tazminati-hesaplama/">Kıdem ve İhbar Tazminatı Hesaplama 2026</a></h3>
@@ -1708,7 +1714,7 @@
               <p class="card-updated">Güncellendi: <time datetime="2026-09-14">14 Eylül 2026</time></p>
             </div>
           </li>
-<li class="project-card reveal" data-one data-cat="maas" data-tags="işten ayrılma çıkış paketi kıdem ihbar yıllık izin işsizlik maaşı fesih istifa takvim tazminat">
+<li class="project-card" data-one data-cat="maas" data-konu="calisma" data-tags="işten ayrılma çıkış paketi kıdem ihbar yıllık izin işsizlik maaşı fesih istifa takvim tazminat">
             <div class="karo karo--maas" data-karo="isten-ayrilma-hesaplama" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span></div>
             <div class="project-body">
               <h3><a href="isten-ayrilma-hesaplama/">İşten Ayrılma Paketi Hesaplama 2026</a></h3>
@@ -1717,7 +1723,7 @@
               <p class="card-updated">Güncellendi: <time datetime="2026-11-29">29 Kasım 2026</time></p>
             </div>
           </li>
-<li class="project-card reveal" data-one data-cat="maas" data-tags="ne zaman emekli olurum emeklilik yaşı emeklilik tarihi hesaplama eyt 7200 gün 5400 gün 5975 gün kısmi emeklilik kademeli yaş 1999 2008 sigorta girişi askerlik borçlanması doğum borçlanması ssk bağkur">
+<li class="project-card" data-one data-cat="maas" data-konu="emeklilik-sosyal-guvenlik" data-tags="ne zaman emekli olurum emeklilik yaşı emeklilik tarihi hesaplama eyt 7200 gün 5400 gün 5975 gün kısmi emeklilik kademeli yaş 1999 2008 sigorta girişi askerlik borçlanması doğum borçlanması ssk bağkur">
             <div class="karo karo--maas" data-karo="ne-zaman-emekli-olurum" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12"/><path d="M7 3v2.5a5 5 0 0 0 5 5 5 5 0 0 1 5 5V21"/><path d="M17 3v2.5a5 5 0 0 1-5 5 5 5 0 0 0-5 5V21"/></svg></span></div>
             <div class="project-body">
               <h3><a href="ne-zaman-emekli-olurum/">Ne Zaman Emekli Olurum?</a></h3>
@@ -1728,7 +1734,7 @@
               <p class="card-updated">Güncellendi: <time datetime="2026-09-30">30 Eylül 2026</time></p>
             </div>
           </li>
-<li class="project-card reveal" data-one data-cat="finans" data-tags="kira artışı zam tüfe oranı konut iş yeri yasal sınır tbk 344">
+<li class="project-card" data-one data-cat="finans" data-konu="konut" data-tags="kira artışı zam tüfe oranı konut iş yeri yasal sınır tbk 344">
             <div class="karo karo--finans" data-karo="kira-artisi-hesaplama" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span></div>
             <div class="project-body">
               <h3><a href="kira-artisi-hesaplama/">Kira Artışı Hesaplama 2026</a></h3>
@@ -1737,7 +1743,7 @@
               <p class="card-updated">Güncellendi: <time datetime="2026-12-13">13 Aralık 2026</time></p>
             </div>
           </li>
-<li class="project-card reveal" data-one data-cat="finans" data-tags="enflasyon hesaplama tüfe paranın değeri eski para bugün ne eder alım gücü fiyat artışı iki tarih arası enflasyon">
+<li class="project-card" data-one data-cat="finans" data-konu="birikim" data-tags="enflasyon hesaplama tüfe paranın değeri eski para bugün ne eder alım gücü fiyat artışı iki tarih arası enflasyon">
             <div class="karo karo--finans" data-karo="enflasyon-hesaplama" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/><path d="M13 17v-5m-2 2 2-2 2 2"/></svg></span></div>
             <div class="project-body">
               <h3><a href="enflasyon-hesaplama/">Enflasyon Hesaplama</a></h3>
@@ -1747,7 +1753,7 @@
               <p class="card-updated">Güncellendi: <time datetime="2026-11-06">6 Kasım 2026</time></p>
             </div>
           </li>
-<li class="project-card reveal" data-one data-cat="vergi" data-tags="mali takvim vergi takvimi son ödeme tarihi mtv ne zaman emlak vergisi ne zaman beyanname ne zaman enflasyon ne zaman açıklanacak zam takvimi">
+<li class="project-card" data-one data-cat="vergi" data-konu="vergi-belge" data-tags="mali takvim vergi takvimi son ödeme tarihi mtv ne zaman emlak vergisi ne zaman beyanname ne zaman enflasyon ne zaman açıklanacak zam takvimi">
             <div class="karo karo--vergi" data-karo="mali-takvim" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span></div>
             <div class="project-body">
               <h3><a href="mali-takvim/">Mali Takvim</a></h3>
@@ -1757,7 +1763,7 @@
               <p class="card-updated">Güncellendi: <time datetime="2026-12-06">6 Aralık 2026</time></p>
             </div>
           </li>
-<li class="project-card reveal" data-one data-cat="finans" data-tags="kredi hesaplama taksit ödeme planı ihtiyaç konut taşıt kredisi yıllık maliyet oranı ymo kkdf bsmv erken kapama faiz">
+<li class="project-card" data-one data-cat="finans" data-konu="kredi-finans" data-tags="kredi hesaplama taksit ödeme planı ihtiyaç konut taşıt kredisi yıllık maliyet oranı ymo kkdf bsmv erken kapama faiz">
             <div class="karo karo--finans" data-karo="kredi-hesaplama" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg></span></div>
             <div class="project-body">
               <h3><a href="kredi-hesaplama/">Kredi Hesaplama ve Gerçek Maliyet</a></h3>
@@ -1767,7 +1773,7 @@
               <p class="card-updated">Güncellendi: <time datetime="2026-11-29">29 Kasım 2026</time></p>
             </div>
           </li>
-<li class="project-card reveal" data-one data-cat="vergi" data-tags="kdv katma değer vergisi dahil hariç matrah oran %20 %10 %1">
+<li class="project-card" data-one data-cat="vergi" data-konu="vergi-belge" data-tags="kdv katma değer vergisi dahil hariç matrah oran %20 %10 %1">
             <div class="karo karo--vergi" data-karo="kdv-hesaplama" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m15 9-6 6"/><path d="M9.4 9.4h.01M14.6 14.6h.01"/></svg></span></div>
             <div class="project-body">
               <h3><a href="kdv-hesaplama/">KDV Hesaplama</a></h3>

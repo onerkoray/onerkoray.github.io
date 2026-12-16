@@ -106,17 +106,14 @@ dogru("iki kategori aynı izi paylaşmıyor",
   "kategori " + adlar.length + ", özel iz " + ozelIz.length +
   " (" + ozelIz.join(", ") + ")");
 
-var filtreSiz = adlar.filter(function (a) {
-  return ana.indexOf('data-filter="' + a + '"') < 0;
-});
-dogru("her kategorinin filtre düğmesi var", filtreSiz.length === 0, filtreSiz.join(", "));
-
-/* Ters yön: filtre düğmesi olup hiç aracı olmayan kategori. */
-var bosFiltre = (ana.match(/data-filter="([a-z]+)"/g) || [])
-  .map(function (m) { return m.slice(13, -1); })
-  .filter(function (a) { return a !== "hepsi" && !katlar[a]; });
-dogru("boş filtre düğmesi yok", bosFiltre.length === 0, bosFiltre.join(", "));
-
+var konular = JSON.parse(fs.readFileSync(path.join(KOK, "tools", "arac-konulari.json"), "utf8"));
+var filtreler = Array.from(ana.matchAll(/data-filter="([^"]+)"/g), x=>x[1]).filter(a=>a!=="hepsi");
+dogru("konu ve filtre sırası aynı", filtreler.join() === konular.map(k=>k.id).join());
+var secim = konular.flatMap(k=>k.araclar);
+dogru("her araç tek konuda", new Set(secim).size===kartlar.length && secim.length===kartlar.length);
+dogru("her filtrede araç var", konular.every(k=>k.araclar.length>0));
+var adlar = konular.map(k=>k.id);
+var katlar = Object.fromEntries(konular.map(k=>[k.id,k.araclar.length]));
 /* --- 3. çöp kutusu oluşmasın --------------------------------------- */
 /* Bir kategori araçların yarısından fazlasını tutuyorsa kategori
    değil, kutudur. "vergi" bölünmeden önce 49'un 25'ini tutuyordu. */

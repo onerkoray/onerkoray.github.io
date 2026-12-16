@@ -187,6 +187,8 @@
   var chips = Array.prototype.slice.call(document.querySelectorAll(".chip[data-filter]"));
   var cards = Array.prototype.slice.call(document.querySelectorAll(".project-card[data-tags]"));
   if (cards.length && (search || chips.length)) {
+    var chipText = {};
+    chips.forEach(function (c) { chipText[c.dataset.filter] = c.firstChild.textContent; });
     var activeCat = "hepsi";
     /* Ana sayfa önce seçkiyi açar. Katalog filtreleri kalan kartları isteğe göre yükler. */
     var tumu = document.getElementById("tumu-goster");
@@ -207,6 +209,7 @@
         var sablon = document.createElement("template");
         sablon.innerHTML = ek.join("");
         var yeniler = [].slice.call(sablon.content.querySelectorAll(".project-card[data-tags]"));
+        yeniler.forEach(function (c) { c.classList.remove("reveal"); });
         if (yeniler.length + cards.length !== toplam) throw new Error("Araç sayısı uyuşmuyor.");
         var liste = cards[0].parentElement;
         var son = liste.querySelector(".project-card--soon");
@@ -214,7 +217,13 @@
         cards = cards.concat(yeniler);
         return true;
       }).catch(function () {
-        if (durum) durum.textContent = "Liste yüklenemedi. Araç kataloğunu kullanabilirsiniz.";
+        if (durum) {
+          durum.textContent = "Liste yüklenemedi. ";
+          var yedek = document.createElement("a");
+          yedek.href = "/araclar/";
+          yedek.textContent = "Araç kataloğunu açın";
+          durum.appendChild(yedek);
+        }
         return false;
       }).finally(function () {
         yukleniyor = null;
@@ -223,7 +232,7 @@
     }
 
     async function suz() {
-      if ((activeCat !== "hepsi" || (search && search.value.trim())) && !(await kataloguGetir())) return;
+      if (cards.length !== toplam && (acik || activeCat !== "hepsi" || (search && search.value.trim())) && !(await kataloguGetir())) return;
       applyFilter();
     }
     if (tumu && oneCikan) {
@@ -235,7 +244,10 @@
         applyFilter();
         var ilk = cards.filter(function (c) { return !c.hasAttribute("data-one"); })[0];
         var a = ilk && ilk.querySelector("a");
-        if (a) a.focus();
+        if (a) {
+          a.focus({preventScroll:true});
+          ilk.scrollIntoView({block:"center"});
+        }
       });
     }
     function normalizeSearch(text) {
@@ -246,9 +258,9 @@
       var visible = 0;
       cards.forEach(function (card) {
         var tags = (card.getAttribute("data-tags") || "").toLocaleLowerCase("tr");
-        var cat = card.getAttribute("data-cat") || "";
+        var cat = card.dataset.konu || card.dataset.cat || "";
         var okCat = activeCat === "hepsi" || cat === activeCat;
-        var haystack = normalizeSearch(tags + " " + card.textContent);
+        var haystack = normalizeSearch(tags + " " + card.textContent + " " + (chipText[cat] || ""));
         var okText = !q || q.split(/\s+/).every(function (word) { return haystack.indexOf(word) !== -1; });
         var kisa = !acik && !q && activeCat === "hepsi" && !card.hasAttribute("data-one");
         var show = okCat && okText && !kisa;
@@ -280,6 +292,7 @@
     chips.forEach(function (chip) {
       chip.addEventListener("click", function () {
         activeCat = chip.getAttribute("data-filter");
+        if (activeCat === "hepsi") acik = true;
         chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
         suz();
       });
