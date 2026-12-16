@@ -113,6 +113,7 @@
       "finansal-ikiz",
       "finansal-ozgurluk-hesaplama",
       "kisisel-enflasyon",
+      "nakit-akisi-analizi",
       "tl-mi-doviz-mi-hesaplama",
       "vadeli-mevduat-hesaplama"
     ],
@@ -141,7 +142,6 @@
     "aciklama": "Nakit açığını, başabaş noktasını ve yatırım kararlarını inceleyin.",
     "araclar": [
       "basabas-hesaplama",
-      "nakit-akisi-analizi",
       "nakit-koprusu",
       "ucret-kar-payi-optimizasyonu",
       "yatirim-fizibilite-hesaplama"
