@@ -23,10 +23,20 @@
     rows('be-chart-rows',points.map(p=>[num(p.q),money(p.gelir),money(p.toplamGider),money(p.kar)]));
   }
   function calculate(e) {
+    window.Senaryo?.sil();
     if(e)e.preventDefault();
     try {
       const g=Object.fromEntries(keys.map(k=>[k,$(k).valueAsNumber]));
       const r=Basabas.hesapla(g); latest={g,r};
+    window.Senaryo?.goster({
+      hedef: "be-result", temel: g.sabit, girdi: "Sabit gider",
+      baslik: "Sabit giderler değişirse", etiket: ["Faaliyet kârı", "Kapasite kârı"],
+      not: "Planlanan satış ile tam kapasiteyi karşılaştırın. Birim fiyat ve birim maliyet değişmez.",
+      hesap(x) {
+        const y = Basabas.hesapla({ ...g, sabit: x });
+        return [y.kar, y.kapasiteKari];
+      }
+    });
       $('be-error').hidden=true;$('be-result').hidden=false;
       $('be-break').textContent=r.basabas===null?'Ulaşılamaz':num(r.basabas)+' adet';
       $('be-verdict').textContent=r.katki<=0?'Her satışın katkısı '+money(r.katki)+'. Satış artırmak pozitif kâr sağlamaz; fiyat veya birim maliyet değişmelidir.':r.basabas===0?'Sabit gider yok; ilk satıştan itibaren pozitif katkı oluşur.':'Bu satış adedinde '+money(r.basabasCiro)+' aylık ciro oluşur ve giderler karşılanır.';
@@ -42,7 +52,7 @@
     }catch(err){latest=null;$('be-error').textContent=err.message;$('be-error').hidden=false;$('be-result').hidden=true;}
   }
   $('be-form').addEventListener('submit',calculate);
-  $('be-form').addEventListener('input',()=>{latest=null;$('be-result').hidden=true;$('be-error').hidden=true;});
+  $('be-form').addEventListener('input',()=>{window.Senaryo?.sil();latest=null;$('be-result').hidden=true;$('be-error').hidden=true;});
   const presets={atolye:[60000,500,250,10,400,30000,500],magaza:[35000,800,420,18,300,40000,600],hizmet:[45000,2500,300,0,30,50000,50]};
   document.querySelectorAll('[data-ornek]').forEach(b=>b.addEventListener('click',()=>{keys.forEach((k,i)=>$(k).value=presets[b.dataset.ornek][i]);calculate();}));
   $('be-export').addEventListener('click',()=>{

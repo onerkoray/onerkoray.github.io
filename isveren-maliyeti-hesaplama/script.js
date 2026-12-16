@@ -40,6 +40,7 @@
   }
 
   function recalc() {
+    window.Senaryo?.sil();
     var results = el("results");
     var msg = el("msg");
     var tutar = num("in-tutar");
@@ -78,6 +79,17 @@
     msg.hidden = true;
 
     var birNet = yillik.isverenMaliyeti / yillik.net;
+    window.Senaryo?.goster({
+      hedef: "results", temel: tutar, girdi: mod === 'net' ? 'Aylık net' : 'Aylık brüt',
+      baslik: "Ücret bütçesi", etiket: ["Yıllık maliyet", "Yıllık net"],
+      not: "Ücret türü ve teşvik aynı kalır. Yıllık maliyeti çalışan netiyle birlikte okuyun.",
+      hesap(x) {
+        const brut = mod === "net" ? B.nettenBruteYil(x, yil, secenek) : Array(12).fill(x);
+        const y = B.hesaplaYil(brut, yil, secenek);
+        if (y.aylar[0].net <= 0) return null;
+        return [y.toplam.isverenMaliyeti, y.toplam.net];
+      }
+    });
     var tavanda = ocak.primEsas < ocak.brut - 0.5;
     var netDegisken = Math.abs(y.aylar[11].isverenMaliyeti - ocak.isverenMaliyeti) > 1;
 

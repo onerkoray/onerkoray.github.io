@@ -33,6 +33,7 @@
   }
 
   function recalc() {
+    window.Senaryo?.sil();
     var basla = el("in-start").value;
     var bitir = el("in-end").value;
     var results = el("results");
@@ -75,6 +76,16 @@
     if (manuel !== null) istem.marjinalOran = manuel;
 
     var r = C.hesapla(istem);
+    window.Senaryo?.goster({
+      hedef: "summary", temel: gross, girdi: "Çıplak brüt",
+      baslik: "Brüt ücretin ayrılma paketine etkisi", etiket: ["Net toplam", "Net kıdem"],
+      not: "Tarihler ve ek ödemeler sabit. Kıdem tavanı aşıldığında ücret artışı net kıdeme yansımayabilir.",
+      hesap(x) {
+        const y = C.hesapla({ ...istem, ciplakBrut: x });
+        if (!y.kidem.hak && !y.ihbar.hak) return null;
+        return [y.kidem.net + y.ihbar.net, y.kidem.net];
+      }
+    });
     var h = r.hizmet;
     var sureMetni = h.yil + " yıl " + h.ay + " ay " + h.gun + " gün";
 

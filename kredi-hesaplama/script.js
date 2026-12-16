@@ -46,6 +46,7 @@
   var sonPlan = null;
 
   function ciz() {
+    window.Senaryo?.sil();
     var g = girdiOku();
     var p = K.plan(g);
     sonPlan = p;
@@ -63,6 +64,15 @@
     }
 
     var izgara = el("div", "sum-grid");
+    window.Senaryo?.goster({
+      hedef: "ymo-vurgu", temel: K.sayi(g.anapara), girdi: "Anapara",
+      baslik: "Kredi tutarı değişirse", etiket: ["Aylık taksit", "Toplam ödeme"],
+      not: "Vade, faiz oranı ve girilen sabit masraflar korunur. Taksit ile toplam geri ödemeyi karşılaştırın.",
+      hesap(x) {
+        const y = K.plan({ ...g, anapara: x });
+        return y.gecerli ? [y.aylikOdeme, y.toplamGeriOdeme] : null;
+      }
+    });
     izgara.appendChild(kart("Aylık taksit", para(p.aylikOdeme),
       p.sigorta > 0 ? "sigorta dahil" : "eşit taksit", true));
     izgara.appendChild(kart("Toplam geri ödeme", para(p.toplamGeriOdeme),

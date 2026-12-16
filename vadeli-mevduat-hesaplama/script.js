@@ -30,6 +30,7 @@
   }
 
   function recalc() {
+    window.Senaryo?.sil();
     var results = document.getElementById("results");
     var msg = document.getElementById("msg");
 
@@ -49,6 +50,15 @@
     var unit = document.getElementById("in-type").value === "tl" ? " TL" : " döviz birimi";
     // net yıllıklaştırılmış getiri (bilgi amaçlı)
     var netAnnualPct = (netInterest / P) * (365 / days) * 100;
+    window.Senaryo?.goster({
+      hedef: "results", temel: P, birim: unit.trim(), girdi: "Anapara",
+      baslik: "Aynı vadede üç anapara", etiket: ["Net faiz", "Vade sonu"],
+      not: "Gün sayısı, başlangıç tarihi, hesap türü ve faiz oranı sabit kalır.",
+      hesap(x) {
+        const y = Finans.mevduat(x, ratePct, days, document.getElementById("in-date").value, document.getElementById("in-type").value);
+        return [y.net, y.maturity];
+      }
+    });
 
     var cards =
       sumCard("Net faiz getirisi", fmt(netInterest) + unit, "Stopaj düşülmüş") +

@@ -114,6 +114,16 @@
   }
 
   function sonucGoster(sonuc) {
+    window.Senaryo?.goster({
+      hedef: "summary", temel: sonuc.aylar[0].brut, girdi: "Aylık brüt",
+      baslik: "Aylık brüt değişirse", etiket: ["Yıllık net", "Ocak neti"],
+      not: "Hesaplanan ocak brütü yıl boyunca sabit tutulur. Alt sınırın dışındaki seçenekler gösterilmez.",
+      hesap(x) {
+        if (x < B.parametre(sonuc.yil).donemler[0].asgariBrut) return null;
+        const y = B.hesaplaYil(x, sonuc.yil, secenekler());
+        return [y.toplam.net, y.aylar[0].net];
+      }
+    });
     sonSonuc=sonuc;
     if(!el('rs-month').options.length) el('rs-month').innerHTML=sonuc.aylar.map(function(a,i){return '<option value="'+i+'">'+R.esc(a.ayAdi)+'</option>';}).join('');
     ozetCiz(el("summary"), sonuc);
@@ -123,7 +133,8 @@
   }
 
   el('rs-month').addEventListener('change',function(){seciliAy=Number(this.value);if(sonSonuc){ozetCiz(el('summary'),sonSonuc);el('rs-status').textContent=sonSonuc.aylar[seciliAy].ayAdi+' net maaşı: '+fmt(sonSonuc.aylar[seciliAy].net)+' TL';}});
-  function gecersiz(id) { sonSonuc=null; el('results').hidden=true; el('summary').innerHTML=''; el('table').innerHTML=''; el('net-out').innerHTML=''; el(id).setAttribute('aria-invalid','true'); el('rs-status').textContent='Hesaplanamadı. Sıfırdan büyük, geçerli bir maaş tutarı girin.'; }
+  function gecersiz(id) {
+    window.Senaryo?.sil(); sonSonuc=null; el('results').hidden=true; el('summary').innerHTML=''; el('table').innerHTML=''; el('net-out').innerHTML=''; el(id).setAttribute('aria-invalid','true'); el('rs-status').textContent='Hesaplanamadı. Sıfırdan büyük, geçerli bir maaş tutarı girin.'; }
   /* ---------- girişler ---------- */
 
   function brutHesapla() {

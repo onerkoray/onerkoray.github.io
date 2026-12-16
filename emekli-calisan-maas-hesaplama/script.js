@@ -151,6 +151,7 @@
   }
 
   function calistir() {
+    window.Senaryo?.sil();
     cikti.innerHTML = ""; detay.innerHTML = "";
     var tutar = sayi("ec-tutar"), aylik = sayi("ec-aylik");
     var yil = Number(yilSec.value), tesvik = $("ec-tesvik").value, giris = Number($("ec-giris").value);
@@ -163,6 +164,15 @@
     } catch (e) { ciz(g, null); mesaj.textContent = e.message; return; }
 
     var e1 = r.aylar.filter(function (a) { return a.calisti; })[0];
+    window.Senaryo?.goster({
+      hedef: "ec-sonuc", temel: tutar, girdi: mod === 'brut' ? 'Aylık brüt' : 'Aylık net',
+      baslik: "Çalışma döneminin işveren maliyeti", etiket: ["Emekli çalışan", "Emekli olmayan"],
+      not: "İşe giriş ayı ve teşvik sabit. İki çalışan için de seçilen ücret türü kullanılır.",
+      hesap(x) {
+        const y = S.karsilastir({ tutar: x, mod, yil, tesvik, aylik: aylik || 0, girisAyi: giris });
+        return [y.emekli.toplam.isverenMaliyeti, y.normal.toplam.isverenMaliyeti];
+      }
+    });
     var ilkAy = e1.ayAdi.toLowerCase();
     var h = [];
     var yonMetni = r.hukum.yon === "pahali" ? "daha pahalı" : r.hukum.yon === "ucuz" ? "daha ucuz" : "aynı";

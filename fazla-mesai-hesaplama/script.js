@@ -56,6 +56,7 @@
   }
 
   function recalc() {
+    window.Senaryo?.sil();
     var results = el("results");
     var msg = el("msg");
 
@@ -77,12 +78,23 @@
     var P = B.parametre(yil);
     var F = P.fazlaMesai;
 
-    var saatlik = brut / F.aylikSaat;
-    var brut50 = saatlik * F.fazlaCalismaKat * s50;
-    var brut25 = saatlik * F.fazlaSureliKat * s25;
-    var mesaiBrut = brut50 + brut25;
-
+    function mesaiHesabi(ucret) {
+      const saatlik = ucret / F.aylikSaat;
+      const brut50 = saatlik * F.fazlaCalismaKat * s50;
+      const brut25 = saatlik * F.fazlaSureliKat * s25;
+      return { saatlik, brut50, brut25, mesaiBrut: brut50 + brut25 };
+    }
+    const { saatlik, brut50, brut25, mesaiBrut } = mesaiHesabi(brut);
     var r = netKatki(brut, mesaiBrut, ayIndex, yil);
+    window.Senaryo?.goster({
+      hedef: "results", temel: brut, girdi: "Aylık brüt",
+      baslik: "Aynı mesai, farklı ücret", etiket: ["Net ek ücret", "Mesaili net"],
+      not: "Seçtiğiniz ay ve iki türdeki çalışma saatleri sabit kalır.",
+      hesap(x) {
+        const ek = netKatki(x, mesaiHesabi(x).mesaiBrut, ayIndex, yil);
+        return [ek.katki, ek.sonrasi];
+      }
+    });
     var oran = mesaiBrut > 0 ? r.katki / mesaiBrut : 0;
     var ayAdi = B.AY_ADLARI[ayIndex];
 

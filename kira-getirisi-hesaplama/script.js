@@ -44,6 +44,7 @@
   }
 
   function calistir() {
+    window.Senaryo?.sil();
     var g = {
       fiyat: sayi("kg-fiyat"), alimMasraf: (sayi("kg-masraf") || 0) / 100, aylikKira: sayi("kg-kira"), bosAy: sayi("kg-bos") || 0,
       yillikGider: sayi("kg-gider") || 0, digerGelir: sayi("kg-diger") || 0, kiraArtis: (sayi("kg-artis") || 0) / 100,
@@ -53,6 +54,15 @@
     if (g.fiyat === null || g.aylikKira === null || g.mevduatFaiz === null || g.sure === null) { mesaj.textContent = "Değerleri girin; hesap otomatik çalışır."; return; }
     try {
       var r = K.hesapla(g), i = r.ilkYil, h = [];
+    window.Senaryo?.goster({
+      hedef: "kg-sonuc", temel: g.aylikKira, girdi: "Aylık kira",
+      baslik: "İlk yılın kira geliri", etiket: ["Net kira", "Kira vergisi"],
+      not: "Boş geçen aylar, giderler ve diğer gelirler aynı kalır. Her kira tutarı için vergi yeniden hesaplanır.",
+      hesap(x) {
+        const y = K.hesapla({ ...g, aylikKira: x });
+        return [y.ilkYil.netKira, y.ilkYil.vergi];
+      }
+    });
       h.push('<div class="kg-manset"><p>Brüt kira getirisi <strong>' + yz(r.brutGetiri) + "</strong>; vergi ve gider sonrası net <strong>" + yz(r.netGetiri) + "</strong>.</p>" +
         "<p>Aynı para bir yıllık mevduatta stopaj sonrası " + yz(r.mevduatNet) + " getirir.</p></div>");
       var bb = r.basabasDegerArtis;

@@ -10,17 +10,23 @@
   function al(id) { return $(id).checked; }
 
   function hesapla() {
+    window.Senaryo?.sil();
     var tur = $("i-tur").value;
     A.goster({ isci: tur === "ilamli", oran: $("i-faiz").value === "oran" });
     secili = $("i-asama").value;
     durum.kaydet();
+    function takip(asil) {
+      const faiz = ft === "yok" ? { faiz: 0, gun: 0, donem: [] } : Y.faizHesap(asil, $("i-bas").value, $("i-bit").value, ft === "oran" ? A.tutar($("i-oran")) : undefined);
+      return { faiz, sonuc: Y.icra({ tur: tur, asil: asil, islemis: A.tutar($("i-islemis")), faiz: faiz.faiz, borclu: A.tutar($("i-borclu")), vekil: al("i-vekil"),
+        isci: al("i-isci"), konut: al("i-konut"), islem: A.tutar($("i-islem")), diger: A.tutar($("i-diger")), tebligat: A.tutar($("i-tebligat")) }) };
+    }
     var r, f;
     try {
       var asil = A.tutar($("i-asil")), ft = $("i-faiz").value;
       if (!(asil > 0)) throw new Error("Asıl alacağı girin.");
-      f = ft === "yok" ? { faiz: 0, gun: 0, donem: [] } : Y.faizHesap(asil, $("i-bas").value, $("i-bit").value, ft === "oran" ? A.tutar($("i-oran")) : undefined);
-      r = Y.icra({ tur: tur, asil: asil, islemis: A.tutar($("i-islemis")), faiz: f.faiz, borclu: A.tutar($("i-borclu")), vekil: al("i-vekil"),
-        isci: al("i-isci"), konut: al("i-konut"), islem: A.tutar($("i-islem")), diger: A.tutar($("i-diger")), tebligat: A.tutar($("i-tebligat")) });
+      var ilk = takip(asil);
+      r = ilk.sonuc;
+      f = ilk.faiz;
     } catch (e) {
       $("i-hata").textContent = e.message; $("pc-sonuc").classList.add("pc-bayat"); $("i-son").classList.add("pc-bayat"); dokum = "";
       return;
@@ -29,6 +35,15 @@
     $("pc-sonuc").classList.remove("pc-bayat"); $("i-son").classList.remove("pc-bayat");
     var s = r.asamalar.filter(function (x) { return x.id === secili; })[0], ac = r.acilis;
     var sureAd = r.sure + " gün içinde";
+    window.Senaryo?.goster({
+      hedef: "i-son", temel: asil, girdi: "Asıl alacak",
+      baslik: "Alacak tutarının takibe etkisi", etiket: ["Borçlu ödemesi", "Takip masrafı"],
+      not: "Takip ve ödeme aşaması aynı kalır. İşlemiş faiz girdisi sabit tutulur, dönem faizi yeni tutara göre hesaplanır.",
+      hesap(x) {
+        const y = takip(x).sonuc.asamalar.find(a => a.id === secili);
+        return [y.borclu, y.ek];
+      }
+    });
     function ad(x) { return x.id === "surede" ? "Ödeme emrinden sonra " + sureAd : x.ad; }
 
     $("o-borclu").textContent = tl(s.borclu);

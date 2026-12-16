@@ -42,6 +42,7 @@
   }
 
   function calistir() {
+    window.Senaryo?.sil();
     var tur = $("kl-tur").value;
     var g = { tur: tur, aylikFaiz: sayi("kl-faiz"), vade: sayi("kl-vade"), taksit: sayi("kl-taksit"),
               gelir: sayi("kl-gelir") || 0, pay: (sayi("kl-pay") === null ? 40 : sayi("kl-pay")) / 100, mevcut: sayi("kl-mevcut") || 0 };
@@ -49,6 +50,15 @@
     if (g.aylikFaiz === null || g.vade === null) { mesaj.textContent = "Faiz ve vadeyi girin; hesap otomatik çalışır."; return; }
     try {
       var r = L.hesapla(g), p = r.plan, h = [];
+    window.Senaryo?.goster({
+      hedef: "kl-sonuc", temel: r.girdi.taksit, girdi: "Aylık bütçe",
+      baslik: "Taksit bütçesi değişirse", etiket: ["Kredi tutarı", "Toplam ödeme"],
+      not: "Gelirden türetilen veya doğrudan girilen taksit bütçesi değişir. Vade ve faiz sabit kalır.",
+      hesap(x) {
+        const y = L.hesapla({ ...g, taksit: x });
+        return [y.anapara, y.plan.toplamGeriOdeme];
+      }
+    });
       h.push('<div class="kl-manset"><p>' + r.girdi.vade + " ayda en fazla <strong>" + tl0(r.anapara) + "</strong> " + TUR[tur] + " kredisi çekebilirsiniz.</p>" +
         "<p>Aylık taksit " + tl(p.taksit) + " (bütçeniz " + tl(r.girdi.taksit) + "); toplam geri ödeme " + tl(p.toplamGeriOdeme) + ".</p></div>");
       h.push('<div class="kl-kartlar">' +

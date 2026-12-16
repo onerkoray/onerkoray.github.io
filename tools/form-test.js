@@ -164,8 +164,41 @@ async function main() {
     var plan = await js("document.querySelectorAll('#plan-tablo tbody tr').length");
     ok("plan 24 satırı içeriyor", plan >= 24, plan);
     await js("__y('in-anapara','')");
+    ok("geçersiz kredi eski senaryoyu gizler", await js("document.querySelector('.sk-kiyas').hidden"));
     ok("boş tutarda uyarı", /Kredi tutarı/.test(await js("__m('sonuc')")));
 
+    console.log("Senaryo karşılaştırmaları");
+    const sk = require("../senaryo.js");
+    const barlar = sk.grafik([-20, 0, 40]);
+    ok("negatif kâr sıfırın solunda ve ölçek ortak", barlar[0][0] < barlar[0][2] &&
+      barlar[1][1] === 0 && barlar[2][0] === barlar[2][2] && Math.abs(barlar[0][1] * 2 - barlar[2][1]) < 1e-9);
+    ok("sıfır seri sonlu", sk.grafik([0,0,0]).flat().every(Number.isFinite));
+    const sinir = sk.senaryolar(100, 10, x => x < 100 ? null : [x, x * 2]);
+    ok("alt sınırda hesaplanamayan satır sıfır sayılmaz", !sinir[0].veri && sinir[2].veri[1] === 220);
+    for (const yol of ["maas-hesaplama","isveren-maliyeti-hesaplama","fazla-mesai-hesaplama","kidem-tazminati-hesaplama","emekli-calisan-maas-hesaplama","kdv-hesaplama","kredi-hesaplama","ne-kadar-kredi-cekebilirim","vadeli-mevduat-hesaplama","kira-getirisi-hesaplama","basabas-hesaplama","icra-masrafi-hesaplama"]) {
+      await ac(yol + "/");
+      ok(yol + " · iki ölçüt, üç oran ve üç senaryo", await js(`(() => {
+        const k = document.querySelector(".sk-kiyas");
+        if (!k || k.hidden) return false;
+        const d = k.querySelectorAll("button");
+        const mevcut = () => k.querySelector("tbody tr:nth-child(2)").textContent;
+        const once = mevcut();
+        return d.length === 5 && [...d].every(b => {
+          b.click();
+          return b.getAttribute("aria-pressed") === "true" && mevcut() === once &&
+            k.querySelectorAll("tbody tr").length === 3 && k.querySelectorAll("svg rect").length === 3 &&
+            !/NaN|Infinity|undefined/.test(k.textContent);
+        });
+      })()`));
+    }
+    await ac("kdv-hesaplama/");
+    await js("__y('p1-matrah','1000');document.querySelectorAll('[data-adim]')[2].click()");
+    ok("KDV · üst senaryoda matrah 1200", await js("document.querySelector('.sk-kiyas tbody tr:last-child th span').textContent") === "1.200,00");
+    await ac("basabas-hesaplama/");
+    await js("__y('sabit','54000')");
+    ok("yeni hesap öncesi eski karşılaştırma gizlenir", await js("document.querySelector('.sk-kiyas').hidden"));
+    await js("document.getElementById('be-form').requestSubmit()");
+    ok("karşılaştırma yeni giderle hesaplandı", await js("document.querySelector('.sk-kiyas tbody tr:nth-child(2) th span').textContent") === "54.000,00");
     console.log("Fatura");
     await ac("fatura-olusturma/");
     await js("(function(){var s=document.querySelector('#kalem-listesi .kalem-satir');" +
