@@ -60,3 +60,15 @@
   .konu-izgara, .rehber-konu, .konu-satir { grid-template-columns: minmax(0, 1fr); }
   .konu-izgara > a:nth-child(even) { padding-inline-start: 0; border-inline-start: 0; }
 }
+
+/* Ana sayfa ve rehberde aynı konu sırası. */
+.rehber-gecis { display: grid; justify-items: start; gap: .5rem; font-size: var(--step--1); }
+.rehber-gecis a { text-underline-offset: .22em; }
+.rehber-gecis a:first-child { font-weight: 650; }
+.rehber-gecis a:last-child { color: var(--text-muted); }
+#konu-sec, .katalog-bolum[id] { scroll-margin-top: 6rem; }
+@media (min-width: 64rem) {
+  :is(.konu-rehberi,.rehber-hero) .konu-izgara { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  :is(.konu-rehberi,.rehber-hero) .konu-izgara > a { padding: 1rem; border-inline-start: 1px solid var(--rule); }
+  :is(.konu-rehberi,.rehber-hero) .konu-izgara > a:nth-child(3n+1) { padding-inline-start: 0; border-inline-start: 0; }
+}

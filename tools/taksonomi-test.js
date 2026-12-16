@@ -109,6 +109,15 @@ dogru("iki kategori aynı izi paylaşmıyor",
 var konular = JSON.parse(fs.readFileSync(path.join(KOK, "tools", "arac-konulari.json"), "utf8"));
 var filtreler = Array.from(ana.matchAll(/data-filter="([^"]+)"/g), x=>x[1]).filter(a=>a!=="hepsi");
 dogru("konu ve filtre sırası aynı", filtreler.join() === konular.map(k=>k.id).join());
+var rehber = fs.readFileSync(path.join(KOK, "rehber/index.html"), "utf8");
+var dizin = fs.readFileSync(path.join(KOK, "araclar/index.html"), "utf8");
+dogru("rehber çapaları benzersiz", new Set(konular.map(g=>g.rehber)).size===konular.length);
+dogru("ana sayfa, rehber ve araçlar karşılıklı bağlı", konular.every(g=>{
+  const bolum = rehber.split('<section class="rehber-konu" id="'+g.rehber+'"')[1]?.split('</section>')[0];
+  return ana.includes('href="rehber/#'+g.rehber+'"') && bolum &&
+    bolum.includes('href="../araclar/#'+g.id+'"') && bolum.includes('href="../'+g.okuma+'"') &&
+    dizin.includes('href="../rehber/#'+g.rehber+'"');
+}));
 var secim = konular.flatMap(k=>k.araclar);
 dogru("her araç tek konuda", new Set(secim).size===kartlar.length && secim.length===kartlar.length);
 dogru("her filtrede araç var", konular.every(k=>k.araclar.length>0));

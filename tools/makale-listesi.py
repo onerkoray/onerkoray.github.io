@@ -219,6 +219,17 @@ def kategori_blogu(yazilar, kategoriler, bas, bit):
         grup = [y for y in kalan if y["kategori"] == k]
         p.append('        <section class="ed-bolum" id="%s" data-bolum-id="%s" aria-labelledby="%s-baslik">' % (k, k, k))
         p.append('          <div class="ed-rule"><h2 id="%s-baslik">%s</h2></div>' % (k, kategoriler[k].replace("&", "&amp;")))
+        # Yazı kategorileri ile araç konuları bire bir örtüşmez.
+        yollar = {
+            "maas-tazminat": [("bordro", "Bordro kontrolü"), ("calisma", "İşten ayrılma")],
+            "emeklilik-sosyal-guvenlik": [("sgk", "Emeklilik planı")],
+            "vergi-belge": [("vergi", "Beyan ve ödeme")],
+            "kredi-finans": [("finans", "Borç"), ("birikim", "Birikim"), ("konut", "Konut"), ("isletme", "İşletme")],
+            "mevzuat": [("hukuk", "Dava ve takip giderleri"), ("vergi", "Mali takvim")],
+        }
+        if k in yollar:
+            baglar = ['<a href="../rehber/#%s">%s</a>' % x for x in yollar[k]]
+            p.append('          <p class="ed-kicker">Hesaplama rehberi · ' + ' · '.join(baglar) + '</p>')
         p.append('          <ul class="ed-list">')
         for y in grup:
             p.append(satir(y, "", "../").rstrip("\n")

@@ -70,8 +70,18 @@ function izListeleri(s) {
 }
 
 var hata = [];
-var gorunurSayisi = 0, ldSayisi = 0, ucSeviye = 0, izsizGoruldu = {};
+var gorunurSayisi = 0, ldSayisi = 0, dortSeviye = 0, izsizGoruldu = {};
 
+var konular = JSON.parse(fs.readFileSync(path.join(KOK, "tools/arac-konulari.json"), "utf8"));
+konular.forEach(function (g) {
+  g.araclar.forEach(function (slug) {
+    var kaynak = fs.readFileSync(path.join(KOK, slug, "index.html"), "utf8");
+    var iz = izListeleri(kaynak)[0];
+    var o = iz && iz.itemListElement;
+    if (!o || o.length !== 4 || o[2].name !== g.ad || o[2].item !== "https://korayoner.dev/araclar/#" + g.id)
+      hata.push(slug + ": beklenen konu " + g.ad);
+  });
+});
 dosyalar(KOK).forEach(function (p) {
   var goreli = path.relative(KOK, p).replace(/\\/g, "/");
   var s = fs.readFileSync(p, "utf8");
@@ -88,7 +98,7 @@ dosyalar(KOK).forEach(function (p) {
   if (liste) {
     ldSayisi++;
     var o = liste.itemListElement || [];
-    if (o.length === 3) ucSeviye++;
+    if (o.length === 4) dortSeviye++;
     o.forEach(function (x, i) {
       if (x.position !== i + 1) hataEkle("sıra numarası " + x.position + " (beklenen " + (i + 1) + ")");
     });
@@ -135,7 +145,7 @@ function dogru(iddia, kosul, aciklama) {
 // --- KONTROL ---------------------------------------------------------
 dogru("görünür izler bulundu", gorunurSayisi >= 100, "bulunan: " + gorunurSayisi);
 dogru("BreadcrumbList'ler okundu", ldSayisi >= 100, "okunan: " + ldSayisi);
-dogru("üç seviyeli yollar var (makaleler)", ucSeviye >= 20, "üç seviyeli: " + ucSeviye);
+dogru("dört seviyeli yollar var (makaleler)", dortSeviye >= 20, "dört seviyeli: " + dortSeviye);
 Object.keys(IZSIZ).forEach(function (k) {
   dogru("IZSIZ listesindeki sayfa hâlâ izsiz LD taşıyor: " + k, !!izsizGoruldu[k],
     "listeden çıkarın");
@@ -145,5 +155,5 @@ dogru("iz ile BreadcrumbList tutarlı", hata.length === 0, hata.join("\n  "));
 
 if (!process.exitCode) {
   console.log("İz: " + gorunurSayisi + " görünür iz, " + ldSayisi +
-    " BreadcrumbList (" + ucSeviye + " üç seviyeli); hepsi tutarlı.");
+    " BreadcrumbList (" + dortSeviye + " dört seviyeli); hepsi tutarlı.");
 }

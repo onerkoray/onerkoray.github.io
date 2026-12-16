@@ -29,6 +29,37 @@ for (const grup of konular) for (const slug of grup.araclar) {
   if (konu.has(slug)) throw Error("İki konuda araç: " + slug);
   konu.set(slug, grup);
 }
+// Aynı başlık ve eski rehber çapaları tüm giriş noktalarında korunur.
+function rehberBag(id) {
+  const g = konular.find(x => x.id === id);
+  return '<a href="../rehber/#' + g.rehber + '">' + esc(g.soru) + '</a>';
+}
+function konuNav(html, ana) {
+  const etiket = ana ? "Konu rehberleri" : "Rehber konuları";
+  const bas = '<nav class="konu-izgara" aria-label="' + etiket + '">';
+  if (!html.includes(bas)) throw Error(etiket);
+  const satirlar = konular.map(g => '        <a href="' + (ana ? 'rehber/' : '') + '#' + g.rehber +
+    '"><strong>' + esc(g.ad) + '</strong><small>' + esc(g.soru) +
+    '</small><span class="konu-ok" aria-hidden="true">' + (ana ? '→' : '↓') + '</span></a>');
+  return html.replace(new RegExp(bas + "[^]*?</nav>"), [bas, ...satirlar, '      </nav>'].join("\n"));
+}
+function rehberSayfasi() {
+  let html = konuNav(oku("rehber/index.html"), false);
+  for (const g of konular) {
+    const bas = '<h2 id="' + g.rehber + '-baslik">';
+    if (!html.includes(bas) || !existsSync(join(KOK,g.okuma.split("#")[0],"index.html")))
+      throw Error("Rehber hedefi eksik: " + g.ad);
+    const bag = '<p class="rehber-gecis"><a href="../araclar/#' + g.id + '">' + g.araclar.length +
+      ' aracı incele</a><a href="../' + g.okuma + '">' + esc(g.baslik) + '</a><a href="#konu-sec">Konulara dön ↑</a></p>';
+    const alan = new RegExp(bas + "[^]*?</h2>([^]*?)\\s*</header>");
+    if (!alan.test(html)) throw Error("Eksik rehber başlığı: " + g.ad);
+    html = html.replace(alan, (_, metin) => {
+      const giris = metin.replace(/\s*<p class="rehber-gecis">[^]*?<\/p>/g, "");
+      return bas + esc(g.ad) + "</h2>" + giris + "\n        " + bag + "\n      </header>";
+    });
+  }
+  return html;
+}
 function konuKarti(html, slug) {
   const grup = konu.get(slug);
   if (!grup) throw Error("Konusu eksik: " + slug);
@@ -102,7 +133,7 @@ function araclar() {
   for (const b of bolum) {
     out.push('        <section class="katalog-bolum" id="' + b.k + '" data-bolum-id="' + b.k + '" aria-labelledby="' + b.k + '-baslik">',
       '          <h2 id="' + b.k + '-baslik">' + esc(b.ad) + ' <span class="katalog-sayi">' + b.araclar.length + " araç</span></h2>",
-      "          <p>" + esc(b.aciklama) + "</p>",
+      "          <p>" + esc(b.aciklama) + " " + rehberBag(b.k) + "</p>",
       '          <ul class="project-grid">');
     for (const a of b.araclar) out.push(kartUyarla(konuKarti(K[a.dosya.split("/")[0]], a.dosya.split("/")[0]), a));
     out.push("          </ul>", "        </section>");
@@ -183,6 +214,8 @@ function zincir(s, adlar, icerik) {
   }
   if (s.type === "arac" || (s.type === "metodoloji" && ata)) {
     const z = [ana, { ad: "Araçlar", url: SITE + "/araclar/" }];
+    const grup = konu.get(s.dosya.split("/")[0]);
+    if (grup) z.push({ ad: grup.ad, url: SITE + "/araclar/#" + grup.id });
     if (ata) z.push({ ad: adlar[ata.url], url: ata.url });
     return [...z, ben];
   }
@@ -383,7 +416,8 @@ export function sayfalar() {
     .replace(/(<div class="chips" role="group" aria-label="Kategori filtresi">)[\s\S]*?<\/div>/, "$1\n"+filters+"\n        </div>")
     .replace(/<li class="project-card(?: reveal)?" data-one[^>]*>[\s\S]*?<\/li>/g, html=>konuKarti(html,html.match(/<h3><a href="(?:\.?\/)?([^/"]+)/)[1]));
   const out = {
-    "index.html": home,
+    "index.html": konuNav(home, true),
+    "rehber/index.html": rehberSayfasi(),
     "araclar/index.html": h,
     "ana-araclar.json": JSON.stringify(kart.filter((html) => !/\bdata-one\b/.test(html.split(">")[0]))) + "\n"
   };

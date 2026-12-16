@@ -16,7 +16,11 @@
       "teklif-karsilastirma",
       "vergi-kamasi-hesaplama",
       "zam-hesaplama"
-    ]
+    ],
+    "rehber": "bordro",
+    "soru": "Brüt ücretimden elime ne kadar geçer?",
+    "okuma": "makaleler/net-maas-mi-brut-maas-mi/",
+    "baslik": "Net ve brüt ücret farkı"
   },
   {
     "id": "calisma",
@@ -29,7 +33,11 @@
       "issizlik-maasi-hesaplama",
       "isten-ayrilma-hesaplama",
       "kidem-tazminati-hesaplama"
-    ]
+    ],
+    "rehber": "calisma",
+    "soru": "İşten ayrılırsam hangi ödemeleri alırım?",
+    "okuma": "makaleler/istifa-edince-kidem-tazminati/",
+    "baslik": "İstifa ve kıdem tazminatı"
   },
   {
     "id": "emeklilik-sosyal-guvenlik",
@@ -44,7 +52,11 @@
       "rapor-parasi-hesaplama",
       "sgk-idari-para-cezasi-hesaplama",
       "sigortalilik-statuleri"
-    ]
+    ],
+    "rehber": "sgk",
+    "soru": "Ne zaman emekli olabilirim?",
+    "okuma": "makaleler/emekliligin-finansal-matematigi/",
+    "baslik": "Emekliliğin finansal matematiği"
   },
   {
     "id": "vergi-belge",
@@ -63,7 +75,11 @@
       "otv-hesaplama",
       "serbest-meslek-makbuzu-hesaplama",
       "veraset-ve-intikal-vergisi-hesaplama"
-    ]
+    ],
+    "rehber": "vergi",
+    "soru": "Hangi geliri ne zaman beyan ederim?",
+    "okuma": "makaleler/kira-geliri-istisnasi-siniri/",
+    "baslik": "Kira gelirinde istisna sınırı"
   },
   {
     "id": "kredi-finans",
@@ -78,7 +94,11 @@
       "kredi-karti-borcu-hesaplama",
       "ne-kadar-kredi-cekebilirim",
       "pesin-mi-taksit-mi"
-    ]
+    ],
+    "rehber": "finans",
+    "soru": "Krediyi erken kapatmak avantajlı mı?",
+    "okuma": "makaleler/krediyi-erken-kapatmak-mantikli-mi/",
+    "baslik": "Erken kapatma maliyeti"
   },
   {
     "id": "birikim",
@@ -95,7 +115,11 @@
       "kisisel-enflasyon",
       "tl-mi-doviz-mi-hesaplama",
       "vadeli-mevduat-hesaplama"
-    ]
+    ],
+    "rehber": "birikim",
+    "soru": "Birikimim alım gücünü korudu mu?",
+    "okuma": "makaleler/mevduat-faizi-enflasyon-reel-getiri/",
+    "baslik": "Faiz ve reel getiri"
   },
   {
     "id": "konut",
@@ -105,7 +129,11 @@
       "ev-almak-mi-kiralamak-mi",
       "kira-artisi-hesaplama",
       "kira-getirisi-hesaplama"
-    ]
+    ],
+    "rehber": "konut",
+    "soru": "Ev almak mı, kiralamak mı?",
+    "okuma": "makaleler/kiraya-vermek-icin-ev-almak-mantikli-mi/",
+    "baslik": "Konut yatırımında kira getirisi"
   },
   {
     "id": "isletme",
@@ -117,7 +145,11 @@
       "nakit-koprusu",
       "ucret-kar-payi-optimizasyonu",
       "yatirim-fizibilite-hesaplama"
-    ]
+    ],
+    "rehber": "isletme",
+    "soru": "Satışlar artarken nakit neden azalır?",
+    "okuma": "makaleler/ciro-artarken-nakit-neden-azalir/",
+    "baslik": "Ciro ile nakit arasındaki fark"
   },
   {
     "id": "hukuk",
@@ -127,6 +159,10 @@
       "dava-harci-hesaplama",
       "icra-masrafi-hesaplama",
       "vekalet-ucreti-hesaplama"
-    ]
+    ],
+    "rehber": "hukuk",
+    "soru": "Dava ve takip giderleri nasıl ayrılır?",
+    "okuma": "dava-harci-hesaplama/#tarife",
+    "baslik": "Harç tarifesi ve hesaplama yöntemi"
   }
 ]
