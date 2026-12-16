@@ -17,7 +17,7 @@
               <p>Takibi açma masrafı ve borcu her aşamada kapatma tutarı: tahsil harcı, vekâlet ücreti, kanuni faiz;
               alacaklının eline geçen para ve cezaevi harcı.</p>
               <p class="project-links"><a href="icra-masrafi-hesaplama/">Aracı aç</a> · <a href="dava-harci-hesaplama/">Dava harcı</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-12-15">15 Aralık 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-16">16 Aralık 2026</time></p>
             </div>
           </li>
 <li class="project-card reveal" data-cat="finans" data-tags="vekalet ücreti hesaplama aaüt 2026 2027 avukatlık asgari ücret tarifesi karşı vekalet ücreti avukat ücreti nispi maktu icra vekalet ücreti arabuluculuk tazminat kısmi ret seri dava">
@@ -201,7 +201,7 @@
               <p>Emekli olup çalışanın neti ve işverene maliyeti: SGDP %7,5 işçi, %24,75 işveren, işsizlik primi yok.
               Brütte anlaşınca işverene pahalı, netle anlaşınca ucuz; emekli olmayan çalışanla yan yana.</p>
               <p class="project-links"><a href="emekli-calisan-maas-hesaplama/">Aracı aç</a> · <a href="isveren-maliyeti-hesaplama/">İşveren maliyeti</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-10-02">2 Ekim 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-16">16 Aralık 2026</time></p>
             </div>
           </li>
 <li class="project-card reveal" data-cat="maas" data-tags="işveren maliyeti sgk işveren payı bordro maliyeti çalışan maliyeti prim indirimi 2 puan 5 puan imalat teşvik">
@@ -210,7 +210,7 @@
               <h3><a href="isveren-maliyeti-hesaplama/">İşveren Maliyeti Hesaplama 2026</a></h3>
               <p>Bir çalışan işverene ne kadara mal oluyor? Brüt ya da net ücretten aylık ve yıllık maliyet, SGK işveren payı ve prim indirimi (imalat dışı 2, imalat 5 puan) dahil.</p>
               <p class="project-links"><a href="isveren-maliyeti-hesaplama/">Aracı aç</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-09-25">25 Eylül 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-16">16 Aralık 2026</time></p>
             </div>
           </li>
 <li class="project-card reveal" data-cat="vergi" data-tags="dilim kayması vergi dilimi tarife enflasyon yeniden değerleme oranı tüfe asgari ücret gelir vergisi eşik gizli vergi bracket creep">
@@ -239,7 +239,7 @@
               <h3><a href="fazla-mesai-hesaplama/">Fazla Mesai Ücreti Hesaplama 2026</a></h3>
               <p>%50 ve %25 zamlı saatlerin brütü değil, elinize geçen neti. Aynı mesai ocakta ve aralıkta farklı para bırakır — 12 ay karşılaştırmalı.</p>
               <p class="project-links"><a href="fazla-mesai-hesaplama/">Aracı aç</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-09-23">23 Eylül 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-16">16 Aralık 2026</time></p>
             </div>
           </li>
 <li class="project-card reveal" data-cat="vergi" data-tags="serbest meslek makbuzu smm stopaj kdv tevkifat brütten nete freelance">
@@ -277,7 +277,7 @@
               <p class="card-badges" aria-hidden="true"><span>Yeni</span></p>
               <p>Yatırımlık konutun brüt ve net kira getirisi, kira vergisi ve amortisman süresi. Mevduatı yakalamak için konutun yılda ne kadar değer kazanması gerekir?</p>
               <p class="project-links"><a href="kira-getirisi-hesaplama/">Aracı aç</a> · <a href="kira-geliri-vergisi-hesaplama/">Kira vergisi</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-09-25">25 Eylül 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-16">16 Aralık 2026</time></p>
             </div>
           </li>
 <li class="project-card reveal" data-cat="finans" data-tags="kişisel enflasyon kendi enflasyonum tüfe sepet laspeyres katkı ayrıştırması zam yetti mi alım gücü reel kayıp">
@@ -342,7 +342,7 @@
           </li>
 <li class="project-card reveal" data-cat="finans" data-tags="başabaş başa baş kar kâr zarar komisyon maliyet ciro fiyat satış kapasite işletme hedef">
 <div class="karo karo--finans" data-karo="basabas-hesaplama" aria-hidden="true"><span class="karo-ikon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M5 17 19 5M5 9l14 8"/><circle cx="11" cy="12" r="2"/></svg></span></div><div class="project-body"><h3><a href="basabas-hesaplama/">Başabaş ve Hedef Kâr</a></h3><p>Kaç satışla giderlerinizi karşılıyorsunuz? Komisyon dahil başabaş adedi, hedef kâr için gereken fiyat, kapasite kontrolü ve fiyat senaryoları.</p><p class="project-links"><a href="basabas-hesaplama/">Satış planını hesapla</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-09-23">23 Eylül 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-16">16 Aralık 2026</time></p>
             </div>
           </li>
 <li class="project-card reveal" data-cat="finans" data-tags="yatırım fizibilite net bugünkü değer nbd npv irr mirr iç verim proje sermaye geri ödeme">
@@ -367,7 +367,7 @@
               <p class="card-badges" aria-hidden="true"><span>Yeni</span></p>
               <p>Gelirinizden ayırabileceğiniz taksitten KKDF ve BSMV dahil çekebileceğiniz en yüksek kredi tutarı; vade ve faizin bu tutarı nasıl değiştirdiği.</p>
               <p class="project-links"><a href="ne-kadar-kredi-cekebilirim/">Aracı aç</a> · <a href="kredi-hesaplama/">Ödeme planı</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-09-25">25 Eylül 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-16">16 Aralık 2026</time></p>
             </div>
           </li>
 <li class="project-card reveal" data-cat="finans" data-tags="erken kapatma kredi kapatma tazminat tkhk 27 37 yatırım mı kredi mi başabaş getiri eşiği kısmi ödeme faiz indirimi">
@@ -419,7 +419,7 @@
               <h3><a href="vadeli-mevduat-hesaplama/">Vadeli Mevduat Faizi Hesaplama 2026</a></h3>
               <p>Anapara, yıllık faiz oranı ve vadeye göre brüt faizi, stopaj kesintisini ve net getiriyi güncel oranlarla hesaplayın.</p>
               <p class="project-links"><a href="vadeli-mevduat-hesaplama/">Aracı aç</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-09-13">13 Eylül 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-16">16 Aralık 2026</time></p>
             </div>
           </li>
 <li class="project-card reveal" data-cat="finans" data-tags="altın mı dolar mı mevduat mı gram altın getirisi dolar getirisi euro mevduat getirisi reel getiri enflasyon yatırım karşılaştırma geçmiş getiri stopaj">

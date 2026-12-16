@@ -53,6 +53,8 @@ ui.input('oto-model','');ok(!ui.nodes['oto-out'].innerHTML.includes('rs-number')
 for(const slug of ['maas-hesaplama','otv-hesaplama','mtv-hesaplama']){
   const html=fs.readFileSync(path.join(root,slug,'index.html'),'utf8');
   const styles=[...html.matchAll(/rel="stylesheet" href="([^"]+)"/g)].map(m=>m[1].split('?')[0]);
-  assert.deepEqual(styles,['../style.css','../arac-bilesenleri.css']);checks++;
+  const expected=['../style.css','../arac-bilesenleri.css'];
+  if(slug==='maas-hesaplama') expected.push('../senaryo.css');
+  assert.deepEqual(styles,expected);checks++;
 }
 console.log(checks+' sonuç yüzeyi kontrolü geçti.');

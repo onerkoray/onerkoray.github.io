@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/atom.xml</id>
-  <updated>2026-12-16T06:31:09+00:00</updated>
+  <updated>2026-12-16T16:58:34+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -24,7 +24,7 @@
     <link href="https://korayoner.dev/icra-masrafi-hesaplama/"/>
     <id>https://korayoner.dev/icra-masrafi-hesaplama/</id>
     <published>2026-12-15T16:09:28+03:00</published>
-    <updated>2026-12-15T16:40:42+03:00</updated>
+    <updated>2026-12-16T16:58:34+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>İcra takibi açma masrafı ve borcu kapatma tutarı: tahsil harcı, vekâlet ücreti, kanuni faiz ve cezaevi harcı, ödemenin yapıldığı aşamaya göre. 2026 tarifesi.</summary>
   </entry>
@@ -444,7 +444,7 @@
     <link href="https://korayoner.dev/emekli-calisan-maas-hesaplama/"/>
     <id>https://korayoner.dev/emekli-calisan-maas-hesaplama/</id>
     <published>2026-10-02T04:28:22+03:00</published>
-    <updated>2026-10-02T08:29:42+03:00</updated>
+    <updated>2026-12-16T16:58:34+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>Emekli olup çalışanın net maaşı ve işverene maliyeti: SGDP %7,5 işçi, %22,5 işveren, işsizlik primi yok. Emekli olmayan çalışanla karşılaştırma, 2026.</summary>
   </entry>
@@ -624,7 +624,7 @@
     <link href="https://korayoner.dev/kira-getirisi-hesaplama/"/>
     <id>https://korayoner.dev/kira-getirisi-hesaplama/</id>
     <published>2026-09-25T23:49:14+03:00</published>
-    <updated>2026-09-25T23:49:14+03:00</updated>
+    <updated>2026-12-16T16:58:34+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>Yatırımlık konut ne kazandırır? Brüt ve net kira getirisi, kira vergisi, amortisman süresi ve mevduatı yakalamak için gereken yıllık değer artışı.</summary>
   </entry>
@@ -634,7 +634,7 @@
     <link href="https://korayoner.dev/ne-kadar-kredi-cekebilirim/"/>
     <id>https://korayoner.dev/ne-kadar-kredi-cekebilirim/</id>
     <published>2026-09-25T23:49:14+03:00</published>
-    <updated>2026-09-25T23:49:14+03:00</updated>
+    <updated>2026-12-16T16:58:34+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>Maaşımla ne kadar kredi çekebilirim? Gelirinizden ayırabileceğiniz taksitten KKDF ve BSMV dahil çekilebilecek ihtiyaç, taşıt ya da konut kredisi tutarı.</summary>
   </entry>
@@ -824,7 +824,7 @@
     <link href="https://korayoner.dev/basabas-hesaplama/"/>
     <id>https://korayoner.dev/basabas-hesaplama/</id>
     <published>2026-09-22T18:15:53+03:00</published>
-    <updated>2026-09-23T17:32:11+03:00</updated>
+    <updated>2026-12-16T16:58:34+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>Kaç satışla giderlerinizi karşılıyorsunuz? Komisyon dahil başabaş adedi, hedef kâr, kapasite kontrolü ve gerekli satış fiyatını hesaplayın.</summary>
   </entry>
@@ -1434,7 +1434,7 @@
     <link href="https://korayoner.dev/fazla-mesai-hesaplama/"/>
     <id>https://korayoner.dev/fazla-mesai-hesaplama/</id>
     <published>2026-09-07T00:00:00+03:00</published>
-    <updated>2026-09-23T17:26:12+03:00</updated>
+    <updated>2026-12-16T16:58:34+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>Fazla mesai ücreti: %50 ve %25 zamlı saatlerin brüt karşılığı ve — asıl önemlisi — elinize geçen net. Aynı mesai ocakta ve aralıkta farklı para bırakır.</summary>
   </entry>
@@ -1444,7 +1444,7 @@
     <link href="https://korayoner.dev/isveren-maliyeti-hesaplama/"/>
     <id>https://korayoner.dev/isveren-maliyeti-hesaplama/</id>
     <published>2026-09-07T00:00:00+03:00</published>
-    <updated>2026-09-25T20:50:06+03:00</updated>
+    <updated>2026-12-16T16:58:34+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>Çalışan işverene ne kadara mal oluyor? Brüt ya da net ücretten aylık ve yıllık maliyet, SGK işveren payı ve prim indirimi (imalat dışı 2, imalat 5 puan), 2026.</summary>
   </entry>
@@ -1574,7 +1574,7 @@
     <link href="https://korayoner.dev/kidem-tazminati-hesaplama/"/>
     <id>https://korayoner.dev/kidem-tazminati-hesaplama/</id>
     <published>2026-07-18T16:35:39+03:00</published>
-    <updated>2026-09-14T08:49:31+03:00</updated>
+    <updated>2026-12-16T16:58:34+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>2026 kıdem tazminatı hesaplama: güncel tavan, giydirilmiş brüt ücret, damga vergisi ve ihbar tazminatıyla gün gün hesaplayın, PDF rapor alın.</summary>
   </entry>
@@ -1634,7 +1634,7 @@
     <link href="https://korayoner.dev/kredi-hesaplama/"/>
     <id>https://korayoner.dev/kredi-hesaplama/</id>
     <published>2026-07-17T23:08:46+03:00</published>
-    <updated>2026-11-29T14:59:34+03:00</updated>
+    <updated>2026-12-16T16:58:34+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>Bankanın ilan ettiği faiz ödeyeceğiniz maliyet değildir. KKDF, BSMV ve masraflarla yıllık maliyet oranı, ödeme planı, erken kapama ve ek ödeme senaryoları.</summary>
   </entry>
@@ -1644,7 +1644,7 @@
     <link href="https://korayoner.dev/vadeli-mevduat-hesaplama/"/>
     <id>https://korayoner.dev/vadeli-mevduat-hesaplama/</id>
     <published>2026-07-17T23:08:46+03:00</published>
-    <updated>2026-09-13T18:14:26+03:00</updated>
+    <updated>2026-12-16T16:58:34+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>Vadeli mevduat faizi hesaplama: anapara, faiz oranı ve vadeye göre brüt faiz, stopaj kesintisi ve net getiri. Güncel stopaj oranlarıyla.</summary>
   </entry>
@@ -1674,7 +1674,7 @@
     <link href="https://korayoner.dev/maas-hesaplama/"/>
     <id>https://korayoner.dev/maas-hesaplama/</id>
     <published>2026-07-16T13:16:17+03:00</published>
-    <updated>2026-11-29T14:59:34+03:00</updated>
+    <updated>2026-12-16T16:58:34+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>2026 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2026 geçmiş yıllar ve netten brüte dahil.</summary>
   </entry>
@@ -1684,7 +1684,7 @@
     <link href="https://korayoner.dev/kdv-hesaplama/"/>
     <id>https://korayoner.dev/kdv-hesaplama/</id>
     <published>2026-07-14T23:15:36+03:00</published>
-    <updated>2026-10-26T08:07:04+03:00</updated>
+    <updated>2026-12-16T16:58:34+03:00</updated>
     <category term="vergi-belge" label="Vergi &amp; Belge"/>
     <summary>KDV hesaplama aracı: KDV hariç tutara KDV ekleyin veya KDV dahil tutardan KDV'yi ayırın. %1, %10 ve %20 oranlarıyla anında KDV hesaplama.</summary>
   </entry>
