@@ -471,16 +471,22 @@ def main():
 
     # 11) ana sayfa kategori filtresi
     #
-    # Kart filtresi TAM ESITLIK ile calisiyor (cat === activeCat). Bir kartin
-    # data-cat degeri hicbir chip'in data-filter degeriyle eslesmiyorsa o kart
-    # "Tumu" disinda HICBIR filtrede gorunmez. Sayfa bozulmadigi icin bu
-    # sessizce yasar: kredi araci tam olarak boyle kaybolmustu
-    # (data-cat="finans", boyle bir chip yok).
+    # İlk kartlar HTML'de, kalanlar ana-araclar.json içinde.
+    # Filtreler konu anahtarını kullanır. data-cat yalnızca kart rengini belirler.
     kok_html = os.path.join(KOK, "index.html")
     if os.path.exists(kok_html):
         h = io.open(kok_html, encoding="utf-8").read()
-        kategoriler = set(re.findall(r'data-cat="([a-z]+)"', h))
-        filtreler = set(re.findall(r'data-filter="([a-z]+)"', h)) - {"hepsi"}
+        with io.open(os.path.join(KOK, "ana-araclar.json"), encoding="utf-8") as kaynak:
+            kartlar = h + "\n".join(json.load(kaynak))
+        araclar = re.findall(r'<li class="project-card[^>]* data-tags="[^>]*>', kartlar)
+        konular = []
+        for kart in araclar:
+            konu = re.findall(r'data-konu="([a-z0-9-]+)"', kart)
+            if len(konu) != 1:
+                bulgu("KONU EKSIK", "index.html", "Her araç kartının bir konusu olmalı")
+            konular.extend(konu)
+        kategoriler = set(konular)
+        filtreler = set(re.findall(r'data-filter="([a-z0-9-]+)"', h)) - {"hepsi"}
         for c in sorted(kategoriler - filtreler):
             bulgu("KATEGORI FILTRESIZ", "index.html",
                   '"%s" kategorisinde kart var ama o filtre yok' % c)
