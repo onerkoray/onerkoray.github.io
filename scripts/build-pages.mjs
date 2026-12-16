@@ -256,7 +256,10 @@ function ldYaz(html, yeni) {
     if (eski.includes("\n")) {
       const satirBas = html.lastIndexOf("\n", i) + 1;
       const girinti = html.slice(satirBas, i).match(/^\s*/)[0];
-      metin = "[\n" + ogeler.map((o) => girinti + "  " + o).join(",\n") + "\n" + girinti + "]";
+      // Araç üreteçlerinin çok satırlı JSON biçimini koru.
+      metin = /\{\s*\n/.test(eski)
+        ? JSON.stringify(JSON.parse(ayni), null, 2).replace(/\n/g, "\n" + girinti)
+        : "[\n" + ogeler.map((o) => girinti + "  " + o).join(",\n") + "\n" + girinti + "]";
     } else metin = "[" + ogeler.join(", ") + "]";
     return html.slice(0, bas) + metin + html.slice(j + 1);
   }
