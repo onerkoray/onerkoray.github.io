@@ -6,7 +6,34 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 67 hesaplama aracı ve arkalarındaki mevzuatı anlatan 88 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 15 Dec 2026 14:36:52 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 05:53:16 GMT</lastBuildDate>
+    <item>
+      <title>Emekliye İlave İyileştirme: Ocak 2027 Hesabı</title>
+      <link>https://korayoner.dev/makaleler/emekliye-ilave-iyilestirme-ocak-2027/</link>
+      <guid>https://korayoner.dev/makaleler/emekliye-ilave-iyilestirme-ocak-2027/</guid>
+      <pubDate>Wed, 04 Nov 2026 11:46:17 GMT</pubDate>
+      <dcterms:modified>2026-12-16T08:53:16+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>Bakanlık Ocak 2027 için yasal zamın üstüne iyileştirme çalışıyor; rakam yok. Program'daki pay, bin liranın faturası ve seyyanen, oran, taban farkı hesaplandı.</description>
+    </item>
+    <item>
+      <title>SGK'ya Devlet Katkısı Kalktı: Ne Değişti?</title>
+      <link>https://korayoner.dev/makaleler/sgk-devlet-katkisi-kalkti/</link>
+      <guid>https://korayoner.dev/makaleler/sgk-devlet-katkisi-kalkti/</guid>
+      <pubDate>Tue, 13 Oct 2026 03:02:21 GMT</pubDate>
+      <dcterms:modified>2026-12-16T08:53:16+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>Hazine 1 Ağustos 2026'dan beri SGK'ya primlerin dörtte biri kadar katkı ödemiyor. Prim, emekli aylığı ve teşvikler aynı; 2025 fazlası katkısız 852,9 milyar TL açık.</description>
+    </item>
+    <item>
+      <title>SGK Kapsamı 1,5 Milyon Azaldı mı? Ağustos 2026</title>
+      <link>https://korayoner.dev/makaleler/sgk-kapsami-agustos-2026/</link>
+      <guid>https://korayoner.dev/makaleler/sgk-kapsami-agustos-2026/</guid>
+      <pubDate>Thu, 26 Nov 2026 11:37:00 GMT</pubDate>
+      <dcterms:modified>2026-12-16T08:53:16+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>SGK'nın Ağustos 2026 tablosunda kapsam bir yılda 1,52 milyon kişi azaldı; düşüşün tamamı yöntemi değişen bağımlı sayısında. Ücretli sigortalı 295 bin arttı.</description>
+    </item>
     <item>
       <title>İŞKUR 19 Bin TL Maaş Değil: Günde 1.375 TL</title>
       <link>https://korayoner.dev/makaleler/iskur-19-bin-tl-gercekte-ne/</link>
@@ -186,15 +213,6 @@
       <dcterms:modified>2026-12-06T11:15:01+03:00</dcterms:modified>
       <category>Vergi &amp; Belge</category>
       <description>Enflasyon açıklamaları, Ocak ve Temmuz zamları, MTV, emlak ve gelir vergisi son günleri. Hangi tarihin hangi hesabı değiştirdiği, takvime eklenebilir.</description>
-    </item>
-    <item>
-      <title>Emekliye İlave İyileştirme: Ocak 2027 Hesabı</title>
-      <link>https://korayoner.dev/makaleler/emekliye-ilave-iyilestirme-ocak-2027/</link>
-      <guid>https://korayoner.dev/makaleler/emekliye-ilave-iyilestirme-ocak-2027/</guid>
-      <pubDate>Wed, 04 Nov 2026 11:46:17 GMT</pubDate>
-      <dcterms:modified>2026-12-06T10:53:40+03:00</dcterms:modified>
-      <category>Emeklilik &amp; Sosyal Güvenlik</category>
-      <description>Bakanlık Ocak 2027 için yasal zamın üstüne iyileştirme çalışıyor; rakam yok. Program'daki pay, bin liranın faturası ve seyyanen, oran, taban farkı hesaplandı.</description>
     </item>
     <item>
       <title>Ocak 2027 Zammı En Düşük Emekli Aylığına Yansır mı?</title>
@@ -393,24 +411,6 @@
       <dcterms:modified>2026-11-29T14:33:32+03:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>İşten ayrılınca eline ne zaman ne geçer? Fesih türüne göre kıdem, ihbar, yıllık izin, son ay ücreti ve işsizlik maaşı — tek ekranda, ödeme takvimiyle.</description>
-    </item>
-    <item>
-      <title>SGK Kapsamı 1,5 Milyon Azaldı mı? Ağustos 2026</title>
-      <link>https://korayoner.dev/makaleler/sgk-kapsami-agustos-2026/</link>
-      <guid>https://korayoner.dev/makaleler/sgk-kapsami-agustos-2026/</guid>
-      <pubDate>Thu, 26 Nov 2026 11:37:00 GMT</pubDate>
-      <dcterms:modified>2026-11-26T14:37:00+03:00</dcterms:modified>
-      <category>Emeklilik &amp; Sosyal Güvenlik</category>
-      <description>SGK'nın Ağustos 2026 tablosunda kapsam bir yılda 1,52 milyon kişi azaldı; düşüşün tamamı yöntemi değişen bağımlı sayısında. Ücretli sigortalı 295 bin arttı.</description>
-    </item>
-    <item>
-      <title>SGK'ya Devlet Katkısı Kalktı: Ne Değişti?</title>
-      <link>https://korayoner.dev/makaleler/sgk-devlet-katkisi-kalkti/</link>
-      <guid>https://korayoner.dev/makaleler/sgk-devlet-katkisi-kalkti/</guid>
-      <pubDate>Tue, 13 Oct 2026 03:02:21 GMT</pubDate>
-      <dcterms:modified>2026-11-26T14:05:34+03:00</dcterms:modified>
-      <category>Emeklilik &amp; Sosyal Güvenlik</category>
-      <description>Hazine 1 Ağustos 2026'dan beri SGK'ya primlerin dörtte biri kadar katkı ödemiyor. Prim, emekli aylığı ve teşvikler aynı; 2025 fazlası katkısız 852,9 milyar TL açık.</description>
     </item>
     <item>
       <title>Yaşa Göre Emekli Artışı Kime Gider?</title>
