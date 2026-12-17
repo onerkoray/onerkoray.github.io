@@ -148,6 +148,9 @@ DOSYALAR = [
 # Cekirdekteki dosyalar birbirini goreli yolla cagiriyor; klasor yapisi
 # degistigi icin bu yollar duzeltilmeli.
 YOL_DUZELTME = [
+    # Node 12 destekleniyor. Strict denetimleri eski modul adiyla da calistir.
+    ('require("node:assert/strict")', 'require("assert").strict'),
+    ("require('node:assert/strict')", "require('assert').strict"),
     ("../makaleler/kredi-karti-asgari-odeme/kart.js", "./kart.js"),
     ('require("./fatura.js")', 'require("./fatura.js")'),   # ayni klasorde kaliyor
     # Ev/kira cekirdegi kredi cekirdegini cagiriyor. Sitede klasor adi
