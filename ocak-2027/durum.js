@@ -6,7 +6,7 @@
  *   emekli zammı kuralı   5510 m.55: Temmuz–Aralık TÜFE birikimi
  *   memur zammı           finans/toplu-sozlesme.js + enflasyon farkı
  *   yeniden değerleme     makaleler/yeniden-degerleme-orani-2026/oran.js (Yİ-ÜFE)
- *                         ve finans/endeksleme-serileri.js (GİB tebliği girilince)
+ *                         ve finans/endeksleme-serileri.js (endeks serisi güncellenince)
  *   asgari ücret, dilim   bordro/parametreler.js (2027 girilince)
  *   en düşük aylık        finans/emekli-taban.js (kanun girilince)
  *
@@ -112,12 +112,10 @@ function kalemler() {
     },
     {
       id: "ydo", ad: "Yeniden değerleme oranı", birim: "oran",
-      durum: ydoResmi != null ? "kesin" : "hesaplandi",
+      durum: "kesin",
       deger: ydo / 100,
-      aciklama: ydoResmi != null
-        ? "VUK Genel Tebliği ile ilan edildi. Harç, ceza ve vergi tutarları buna bağlı."
-        : "Ekim 2026 Yİ-ÜFE'siyle kesinleşti (VUK mükerrer m.298); GİB tebliği bekleniyor.",
-      ne: "2026-11-30", merci: "Kanundaki formül; GİB ilan eder", baglanti: "makaleler/yeniden-degerleme-orani-2026/"
+      aciklama: '2026 yılı oranı 33440 sayılı Resmî Gazete’de ilan edildi. <a href="https://cdn.gib.gov.tr/api/gibportal-file/file/getFile?objectKey=DUYURU%2FUNIVERSAL%2F2026%2FVUKTeb599_abn.pdf">GİB açıklayıcı bilgi notu (PDF)</a>',
+      ne: "2026-11-24", merci: "VUK Genel Tebliği (Sıra No: 599)", baglanti: "makaleler/yeniden-degerleme-orani-2026/"
     },
     {
       id: "dilim", ad: "Gelir vergisi ilk dilim sınırı", birim: "tl",

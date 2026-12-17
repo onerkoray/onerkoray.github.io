@@ -55,6 +55,10 @@ dogru("asgari durumu 2027 parametresine göre", satir("asgari").durum === (var27
 dogru("SGK tavanı = asgari brüt × 9", satir("sgk").deger === satir("asgari").deger * 9);
 dogru("taban satırı tek kaynaktan", satir("taban").deger === E.TABAN[E.TABAN.length - 1].tutar || satir("taban").durum === "kesin");
 var d = satir("dilim");
+var ydo = satir("ydo");
+dogru("599 sayılı tebliğ ile kesinleşen oran", ydo.durum === "kesin" && ydo.ne === "2026-11-24" &&
+  ydo.merci === "VUK Genel Tebliği (Sıra No: 599)" && D.yuzde(ydo.deger) === "27,83");
+dogru("oranın ilanı gelir vergisi tarifesini kesinleştirmez", d.durum === (var27 ? "kesin" : "hesaplandi"));
 dogru("ilk dilim, 2026 tutarı × (1 + YDO), kesir atılmış", var27 || d.deger === Math.floor(B.parametre(2026).dilimler[0][0] * (1 + satir("ydo").deger)));
 dogru("her satır tanımlı bir durumda", D.kalemler().every(function (k) { return !!U.DURUM[k.durum]; }));
 
