@@ -228,6 +228,26 @@ def buyume_svg(ar, yz):
 
 
 # ---------------------------------------------------------------- sayfa gövdesi
+def secki(yayinlar):
+    makale = next(y for y in yayinlar if y["doi"] == "10.5281/zenodo.24446986")
+    secimler = [
+        ("Hesaplama", "Bordro Motoru", "../bordro/",
+         "Brütten nete hesap adımlarını ve seçtiğiniz tarihte geçerli yasal parametreleri inceleyin."),
+        ("Ekonomi verileri", "Türkiye Veri Araştırmaları", "https://veri.korayoner.dev/",
+         "Enflasyon ve politika faizini aynı grafikte karşılaştırın, aylık verileri indirin."),
+        ("Veri arşivi", "GIRD · Küresel gösterge revizyonları", "https://gird.korayoner.dev/",
+         "Bir göstergenin ilk açıklanan değeriyle sonraki sürümlerini ülke ve yıla göre karşılaştırın."),
+        ("Araştırma", "Faiz oranı riski ve banka kırılganlığı", "../" + makale["sayfa"] + "/",
+         "Faiz yükselirken mevduat çıkışı bankanın özkaynağını nasıl etkiler? Yazıyı okuyun veya ön baskıya geçin."),
+    ]
+    return "".join(
+        '<li><a href="%s"><span class="kd-tur">%s</span>'
+        '<strong>%s</strong><span class="kd-not">%s</span>'
+        '<span class="kd-ok" aria-hidden="true">→</span></a></li>' %
+        tuple(kacis(x) for x in (adres, tur, ad, not_))
+        for tur, ad, adres, not_ in secimler)
+
+
 def govde():
     ar, yz, yy = araclar(), yazilar(), yayinlar()
     ad_c = cekirdek()
@@ -243,17 +263,20 @@ def govde():
       <div class="wrap hero-inner">
         <p class="eyebrow">Koray Öner</p>
         <h1 id="hero-title">Çalışma dizini</h1>
-        <p class="lede">Hesaplama araçları, teknik yazılar, DOI kayıtları ve yazılım arşivleri.</p>
-        <p class="kd-yonlendir">Kim olduğu için <a href="../hakkimda/">hakkımda</a>, ulaşmak için <a href="../iletisim/">iletişim</a> sayfası.</p>
+        <p class="kd-yonlendir"><a href="../hakkimda/">Hakkımda</a> · <a href="../iletisim/">İletişim</a></p>
+        <section class="kd-secki" aria-labelledby="secki-title">
+          <h2 id="secki-title">Seçili çalışmalar</h2>
+          <ul>%s</ul>
+        </section>
         <dl class="kd-sayilar">
           <div><dt>Hesaplama aracı</dt><dd>%d</dd></div>
           <div><dt>Testli yazı</dt><dd>%d</dd></div>
           <div><dt>DOI'li çalışma</dt><dd>%d</dd></div>
           <div><dt>Otomatik kontrol</dt><dd>%d</dd></div>
         </dl>
-        <p class="kd-yonlendir">%d araştırma makalesi ve %d yazılım arşivi. Ekonomi serileri ve API için <a href="https://veri.korayoner.dev/">Türkiye Veri Araştırmaları</a>.</p>
+        <p class="kd-yonlendir">%d araştırma makalesi ve %d yazılım arşivi.</p>
       </div>
-    </section>''' % (n_arac, n_yazi, n_yayin, n_ci, n_makale, n_yazilim))
+    </section>''' % (secki(yy), n_arac, n_yazi, n_yayin, n_ci, n_makale, n_yazilim))
 
     p.append('''
     <section class="content kd-bolum" id="buyume" aria-labelledby="buyume-title">

@@ -2,8 +2,25 @@
    araçlar --dv-1, yazılar --dv-2 (tools/veri-renkleri.js). */
 
 .kd-hero h1 { font-size: var(--type-page-title); letter-spacing: var(--tracking-title); margin-block: .4rem .75rem; }
-.kd-hero .lede { max-width: 62ch; }
 .kd-yonlendir { color: var(--text-muted); font-size: var(--step--1); margin: .5rem 0 0; }
+
+.kd-secki { padding: 0; margin-top: 1.75rem; }
+.kd-secki h2 { margin: 0 0 .75rem; font-size: var(--step-1); }
+.kd-secki ul {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-grid); padding: 0; margin: 0; list-style: none;
+}
+.kd-secki li { border-top: 1px solid var(--border); }
+.kd-secki a {
+  position: relative; display: block; height: 100%; padding: 1rem 2rem 1rem 0;
+  color: var(--text); text-decoration: none;
+}
+.kd-tur { font: 500 var(--type-metadata)/1.4 var(--font-mono); color: var(--brand-strong); }
+.kd-secki strong { display: block; margin: .25rem 0; font-size: var(--step-2); line-height: 1.3; }
+.kd-not { display: block; font-size: var(--step--1); color: var(--text-muted); max-width: 54ch; }
+.kd-ok { position: absolute; top: 1rem; right: .25rem; color: var(--brand-strong); }
+.kd-secki a:is(:hover, :focus-visible) strong { color: var(--brand-strong); text-decoration: underline; }
+@media (max-width: 740px) { .kd-secki ul { grid-template-columns: 1fr; } }
 
 .kd-sayilar {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
