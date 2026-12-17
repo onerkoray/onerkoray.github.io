@@ -460,7 +460,7 @@ def json_ld(ar, yz, yy):
     veri = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": ADRES + "#sayfa", "url": ADRES, "name": "Çalışma dizini: araçlar, yazılar ve yayınlar",
          "inLanguage": "tr", "about": {"@id": KISI}, "author": {"@id": KISI},
-         "primaryImageOfPage": "https://korayoner.dev/images/hakkimda-koray-oner.jpg",
+         "primaryImageOfPage": "https://korayoner.dev/images/calisma-dizini-koray-oner.png",
          "isPartOf": {"@id": "https://korayoner.dev/#website"},
          "breadcrumb": {"@id": ADRES + "#breadcrumb"},
          "mainEntity": {"@type": "ItemList", "numberOfItems": len(ogeler),

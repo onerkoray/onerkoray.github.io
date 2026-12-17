@@ -112,6 +112,14 @@ AILE_KUNYE = {
 # yapisi korunuyor: eski kayitlar bozulmasin, ileride gerekirse
 # baska bir yerde kullanilabilsin.
 SPEC = {
+ "hakkimda": ("hakkimda", "Koray Öner", "Hakkımda",
+   "Yazılım geliştirme, sosyal güvenlik ve finans alanındaki çalışmalarım.",
+   [], "marka"),
+
+ "calisma-dizini": ("koray-oner", "Çalışma dizini", "",
+   "Hesaplama araçları, yazılar, araştırmalar ve açık kaynak projeleri.",
+   [], "marka"),
+
  "koray-oner-kapak": ("", "Bordro, sosyal güvenlik", "ve finans",
    "Türkiye için hesaplama araçları, mevzuat yazıları ve araştırmalar.",
    ["Açık kaynak", "Üyeliksiz"], "marka"),
