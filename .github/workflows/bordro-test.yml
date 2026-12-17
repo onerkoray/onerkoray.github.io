@@ -1163,6 +1163,9 @@ jobs:
         # finans/toplu-sozlesme.js güncellenmeli.
         run: node tools/memur-zammi-sayfa.js --check
 
+      - name: Grafik isteklerinde geçici hata ve deneme sınırı
+        run: python tools/grafik-ag-test.py
+
       - name: Grafik verisi kaynak kurallarına uyuyor mu
         # finans/grafik-verisi.js gece TCMB ve Dünya Bankası'ndan çekiliyor.
         # Dünya Bankası'nın Türkiye satırı sitenin TÜFE serisiyle her yıl

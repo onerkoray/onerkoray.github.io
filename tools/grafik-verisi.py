@@ -83,7 +83,9 @@ import re
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
+from http.client import IncompleteRead
 import xml.etree.ElementTree as ET
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -150,8 +152,32 @@ MAKRO_ILK = 2005
 
 def al(url, zaman=30):
     istek = urllib.request.Request(url, headers={"User-Agent": UA})
-    with urllib.request.urlopen(istek, timeout=zaman) as y:
-        return y.read()
+    # Zaman aşımı bağlantı kurulurken veya yanıt okunurken oluşabilir.
+    # Kısmi yanıtı bırakıp yalnızca bu GET isteğini baştan al.
+    for deneme in range(3):
+        bekle = 2 * 2**deneme
+        try:
+            with urllib.request.urlopen(istek, timeout=zaman) as y:
+                return y.read()
+        except urllib.error.HTTPError as hata:
+            hata.close()
+            if deneme == 2 or hata.code not in (408, 429, 500, 502, 503, 504):
+                raise
+            sure = hata.headers.get("Retry-After") if hata.headers else None
+            if sure:
+                # Uzun veya tarih biçimli bekleme isteğini erken tekrar etme.
+                if not sure.isdecimal() or int(sure) > 60:
+                    raise
+                bekle = max(bekle, int(sure))
+            neden = "HTTP %d" % hata.code
+        except (urllib.error.URLError, TimeoutError, ConnectionError, IncompleteRead) as hata:
+            sebep = getattr(hata, "reason", hata)
+            if deneme == 2 or not isinstance(sebep, (TimeoutError, ConnectionError, IncompleteRead)):
+                raise
+            neden = type(sebep).__name__
+        print("%s: %s, %d saniye sonra deneme %d/3" %
+              (istek.host, neden, bekle, deneme + 2), file=sys.stderr, flush=True)
+        time.sleep(bekle)
 
 
 # ------------------------------------------------------------------ mevcut dosya
