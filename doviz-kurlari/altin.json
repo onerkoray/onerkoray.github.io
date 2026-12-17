@@ -1,43 +1,43 @@
 {
- "guncelleme": "2026-12-17 11:30:01",
- "cekildi": "2026-12-17 08:30",
+ "guncelleme": "2026-12-17 21:22:01",
+ "cekildi": "2026-12-17 18:22",
  "kaynak": "https://finans.truncgil.com/v4/today.json",
  "kalemler": {
   "GRA": {
    "ad": "Gram altın",
-   "alis": 6058.24,
-   "satis": 6059.23,
-   "degisim": 0.46
+   "alis": 6126.8,
+   "satis": 6127.86,
+   "degisim": 1.6
   },
   "CEYREKALTIN": {
    "ad": "Çeyrek altın",
-   "alis": 9876,
-   "satis": 10008.0,
-   "degisim": -0.01
+   "alis": 10014,
+   "satis": 10142.0,
+   "degisim": 1.33
   },
   "YARIMALTIN": {
    "ad": "Yarım altın",
-   "alis": 19631,
-   "satis": 20016.0,
-   "degisim": 0.12
+   "alis": 19867,
+   "satis": 20271.0,
+   "degisim": 1.39
   },
   "TAMALTIN": {
    "ad": "Tam altın",
-   "alis": 39445,
-   "satis": 39910.0,
-   "degisim": 0.09
+   "alis": 39918,
+   "satis": 40443.0,
+   "degisim": 1.42
   },
   "CUMHURIYETALTINI": {
    "ad": "Cumhuriyet altını",
-   "alis": 40695,
-   "satis": 40944.0,
-   "degisim": -0.08
+   "alis": 41183,
+   "satis": 41490.0,
+   "degisim": 1.25
   },
   "GUMUS": {
    "ad": "Gümüş (gram)",
-   "alis": 71.03,
-   "satis": 71.11,
-   "degisim": 1.72
+   "alis": 71.78,
+   "satis": 71.9,
+   "degisim": 2.84
   }
  }
 }
