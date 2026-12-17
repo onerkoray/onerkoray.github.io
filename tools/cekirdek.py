@@ -581,13 +581,13 @@ def main():
         print("Çekirdek tutarlı (%d dosya, hedef %s)." % (len(DOSYALAR), DEPO))
         return 0
 
-    # .git KORUNUR. Bu dizin artik gercek bir depo: uzak adresi, gecmisi
+    # .git ve .github KORUNUR. Bu dizin artik gercek bir depo: uzak adresi, gecmisi
     # ve npm surum etiketleri orada duruyor. Dizinin tamamini silmek o
     # gecmisi sessizce yok ediyordu -- yeniden kurulan dizin tertemiz
-    # gorunur, yalnizca bir daha push edilemez. Icerik silinir, .git kalir.
+    # gorunur, yalnizca bir daha push edilemez. Paket yenilenir, depo gecmisi ve CI ayarlari kalir.
     if os.path.exists(CIKTI):
         for ad in os.listdir(CIKTI):
-            if ad == ".git":
+            if ad in (".git", ".github"):
                 continue
             yol = os.path.join(CIKTI, ad)
             shutil.rmtree(yol) if os.path.isdir(yol) else os.remove(yol)
