@@ -432,6 +432,10 @@ SPEC = {
    "Fiyatlar, enflasyon, faiz, kur ve asgari ücret; 2005'ten bugüne resmî seriden, G20 karşılaştırmasıyla.",
    ["TCMB · TÜİK", "Dünya Bankası"], "canli"),
 
+ "emsaller": ("grafikler/emsaller", "Türkiye ve", "Emsalleri",
+   "Enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede dokuz gelişmekte olan ekonomiyle aynı dönemde.",
+   ["BIS · Dünya Bankası", "Eurostat · ILO"], "canli"),
+
  "doviz-kurlari": ("doviz-kurlari", "TCMB", "Döviz Kurları",
    "Merkez Bankası gösterge kurları, her iş günü otomatik güncellenir.",
    ["Resmî veri", "Her iş günü"], "finans"),

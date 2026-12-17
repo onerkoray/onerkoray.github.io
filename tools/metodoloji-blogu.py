@@ -179,6 +179,23 @@ def blok(html, kok, motorlu, tarih=None):
             satir("Yöntem", '<a href="#yontem">Aylık nakit akışlarının bugünkü değeri</a>'),
             satir("Kaynak kod ve testler", '<a href="https://korayoner.dev/pesin-mi-taksit-mi/motor.js">Hesap motoru</a> · <a href="https://korayoner.dev/pesin-mi-taksit-mi/test.js">Sayısal testler</a>'),
         ]
+    # Emsaller sayfası da veri sayfası: veri veri.korayoner.dev'in açık
+    # API'sinden derleme anında gelir, künye kaynağı ve sınamayı belgeler.
+    elif 'href="https://korayoner.dev/grafikler/emsaller/"' in html:
+        metin = (
+            'Bu sayfayı <a href="%(k)shakkimda/" rel="author"><strong>Koray Öner</strong></a> hazırladı ve '
+            'sürdürüyor. Veri <a href="https://veri.korayoner.dev/">Türkiye Veri Araştırmaları</a> açık '
+            'API\'sinden her iş günü bir kez, sayfa üretilirken çekilir; BIS, Dünya Bankası, Eurostat, ILO ve '
+            'OECD serilerinden derlenir. Sıra, medyan ve aralık ayrı bir testle ikinci bir yoldan yeniden '
+            'hesaplanır. Tanımlar ve doğrulama kuralları <a href="#yontem">yöntem bölümünde</a>.'
+        ) % {"k": kok}
+        satirlar = [
+            satir("Hazırlayan", '<a href="%shakkimda/" rel="author">Koray Öner</a>' % kok),
+            satir("Veri", '<a href="https://veri.korayoner.dev/api">veri.korayoner.dev API</a> — her iş günü'),
+            satir("Hesap ve testler", '<a href="https://korayoner.dev/grafikler/emsal.js">Hesap modülü</a> · '
+                  '<a href="https://korayoner.dev/grafikler/emsal-test.js">Testler</a>'),
+        ]
+        hesaplayici = False
     # Grafikler sayfası bir araç değil, veri sayfası: okur bir şey girmez,
     # künye veri kaynağını ve doğrulama yolunu belgeler.
     elif 'href="https://korayoner.dev/grafikler/"' in html:
@@ -251,7 +268,8 @@ def blok(html, kok, motorlu, tarih=None):
         "             alt=\"Koray Öner\" loading=\"lazy\" decoding=\"async\">",
         "        <div class=\"method-body\">",
         "          <h2 id=\"metod-title\">%s</h2>" % (
-            "Bu sayfayı kim hazırladı, veri nereden geliyor?" if 'href="https://korayoner.dev/grafikler/"' in html
+            "Bu sayfayı kim hazırladı, veri nereden geliyor?" if ('href="https://korayoner.dev/grafikler/"' in html
+                                                                 or 'href="https://korayoner.dev/grafikler/emsaller/"' in html)
             else "Bu sayfayı kim hazırladı, rakamlar nereden geliyor?" if 'href="https://korayoner.dev/diyagramlar/"' in html
             else "Bu aracı kim yaptı, nasıl hesaplıyor?" if hesaplayici else "Bu aracı kim yaptı?"),
         "          <p>%s</p>" % metin,

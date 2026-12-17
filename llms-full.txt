@@ -193,6 +193,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [Metodoloji](https://korayoner.dev/finansal-emniyet-testi/metodoloji/): İşsiz kalınca dayanma süresi nasıl hesaplanıyor? Kıdem, ihbar, işsizlik ödeneği ve GSS kuralları, fiyat artışı, eksik fon formülleri ve sınırlar.
 - [Metodoloji](https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/): Monte Carlo nasıl kuruldu? Getiri ve enflasyonun korelasyonlu üretimi, Student-t birim varyans tuzağı, sequence-of-returns ve 40 test.
 - [Grafikler](https://korayoner.dev/grafikler/): Türkiye'de fiyatlar, enflasyon, faiz, kur, altın, asgari ücret ve büyüme 2005'ten bugüne, G20 ile. TCMB, TÜİK, BIS ve Dünya Bankası verisi.
+- [Emsaller](https://korayoner.dev/grafikler/emsaller/): Türkiye; enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede Brezilya, Meksika, Polonya, Güney Afrika ve diğer emsallerin arasında nerede? Açık veriyle.
 - [Metodoloji](https://korayoner.dev/kredi-hesaplama/metodoloji/): Kredi taksiti, KKDF ve BSMV, yıllık maliyet oranı ve erken kapama nasıl hesaplanıyor? Formüller, kuruş aritmetiği, 64 test ve oranların neden koda gömülmediği.
 - [Metodoloji](https://korayoner.dev/ucret-kar-payi-optimizasyonu/metodoloji/): Şirket ortağı için optimum ücret nasıl bulunur? Beyan eşiği uçurumu, ikiye bölmeyle çözüm, çekirdek tutarlılığı ve 34 test.
 - [Metodoloji](https://korayoner.dev/vergi-kamasi-hesaplama/metodoloji/): Vergi kaması nasıl ölçüldü? OECD tanımı, marjinal oranın kapalı formdan türetilmesi, SGK tavanı zirvesi ve 39 test.

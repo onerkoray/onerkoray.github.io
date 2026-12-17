@@ -10,6 +10,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [Makaleler](https://korayoner.dev/makaleler/): Emeklilik, bordro, tazminat ve vergi konularında kaynağı gösterilen, güncel tutulan rehberler. Mevzuat değiştikçe güncellenir.
 - [Bordro Motoru](https://korayoner.dev/bordro/): Koray Öner'in maaş araçlarını çalıştıran açık bordro motoru: 2020-2026 vergi dilimleri, asgari ücret, SGK tavanı, istisnalar, hesap adımları ve değişiklik günlüğü.
 - [Grafikler](https://korayoner.dev/grafikler/): Türkiye'de fiyatlar, enflasyon, faiz, kur, altın, asgari ücret ve büyüme 2005'ten bugüne, G20 ile. TCMB, TÜİK, BIS ve Dünya Bankası verisi.
+- [Emsaller](https://korayoner.dev/grafikler/emsaller/): Türkiye; enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede Brezilya, Meksika, Polonya, Güney Afrika ve diğer emsallerin arasında nerede? Açık veriyle.
 - [Diyagramlar](https://korayoner.dev/diyagramlar/): İşverenin 100 lirası nereye gidiyor, net maaş yıl içinde neden düşüyor, kredi taksitinin ne kadarı faiz? Sitenin hesap motorlarından çizilen dört diyagram.
 - [Araştırma](https://korayoner.dev/yayinlar/): Koray Öner'in DOI'li çalışmaları (vergi kaması, dilim kayması, emeklilik, banka kârlılığı, hanehalkı bütçesi), dayandıkları veri ve yöntem, açık kaynak kod.
 - [Mali Takvim](https://korayoner.dev/mali-takvim/): Enflasyon açıklamaları, Ocak ve Temmuz zamları, MTV, emlak ve gelir vergisi son günleri. Hangi tarihin hangi hesabı değiştirdiği, takvime eklenebilir.

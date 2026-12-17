@@ -1183,6 +1183,22 @@ jobs:
         # yeniden üretilmezse kırmızı.
         run: node tools/grafikler-sayfa.js --check
 
+      - name: Emsal verisi sınanıyor mu
+        # veri.korayoner.dev'den gelen karşılaştırma dosyası: kural API'ninkiyle
+        # aynı, her göstergede Türkiye ve en az iki emsal var, BIS faizi TCMB
+        # kararlarıyla her ay aynı, BIS ve Dünya Bankası enflasyonu TÜİK'le
+        # tutuyor; dosya yeniden üretildiğinde birebir aynı.
+        run: python tools/emsal-verisi.py --check
+
+      - name: Emsaller sayfasının hesabı
+        # Sıra, medyan, aralık ve sayımlar emsal.js'ten; test her birini ham
+        # ülke değerlerinden ikinci bir yoldan ve API'nin kendi alanlarıyla sınar.
+        run: node grafikler/emsal-test.js
+
+      - name: Emsaller sayfası veriden üretilmiş mi
+        # Rakamlar, konum şeridi, statik SVG'ler ve tablolar üreteçten.
+        run: node tools/emsaller-sayfa.js --check
+
       - name: Diyagramlar sayfasının hesabı
         # Rakamlar bordro ve kredi motorundan; test her birini motoru
         # çağırmadan kapalı formülle yeniden kurar (tarife, anüite, tavan),

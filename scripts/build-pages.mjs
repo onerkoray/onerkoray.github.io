@@ -220,6 +220,7 @@ function zincir(s, adlar, icerik) {
     return [...z, ben];
   }
   if (s.url === SITE + "/diyagramlar/") return [ana, { ad: adlar[SITE + "/grafikler/"], url: SITE + "/grafikler/" }, ben];
+  if (s.url === SITE + "/grafikler/emsaller/") return [ana, { ad: adlar[SITE + "/grafikler/"], url: SITE + "/grafikler/" }, ben];
   return [ana, ben];
 }
 

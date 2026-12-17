@@ -49,7 +49,7 @@ function bas() {
 
 /* Kısa özet. Öne çıkan araçlar elle listelenmez: ana sayfadaki data-one
    kartlarının sırası neyse o. */
-const DIZINLER = ["/araclar/", "/makaleler/", "/bordro/", "/grafikler/", "/diyagramlar/", "/yayinlar/",
+const DIZINLER = ["/araclar/", "/makaleler/", "/bordro/", "/grafikler/", "/grafikler/emsaller/", "/diyagramlar/", "/yayinlar/",
   "/mali-takvim/", "/ocak-2027/", "/yayin-ilkeleri/", "/hakkimda/", "/en/"];
 const SON_YAZI = 10;
 export function llms() {
