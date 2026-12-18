@@ -338,9 +338,10 @@ function displayLedger(){
     Object.keys(d.units).every(k=>!(k in feed.series[m])||feed.series[m][k]===d.series[m][k]));
   ledger.hidden=!valid;
   if(!valid)return;
+  const day=v=>v.split('-').reverse().join('.');
   const format=(k,v)=>{
     if(v===null)return '—';
-    if(d.units[k]==='date')return v.split('-').reverse().join('.');
+    if(d.units[k]==='date')return day(v);
     if(k==='usd'||k==='eur')return v.toFixed(4).replace('.',',')+' TL';
     if(k==='capMultiple')return nf.format(v)+' ×';
     return d.units[k].startsWith('%')?pct(v):money(v);
@@ -350,13 +351,13 @@ function displayLedger(){
   const changes=d.revisions.filter(c=>a<=c.month && c.month<=b).reverse();
   $('[data-update]').textContent='Son ortak dönem · '+date(d.through)+' · '+
     (d.through<expectedMonth()?'Yeni veri bekleniyor':'Güncellik eşiği içinde');
-  $('[data-revision-note]').textContent='Arşiv başlangıcı '+format('fxDate',d.observedOn[Object.keys(d.series)[0]])+
+  $('[data-revision-note]').textContent='Arşiv başlangıcı '+day(d.observedOn[Object.keys(d.series)[0]])+
     '. İlk kayıt sitede gözlenen değerdir. '+(changes.length?'Seçili dönemde değişen alanlar aşağıda.':
       'Seçili dönemde arşive kaydedilmiş düzeltme yok.');
   const box=$('[data-revisions]');
   box.replaceChildren();
   if(changes.length)table(box,['Kayıt','Dönem','Alan','Önce','Sonra'],changes.map(c=>
-    [format('fxDate',c.day),date(c.month),labelsByKey[c.key],format(c.key,c.before),format(c.key,c.after)]));
+    [day(c.day),date(c.month),labelsByKey[c.key],format(c.key,c.before),format(c.key,c.after)]));
 }
 async function loadLedger(){
   try{
