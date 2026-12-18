@@ -17,7 +17,7 @@ import urllib.request as http
 
 from pypdf import PdfReader
 
-LEDGER = Path(__file__).with_name("panel-donemleri.json")
+LEDGER = Path(__file__).resolve().parents[1] / "scripts" / "panel-donemleri.json"
 WAGE = "https://csgb.gov.tr/tr/poco-pages/asgari-ucret/"
 SGK = "https://www.sgk.gov.tr/Content/Post/2e0c9e1a-2cfe-4456-af10-49d3de0c58ba/Prime-Esas-Kazanc-Miktarlari-2026-01-14-10-35-39"
 GIB = ("https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey="
@@ -141,7 +141,7 @@ def tax(text, year):
     return [period(f"01/01/{year}",f"31/12/{year}",tax=int(first.replace(".",""))*100)]
 
 
-def collect(kind, year=None, optional=False):
+def collect(kind, year=None, optional=False, wage_page=None):
     if kind == "tax":
         doc = fetch(GIB.format(year), optional)
         if not doc:
@@ -154,12 +154,13 @@ def collect(kind, year=None, optional=False):
             doc = fetch(current)
         rows = cap(document(doc))
     elif kind == "wage":
-        doc = fetch(WAGE)
+        doc = wage_page
         rows = wage(document(doc))
     else:
-        index = fetch(link_in(fetch(WAGE),r"/tr/[^?#]+/kidem-tazminati-tavan-miktari/"))
+        index = fetch(link_in(wage_page,r"/tr/[^?#]+/kidem-tazminati-tavan-miktari/"))
         doc = fetch(link_in(index,r"/Media/\w+/kidem-tazminati-yillar-1980-\d{4}\.pdf"))
         rows = severance(document(doc,True))
+    check(rows, "Kaynakta uygun dönem yok")
     return {"url":doc[0],"rows":rows}
 
 
@@ -219,8 +220,12 @@ def scan(ledger,today):
     year = int(ledger[-1]["to"][:4])
     docs = {}
     errors = []
+    try:
+        wage_page = fetch(WAGE)
+    except Exception as e:
+        return "error", ["ÇSGB · İstatistik sayfası · "+type(e).__name__], None, {}
     with concurrent.futures.ThreadPoolExecutor(3) as pool:
-        tasks = {k:pool.submit(collect,k,year) for k in LABEL}
+        tasks = {k:pool.submit(collect,k,year,False,wage_page) for k in LABEL}
         for k,f in tasks.items():
             try:
                 docs[k] = f.result()
@@ -229,8 +234,12 @@ def scan(ledger,today):
     if errors:
         return "error", errors, None, docs
     start = tomorrow(ledger[-1]["to"])
-    if int(start[:4]) > year and today >= f"{year}-12-01":
-        nxt = collect("tax",year+1,optional=True)
+    if int(start[:4]) > year and (today >= f"{year}-12-01" or any(
+            v["from"]>=start for d in docs.values() for v in d["rows"])):
+        try:
+            nxt = collect("tax",year+1,optional=True)
+        except Exception as e:
+            return "error", ["GİB · Yeni yıl · "+type(e).__name__], None, docs
         if nxt:
             docs["tax"]["rows"].extend(nxt["rows"])
             docs["tax"]["url"] = nxt["url"]
@@ -247,10 +256,12 @@ def main():
     try:
         state,messages,new,docs=scan(ledger,today)
     except Exception as e:
-        state,messages,new,docs="error",[str(e) if isinstance(e,ValueError) else type(e).__name__],None,{}
+        state,messages,new,docs="error",[type(e).__name__],None,{}
     title={"ok":"Kayıtlar uyumlu","error":"Kaynak doğrulanamadı","conflict":"Mevcut dönemle çelişki",
            "waiting":"Yeni dönem eksik","ready":"Yeni dönem doğrulama bekliyor"}[state]
-    report=["### "+title,"","Kayıt sonu "+ledger[-1]["to"],*messages,""]
+    report=["### "+title,"","Kayıt sonu "+ledger[-1]["to"],""]
+    report.extend("- "+msg for msg in messages)
+    report.append("")
     for k,doc in docs.items():
         latest=max(doc["rows"],key=lambda r:r["to"])
         report.append(f"- [{LABEL[k]}]({doc['url']}) · {latest['from']} – {latest['to']}")

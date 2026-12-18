@@ -1,4 +1,6 @@
 import unittest
+from pathlib import Path
+import tempfile
 from copy import deepcopy
 from unittest.mock import patch
 import json
@@ -29,6 +31,13 @@ class ChangeTests(unittest.TestCase):
         self.docs["tax"]["rows"].append({"from":"2026-01-01","to":"2026-12-31","tax":self.ledger[-1]["tax"]})
         self.assertEqual(self.status()[0],"waiting")
 
+    def test_half_year_cutoff(self):
+        self.docs["severance"]["rows"][0]["to"]="2027-03-31"
+        self.assertEqual(self.status()[2]["to"],"2027-03-31")
+        self.assertEqual(w.tomorrow("2027-03-31"),"2027-04-01")
+        self.docs["severance"]["rows"][0]["from"]="2027-07-01"
+        self.assertNotEqual(self.status()[0],"ready")
+
     def test_conflict(self):
         self.docs["tax"]["rows"].append({"from":"2026-01-01","to":"2026-12-31","tax":3})
         self.assertEqual(self.status()[0],"conflict")
@@ -46,6 +55,19 @@ class ChangeTests(unittest.TestCase):
         self.assertRaises(ValueError,w.wage,"NET ASGARİ ÜCRET 15.000,00")
         self.assertRaises(ValueError,w.period,"01/01/2026","30/12/2026")
         self.assertEqual(w.money("12.345,67"),1234567)
+
+    def test_reviewed_append(self):
+        proposal=self.status()
+        key=w.digest([self.ledger,proposal[2]])
+        with tempfile.TemporaryDirectory() as folder, patch.object(w,"LEDGER",Path(folder)/"copy.json"), \
+             patch.object(w,"scan",return_value=(*proposal,self.docs)), patch("builtins.print"), \
+             patch("sys.argv",["watch","--apply",key]), patch.dict(w.os.environ,{},clear=True):
+            w.LEDGER.write_text(json.dumps(self.ledger))
+            w.main()
+            self.assertEqual(json.loads(w.LEDGER.read_text()),self.ledger+[proposal[2]])
+            before=w.LEDGER.read_bytes()
+            self.assertRaises(ValueError,w.main)
+            self.assertEqual(before,w.LEDGER.read_bytes())
 
     def test_approval(self):
         with patch.object(w,"scan",return_value=(*self.status(),self.docs)), \

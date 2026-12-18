@@ -89,7 +89,7 @@ function query(path){
  return result;
 }
 const years=query('').yillar;
-const reviewed=approvedMonths(JSON.parse(read('tools/panel-donemleri.json')),years,query);
+const reviewed=approvedMonths(JSON.parse(read('scripts/panel-donemleri.json')),years,query);
 const series={};
 const sources={};
 for(const month of Object.keys(tufe.aylar).sort().reverse()){

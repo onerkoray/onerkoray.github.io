@@ -10,6 +10,7 @@ export function approvedMonths(records,years,query){
  let expected='2026-01-01';
  for(const r of records){
    assert.equal(r.from,expected,'Mevzuat dönem boşluğu veya çakışması');
+   assert(/^\d{4}-\d{2}-\d{2}$/.test(r.to));
    assert(r.from<=r.to && r.from.slice(0,4)===r.to.slice(0,4));
    const next=new Date(r.to+'T00:00:00Z');
    assert.equal(next.toISOString().slice(0,10),r.to);

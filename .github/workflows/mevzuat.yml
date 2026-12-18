@@ -14,6 +14,7 @@ on:
       - ".github/workflows/mevzuat.yml"
       - "tools/panel*"
       - "scripts/panel-periods.mjs"
+      - "scripts/panel-donemleri.json"
 
 permissions:
   contents: read
@@ -102,7 +103,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git add -- tools/panel-donemleri.json
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Analiz panellerine doğrulanmış mevzuat dönemini ekle' -- tools/panel-donemleri.json
+          git add -- scripts/panel-donemleri.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Analiz panellerine doğrulanmış mevzuat dönemini ekle' -- scripts/panel-donemleri.json
           gh auth setup-git
           git push origin HEAD:refs/heads/main
