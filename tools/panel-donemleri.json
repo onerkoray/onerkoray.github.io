@@ -1,0 +1,32 @@
+[
+  {
+    "from": "2026-01-01",
+    "to": "2026-06-30",
+    "sources": {
+      "wage": "https://csgb.gov.tr/tr/poco-pages/asgari-ucret/",
+      "cap": "https://www.sgk.gov.tr/Content/Post/2e0c9e1a-2cfe-4456-af10-49d3de0c58ba/Prime-Esas-Kazanc-Miktarlari-2026-01-14-10-35-39",
+      "tax": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2026.pdf",
+      "severance": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf"
+    },
+    "gross": 3303000,
+    "net": 2807550,
+    "cap": 29727000,
+    "tax": 19000000,
+    "severance": 6494877
+  },
+  {
+    "from": "2026-07-01",
+    "to": "2026-12-31",
+    "sources": {
+      "wage": "https://csgb.gov.tr/tr/poco-pages/asgari-ucret/",
+      "cap": "https://www.sgk.gov.tr/Content/Post/2e0c9e1a-2cfe-4456-af10-49d3de0c58ba/Prime-Esas-Kazanc-Miktarlari-2026-01-14-10-35-39",
+      "tax": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgelir-vergisi-tarifeleri%2Fgelir-vergisi-tarifesi-2026.pdf",
+      "severance": "https://csgb.gov.tr/Media/ydelgoxf/kidem-tazminati-yillar-1980-2026.pdf"
+    },
+    "gross": 3303000,
+    "net": 2807550,
+    "cap": 29727000,
+    "tax": 19000000,
+    "severance": 7372987
+  }
+]

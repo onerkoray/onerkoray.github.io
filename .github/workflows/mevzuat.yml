@@ -1,0 +1,108 @@
+name: Mevzuat denetimi
+
+on:
+  schedule:
+    - cron: "37 5 * * *"
+  workflow_dispatch:
+    inputs:
+      onay:
+        description: "Boşsa yalnızca denetle. Dönem eklemek için incelenen önerinin SHA-256 özeti"
+        type: string
+        required: false
+  push:
+    paths:
+      - ".github/workflows/mevzuat.yml"
+      - "tools/panel*"
+      - "scripts/panel-periods.mjs"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mevzuat-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  izle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      issues: write
+    outputs:
+      state: ${{ steps.read.outputs.state }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - name: Kaynak okuyucularını ve geçiş kurallarını sına
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r tools/panel-requirements.txt
+          python tools/panel_watch_test.py
+      - name: ÇSGB, SGK ve GİB belgelerini karşılaştır
+        id: read
+        run: python tools/panel_watch.py
+      - name: Yalnızca değişiklik veya hata varsa tek takip kaydı tut
+        if: always() && github.ref == 'refs/heads/main'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        env:
+          STATE: ${{ steps.read.outputs.state }}
+        with:
+          script: |
+            const fs = require('node:fs');
+            const repo = context.repo;
+            const title = 'Mevzuat tabloları · dönem denetimi';
+            const mark = '<!-- panel-watch-v1 -->';
+            const file = process.env.RUNNER_TEMP + '/panel-status.md';
+            const body = mark + '\n' + (fs.existsSync(file) ? fs.readFileSync(file,'utf8') : 'Denetim tamamlanamadı. Actions kaydını inceleyin.');
+            const issues = await github.paginate(github.rest.issues.listForRepo,{...repo,state:'open',creator:'github-actions[bot]',per_page:100});
+            const current = issues.find(i=>!i.pull_request && i.body?.startsWith(mark));
+            if (process.env.STATE==='ok') {
+              if (current) await github.rest.issues.update({...repo,issue_number:current.number,state:'closed'});
+            } else if (!current) {
+              await github.rest.issues.create({...repo,title,body});
+            } else if (current.body.trim()!==body.trim()) {
+              await github.rest.issues.update({...repo,issue_number:current.number,body});
+            }
+
+  uygula:
+    needs: izle
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.onay != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22"
+      - name: Belgeleri tekrar oku ve yalnızca onaylanan dönemi hazırla
+        env:
+          ONAY: ${{ inputs.onay }}
+          STATE: ${{ needs.izle.outputs.state }}
+        run: |
+          test "$STATE" = ready
+          python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r tools/panel-requirements.txt
+          python tools/panel_watch.py --apply "$ONAY"
+          node bordro/test.js
+          node tools/mevzuat-parametreleri-test.js
+          npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+          node scripts/publish.mjs --quick
+      - name: Yalnızca dönem kaydını ekle, ana dal ilerlemişse dur
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add -- tools/panel-donemleri.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Analiz panellerine doğrulanmış mevzuat dönemini ekle' -- tools/panel-donemleri.json
+          gh auth setup-git
+          git push origin HEAD:refs/heads/main

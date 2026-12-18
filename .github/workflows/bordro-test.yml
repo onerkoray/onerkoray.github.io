@@ -23,7 +23,7 @@ on:
   pull_request:
   workflow_dispatch: {}
   workflow_run:
-    workflows: ["Günlük veri güncelleme"]
+    workflows: ["Günlük veri güncelleme", "Mevzuat denetimi"]
     types: [completed]
     branches: [main]
 

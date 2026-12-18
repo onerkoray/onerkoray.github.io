@@ -6,6 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import graphics from '../finans/grafik-verisi.js';
+import {approvedMonths} from './panel-periods.mjs';
 import verifyPanels from './panel-test.mjs';
 import api from '../api/mevzuat/v1/parametreler.js';
 import tufe from '../finans/tufe-serisi.js';
@@ -88,9 +89,20 @@ function query(path){
  return result;
 }
 const years=query('').yillar;
+const reviewed=approvedMonths(JSON.parse(read('tools/panel-donemleri.json')),years,query);
 const series={};
 const sources={};
 for(const month of Object.keys(tufe.aylar).sort().reverse()){
+ const fx=graphics.kur[month];
+ const economic={inflation:tufe.aylar[month].yillik,monthly:tufe.aylar[month].aylik,
+   fx:fx?{usd:fx.USD,date:fx.tarih}:null};
+ if(month>='2026-01'){
+   const record=reviewed.get(month);
+   if(!record)continue;
+   series[month]={...record.amounts,...economic};
+   sources[record.from]=record.sources;
+   continue;
+ }
  if(!years.includes(+month.slice(0,4)))continue;
  const d=query('?tarih='+month+'-01');
  assert.equal(d.tarih,month+'-01');
@@ -102,12 +114,10 @@ for(const month of Object.keys(tufe.aylar).sort().reverse()){
    assert(item.gecerli_baslangic<=d.tarih && item.gecerli_son>=d.tarih);
    assert.equal(new URL(item.kaynak.url).protocol,'https:');
  }
- const fx=graphics.kur[month];
  series[month]={
    net:+wage.net_aylik_tl,gross:+wage.brut_aylik_tl,cap:+sgk.aylik_ust_sinir_tl,
    severance:+exit.yillik_tavan_tl,tax:+tariff.dilimler[0].kumulatif_matrah_ust_tl,
-   inflation:tufe.aylar[month].yillik,monthly:tufe.aylar[month].aylik,
-   fx:fx?{usd:fx.USD,date:fx.tarih}:null
+   ...economic
  };
  const key=[wage,sgk,exit,tariff].map(item=>item.gecerli_baslangic).sort().at(-1);
  sources[key]={wage:wage.kaynak.url,cap:sgk.kaynak.url,severance:exit.kaynak.url,tax:tariff.kaynak.url};
@@ -115,6 +125,7 @@ for(const month of Object.keys(tufe.aylar).sort().reverse()){
 const feed={version:1,through:Object.keys(series)[0],series};
 verifyPanels(feed);
 put('api/paneller/v1/seri.json',JSON.stringify({...feed,currency:'TRY',cpiThrough:tufe.sonAy,
+ legislationThrough:[...reviewed.keys()].at(-1),
  units:{net:'TRY/month',gross:'TRY/month',cap:'TRY/month',tax:'TRY/year',severance:'TRY/service year',inflation:'% YoY',monthly:'% MoM',fx:'TRY/USD'},
  sources:{cpi:tufe.kaynakUrl,usd:graphics.kaynaklar.kurUrl,legislation:sources}}));
 const panels=[
@@ -240,6 +251,7 @@ function panelHTML(full){
  '<p>SGK ve kıdem tavanları ile ilk dilim sınırı aynı aydaki brüt asgari ücrete bölünür. Kıdem tavanı bir tam hizmet yılı içindir. Dilimin kaç aylık brüt ücrete denk geldiği, çalışanın dilim değiştireceği ayı göstermez. Matrah, istisnalar ve kişisel haklar hesaplanmaz.</p>'+
  '<p>Alım gücü panelinde faizsiz 100 TL’nin başlangıç ayı fiyatlarıyla değeri 100 ÷ fiyat katsayısıdır. Dolar senaryosu bu değeri ay sonu USD/TL satış kurlarının bitiş ve başlangıç oranıyla çarpar. Kur, son iş gününün gösterge kurudur. Faiz, makas, vergi ve işlem maliyetleri hariçtir. Eksik kur yerine tahmin kullanılmaz.</p>'+
  '<p>Yıllık TÜFE farkı yüzde puandır. Dönem enflasyonu bileşik değişimdir. Yıllık eşdeğer en az 12 aylık aralıkta, fiyat katsayısının 12 ÷ ay farkı kuvvetinden 1 çıkarılarak hesaplanır. Önceki dönem, seçili başlangıç ayında biten aynı uzunlukta bir aralıktır. Veri yettiğinde gösterilir. Alım gücünde önceki dönem karşılaştırması faizsiz TL içindir. Grafiklerin dikey ölçekleri ayrıdır. Göstergeler kişisel tahmin veya yatırım önerisi değildir.</p>'+
+ '<p>2026’dan itibaren ÇSGB, SGK ve GİB tabloları her gün karşılaştırılır. Yalnızca doğrulanmış dönemler ve yayımlanmış TÜFE verileri birlikte gösterilir. Yeni dönem eksikse eski tutarlar ileri taşınmaz. Panel verileri tam bordro hesabındaki diğer kesintileri kapsamaz.</p>'+
  '<p><a href="/bordro/">Bordro Motoru ve mevzuat kaynakları</a> · <a href="'+tufe.kaynakUrl+'">TCMB üzerinden TÜİK tüketici fiyatları</a> · <a href="'+graphics.kaynaklar.kurUrl+'">TCMB kur bültenleri</a> · <a href="/api/paneller/v1/seri.json">Aylık veri ve kaynaklar (JSON)</a></p></details>'+
  '<details class="yontem"><summary>Aylık gözlemler ve CSV</summary><button type="button" class="chip" data-download>CSV indir</button><div tabindex="0" class="veri-tablo"><table><caption>Karşılaştırma dönemi</caption><thead><tr></tr></thead><tbody></tbody></table></div></details>'+
  '<script type="application/json">'+JSON.stringify(feed)+'</script></div><script src="/paneller.js" defer></script>';
