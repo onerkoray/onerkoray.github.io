@@ -1493,6 +1493,11 @@ jobs:
       # surede gurultuye donusur; gurultu de okunmaz, yani bildirim yokmus
       # gibi olur. Acik issue sayisi bu yuzden en fazla bir.
       # ----------------------------------------------------------------
+      - name: Yayın çıktısında panel, mod ve kaldırılan adres denetimi
+        run: |
+          npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+          node scripts/publish.mjs --quick
+
       - name: Başarısızlığı bildir
         if: failure() && (github.event_name == 'push' || github.event_name == 'workflow_run')
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0

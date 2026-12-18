@@ -61,13 +61,8 @@ jobs:
           python tools/hizli-panel.py
           python tools/hizli-panel.py --check
           python tools/sayfa-denetimi.py --check
-          mkdir "$RUNNER_TEMP/site"
-          git archive HEAD | tar -x -C "$RUNNER_TEMP/site"
-          cp index.html "$RUNNER_TEMP/site/index.html"
-          node "$RUNNER_TEMP/site/scripts/build-offline.mjs"
-          rm -rf "$RUNNER_TEMP/site/.github"
-          # Site içi arama dizini (Vercel derlemesindekiyle aynı betik).
-          node scripts/build-search.mjs --output "$RUNNER_TEMP/site/pagefind"
+          npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+          node scripts/publish.mjs
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
         if: steps.sira.outputs.publish == 'true'
@@ -75,7 +70,7 @@ jobs:
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
         if: steps.sira.outputs.publish == 'true'
         with:
-          path: ${{ runner.temp }}/site
+          path: site-dist
 
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
         if: steps.sira.outputs.publish == 'true'

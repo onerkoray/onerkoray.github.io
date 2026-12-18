@@ -21,3 +21,5 @@ _kontak/
 
 # Site içi arama dizini: derlemede üretilir (pagefind.yml)
 pagefind/
+site-dist/
+scripts/node_modules/

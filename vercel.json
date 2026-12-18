@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node scripts/build-search.mjs",
-  "outputDirectory": ".",
+  "buildCommand": "npm ci --prefix scripts --ignore-scripts --no-audit --no-fund && node scripts/publish.mjs",
+  "outputDirectory": "site-dist",
   "trailingSlash": true,
   "cleanUrls": false,
   "redirects": [
