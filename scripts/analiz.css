@@ -25,6 +25,8 @@
 
 [data-paneller] .panel-grid li>a{color:var(--text)}
 [data-paneller] .panel-grid li>a:hover{text-decoration:underline}
+/* Ortak a:last-child kuralı alt hesabı olmayan satırı ve listenin son alt hesabını küçültüp boyamasın. */
+[data-paneller] .panel-grid li a:last-child{color:var(--text);font-size:inherit}
 [data-paneller] .panel-grid svg{color:color-mix(in srgb,var(--accent) 78%,var(--text));max-width:none;margin-bottom:.3rem}
 .panel-grid .eksen{display:flex;justify-content:space-between;gap:.4rem;font-size:.78rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
 .eksen span:last-child{text-align:right}

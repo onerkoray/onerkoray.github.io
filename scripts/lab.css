@@ -3,9 +3,9 @@
 .lab-nav,.lab-controls,.lab-period,.lab-legend,.lab-read,.lab-kpis{display:flex;align-items:center;flex-wrap:wrap}
 .lab-nav{gap:0 1.7rem;border-block:1px solid var(--rule)}
 .lab-nav a{padding:.85rem 0;font-weight:600;color:var(--text-muted);text-decoration:none;font-size:var(--type-form-label)}
-.lab-nav a:hover,.lab-nav a[aria-current]{color:var(--accent);box-shadow:inset 0 -2px}
+.lab-nav a:hover,.lab-nav a[aria-current]{color:var(--brand);box-shadow:inset 0 -2px}
 [data-paneller] .panel-grid h3 a:last-child{font-size:inherit;color:var(--text)}
-[data-paneller] .lab-open{display:inline-block;margin-bottom:1rem;font-weight:650;color:var(--accent)}
+[data-paneller] .lab-open{display:inline-block;margin-bottom:1rem;font-weight:650;color:var(--brand)}
 .panel-grid .lab-question{margin:.35rem 0;color:var(--text)}
 .lab{padding-bottom:var(--bolum);font-variant-numeric:tabular-nums}
 .lab h1{font-size:var(--type-page-title);letter-spacing:-.03em;line-height:1.2;margin:1.4rem 0 .45rem}
@@ -59,8 +59,8 @@
 .lab-answer{border-top:1px solid var(--rule);padding:1rem 0 0;margin-top:1rem}
 .lab-answer div{margin-bottom:.6rem}
 .lab-answer strong{font-size:var(--step-1)}
-.lab-answer div:last-child strong{color:var(--accent);font-size:var(--step-2)}
-.lab [data-reset]{color:var(--accent);text-decoration:underline}
+.lab-answer div:last-child strong{color:var(--brand);font-size:var(--step-2)}
+.lab [data-reset]{color:var(--brand);text-decoration:underline}
 .lab-body+.lab-detail{margin-top:2rem}
 .lab-detail{border-top:1px solid var(--rule);padding:1.2rem 0}
 .lab-detail p{max-width:85ch;margin:.6rem 0}
