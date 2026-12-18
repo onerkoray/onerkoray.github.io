@@ -59,12 +59,29 @@ jobs:
             const mark = '<!-- panel-watch-v1 -->';
             const file = process.env.RUNNER_TEMP + '/panel-status.md';
             const body = mark + '\n' + (fs.existsSync(file) ? fs.readFileSync(file,'utf8') : 'Denetim tamamlanamadı. Actions kaydını inceleyin.');
-            const issues = await github.paginate(github.rest.issues.listForRepo,{...repo,state:'open',creator:'github-actions[bot]',per_page:100});
-            const current = issues.find(i=>!i.pull_request && i.body?.startsWith(mark));
+            const lookup = async () => {
+              const list = await github.paginate(github.rest.issues.listForRepo,{...repo,state:'open',creator:'github-actions[bot]',per_page:100});
+              const rows = list.filter(i=>!i.pull_request && i.user.login==='github-actions[bot]' && i.body?.startsWith(mark));
+              if (rows.length>1) throw Error('Birden çok takip kaydı var');
+              return rows[0];
+            };
+            let current = await lookup();
+            if (!current) {
+              const {data} = await github.rest.issues.listForRepo({...repo,state:'all',sort:'created',direction:'desc',per_page:10});
+              current = data.find(i=>!i.pull_request && i.state==='open' && i.user.login==='github-actions[bot]' && i.body?.startsWith(mark));
+            }
             if (process.env.STATE==='ok') {
               if (current) await github.rest.issues.update({...repo,issue_number:current.number,state:'closed'});
             } else if (!current) {
-              await github.rest.issues.create({...repo,title,body});
+              const created = await github.rest.issues.create({...repo,title,body});
+              // Eşzamanlılık kilidi bırakılmadan önce sonraki taramanın kaydı görebildiğini doğrula.
+              for (const delay of [0,1000,2000,4000,8000,15000]) {
+                await new Promise(resolve=>setTimeout(resolve,delay));
+                current = await lookup();
+                if (current) break;
+                core.info('Takip kaydının listede görünmesi bekleniyor');
+              }
+              if (current?.number!==created.data.number) throw Error('Takip kaydı listeye yansımadı');
             } else if (current.body.trim()!==body.trim()) {
               await github.rest.issues.update({...repo,issue_number:current.number,body});
             }
