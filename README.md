@@ -9,18 +9,13 @@ hesaplama araçları ve yazılar. Framework yok, bağımlılık yok, derleme ad�
 
 ## Projeler
 
+- **[Ekonomik Analiz Laboratuvarı](https://korayoner.dev/araclar/)** — dört panelde dönem karşılaştırması ve TÜFE ile reel değişim: [Ücret ve bordro](https://korayoner.dev/araclar/ucret/), [SGK ve işten ayrılma](https://korayoner.dev/araclar/sgk/), [Vergi ve beyan](https://korayoner.dev/araclar/vergi/), [Alım gücü ve birikim](https://korayoner.dev/araclar/birikim/).
 - **[Brüt Net Maaş Hesaplama](https://korayoner.dev/maas-hesaplama/)** — 2020-2026 arası her bordro yılı için 12 aylık döküm, netten brüte çevirme.
 - **[Bordro Motoru](https://korayoner.dev/bordro/)** — maaş hesaplarının açık çekirdeği: yıl yıl yasal parametreler, metodoloji, değişiklik günlüğü.
-- **[Şahıs mı, Limited mi, Maaşlı mı?](https://korayoner.dev/calisma-bicimi-karsilastirma/)** — aynı yıllık maliyetin dört çalışma biçiminde ne kadarının elde kaldığı; kesişim tablosuyla.
 - **[İşten Ayrılma Paketi Hesaplama](https://korayoner.dev/isten-ayrilma-hesaplama/)** — kıdem, ihbar, yıllık izin, son ay ücreti ve işsizlik maaşı tek hesapta; fesih türüne göre hak matrisi ve ödeme takvimi.
 - **[Kıdem ve İhbar Tazminatı Hesaplama 2026](https://korayoner.dev/kidem-tazminati-hesaplama/)** — güncel tavanla kıdem/ihbar tazminatı.
-- **[Fatura Oluşturma ve PDF İndirme](https://korayoner.dev/fatura-olusturma/)** — proforma fatura, teklif ve fatura taslağı: KDV, satır ve genel iskonto, KDV tevkifatı, tutar yazıyla, VKN/IBAN doğrulaması, dört şablon ve A4 PDF çıktısı.
-- **[KDV Hesaplama](https://korayoner.dev/kdv-hesaplama/)** — KDV dahil/hariç tutar hesaplama.
-- **[Dava Harcı Hesaplama](https://korayoner.dev/dava-harci-hesaplama/)** — peşin harç, karar harcı, gider avansı ve sonuca göre kimin ne ödediği.
-- **[İcra Masrafı Hesaplama](https://korayoner.dev/icra-masrafi-hesaplama/)** — takip aşamasına göre harç, vekâlet ücreti, faiz ve borçlunun ödeyeceği toplam.
-- **[Vekâlet Ücreti Hesaplama](https://korayoner.dev/vekalet-ucreti-hesaplama/)** — hüküm tarihindeki AAÜT'ye göre maktu ve nispi karşı taraf vekâlet ücreti.
 
-Bütün araçlar: [korayoner.dev/araclar](https://korayoner.dev/araclar/) · Yazılar: [korayoner.dev/makaleler](https://korayoner.dev/makaleler/)
+Paneller ve hesaplar: [korayoner.dev/araclar](https://korayoner.dev/araclar/) · Yazılar: [korayoner.dev/makaleler](https://korayoner.dev/makaleler/)
 
 Tüm projeler bu tek repoda toplanmıştır; site [korayoner.dev](https://korayoner.dev/) üzerinden yayınlanır.
 
