@@ -49,6 +49,23 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Kişisel dizin ve önbellek kontrolü
+        shell: bash
+        run: |
+          # Check tracked files only. Never print a matching path or its contents.
+          git ls-files -z > "$RUNNER_TEMP/tracked-files"
+          if grep -ziE '(^|/)(__pycache__/|[^/]*\.py[co]$|\.DS_Store$|Thumbs\.db$)' "$RUNNER_TEMP/tracked-files" >/dev/null; then
+            echo "::error::Remove tracked bytecode or desktop cache files."
+            exit 1
+          fi
+          if git grep --cached -ailE '([a-z]:[\\/]+users[\\/]+|(^|[^[:alnum:]_./-])/(Users|home)/[^/[:space:]]+/)' -- >/dev/null; then
+            echo "::error::Remove local user directory paths from tracked files."
+            exit 1
+          else
+            result=$?
+            if [ "$result" -ne 1 ]; then exit "$result"; fi
+          fi
+
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
           node-version: "22"
