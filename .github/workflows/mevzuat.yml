@@ -114,13 +114,14 @@ jobs:
           node bordro/test.js
           node tools/mevzuat-parametreleri-test.js
           npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+          node scripts/panel-history.mjs --record
           node scripts/publish.mjs --quick
-      - name: Yalnızca dönem kaydını ekle, ana dal ilerlemişse dur
+      - name: Dönem ve arşiv kaydını ekle, ana dal ilerlemişse dur
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git add -- scripts/panel-donemleri.json
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Analiz panellerine doğrulanmış mevzuat dönemini ekle' -- scripts/panel-donemleri.json
+          git add -- scripts/panel-donemleri.json scripts/panel-history.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Analiz panellerine doğrulanmış mevzuat dönemini ekle' -- scripts/panel-donemleri.json scripts/panel-history.json
           gh auth setup-git
           git push origin HEAD:refs/heads/main

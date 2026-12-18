@@ -264,6 +264,7 @@ function render(){
   if(ay&&document.activeElement!==ay)ay.value=rate.value;
   rows=panelRows(feed.series,range);
   historyTable();
+  displayLedger();
   compareCases();
   const invalid=[amount,rate].find(f=>f&&!f.validity.valid);
   if(invalid){
@@ -322,6 +323,56 @@ $('[data-csv]').onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 
+const ledger=$('[data-ledger]');
+const labelsByKey={net:'Net asgari ücret',gross:'Brüt asgari ücret',netShare:'Net / brüt',
+  cap:'SGK tavanı',severance:'Kıdem tavanı',capMultiple:'SGK tavanı / brüt asgari ücret',
+  tax:'1. dilim üst sınırı',second:'2. dilim üst sınırı',third:'3. dilim üst sınırı',firstRate:'İlk dilim oranı',
+  usd:'Dolar satış',eur:'Avro satış',policy:'Politika faizi',policyDate:'Faiz kararının geçerlilik tarihi',
+  fxDate:'Kur tarihi',inflation:'Yıllık TÜFE',monthly:'Aylık TÜFE'};
+let ledgerData;
+function displayLedger(){
+  const d=ledgerData;
+  if(!d)return;
+  const a=start.value,b=end.value;
+  const valid=d.through===feed.through && [a,b].every(m=>d.series[m] &&
+    Object.keys(d.units).every(k=>!(k in feed.series[m])||feed.series[m][k]===d.series[m][k]));
+  ledger.hidden=!valid;
+  if(!valid)return;
+  const format=(k,v)=>{
+    if(v===null)return '—';
+    if(d.units[k]==='date')return v.split('-').reverse().join('.');
+    if(k==='usd'||k==='eur')return v.toFixed(4).replace('.',',')+' TL';
+    if(k==='capMultiple')return nf.format(v)+' ×';
+    return d.units[k].startsWith('%')?pct(v):money(v);
+  };
+  table($('[data-records]'),['Gösterge',date(a),date(b)],Object.keys(d.units).map(k=>
+    [labelsByKey[k],format(k,d.series[a][k]),format(k,d.series[b][k])]));
+  const changes=d.revisions.filter(c=>a<=c.month && c.month<=b).reverse();
+  $('[data-update]').textContent='Son ortak dönem · '+date(d.through)+' · '+
+    (d.through<expectedMonth()?'Yeni veri bekleniyor':'Güncellik eşiği içinde');
+  $('[data-revision-note]').textContent='Arşiv başlangıcı '+format('fxDate',d.observedOn[Object.keys(d.series)[0]])+
+    '. İlk kayıt sitede gözlenen değerdir. '+(changes.length?'Seçili dönemde değişen alanlar aşağıda.':
+      'Seçili dönemde arşive kaydedilmiş düzeltme yok.');
+  const box=$('[data-revisions]');
+  box.replaceChildren();
+  if(changes.length)table(box,['Kayıt','Dönem','Alan','Önce','Sonra'],changes.map(c=>
+    [format('fxDate',c.day),date(c.month),labelsByKey[c.key],format(c.key,c.before),format(c.key,c.after)]));
+}
+async function loadLedger(){
+  try{
+    const res=await fetch($('[data-ledger-link]').pathname,{cache:'no-cache',signal:AbortSignal.timeout(6500)});
+    if(!res.ok)throw Error();
+    ledgerData=await res.json();
+    displayLedger();
+    if(ledger.hidden)throw Error();
+    $('[data-ledger-status]').hidden=true;
+  }catch{
+    ledgerData=null;
+    ledger.hidden=true;
+    $('[data-ledger-status]').textContent='Ek veri ve revizyon kaydı doğrulanamadı.';
+  }
+}
+
 async function sync(){
   try{
     const res=await fetch('/api/paneller/v1/seri.json',{cache:'no-cache',signal:AbortSignal.timeout(6500)});
@@ -350,4 +401,4 @@ if(months.includes(from)&&months.includes(to)&&from<to){
 }
 sample();
 render();
-sync();
+sync().then(loadLedger);

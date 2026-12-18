@@ -132,6 +132,7 @@ jobs:
       - name: Değişiklik varsa commit et
         if: steps.yokla.outputs.yeni == '1'
         run: |
+          node scripts/panel-history.mjs --record
           if [ -z "$(git status --porcelain)" ]; then
             echo "Değişiklik yok, commit atlanıyor."
             exit 0

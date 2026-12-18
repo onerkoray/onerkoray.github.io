@@ -123,6 +123,15 @@ export function buildLabs({feed,panels,manifest,put,read,stamp,options,links}) {
         <p data-history-note></p><div class="veri-tablo" tabindex="0" data-history></div>
         <small>Ardışık gözlemler mutlak değişim büyüklüğüne göre sıralanır. Eşitlikte son ay öne alınır. Bu betimsel sıralama bir istatistiksel kırılma testi veya neden açıklaması değildir.</small>
       </section>
+      <section class="lab-detail"><h2>Veri ve revizyon geçmişi</h2>
+        <p data-ledger-status>Arşiv kontrol ediliyor.</p>
+        <div data-ledger hidden><p data-update></p>
+          <div class="veri-tablo" tabindex="0" data-records></div>
+          <p data-revision-note></p><div class="veri-tablo" tabindex="0" data-revisions></div>
+        </div>
+        <p>Her ayın 10’undan itibaren önceki ayın verisi aranır.
+          <a data-ledger-link href="/api/paneller/v1/${lab.slug}.json">Panel API’si (JSON)</a></p>
+      </section>
       <section class="lab-detail"><h2>${lab.question}</h2><p data-explain></p>
         <div class="veri-tablo" tabindex="0" data-sensitivity></div>
       </section>

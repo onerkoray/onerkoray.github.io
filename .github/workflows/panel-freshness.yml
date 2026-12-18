@@ -1,0 +1,22 @@
+name: Panel güncelliği
+on:
+  schedule:
+    - cron: '37 7 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/panel-*'
+      - '.github/workflows/panel-freshness.yml'
+permissions:
+  contents: read
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node scripts/panel-check.mjs
+      - if: github.event_name != 'push'
+        run: node scripts/panel-check.mjs --live
