@@ -1,6 +1,9 @@
 name: Siteyi yayınla
 
 on:
+  push:
+    branches-ignore: [main]
+    paths: [".github/workflows/pages.yml", ".github/pages.cjs", ".github/pages.test.cjs"]
   workflow_run:
     workflows: ["Site doğrulamaları", "Günlük veri güncelleme"]
     types: [completed]
@@ -9,19 +12,48 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
-  # IndexNow adımı son başarılı yayının commit'ini çalışma API'sinden okur.
   actions: read
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
+env:
+  PAGES_PACKAGE: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
 jobs:
+  paket-testi:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Paket seçimini ve hata yollarını sına
+        run: |
+          node --test .github/pages.test.cjs
+          mkdir "$RUNNER_TEMP/probe"
+          echo "$PAGES_PACKAGE" > "$RUNNER_TEMP/probe/index.html"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
+        id: probe
+        with:
+          name: ${{ env.PAGES_PACKAGE }}
+          path: ${{ runner.temp }}/probe
+          retention-days: 1
+      - name: Bu denemenin paketini yayınlamadan doğrula
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
+        env:
+          ARTIFACT_ID: ${{ steps.probe.outputs.artifact_id }}
+        with:
+          script: await require('./.github/pages.cjs').verify({github, context, core})
+
   yayinla:
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
@@ -69,12 +101,19 @@ jobs:
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9  # v5.0.0
         if: steps.sira.outputs.publish == 'true'
+        id: package
         with:
+          name: ${{ env.PAGES_PACKAGE }}
           path: site-dist
 
-      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
+      - name: Doğrulanmış paket kimliğiyle Pages yayını
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
         if: steps.sira.outputs.publish == 'true'
         id: deployment
+        env:
+          ARTIFACT_ID: ${{ steps.package.outputs.artifact_id }}
+        with:
+          script: await require('./.github/pages.cjs').deploy({github, context, core})
 
       # IndexNow: güncellenen sayfaları Bing/Yandex'e bildir. Karşılaştırma,
       # son başarılı yayının commit'indeki content.json'a göre; yalnız dizine
