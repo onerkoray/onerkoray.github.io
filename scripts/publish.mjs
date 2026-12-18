@@ -3,6 +3,7 @@ import {rmSync,readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,copyF
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import api from '../api/mevzuat/v1/parametreler.js';
 import tufe from '../finans/tufe-serisi.js';
@@ -281,6 +282,7 @@ function merge(host){
  if(!list)return '';
  return '<div class="wrap" data-modlar><nav aria-label="Hesap seçenekleri"><a href="#hesapla">Ana hesap</a>'+list.map(m=>'<a href="#mod-'+m.id+'">'+m.name+'</a><template id="mod-'+m.id+'" data-name="'+m.name+'">'+esc(m.html)+'</template>').join('')+'</nav><iframe hidden title="Hesap"></iframe></div><script src="/modlar.js" defer></script>';
 }
+const stamp=createHash('sha256').update(read('scripts/publish.mjs')).update(read('scripts/analiz.css')).update(read('scripts/paneller.js')).digest('hex').slice(0,8);
 function page(file,s){
  if(file==='makaleler/kademeli-emeklilik-tablosu-teklifler/index.html'){
    const pdf=s.match(/https:\/\/www\.emadder\.org\.tr\/uploads\/[\w.]+\.pdf/);
@@ -311,7 +313,7 @@ function page(file,s){
  if((file===key(file)+'/index.html'&&modesFor[key(file)])||file==='index.html'||file==='araclar/index.html'){
   html=html.replace('</head>','<link rel="stylesheet" href="/paneller.css"></head>').replace(/<main\b/,()=>merge(key(file))+'<main');
  }
- return html;
+ return html.replace(/(\/(?:paneller\.(?:css|js)|script\.js|finans\/mali-takvim\.js|modul\/[\w-]+\/[\w-]+\.(?:js|css)))(?:\?v=[a-f0-9]+)?(?=")/g,(_,path)=>path+'?v='+stamp);
 }
 const oldCount=String(count+retired.size);
 const adjust=s=>s.replaceAll('>'+oldCount+'</strong> hesaplama aracı','>'+count+'</strong> hesaplama aracı').replaceAll('>'+oldCount+'</strong> free calculators','>'+count+'</strong> free calculators').replaceAll('Bütün araçlar ('+oldCount+')','Bütün araçlar ('+count+')').replaceAll(oldCount+' Turkish payroll',count+' Turkish payroll').replace(new RegExp('\\b'+oldCount+'(?= (?:hesaplama |ücretsiz )?(?:araç|arac|calculator)|</dd>)','g'),count).replaceAll('Bordro, KDV, kıdem','Bordro, kıdem');
@@ -329,7 +331,7 @@ function files(dir=''){
   let s=read(f);
   if(f.endsWith('.html'))s=page(f,s);
   if(f==='finans/gecikme-zammi.js')s=s.replace('gecikme-zammi-hesaplama/','makaleler/vergi-borcunu-geciktirmek-karli-mi/');
-  if(f==='araclar/index.html')s=s.replace(/Maaş ve tazminat, vergi ve belge, kredi ve finans için hesaplama araçları; kategoriye göre, güncelleme tarihi ve metodolojisiyle\./g,'Ücret, SGK, vergi ve alım gücü için dönem karşılaştırmaları, TÜFE ile reel değişim ve yöntem notları.');
+  if(f==='araclar/index.html')s=s.replace('Hesaplama Araçları: Maaş, Vergi, Kredi','Analiz panelleri ve hesaplar').replace(/Maaş ve tazminat, vergi ve belge, kredi ve finans için hesaplama araçları; kategoriye göre, güncelleme tarihi ve metodolojisiyle\./g,'Ücret, SGK, vergi ve alım gücü için dönem karşılaştırmaları, TÜFE ile reel değişim ve yöntem notları.');
   if(f.endsWith('sayi-testi.js'))s=s.replaceAll('../../mtv-hesaplama/','../../araclar/').replaceAll('../../otv-hesaplama/','../../araclar/').replaceAll('otv-hesaplama/tarife.js','araç tarifesi').replaceAll('fatura-olusturma/','fatura modülü · ').replaceAll('../../fazla-mesai-hesaplama/','../../maas-hesaplama/#mod-mesai');
   if(f==='sw.js')s=s.replace('["/kdv-hesaplama/", "KDV"],','');
   if(f==='sitemap.xml')s=s.replace(/<url>[\s\S]*?<\/url>/g,x=>gone(x.match(/<loc>(.*?)<\/loc>/)?.[1])?'':x);
