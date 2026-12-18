@@ -158,7 +158,7 @@ function page(file,s){
  return html;
 }
 const oldCount=String(count+retired.size);
-const adjust=s=>s.replaceAll('Bütün araçlar ('+oldCount+')','Bütün araçlar ('+count+')').replaceAll(oldCount+' Turkish payroll',count+' Turkish payroll').replace(new RegExp('\\b'+oldCount+'(?= (?:hesaplama |ücretsiz )?(?:araç|arac|calculator)|</dd>)','g'),count).replaceAll('Bordro, KDV, kıdem','Bordro, kıdem');
+const adjust=s=>s.replaceAll('>'+oldCount+'</strong> hesaplama aracı','>'+count+'</strong> hesaplama aracı').replaceAll('>'+oldCount+'</strong> free calculators','>'+count+'</strong> free calculators').replaceAll('Bütün araçlar ('+oldCount+')','Bütün araçlar ('+count+')').replaceAll(oldCount+' Turkish payroll',count+' Turkish payroll').replace(new RegExp('\\b'+oldCount+'(?= (?:hesaplama |ücretsiz )?(?:araç|arac|calculator)|</dd>)','g'),count).replaceAll('Bordro, KDV, kıdem','Bordro, kıdem');
 function files(dir=''){
  for(const item of readdirSync(dir||'.',{withFileTypes:true})){
   const f=dir?dir+'/'+item.name:item.name;
@@ -166,7 +166,7 @@ function files(dir=''){
    if(['tools','scripts','docs','api','node_modules','pagefind',out,'_cekirdek'].includes(f)||item.name.startsWith('.')&&item.name!=='.well-known'||retired.has(f))continue;
    files(f);continue;
   }
-  if(!item.isFile()||/^(?:\.|vercel\.json|CNAME|LICENSE|README|AGENTS|CLAUDE|SECURITY|CITATION|content\.json|ana-araclar\.json|offline-release\.js)/.test(f)&&!f.startsWith('.well-known/')||/(?:^|[-/])testi?\.js$/.test(f))continue;
+  if(!item.isFile()||/^(?:\.|vercel\.json|CNAME|LICENSE|README|AGENTS|CLAUDE|SECURITY|CITATION|content\.json|ana-araclar\.json|offline-release\.js)/.test(f)&&!f.startsWith('.well-known/'))continue;
   if(f.startsWith('images/')&&[...retired].some(k=>item.name.startsWith(k+'-')))continue;
   if(!/\.(html|xml|txt|js|json|webmanifest)$/.test(f)){mkdirSync(dirname(join(out,f)),{recursive:true});copyFileSync(f,join(out,f));continue}
   let s=read(f);
@@ -178,7 +178,7 @@ function files(dir=''){
   if(f==='atom.xml'||f==='feed.xml')s=s.replace(/<(entry|item)>[\s\S]*?<\/\1>/g,x=>gone(x.match(/<(?:id|link)>(.*?)</)?.[1])?'':x);
   s=s.replaceAll('otv-hesaplama/tarife.js','modul/satin-alma/tarife.js')
     .replaceAll('node emekli-calisan-maas-hesaplama/test.js','SGDP testi');
-  if(f.endsWith('.js'))for(const slug of Object.keys(modes))s=s.replaceAll(slug+'/',target(slug).slice(1));
+  if(f.endsWith('.js')&&!f.includes('sayi-testi'))for(const slug of Object.keys(modes))s=s.replaceAll(slug+'/',target(slug).slice(1));
   put(f,adjust(s));
  }
 }
@@ -204,4 +204,3 @@ for(const [slug,[host,id]] of Object.entries(modes)){
  assert(s.includes('<template id="mod-'+id+'"'),slug);
  assert(existsSync(join(out,'modul',id,'script.js')));
 }
-

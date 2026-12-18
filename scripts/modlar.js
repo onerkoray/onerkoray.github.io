@@ -7,11 +7,18 @@
     const mode = [...nav.querySelectorAll('template')].find(t => '#' + t.id === location.hash);
     if (!mode && !frame.hidden) {
       frame.removeAttribute('srcdoc');
-      main.hidden = true;
-      location.reload();
+      main.hidden = false;
+      nav.querySelectorAll("a").forEach(a => a.removeAttribute("aria-current"));
       return;
     }
     if (!mode) return;
+    frame.onload = () => {
+      const body = frame.contentDocument?.body;
+      if (!body) return;
+      const resize = () => { frame.style.height = Math.ceil(body.getBoundingClientRect().height + 40) + 'px'; };
+      new ResizeObserver(resize).observe(body);
+      resize();
+    };
     main.hidden = true;
     frame.hidden = false;
     frame.title = mode.dataset.name;
