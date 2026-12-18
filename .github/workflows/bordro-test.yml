@@ -1476,8 +1476,7 @@ jobs:
         run: |
           python tools/make-og.py --kontrast
           # Son adımda iki platformun ortak yayın ağacını denetle.
-          npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
-          node scripts/publish.mjs --quick
+          npm ci --prefix scripts --ignore-scripts --no-audit --no-fund && node scripts/publish.mjs --quick
 
       # ----------------------------------------------------------------
       # BILDIRIM

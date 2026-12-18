@@ -15,7 +15,10 @@
     frame.onload = () => {
       const body = frame.contentDocument?.body;
       if (!body) return;
-      const resize = () => { frame.style.height = Math.ceil(body.getBoundingClientRect().height + 40) + 'px'; };
+      const resize = () => {
+        const h = Math.ceil(body.getBoundingClientRect().height);
+        if (Math.abs(frame.clientHeight-h)>2) frame.style.height = h + 'px';
+      };
       new ResizeObserver(resize).observe(body);
       resize();
     };

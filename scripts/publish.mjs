@@ -166,7 +166,7 @@ function files(dir=''){
    if(['tools','scripts','docs','api','node_modules','pagefind',out,'_cekirdek'].includes(f)||item.name.startsWith('.')&&item.name!=='.well-known'||retired.has(f))continue;
    files(f);continue;
   }
-  if(!item.isFile()||/^(?:\.|vercel\.json|CNAME|LICENSE|README|AGENTS|CLAUDE|SECURITY|CITATION|content\.json|ana-araclar\.json|offline-release\.js)/.test(f)&&!f.startsWith('.well-known/'))continue;
+  if(!item.isFile()||f.endsWith('.cjs')||/^(?:\.|vercel\.json|CNAME|LICENSE|README|AGENTS|CLAUDE|SECURITY|CITATION|content\.json|ana-araclar\.json|offline-release\.js)/.test(f)&&!f.startsWith('.well-known/'))continue;
   if(f.startsWith('images/')&&[...retired].some(k=>item.name.startsWith(k+'-')))continue;
   if(!/\.(html|xml|txt|js|json|webmanifest)$/.test(f)){mkdirSync(dirname(join(out,f)),{recursive:true});copyFileSync(f,join(out,f));continue}
   let s=read(f);

@@ -26,7 +26,7 @@ const arg = (ad, varsayilan) => { const i = process.argv.indexOf(ad); return i >
 const DRY = process.argv.includes("--dry");
 const KATI = process.argv.includes("--kati");
 
-const yeni = JSON.parse(readFileSync(join(KOK, "content.json"), "utf8"));
+const yeni = JSON.parse(readFileSync(join(KOK, arg("--manifest", "content.json")), "utf8"));
 const SITE = yeni.site;
 const host = new URL(SITE).host;
 

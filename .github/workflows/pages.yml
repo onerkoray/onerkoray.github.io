@@ -103,4 +103,4 @@ jobs:
           # Bu adımı koşmuş çalışma yoksa (ilk kurulum) son 30 commit'in
           # başı temel alınır.
           if [ "$ONCEKI" = "HEAD~1" ] && [ "$(git rev-list --count HEAD)" -gt 30 ]; then ONCEKI=HEAD~30; fi
-          node scripts/indexnow.mjs --onceki "$ONCEKI" --bekle 600
+          node scripts/indexnow.mjs --manifest site-dist/content.json --onceki "$ONCEKI" --bekle 600
