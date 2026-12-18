@@ -25,6 +25,7 @@ function sample(){
   const r=feed.series[start.value];
   amount.value=({net:r.net,cap:r.gross*3,tax:r.gross,inflation:100000})[kind].toFixed(2);
   if(rate)rate.value=rate.defaultValue;
+  alternate();
 }
 function stats(target,entries) {
   target.replaceChildren(...entries.map(([k,v])=>{
@@ -142,6 +143,79 @@ function draw(){
   });
   inspect();
 }
+
+// A, üstteki grafikle ortak. B ve tüm model girdileri yalnız bellekte kalır.
+const ax=$('[data-x=A]'), bx=$('[data-x=B]'), ay=$('[data-y=A]'), by=$('[data-y=B]');
+const fields={
+  net:['Son ayda zam','Başlangıç fiyatlarıyla ücret','Net asgari ücret'],
+  cap:['Aylık giydirilmiş brüt','Toplam brüt kıdem','Yıllık kıdem tavanı'],
+  tax:['Aylık matrah','İlk sınırı aşan matrah','İlk dilim sınırı'],
+  inflation:['Aylık net getiri','Başlangıç fiyatlarıyla birikim','Aylık TÜFE']
+}[kind];
+
+function alternate(copy=false){
+  bx.value=amount.value;
+  if(by)by.value=rate.value;
+  if(copy)return;
+  if(kind==='tax'||kind==='cap')bx.value=(Number(amount.value)*1.2).toFixed(2);
+  if(kind==='net')by.value='40';
+  if(kind==='inflation')by.value='3';
+}
+function compareCases(){
+  const tableBox=$('[data-pair]'), note=$('[data-diff]');
+  tableBox.replaceChildren();
+  const invalid=[amount,rate,bx,by].find(el=>el&&!el.validity.valid);
+  if(invalid){
+    note.textContent='Geçerli bir değer girin. Aralık '+invalid.min+' – '+invalid.max+', adım '+invalid.step+'.';
+    return;
+  }
+  const a=labCase(kind,rows,amount.valueAsNumber,rate?.valueAsNumber||0);
+  const b=labCase(kind,rows,bx.valueAsNumber,by?.valueAsNumber||0);
+  const keys={
+    net:[['Son net ücret','final'],[fields[1],'real'],['Koruma farkı','gap'],['Reel değişim','change',pct]],
+    cap:[['Yıllık esas','base'],[fields[1],'final'],['Tavan etkisi','gap']],
+    tax:[['Birikmiş matrah','final'],[fields[1],'excess'],['İlk aşım ayı','crossing',monthName],['Kalan pay','room']],
+    inflation:[['Son tutar','final'],[fields[1],'real'],['Reel kazanç / kayıp','gap']]
+  }[kind];
+  const k=keys[1][1];
+  note.textContent=fields[1]+' · B − A = '+money(b[k]-a[k]);
+  table(tableBox,['Ölçüt','A','B'],keys.map(([label,key,format=money])=>[label,format(a[key]),format(b[key])]));
+}
+function variations(x,y){
+  const points=labSweep(kind,rows,x,y);
+  const max=Math.max(...points.map(p=>p.output));
+  const base=points.find(p=>p.current).output;
+  $('[data-sweep-note]').textContent=fields[0]+' değişirken A’nın diğer girdileri sabit kalır. Çubuklar sıfırdan başlar. '+fields[1]+' gösterilir.';
+  const bars=points.map(({value,output,current})=>{
+    const bar=node('div','');
+    if(current)bar.className='reference';
+    const meter=node('meter','');
+    meter.max=max||1;
+    meter.value=output;
+    meter.setAttribute('aria-hidden','true');
+    const input=kind==='net'||kind==='inflation'?pct(value):money(value);
+    bar.append(node('span',(current?'A · ':'')+input),meter,node('span',money(output)),node('span',money(output-base)));
+    return bar;
+  });
+  const header=node('div','');
+  header.append(node('span','Girdi'),node('span',''),node('span','Sonuç'),node('span','A’ya göre fark'));
+  $('[data-sweep]').replaceChildren(header,...bars);
+}
+function historyTable(){
+  const moves=labShifts(kind,rows);
+  const cpi=kind==='inflation', format=cpi?pct:money;
+  $('[data-history-note]').textContent=fields[2]+' · '+date(rows[0].month)+' – '+date(rows.at(-1).month)+
+    (moves.length?' · '+moves.length+' değişim'+(moves.length>5?', en büyük 5’i gösteriliyor.':'.'):' · Bu aralıkta değişim yok. Daha uzun bir dönem seçebilirsiniz.');
+  $('[data-history]').replaceChildren();
+  if(moves.length)table($('[data-history]'),['Ay','Önceki ay','Yeni değer',cpi?'Fark (puan)':'Nominal değişim'],
+    moves.slice(0,5).map(r=>[date(r.month),format(r.before),format(r.after),cpi?nf.format(r.delta):pct(r.delta)]));
+}
+for(const [input,main] of [[ax,amount],[ay,rate]]){
+  if(input)input.oninput=()=>{touched=true;main.value=input.value;render()};
+}
+for(const input of [bx,by].filter(Boolean))input.oninput=()=>{touched=true;compareCases()};
+$('[data-copy]').onclick=()=>{touched=true;alternate(true);compareCases()};
+
 function render(){
   const range=chosen();
   for(const link of root.querySelectorAll('.lab-nav a')){
@@ -156,17 +230,22 @@ function render(){
     btn.setAttribute('aria-pressed',String(n?range.length===n+1:start.value===months[0]));
   }
   $('[role=status]').textContent=source+' · '+date(feed.through)+' · '+range.length+' gözlem';
+  if(document.activeElement!==ax)ax.value=amount.value;
+  if(ay&&document.activeElement!==ay)ay.value=rate.value;
+  rows=panelRows(feed.series,range);
+  historyTable();
+  compareCases();
   const invalid=[amount,rate].find(f=>f&&!f.validity.valid);
   if(invalid){
     $('.lab-answer').textContent='Geçerli aralık '+invalid.min+' – '+invalid.max+' (adım '+invalid.step+').';
     series=geometry=csv=null;
-    for(const s of ['.lab-kpis','.lab-read','.lab-plot','[data-explain]','[data-sensitivity]','[data-table]'])$(s).replaceChildren();
+    for(const s of ['[data-sweep]','.lab-kpis','.lab-read','.lab-plot','[data-explain]','[data-sensitivity]','[data-table]'])$(s).replaceChildren();
     cursor.disabled=$('[data-csv]').disabled=true;
     return;
   }
   cursor.disabled=$('[data-csv]').disabled=false;
   const real=scale.value==='real', x=amount.valueAsNumber, y=rate?.valueAsNumber||0;
-  rows=panelRows(feed.series,range);
+  variations(x,y);
   series=labSeries(kind,rows,x,y,real);
   scenario(x,y);
   cursor.max=String(range.length-1);

@@ -6,6 +6,20 @@ export function checkLab(feed) {
   const {labCase,labSeries} = calc;
   const rows = model.panelRows(feed.series, model.panelMonths(feed));
   const near = (a,b)=>assert(Math.abs(a-b)<1e-6);
+  for (const kind of ['net','cap','tax','inflation']) {
+    const points=calc.labSweep(kind,rows,50000,2);
+    assert.equal(points.length,9);
+    assert.equal(points.filter(p=>p.current).length,1);
+    assert(points.every(p=>Number.isFinite(p.output)&&p.output>=0));
+    const key=kind==='cap'?'final':kind==='tax'?'excess':'real';
+    near(points[4].output,labCase(kind,rows,50000,2)[key]);
+    assert.deepEqual(calc.labShifts(kind,[rows[0],rows[0]]),[]);
+  }
+  const sample=[{monthly:1,tax:100},{monthly:-2,tax:100},{monthly:1,tax:140}].map((v,i)=>({...v,month:rows[i].month}));
+  near(calc.labShifts('tax',sample)[0].delta,40);
+  assert.deepEqual(calc.labShifts('inflation',sample).map(v=>v.delta),[3,-3]);
+  assert.equal(calc.labSweep('net',rows,1000,-99).length,5);
+  assert.equal(calc.labSweep('tax',rows,1e9,0).length,5);
   for(let i=1;i<rows.length;i++) {
     const r = rows.slice(0,i+1), end = r.at(-1);
     near(labCase('net',r,50000,(end.prices-1)*100).gap,0);

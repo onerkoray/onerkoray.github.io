@@ -94,13 +94,33 @@ export function buildLabs({feed,panels,manifest,put,read,stamp,options,links}) {
           <input type="range" min="0" step="1" aria-label="Grafikte okunacak ay">
           <div class="lab-read" aria-live="polite"></div>
         </section>
-        <section class="lab-case" id="senaryo"><h2>Senaryom</h2>
+        <section class="lab-case" id="senaryo"><h2>Senaryo A</h2>
           <label>${amount}<input type="number" min="1" max="1000000000" step="0.01" inputmode="decimal" data-amount required></label>
           ${rate?`<label>${rate}<input type="number" min="${min}" max="${max}" step="${step}" value="${initial}" data-rate required></label>`:''}
           <small>${lab.hint}</small><div class="lab-answer" aria-live="polite"></div>
-          <button type="button" data-reset>Örneğe dön</button>
+          <button type="button" data-reset>Örneğe dön</button> <a href="#kiyas">B ile kıyasla ↓</a>
         </section>
       </div>
+      <section class="lab-detail duo" id="kiyas">
+        <h2>İki senaryoyu karşılaştırın</h2>
+        <p>İki hesap da seçili dönemi kullanır. Ana grafik ve aylık CSV, A senaryosunu izler.</p>
+        <div class="pairs">
+          ${['A','B'].map(letter=>`<fieldset><legend>Senaryo ${letter}</legend>
+            <label>${amount}<input type="number" min="1" max="1000000000" step="0.01" inputmode="decimal" data-x="${letter}" required></label>
+            ${rate?`<label>${rate}<input type="number" min="${min}" max="${max}" step="${step}" data-y="${letter}" required></label>`:''}
+          </fieldset>`).join('')}
+        </div>
+        <button type="button" class="btn" data-copy>A’yı B’ye aktar</button>
+        <p data-diff role="note" aria-live="polite"></p>
+        <div class="veri-tablo" tabindex="0" data-pair></div>
+      </section>
+      <section class="lab-detail"><h2>Duyarlılık analizi</h2>
+        <p data-sweep-note></p><div data-sweep></div>
+      </section>
+      <section class="lab-detail"><h2>Tarihsel kırılmalar</h2>
+        <p data-history-note></p><div class="veri-tablo" tabindex="0" data-history></div>
+        <small>Ardışık gözlemler mutlak değişim büyüklüğüne göre sıralanır. Eşitlikte son ay öne alınır. Bu betimsel sıralama bir istatistiksel kırılma testi veya neden açıklaması değildir.</small>
+      </section>
       <section class="lab-detail"><h2>${lab.question}</h2><p data-explain></p>
         <div class="veri-tablo" tabindex="0" data-sensitivity></div>
       </section>

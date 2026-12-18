@@ -46,4 +46,30 @@ function labSeries(kind, rows, x, y, real) {
     return values.map(v=>v===null ? null : v/(real ? r.prices : 1));
   });
 }
-if (typeof module !== 'undefined') module.exports = {labCase,labSeries};
+
+// Aylık değişimleri karşılaştır. Seçimden önceki ayı hesaba katma.
+function labShifts(kind, rows) {
+  const field = {net:'net', cap:'severance', tax:'tax', inflation:'monthly'}[kind];
+  return rows.slice(1).map((r,i)=>{
+    const before=rows[i][field], after=r[field];
+    return {month:r.month, before, after,
+      delta:kind==='inflation' ? after-before : 100*(after/before-1)};
+  }).filter(r=>r.before!==r.after)
+    .sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)||b.month.localeCompare(a.month));
+}
+
+// Her noktada tek bir girdiyi değiştir. Tutarlar kuruş, oranlar yüzde cinsinden.
+function labSweep(kind, rows, x, y) {
+  const rate=kind==='net'||kind==='inflation';
+  const points=[];
+  for(let i=-4;i<=4;i++){
+    const value=rate ? Math.round((y+i*(kind==='net'?5:.5))*10)/10 : Math.round(x*(100+i*10))/100;
+    if (rate ? (kind==='net' ? value < -99 || value > 500 : value < -10 || value > 10)
+             : value<1 || value>1e9) continue;
+    const result=labCase(kind,rows,rate?x:value,rate?value:y);
+    const output=kind==='tax'?result.excess:kind==='cap'?result.final:result.real;
+    points.push({value,output,current:i===0});
+  }
+  return points;
+}
+if (typeof module !== 'undefined') module.exports = {labCase,labSeries,labShifts,labSweep};
