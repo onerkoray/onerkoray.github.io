@@ -96,7 +96,7 @@ export function buildLabs({feed,panels,manifest,put,read,stamp,options,links}) {
         </section>
         <section class="lab-case" id="senaryo"><h2>Senaryo A</h2>
           <label>${amount}<input type="number" min="1" max="1000000000" step="0.01" inputmode="decimal" data-amount required></label>
-          ${rate?`<label>${rate}<input type="number" min="${min}" max="${max}" step="${step}" value="${initial}" data-rate required></label>`:''}
+          ${rate?`<label>${rate}<input type="number" min="${min}" max="${max}" step="0.01" value="${initial}" data-rate required></label>`:''}
           <small>${lab.hint}</small><div class="lab-answer" aria-live="polite"></div>
           <button type="button" data-reset>Örneğe dön</button> <a href="#kiyas">B ile kıyasla ↓</a>
         </section>
@@ -104,10 +104,12 @@ export function buildLabs({feed,panels,manifest,put,read,stamp,options,links}) {
       <section class="lab-detail duo" id="kiyas">
         <h2>İki senaryoyu karşılaştırın</h2>
         <p>İki hesap da seçili dönemi kullanır. Ana grafik ve aylık CSV, A senaryosunu izler.</p>
+        <p>Hızlı seçimler döneme göre hesaplanır. ${kind==='tax'?'İlk dilim sınırı ay sayısına bölünür ve kuruşa aşağı yuvarlanır.':kind==='cap'?'Alt ve üst örnekler kıdem tavanının %20 altı ve üstüdür.':'Oranlar iki ondalığa yuvarlanır.'} Dönem değişince seçim tutarınız veya oranınız korunur.</p>
         <div class="pairs">
           ${['A','B'].map(letter=>`<fieldset><legend>Senaryo ${letter}</legend>
             <label>${amount}<input type="number" min="1" max="1000000000" step="0.01" inputmode="decimal" data-x="${letter}" required></label>
-            ${rate?`<label>${rate}<input type="number" min="${min}" max="${max}" step="${step}" data-y="${letter}" required></label>`:''}
+            ${rate?`<label>${rate}<input type="number" min="${min}" max="${max}" step="0.01" data-y="${letter}" required></label>`:''}
+            <div role="group" aria-label="Senaryo ${letter} hızlı seçimleri" data-picks="${letter}"></div>
           </fieldset>`).join('')}
         </div>
         <button type="button" class="btn" data-copy>A’yı B’ye aktar</button>

@@ -15,6 +15,10 @@ export function checkLab(feed) {
     near(points[4].output,labCase(kind,rows,50000,2)[key]);
     assert.deepEqual(calc.labShifts(kind,[rows[0],rows[0]]),[]);
   }
+  for(const kind of ['net','inflation']){
+    const point=calc.labSweep(kind,rows,10000,2.37).find(p=>p.current);
+    near(point.output,labCase(kind,rows,10000,2.37).real);
+  }
   const sample=[{monthly:1,tax:100},{monthly:-2,tax:100},{monthly:1,tax:140}].map((v,i)=>({...v,month:rows[i].month}));
   near(calc.labShifts('tax',sample)[0].delta,40);
   assert.deepEqual(calc.labShifts('inflation',sample).map(v=>v.delta),[3,-3]);

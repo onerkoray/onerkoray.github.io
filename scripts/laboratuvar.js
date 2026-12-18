@@ -161,7 +161,37 @@ function alternate(copy=false){
   if(kind==='net')by.value='40';
   if(kind==='inflation')by.value='3';
 }
+
+// Öneriler seçili döneme bağlıdır. Ay değiştiğinde girilen değer korunur.
+function presets(){
+  const b=rows.at(-1);
+  for(const letter of ['A','B']){
+    const target=$('[data-picks='+letter+']');
+    const input=kind==='net'||kind==='inflation' ? (letter==='A'?ay:by) : (letter==='A'?ax:bx);
+    const choices={
+      net:[['Zam yok',0],['TÜFE kadar zam',100*(b.prices-1)],['TÜFE + 5 puan',100*(b.prices-1)+5]],
+      inflation:[['Getirisiz',0],['Alım gücünü koru',100*(b.prices**(1/(rows.length-1))-1)],['Aylık %3',3]],
+      cap:[['Tavan altı',b.severance*.8],['Kıdem tavanı',b.severance],['Tavan üstü',b.severance*1.2]],
+      tax:[['12 aya böl',Math.floor(b.tax*100/12)/100],['6 aya böl',Math.floor(b.tax*100/6)/100],['3 aya böl',Math.floor(b.tax*100/3)/100]]
+    }[kind];
+    for(const [i,[name,value]] of choices.entries()){
+      const v=Number(value.toFixed(2));
+      const button=target.children[i]||node('button','');
+      button.type='button';
+      const label=name+' · '+(input===ax||input===bx?money(v):pct(v));
+      if(button.textContent!==label)button.textContent=label;
+      button.disabled=v<Number(input.min)||v>Number(input.max);
+      button.setAttribute('aria-pressed',String(v===input.valueAsNumber));
+      button.onclick=()=>{
+        input.value=String(v);
+        input.dispatchEvent(new Event('input'));
+      };
+      if(!button.parentNode)target.append(button);
+    }
+  }
+}
 function compareCases(){
+  presets();
   const tableBox=$('[data-pair]'), note=$('[data-diff]');
   tableBox.replaceChildren();
   const invalid=[amount,rate,bx,by].find(el=>el&&!el.validity.valid);

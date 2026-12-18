@@ -63,7 +63,7 @@ function labSweep(kind, rows, x, y) {
   const rate=kind==='net'||kind==='inflation';
   const points=[];
   for(let i=-4;i<=4;i++){
-    const value=rate ? Math.round((y+i*(kind==='net'?5:.5))*10)/10 : Math.round(x*(100+i*10))/100;
+    const value=rate ? Math.round((y+i*(kind==='net'?5:.5))*100)/100 : Math.round(x*(100+i*10))/100;
     if (rate ? (kind==='net' ? value < -99 || value > 500 : value < -10 || value > 10)
              : value<1 || value>1e9) continue;
     const result=labCase(kind,rows,rate?x:value,rate?value:y);
