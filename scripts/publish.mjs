@@ -5,6 +5,8 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
+import graphics from '../finans/grafik-verisi.js';
+import verifyPanels from './panel-test.mjs';
 import api from '../api/mevzuat/v1/parametreler.js';
 import tufe from '../finans/tufe-serisi.js';
 
@@ -87,17 +89,34 @@ function query(path){
 }
 const years=query('').yillar;
 const series={};
+const sources={};
 for(const month of Object.keys(tufe.aylar).sort().reverse()){
  if(!years.includes(+month.slice(0,4)))continue;
  const d=query('?tarih='+month+'-01');
- const fields=[+d.asgari_ucret[0].net_aylik_tl,+d.sgk_prime_esas_kazanc[0].aylik_ust_sinir_tl,+d.ucret_gelir_vergisi.dilimler[0].kumulatif_matrah_ust_tl,tufe.aylar[month].yillik];
- assert(fields.every(Number.isFinite));
- const [net,cap,tax,inflation]=fields;
- const monthly=tufe.aylar[month].aylik;
- assert(Number.isFinite(monthly)&&monthly>-100);
- series[month]={net,cap,tax,inflation,monthly};
+ assert.equal(d.tarih,month+'-01');
+ const [wage]=d.asgari_ucret;
+ const [sgk]=d.sgk_prime_esas_kazanc;
+ const [exit]=d.kidem_tazminati_tavani;
+ const tariff=d.ucret_gelir_vergisi;
+ for(const item of [wage,sgk,exit,tariff]){
+   assert(item.gecerli_baslangic<=d.tarih && item.gecerli_son>=d.tarih);
+   assert.equal(new URL(item.kaynak.url).protocol,'https:');
+ }
+ const fx=graphics.kur[month];
+ series[month]={
+   net:+wage.net_aylik_tl,gross:+wage.brut_aylik_tl,cap:+sgk.aylik_ust_sinir_tl,
+   severance:+exit.yillik_tavan_tl,tax:+tariff.dilimler[0].kumulatif_matrah_ust_tl,
+   inflation:tufe.aylar[month].yillik,monthly:tufe.aylar[month].aylik,
+   fx:fx?{usd:fx.USD,date:fx.tarih}:null
+ };
+ const key=[wage,sgk,exit,tariff].map(item=>item.gecerli_baslangic).sort().at(-1);
+ sources[key]={wage:wage.kaynak.url,cap:sgk.kaynak.url,severance:exit.kaynak.url,tax:tariff.kaynak.url};
 }
-assert(Object.keys(series).length);
+const feed={version:1,through:Object.keys(series)[0],series};
+verifyPanels(feed);
+put('api/paneller/v1/seri.json',JSON.stringify({...feed,currency:'TRY',cpiThrough:tufe.sonAy,
+ units:{net:'TRY/month',gross:'TRY/month',cap:'TRY/month',tax:'TRY/year',severance:'TRY/service year',inflation:'% YoY',monthly:'% MoM',fx:'TRY/USD'},
+ sources:{cpi:tufe.kaynakUrl,usd:graphics.kaynaklar.kurUrl,legislation:sources}}));
 const panels=[
  ['Ücret ve bordro','Aylık net asgari ücret','net'],
  ['SGK ve işten ayrılma','Aylık prime esas kazanç tavanı','cap'],
@@ -198,8 +217,6 @@ const slugs=groups.flat().map(([slug])=>slug);
 assert.equal(new Set(slugs).size,count);
 assert(slugs.every(k=>manifest.sayfalar.some(p=>p.dosya===k+'/index.html')));
 const months=Object.keys(series);
-const serial=m=>Number(m.slice(0,4))*12+Number(m.slice(5));
-assert(months.length>=13&&months.every((m,i)=>!i||serial(months[i-1])-serial(m)===1),'TÜFE aralığı eksik');
 const options=months.map(m=>'<option value="'+m+'">'+new Intl.DateTimeFormat('tr-TR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(m+'-01'))+'</option>').join('');
 function panelHTML(full){
  const cards=panels.map(([name,label,field],i)=>{
@@ -208,23 +225,29 @@ function panelHTML(full){
      return '<li><a href="/'+slug+'/">'+title+'</a>'+(!items.length?'':'<details><summary>'+items.length+' alt hesap</summary>'+items.map(([,id,t])=>'<a href="/'+slug+'/#mod-'+id+'">'+t+'</a>').join('')+'</details>')+'</li>';
    }).join('');
    return '<section id="panel-'+field+'"><h3>'+name+'</h3><small>'+label+'</small><output>—</output>'+
-   '<svg viewBox="0 0 320 58" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><p data-result></p>'+
+   '<svg viewBox="0 0 320 58" preserveAspectRatio="none" aria-hidden="true"><line data-base x1="0" x2="320" stroke="currentColor" stroke-dasharray="4 4" opacity=".55"/><polyline fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="eksen"><span></span><span></span></div><p data-result></p>'+
+   '<dl class="bulgu"></dl>'+
    (full?'<ul>'+links+'</ul>':'<a href="/araclar/#panel-'+field+'">Hesapları incele →</a>')+'</section>';
  }).join('');
  return '<div data-paneller><div class="donem"><label>Başlangıç <select>'+options+'</select></label><label>Bitiş <select>'+options+'</select></label>'+
- '<button type="button" class="chip" data-year>Bir yıl önceyle kıyasla</button></div>'+
- '<p role="status"></p><div class="panel-grid">'+cards+'</div>'+
+ '<button type="button" class="chip" data-year>Bir yıl önceyle kıyasla</button>'+
+ '<label>Grafik <select data-plot><option value="real">Reel endeks</option><option value="level">Gösterge değeri</option></select></label></div>'+
+ '<p role="status"></p><small data-legend></small><div class="panel-grid">'+cards+'</div>'+
  '<details class="yontem"><summary>Hesap yöntemi, veri kaynakları ve sınırlar</summary>'+
  '<p>Ücret, SGK tavanı ve vergi eşiği her ayın ilk günündeki özel sektör parametreleridir. Vergi eşiği yıllık kümülatif matrahı ifade eder. Hesaplarınızın kendi tarih ayarları korunur.</p>'+
  '<p>Reel değişim = (bitiş tutarı ÷ başlangıç tutarı ÷ fiyat katsayısı − 1) × 100. Fiyat katsayısı, başlangıç ayından sonraki aydan bitiş ayına kadar aylık TÜFE çarpanlarının çarpımıdır. Yayımlanan yuvarlak oranlar endeksle küçük farklar yaratabilir.</p>'+
- '<p>Yıllık enflasyon oranları arasındaki fark yüzde puanla gösterilir. Dönem enflasyonu aynı aralıktaki bileşik fiyat artışıdır. Grafikler bağımsız ölçeklidir. Reel değişim, ortalama tüketim sepetine göre hesaplanır. Bir kişinin ödeyeceği vergi veya alacağı emekli aylığı bu göstergelerden çıkarılamaz.</p>'+
- '<p><a href="/bordro/">Bordro Motoru ve mevzuat kaynakları</a> · <a href="'+tufe.kaynakUrl+'">TCMB üzerinden TÜİK tüketici fiyatları</a></p></details>'+
- '<details class="yontem"><summary>Aylık gözlemler ve CSV</summary><button type="button" class="chip" data-download>CSV indir</button><div tabindex="0" class="veri-tablo"><table><caption>Karşılaştırma dönemi</caption><thead><tr><th>Ay</th><th>Net ücret (TL)</th><th>SGK tavanı (TL)</th><th>İlk dilim (TL)</th><th>Aylık TÜFE (%)</th><th>Yıllık TÜFE (%)</th></tr></thead><tbody></tbody></table></div></details>'+
- '<script type="application/json">'+JSON.stringify(series)+'</script></div><script src="/paneller.js" defer></script>';
+ '<p>Reel endeks başlangıçta 100’dür. Ücret, prim tavanı ve ilk dilim sınırı için nominal tutar başlangıç değerine ve fiyat katsayısına bölünür, 100 ile çarpılır. Koruma farkı, son tutardan başlangıç tutarının TÜFE ile güncellenmiş karşılığı çıkarılarak bulunur. Bu varsayımsal karşılaştırma yasal artış kuralı değildir.</p>'+
+ '<p>SGK ve kıdem tavanları ile ilk dilim sınırı aynı aydaki brüt asgari ücrete bölünür. Kıdem tavanı bir tam hizmet yılı içindir. Dilimin kaç aylık brüt ücrete denk geldiği, çalışanın dilim değiştireceği ayı göstermez. Matrah, istisnalar ve kişisel haklar hesaplanmaz.</p>'+
+ '<p>Alım gücü panelinde faizsiz 100 TL’nin başlangıç ayı fiyatlarıyla değeri 100 ÷ fiyat katsayısıdır. Dolar senaryosu bu değeri ay sonu USD/TL satış kurlarının bitiş ve başlangıç oranıyla çarpar. Kur, son iş gününün gösterge kurudur. Faiz, makas, vergi ve işlem maliyetleri hariçtir. Eksik kur yerine tahmin kullanılmaz.</p>'+
+ '<p>Yıllık TÜFE farkı yüzde puandır. Dönem enflasyonu bileşik değişimdir. Yıllık eşdeğer en az 12 aylık aralıkta, fiyat katsayısının 12 ÷ ay farkı kuvvetinden 1 çıkarılarak hesaplanır. Önceki dönem, seçili başlangıç ayında biten aynı uzunlukta bir aralıktır. Veri yettiğinde gösterilir. Alım gücünde önceki dönem karşılaştırması faizsiz TL içindir. Grafiklerin dikey ölçekleri ayrıdır. Göstergeler kişisel tahmin veya yatırım önerisi değildir.</p>'+
+ '<p><a href="/bordro/">Bordro Motoru ve mevzuat kaynakları</a> · <a href="'+tufe.kaynakUrl+'">TCMB üzerinden TÜİK tüketici fiyatları</a> · <a href="'+graphics.kaynaklar.kurUrl+'">TCMB kur bültenleri</a> · <a href="/api/paneller/v1/seri.json">Aylık veri ve kaynaklar (JSON)</a></p></details>'+
+ '<details class="yontem"><summary>Aylık gözlemler ve CSV</summary><button type="button" class="chip" data-download>CSV indir</button><div tabindex="0" class="veri-tablo"><table><caption>Karşılaştırma dönemi</caption><thead><tr></tr></thead><tbody></tbody></table></div></details>'+
+ '<script type="application/json">'+JSON.stringify(feed)+'</script></div><script src="/paneller.js" defer></script>';
 }
 const css='[data-paneller] svg{color:var(--accent);display:block;max-width:320px}[data-paneller] a{color:var(--text);text-decoration:none}[data-paneller] a:hover{text-decoration:underline}[data-paneller] a:last-child{color:var(--accent);font-size:.93rem}[data-paneller] .konu-izgara>div{min-width:0}[data-paneller] strong{font-size:1.12rem}[data-paneller] [data-fark]{margin:0 0 1rem}[data-paneller]{margin:1.5rem 0}[data-paneller] .konu-izgara>div{padding:1.2rem;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}[data-paneller] small,[data-paneller] output{display:block;margin:.5rem 0}[data-paneller] output{font-size:1.55rem;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums}[data-paneller] select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.35rem .6rem;border-radius:.35rem}[data-paneller] option{color:CanvasText;background:Canvas}[data-modlar]{padding-block:1rem;scroll-margin-top:5rem}[data-modlar] a{display:inline-block;padding:.65rem;margin-right:.7rem}[data-modlar] a[aria-current=true]{font-weight:bold;border-bottom:2px solid}[data-modlar] iframe{width:100%;border:0;height:80vh}main[hidden]{display:none!important}';
 put('paneller.css',css+read('scripts/analiz.css'));
-for(const name of ['paneller.js','modlar.js'])put(name,read('scripts/'+name));
+put('paneller.js','(() => {\n'+read('scripts/panel-model.js')+'\n'+read('scripts/paneller.js')+'\n})();');
+put('modlar.js',read('scripts/modlar.js'));
 const anchors={'maas-tazminat':'net',calisma:'cap','emeklilik-sosyal-guvenlik':'cap','vergi-belge':'tax','kredi-finans':'inflation',birikim:'inflation',konut:'inflation'};
 function links(doc){
  for(const n of all(doc,n=>cls(n,'rehber-konu')&&['isletme','hukuk'].includes(attr(n,'id'))))remove(n);
@@ -282,7 +305,7 @@ function merge(host){
  if(!list)return '';
  return '<div class="wrap" data-modlar><nav aria-label="Hesap seçenekleri"><a href="#hesapla">Ana hesap</a>'+list.map(m=>'<a href="#mod-'+m.id+'">'+m.name+'</a><template id="mod-'+m.id+'" data-name="'+m.name+'">'+esc(m.html)+'</template>').join('')+'</nav><iframe hidden title="Hesap"></iframe></div><script src="/modlar.js" defer></script>';
 }
-const stamp=createHash('sha256').update(read('scripts/publish.mjs')).update(read('scripts/analiz.css')).update(read('scripts/paneller.js')).digest('hex').slice(0,8);
+const stamp=createHash('sha256').update(read('scripts/publish.mjs')).update(read('scripts/analiz.css')).update(read('scripts/paneller.js')).update(read('scripts/panel-model.js')).digest('hex').slice(0,8);
 function page(file,s){
  if(file==='makaleler/kademeli-emeklilik-tablosu-teklifler/index.html'){
    const pdf=s.match(/https:\/\/www\.emadder\.org\.tr\/uploads\/[\w.]+\.pdf/);

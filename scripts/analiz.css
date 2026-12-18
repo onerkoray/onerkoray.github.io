@@ -25,3 +25,15 @@
 
 [data-paneller] .panel-grid li>a{color:var(--text)}
 [data-paneller] .panel-grid li>a:hover{text-decoration:underline}
+[data-paneller] .panel-grid svg{color:color-mix(in srgb,var(--accent) 78%,var(--text));max-width:none;margin-bottom:.3rem}
+.panel-grid .eksen{display:flex;justify-content:space-between;gap:.4rem;font-size:.78rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.eksen span:last-child{text-align:right}
+.panel-grid .bulgu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.55rem 1rem;align-items:baseline;margin:.9rem 0 1.4rem;font-size:.88rem;line-height:1.4}
+.bulgu dt,.bulgu dd{margin:0}
+.bulgu dt{color:var(--text-muted)}
+.bulgu dd{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+[data-paneller] [data-legend]{margin-bottom:1rem;color:var(--text-muted)}
+.veri-tablo th{position:sticky;top:0;background:var(--bg,Canvas)}
+.veri-tablo tr>:first-child{position:sticky;left:0;background:var(--bg,Canvas)}
+.veri-tablo th:first-child{z-index:1}
+@media(max-width:440px){.panel-grid .bulgu{gap:.55rem .5rem;font-size:.82rem}.bulgu dd{max-width:10rem}}
