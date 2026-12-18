@@ -1,3 +1,4 @@
+import {buildLabs,labs,labNav} from './lab-build.mjs';
 import {parse,serialize,parseFragment} from 'parse5';
 import {rmSync,readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,copyFileSync} from 'node:fs';
 import {join,dirname} from 'node:path';
@@ -229,16 +230,20 @@ assert.equal(new Set(slugs).size,count);
 assert(slugs.every(k=>manifest.sayfalar.some(p=>p.dosya===k+'/index.html')));
 const months=Object.keys(series);
 const options=months.map(m=>'<option value="'+m+'">'+new Intl.DateTimeFormat('tr-TR',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(m+'-01'))+'</option>').join('');
-function panelHTML(full){
- const cards=panels.map(([name,label,field],i)=>{
-   const links=groups[i].map(([slug,title])=>{
+function toolLinks(i){
+   return groups[i].map(([slug,title])=>{
      const items=Object.values(modes).filter(([h])=>h===slug);
      return '<li><a href="/'+slug+'/">'+title+'</a>'+(!items.length?'':'<details><summary>'+items.length+' alt hesap</summary>'+items.map(([,id,t])=>'<a href="/'+slug+'/#mod-'+id+'">'+t+'</a>').join('')+'</details>')+'</li>';
    }).join('');
-   return '<section id="panel-'+field+'"><h3>'+name+'</h3><small>'+label+'</small><output>—</output>'+
+}
+function panelHTML(full){
+ const cards=panels.map(([name,label,field],i)=>{
+   const href="/araclar/"+labs[i].slug+"/";
+   return '<section id="panel-'+field+'"><h3><a href="'+href+'">'+name+' →</a></h3>'+(full?'<p class="lab-question">'+labs[i].question+'</p>':'')+'<small>'+label+'</small><output>—</output>'+
    '<svg viewBox="0 0 320 58" preserveAspectRatio="none" aria-hidden="true"><line data-base x1="0" x2="320" stroke="currentColor" stroke-dasharray="4 4" opacity=".55"/><polyline fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="eksen"><span></span><span></span></div><p data-result></p>'+
-   '<dl class="bulgu"></dl>'+
-   (full?'<ul>'+links+'</ul>':'<a href="/araclar/#panel-'+field+'">Hesapları incele →</a>')+'</section>';
+   (full?'<details><summary>Dönem bulguları</summary><dl class="bulgu"></dl></details>':'<dl class="bulgu"></dl>')+
+   '<a class="lab-open" href="'+href+'">Senaryoyu incele →</a>'+
+   (full?'<ul>'+toolLinks(i)+'</ul>':'')+'</section>';
  }).join('');
  return '<div data-paneller><div class="donem"><label>Başlangıç <select>'+options+'</select></label><label>Bitiş <select>'+options+'</select></label>'+
  '<button type="button" class="chip" data-year>Bir yıl önceyle kıyasla</button>'+
@@ -257,7 +262,7 @@ function panelHTML(full){
  '<script type="application/json">'+JSON.stringify(feed)+'</script></div><script src="/paneller.js" defer></script>';
 }
 const css='[data-paneller] svg{color:var(--accent);display:block;max-width:320px}[data-paneller] a{color:var(--text);text-decoration:none}[data-paneller] a:hover{text-decoration:underline}[data-paneller] a:last-child{color:var(--accent);font-size:.93rem}[data-paneller] .konu-izgara>div{min-width:0}[data-paneller] strong{font-size:1.12rem}[data-paneller] [data-fark]{margin:0 0 1rem}[data-paneller]{margin:1.5rem 0}[data-paneller] .konu-izgara>div{padding:1.2rem;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}[data-paneller] small,[data-paneller] output{display:block;margin:.5rem 0}[data-paneller] output{font-size:1.55rem;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums}[data-paneller] select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.35rem .6rem;border-radius:.35rem}[data-paneller] option{color:CanvasText;background:Canvas}[data-modlar]{padding-block:1rem;scroll-margin-top:5rem}[data-modlar] a{display:inline-block;padding:.65rem;margin-right:.7rem}[data-modlar] a[aria-current=true]{font-weight:bold;border-bottom:2px solid}[data-modlar] iframe{width:100%;border:0;height:80vh}main[hidden]{display:none!important}';
-put('paneller.css',css+read('scripts/analiz.css'));
+
 put('paneller.js','(() => {\n'+read('scripts/panel-model.js')+'\n'+read('scripts/paneller.js')+'\n})();');
 put('modlar.js',read('scripts/modlar.js'));
 const anchors={'maas-tazminat':'net',calisma:'cap','emeklilik-sosyal-guvenlik':'cap','vergi-belge':'tax','kredi-finans':'inflation',birikim:'inflation',konut:'inflation'};
@@ -317,7 +322,10 @@ function merge(host){
  if(!list)return '';
  return '<div class="wrap" data-modlar><nav aria-label="Hesap seçenekleri"><a href="#hesapla">Ana hesap</a>'+list.map(m=>'<a href="#mod-'+m.id+'">'+m.name+'</a><template id="mod-'+m.id+'" data-name="'+m.name+'">'+esc(m.html)+'</template>').join('')+'</nav><iframe hidden title="Hesap"></iframe></div><script src="/modlar.js" defer></script>';
 }
-const stamp=createHash('sha256').update(read('scripts/publish.mjs')).update(read('scripts/analiz.css')).update(read('scripts/paneller.js')).update(read('scripts/panel-model.js')).digest('hex').slice(0,8);
+const labBundle=['panel-model.js','lab-model.js','laboratuvar.js'].map(f=>read('scripts/'+f)).join('\n');
+put('laboratuvar.js','(() => {\n'+labBundle+'\n})();');
+put('paneller.css',css+read('scripts/analiz.css')+read('scripts/lab.css'));
+const stamp=createHash('sha256').update(read('scripts/publish.mjs')).update(read('scripts/analiz.css')).update(read('scripts/paneller.js')).update(read('scripts/panel-model.js')).update(labBundle).update(read('scripts/lab.css')).update(read('scripts/lab-build.mjs')).digest('hex').slice(0,8);
 function page(file,s){
  if(file==='makaleler/kademeli-emeklilik-tablosu-teklifler/index.html'){
    const pdf=s.match(/https:\/\/www\.emadder\.org\.tr\/uploads\/[\w.]+\.pdf/);
@@ -332,10 +340,11 @@ function page(file,s){
  }
  if(file==='araclar/index.html'){
   const intro=all(doc,n=>cls(n,'katalog-bas'))[0];
-  set(tag(intro,'h1')[0],'Analiz panelleri ve hesaplar');
-  set(tag(intro,'p')[0],'İki ay seçin. Ücretin, prim tavanının ve vergi eşiğinin alım gücündeki değişimi aynı fiyat düzeyinde karşılaştırın.');
+  set(tag(intro,'h1')[0],'Ekonomik Analiz Laboratuvarı');
+  remove(all(doc,n=>cls(n,'konu-katalog'))[0]);
+  set(tag(intro,'p')[0],'Dönemleri karşılaştırın veya bir panel açıp kendi tutarlarınızla hesaplayın.');
   for(const n of all(doc,n=>cls(n,'katalog-cipler')||cls(n,'katalog-durum')||attr(n,'id')==='tum-araclar'||attr(n,'src')?.includes('katalog.js')))remove(n);
-  replace(all(doc,n=>cls(n,'konu-izgara'))[0],panelHTML(true));
+  replace(all(doc,n=>cls(n,'konu-izgara'))[0],labNav(panels,-1)+panelHTML(true));
  }
  if(file==='koray-oner/index.html'){
   for(const n of all(doc,n=>cls(n,'kd-alan'))){
@@ -385,6 +394,7 @@ function files(dir=''){
 }
 put('finans/tasit-tarife.js',read('mtv-hesaplama/tarife.js'));
 files();
+buildLabs({feed,panels,manifest,put,read:f=>read(join(out,f)),stamp,options,links:toolLinks});
 for(const f of ['seri.json','altin.json','altin.js','grafik.css'])put('doviz-kurlari/'+f,read('doviz-kurlari/'+f));
 put('content.json',adjust(JSON.stringify(manifest)));
 put('ana-araclar.json','[]');

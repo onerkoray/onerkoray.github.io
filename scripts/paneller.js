@@ -42,6 +42,9 @@ function chart(section,values,unit) {
 
 function render(){
   const a=start.value, b=end.value;
+  for(const link of document.querySelectorAll('.lab-nav a,.panel-grid h3 a,.panel-grid .lab-open')){
+    link.hash='donem='+a+'_'+b;
+  }
   const range=months.filter(m=>m>=a&&m<=b);
   box.querySelector('[data-year]').disabled=months.indexOf(b)<12;
   for(const opt of start.options) opt.disabled=opt.value>=b;

@@ -1,0 +1,244 @@
+'use strict';
+
+const root = document.querySelector('.lab');
+const $ = selector => root.querySelector(selector);
+const {kind,feed:embedded} = JSON.parse($('#lab-data').textContent);
+const start = $('[data-start]'), end = $('[data-end]'), scale = $('[data-scale]');
+const amount = $('[data-amount]'), rate = $('[data-rate]');
+const cursor = $('input[type=range]'), plot = $('.lab-plot');
+const lines = [...root.querySelectorAll('[data-line]')];
+const labels = lines.map(el=>el.textContent);
+const nf = new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money = v => v===null ? 'Kur yok' : nf.format(Math.abs(v)<.005?0:v)+' TL';
+const pct = v => (v<=-.005?'−%':'%')+nf.format(Math.abs(v)<.005?0:Math.abs(v));
+const date = m => new Date(m+'-01T00:00:00Z').toLocaleDateString('tr-TR',{month:'short',year:'numeric',timeZone:'UTC'});
+const monthName = n => n ? new Date(Date.UTC(2000,n-1,1)).toLocaleDateString('tr-TR',{month:'long',timeZone:'UTC'}) : 'Yıl içinde aşılmaz';
+const node = (tag,v) => Object.assign(document.createElement(tag),{textContent:v});
+const shown = i => lines[i].getAttribute('aria-pressed')==='true';
+let feed = embedded, months = panelMonths(feed), source = 'Veri kontrol ediliyor';
+let rows, series, geometry, csv, touched=false;
+const chosen = () => months.filter(m=>m>=start.value && m<=end.value);
+function period(n){
+  start.value=months[Math.max(0,months.indexOf(end.value)-n)];
+}
+function sample(){
+  const r=feed.series[start.value];
+  amount.value=({net:r.net,cap:r.gross*3,tax:r.gross,inflation:100000})[kind].toFixed(2);
+  if(rate)rate.value=rate.defaultValue;
+}
+function stats(target,entries) {
+  target.replaceChildren(...entries.map(([k,v])=>{
+    const block=node('div','');
+    block.append(node('span',k),node('strong',v));
+    return block;
+  }));
+}
+function table(target,headers,data) {
+  const t=node('table','');
+  const tr=t.createTHead().insertRow();
+  tr.append(...headers.map(h=>Object.assign(node('th',h),{scope:'col'})));
+  const body=t.createTBody();
+  for(const row of data){
+    body.insertRow().append(...row.map((v,i)=>i?node('td',v):Object.assign(node('th',v),{scope:'row'})));
+  }
+  target.replaceChildren(t);
+}
+function scenario(x,y) {
+  const calc=(v,w)=>labCase(kind,rows,v,w);
+  const b=rows.at(-1), c=calc(x,y);
+  const inflation=pct((b.prices-1)*100);
+  const extra=['Dönem TÜFE',inflation];
+  const summary=entries=>stats($('.lab-kpis'),[...entries,extra]);
+  const answer=entries=>stats($('.lab-answer'),entries);
+  const compare=(title,headers,items)=>{
+    $('[data-explain]').textContent=title;
+    table($('[data-sensitivity]'),headers,items);
+  };
+  const variants=[.9,1,1.1].map(f=>Math.round(x*f*100)/100);
+  if(kind==='net'){
+    summary([['Net asgari ücret',money(b.net)],['Reel değişim',pct(b.wageIndex-100)],['TÜFE’ye göre fark',money(b.wageGap)]]);
+    answer([['Zamlı net ücret',money(c.final)],['Aynı alım gücü için',money(c.goal)],['Eşiğe göre fark',money(c.gap)]]);
+    compare('Seçtiğiniz zamla reel değişim '+pct(c.change)+'. Alım gücünüzü koruyan zam '+inflation+'.',
+      ['Zam','Son net ücret','Başlangıç fiyatıyla','Reel değişim'],
+      [Math.max(-100,y-5),y,y+5].map(v=>{const t=calc(x,v);return [pct(v),money(t.final),money(t.real),pct(t.change)]}));
+  }else if(kind==='cap'){
+    summary([['Aylık SGK tavanı',money(b.cap)],['Kıdem tavanı / yıl',money(b.severance)],['SGK / brüt asgari ücret',nf.format(b.capRatio)+' kat']]);
+    answer([['Bir yıllık brüt esas',money(c.base)],['Toplam brüt kıdem',money(c.final)],['Tavanın sınırladığı tutar',money(c.gap)]]);
+    compare('Aynı ücret ve hizmetle başlangıç ayında '+money(c.prior)+', son ayda '+money(c.final)+' brüt kıdem hesaplanır. Aşağıda ücret %10 azalır veya artarsa son ayın sonucu yer alır.',
+      ['Aylık brüt','Yıllık esas','Brüt kıdem','Tavan etkisi'],
+      variants.map(v=>{const t=calc(v,y);return [v,t.base,t.final,t.gap].map(money)}));
+  }else if(kind==='tax'){
+    summary([['İlk dilim sınırı',money(b.tax)],['Reel değişim',pct(b.taxIndex-100)],['TÜFE’ye göre fark',money(b.taxGap)]]);
+    answer([['Birikmiş matrah',money(c.final)],['İlk aşım · '+b.month.slice(0,4),monthName(c.crossing)],[c.excess?'Sınırın üstünde':'Kalan pay',money(c.excess||c.room)]]);
+    compare(date(b.month)+' sonu itibarıyla matrahınızın ilk sınıra oranı '+pct(c.share)+'. Aylık matrah %10 değiştiğinde aşım ayını karşılaştırın.',
+      ['Aylık matrah','Yıl içi toplam','İlk aşım','Sınırı aşan'],
+      variants.map(v=>{const t=calc(v,0);return [money(v),money(t.final),monthName(t.crossing),money(t.excess)]}));
+  }else{
+    summary([['Yıllık TÜFE',pct(b.inflation)],['100 TL’nin alım gücü',money(b.cashIndex)],['Dolarda reel 100 TL',money(b.usdIndex)]]);
+    answer([['Son tutar',money(c.final)],['Başlangıç fiyatıyla',money(c.real)],['Reel kazanç / kayıp',money(c.gap)]]);
+    compare('Alım gücünü koruyan aylık net getiri '+pct(c.breakEven)+'. Aylık getiriyi yarım puan değiştirerek etkisini görün. Dolar göstergesi başlangıçta dolara çevrilen 100 TL’nin reel karşılığıdır.',
+      ['Aylık net','Son tutar','Reel değer','Reel fark'],
+      [y-.5,y,y+.5].map(v=>{const t=calc(x,v);return [pct(v),money(t.final),money(t.real),money(t.gap)]}));
+  }
+}
+
+function svg(tag,attrs,text=''){
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+  el.textContent=text;
+  plot.append(el);
+  return el;
+}
+function inspect(){
+  if(!geometry)return;
+  const i=Number(cursor.value), {X,Y}=geometry;
+  plot.querySelectorAll('.probe').forEach(n=>n.remove());
+  svg('line',{class:'probe',x1:X(i),x2:X(i),y1:12,y2:232});
+  cursor.setAttribute('aria-valuetext',date(rows[i].month));
+  const items=[];
+  series[i].forEach((v,j)=>{
+    if(!shown(j))return;
+    if(v!==null)svg('circle',{class:'probe s'+j,cx:X(i),cy:Y(v),r:4});
+    items.push([labels[j],money(v)]);
+  });
+  stats($('.lab-read'),[['Ay',date(rows[i].month)],...items]);
+}
+function draw(){
+  if(!series)return;
+  const w=plot.clientWidth;
+  if(!w)return;
+  plot.setAttribute('viewBox','0 0 '+w+' 268');
+  plot.replaceChildren();
+  const visible=series.flatMap(v=>v.filter((p,j)=>p!==null&&shown(j)));
+  const lo=Math.min(...visible), hi=Math.max(...visible);
+  const span=hi-lo||hi/5||1;
+  const low=Math.max(0,lo-span*.1), high=hi+span*.1;
+  const compact=new Intl.NumberFormat('tr-TR',{notation:'compact',maximumFractionDigits:2});
+  const ticks=Array.from({length:5},(_,j)=>low+(high-low)*j/4);
+  const short=ticks.map(v=>compact.format(v).replace(/ B$/, ' bin'));
+  const names=new Set(short).size===5?short:ticks.map(v=>nf.format(v));
+  const left=Math.min(w*.42,Math.max(...names.map(v=>v.length))*7.5+13);
+  const X=i=>left+(w-left-12)*i/(rows.length-1);
+  const Y=v=>232-220*(v-low)/(high-low);
+  geometry={X,Y,left,w};
+  ticks.forEach((v,j)=>{
+    svg('line',{x1:left,x2:w-12,y1:Y(v),y2:Y(v)});
+    svg('text',{x:left-8,y:Y(v)+4,'text-anchor':'end'},names[j]);
+  });
+  const count=Math.min(w<460?2:5,rows.length);
+  for(let k=0;k<count;k++){
+    const i=Math.round((rows.length-1)*k/(count-1));
+    svg('text',{x:X(i),y:257,'text-anchor':k===0?'start':k===count-1?'end':'middle'},date(rows[i].month));
+  }
+  lines.forEach((_,j)=>{
+    if(!shown(j))return;
+    let path='', move=true;
+    series.forEach((values,i)=>{
+      if(values[j]===null){move=true;return}
+      path+=(move?'M':'L')+X(i)+' '+Y(values[j])+' ';
+      move=false;
+    });
+    if(path)svg('path',{class:'s'+j,d:path});
+  });
+  inspect();
+}
+function render(){
+  const range=chosen();
+  for(const link of root.querySelectorAll('.lab-nav a')){
+    link.hash='donem='+start.value+'_'+end.value;
+  }
+  for(const opt of start.options)opt.disabled=opt.value>=end.value;
+  for(const opt of end.options)opt.disabled=opt.value<=start.value;
+  const last=months.indexOf(end.value);
+  for(const btn of root.querySelectorAll('[data-months]')){
+    const n=Number(btn.dataset.months);
+    btn.disabled=last<n;
+    btn.setAttribute('aria-pressed',String(n?range.length===n+1:start.value===months[0]));
+  }
+  $('[role=status]').textContent=source+' · '+date(feed.through)+' · '+range.length+' gözlem';
+  const invalid=[amount,rate].find(f=>f&&!f.validity.valid);
+  if(invalid){
+    $('.lab-answer').textContent='Geçerli aralık '+invalid.min+' – '+invalid.max+' (adım '+invalid.step+').';
+    series=geometry=csv=null;
+    for(const s of ['.lab-kpis','.lab-read','.lab-plot','[data-explain]','[data-sensitivity]','[data-table]'])$(s).replaceChildren();
+    cursor.disabled=$('[data-csv]').disabled=true;
+    return;
+  }
+  cursor.disabled=$('[data-csv]').disabled=false;
+  const real=scale.value==='real', x=amount.valueAsNumber, y=rate?.valueAsNumber||0;
+  rows=panelRows(feed.series,range);
+  series=labSeries(kind,rows,x,y,real);
+  scenario(x,y);
+  cursor.max=String(range.length-1);
+  cursor.value=cursor.max;
+  const unit=real?date(start.value)+' fiyatlarıyla TL':'Nominal TL';
+  $('[data-unit]').textContent=unit+' · Çizgileri seçerek karşılaştırın.';
+  draw();
+  const headers=['Ay',...labels,'Aylık TÜFE (%)','Fiyat katsayısı'];
+  if(kind==='inflation')headers.push('USD/TL','Kur tarihi');
+  const data=rows.map((r,i)=>[r.month,...series[i],r.monthly,r.prices,
+    ...(kind==='inflation'?[r.fx?.usd??null,r.fx?.date??null]:[])]);
+  table($('[data-table]'),[unit,...headers.slice(1)],data.map(row=>row.map((v,i)=>
+    v===null?'—':typeof v==='string'?v:i>=5?v.toFixed(5):nf.format(v))));
+  csv=[headers.map((h,i)=>i>0&&i<=3?h+' ('+unit+')':h),...data].map(row=>row.map(
+    v=>typeof v==='number'?Number(v.toFixed(8)):v).join(';')).join('\r\n');
+}
+for(const input of [amount,rate].filter(Boolean))input.oninput=()=>{touched=true;render()};
+for(const select of [start,end,scale])select.onchange=()=>{touched=true;render()};
+for(const button of root.querySelectorAll('[data-months]'))button.onclick=()=>{
+  touched=true;
+  period(+button.dataset.months||months.length);
+  render();
+};
+$('[data-reset]').onclick=()=>{touched=true;sample();render()};
+lines.forEach((line,i)=>line.onclick=()=>{
+  if(shown(i)&&lines.filter((_,j)=>shown(j)).length===1)return;
+  line.setAttribute('aria-pressed',String(!shown(i)));
+  draw();
+});
+cursor.oninput=inspect;
+plot.onpointermove=plot.onpointerdown=e=>{
+  if(!geometry)return;
+  const {left,w}=geometry;
+  cursor.value=String(Math.round((e.clientX-plot.getBoundingClientRect().left-left)/(w-left-12)*(rows.length-1)));
+  inspect();
+};
+new ResizeObserver(draw).observe(plot);
+$('[data-csv]').onclick=()=>{
+  if(!csv)return;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
+  a.download=[kind,start.value,end.value,scale.value].join('-')+'.csv';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+
+async function sync(){
+  try{
+    const res=await fetch('/api/paneller/v1/seri.json',{cache:'no-cache',signal:AbortSignal.timeout(6500)});
+    if(!res.ok)throw Error();
+    const data=await res.json(), available=panelMonths(data);
+    if(!months.every(m=>available.includes(m)))throw Error();
+    const old=[start.value,end.value];
+    for(const [i,sel] of [start,end].entries()){
+      sel.replaceChildren(...available.slice().reverse().map(m=>new Option(date(m),m)));
+      sel.value=old[i];
+    }
+    feed=data;
+    months=available;
+    source='Panel API';
+    if(!touched){end.value=months.at(-1);period(12);sample()}
+  }catch{source='Yayın kaydı · API doğrulanamadı'}
+  render();
+}
+end.value=months.at(-1);
+period(12);
+const [from,to]=location.hash.slice(1).replace(/^donem=/,'').split('_');
+if(months.includes(from)&&months.includes(to)&&from<to){
+  start.value=from;
+  end.value=to;
+  touched=true;
+}
+sample();
+render();
+sync();
