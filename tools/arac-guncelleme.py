@@ -79,6 +79,11 @@ DOGRULAMA = re.compile(r'<meta\s+name="google-site-verification"')
 # ana maas aracinin karti, hesabi degismedigi halde bugune kaydi.
 ROBOTS = re.compile(r'<meta\s+name="robots"')
 
+# Meta aciklama da okuyucuya gorunmez: arama sonucundaki ozettir, sayfanin
+# icerigi degil. 19 Aralik 2026'da 160 karakteri asan 28 aciklama kisaltildi;
+# ozlu sayilsaydi iki aracin ve bordro sayfasinin tarihi bugune kayardi.
+ACIKLAMA = re.compile(r'<meta\s+(?:name="(?:description|twitter:description)"|property="og:description")')
+
 # Tarih alanlarinin KENDISI icerik degildir. 7 Ekim 2026'dan beri gorunen
 # "Guncellendi"/"Guncelleme:" satirlari, JSON-LD dateModified ve sitemap/
 # Atom tarihleri icerik manifestinden (content.json) YAZILIYOR. Yazilan
@@ -306,7 +311,7 @@ def _imzalar(h):
             continue
         if satir.startswith("+++") or satir.startswith("---"):
             continue
-        if GECERLILIK.search(satir) or DOGRULAMA.search(satir) or ROBOTS.search(satir) or TARIH_SATIRI.search(satir) or KABUK_SATIRI.search(satir[1:] if satir[:1] in "+-" else satir):
+        if GECERLILIK.search(satir) or DOGRULAMA.search(satir) or ROBOTS.search(satir) or ACIKLAMA.search(satir) or TARIH_SATIRI.search(satir) or KABUK_SATIRI.search(satir[1:] if satir[:1] in "+-" else satir):
             continue
         if satir.startswith(("+", "-")):
             # Ilk kez damga eklenmesi de yalnizca onbellek degisimidir.
