@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "888ed8a942c84817",
+  "version": "1fecb4f8bee77658",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -20,7 +20,7 @@ self.offlineRelease = {
     "/favicon.svg?v=a93f7b1e",
     "/apple-touch-icon.png?v=f37ad915",
     "/manifest.webmanifest",
-    "/style.css?v=e1230ff7",
+    "/style.css?v=4976d77b",
     "/yazi/inter-latin-wght-normal.woff2",
     "/yazi/inter-latin-ext-wght-normal.woff2",
     "/yazi/jetbrains-mono-latin-wght-normal.woff2",
