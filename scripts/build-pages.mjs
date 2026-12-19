@@ -2,11 +2,13 @@
 /*
  * Manifestten üretilen katalog sayfaları.
  *
- *   /araclar/   Bütün araçlar, kategori bölümleriyle (#maas-tazminat,
- *               #vergi-belge, #kredi-finans). Kartlar ana sayfadaki kartların
- *               aynısıdır (tasarım tek yerde); her kartta güncelleme tarihi ve
- *               metodoloji bağlantısı. Bölüm çipleri gerçek çapalardır: JS
- *               yoksa bölüme gider, varsa katalog.js süzer. Sayım manifestten.
+ *   /rehber/    Konu rehberi; her konunun ilgili analiz paneline bağlantısı.
+ *   Ana sayfa   "Konu rehberleri" ızgarası.
+ *   Konum izleri ve ilgili içerik blokları (bütün sayfalar).
+ *
+ *   /araclar/ ve ana sayfa panelleri scripts/build-labs.mjs'tedir. 19 Aralık
+ *   2026'ya kadar burada üretilen araç kataloğu ve ana sayfa kartları yayında
+ *   hiç görünmüyordu (yayın onları panellerle değiştiriyordu); kaldırıldı.
  *
  * Kullanım:
  *   node scripts/build-pages.mjs           # yaz
@@ -29,11 +31,10 @@ for (const grup of konular) for (const slug of grup.araclar) {
   if (konu.has(slug)) throw Error("İki konuda araç: " + slug);
   konu.set(slug, grup);
 }
+/* Her konunun ilgili analiz paneli (/araclar/#panel-…). */
+const PANEL={'maas-tazminat':'net',calisma:'cap','emeklilik-sosyal-guvenlik':'cap','vergi-belge':'tax','kredi-finans':'inflation',birikim:'inflation',konut:'inflation'};
+for (const g of konular) if (!PANEL[g.id]) throw Error('Paneli eksik konu: ' + g.id);
 // Aynı başlık ve eski rehber çapaları tüm giriş noktalarında korunur.
-function rehberBag(id) {
-  const g = konular.find(x => x.id === id);
-  return '<a href="../rehber/#' + g.rehber + '">' + esc(g.soru) + '</a>';
-}
 function konuNav(html, ana) {
   const etiket = ana ? "Konu rehberleri" : "Rehber konuları";
   const bas = '<nav class="konu-izgara" aria-label="' + etiket + '">';
@@ -49,8 +50,8 @@ function rehberSayfasi() {
     const bas = '<h2 id="' + g.rehber + '-baslik">';
     if (!html.includes(bas) || !existsSync(join(KOK,g.okuma.split("#")[0],"index.html")))
       throw Error("Rehber hedefi eksik: " + g.ad);
-    const bag = '<p class="rehber-gecis"><a href="../araclar/#' + g.id + '">' + g.araclar.length +
-      ' aracı incele</a><a href="../' + g.okuma + '">' + esc(g.baslik) + '</a><a href="#konu-sec">Konulara dön ↑</a></p>';
+    const bag = '<p class="rehber-gecis"><a href="../araclar/#panel-' + PANEL[g.id] +
+      '">Paneli incele</a><a href="../' + g.okuma + '">' + esc(g.baslik) + '</a><a href="#konu-sec">Konulara dön ↑</a></p>';
     const alan = new RegExp(bas + "[^]*?</h2>([^]*?)\\s*</header>");
     if (!alan.test(html)) throw Error("Eksik rehber başlığı: " + g.ad);
     html = html.replace(alan, (_, metin) => {
@@ -59,106 +60,6 @@ function rehberSayfasi() {
     });
   }
   return html;
-}
-function konuKarti(html, slug) {
-  const grup = konu.get(slug);
-  if (!grup) throw Error("Konusu eksik: " + slug);
-  return html.replace(/ data-konu="[^"]*"/g, "").replace(" data-tags=", ' data-konu="' + grup.id + '" data-tags=')
-    .replace('class="project-card reveal"', 'class="project-card"');
-}
-
-/* Ana sayfadaki kart, kendi klasörüne göre. */
-function kartlar() {
-  const ana = oku("index.html") + oku("tools/diger-arac-kartlari.txt"), harita = {};
-  for (const m of ana.matchAll(/<li class="project-card[^"]*"[^>]*>[\s\S]*?<\/li>/g)) {
-    const h = m[0].match(/<h3><a href="([^"]+)"/);
-    if (h) harita[h[1].replace(/^\.?\//, "").replace(/\/$/, "")] = m[0];
-  }
-  return harita;
-}
-
-/* Metodoloji: ayrı sayfa varsa o; yoksa aracın "Bu sayfada" satırındaki
-   yöntem bölümü; o da yoksa bağlantı verilmez. */
-function metodoloji(arac) {
-  const ayri = M.sayfalar.find((s) => s.type === "metodoloji" && s.parent === arac.url);
-  if (ayri) return ayri.url.replace(SITE, "..");
-  const s = oku(arac.dosya), yerel = (s.match(/<nav class="yerel-menu"[\s\S]*?<\/nav>/) || [""])[0];
-  const YONTEM = /nasıl hesaplan|yöntem|metodoloji|formül|nasıl çalış/i;
-  for (const m of yerel.matchAll(/<a href="(#[^"]+)">([^<]+)<\/a>/g)) {
-    if (YONTEM.test(m[2])) return arac.url.replace(SITE, "..") + m[1];
-  }
-  /* Yöntemi anlatan bir ara başlık; yoksa her araçtaki künye ("Bu aracı kim
-     yaptı, nasıl hesaplıyor?"), hesabın kaynağına ve koduna bağlanır. */
-  for (const m of s.matchAll(/<h2[^>]*\sid="([^"]+)"[^>]*>([^<]+)</g)) {
-    if (m[1] !== "metod-title" && YONTEM.test(m[2])) return arac.url.replace(SITE, "..") + "#" + m[1];
-  }
-  if (/id="metod-title"/.test(s)) return arac.url.replace(SITE, "..") + "#metod-title";
-  return null;
-}
-
-function kartUyarla(html, arac) {
-  let k = html.replace(/class="project-card reveal/, 'class="project-card')
-    .replace(/(\s(?:href|src))="(?!https?:|#|\/|\.\.\/)([^"]*)"/g, '$1="../$2"');
-  const met = metodoloji(arac);
-  if (met && !/>Metodoloji<\/a>/.test(k)) k = k.replace(/(<p class="project-links">[\s\S]*?)(<\/p>)/, '$1 · <a href="' + met + '">Metodoloji</a>$2');
-  return k;
-}
-
-function araclar() {
-  const K = kartlar();
-  const liste = M.sayfalar.filter((s) => s.type === "arac" && !s.parent && !s.noindex);
-  const eksik = liste.filter((a) => !K[a.dosya.split("/")[0]]);
-  if (eksik.length) throw new Error("Ana sayfada kartı olmayan araç: " + eksik.map((a) => a.url).join(", "));
-  /* Ana sayfadaki sıra korunur. */
-  const sira = Object.keys(K);
-  liste.sort((a, b) => sira.indexOf(a.dosya.split("/")[0]) - sira.indexOf(b.dosya.split("/")[0]));
-  const bolum = konular.map(({id:k,ad,aciklama}) => ({ k, ad, aciklama, araclar: liste.filter(a=>konu.get(a.dosya.split("/")[0])?.id === k) }));
-  if (konu.size !== liste.length || bolum.some(b=>!b.araclar.length) || bolum.flatMap(b=>b.araclar).length !== liste.length) throw Error("Araç dizini ve konular uyuşmuyor");
-  liste.splice(0, liste.length, ...bolum.flatMap(b=>b.araclar));
-  const out = [];
-  out.push('        <div class="section-head katalog-bas">',
-    '          <h1 id="katalog-baslik">Hesaplama araçları</h1>',
-    "          <p>" + liste.length + " araç. Her kartta son güncelleme tarihi ve hesabın nasıl yapıldığını anlatan metodoloji bağlantısı var.</p>",
-    "        </div>",
-    '        <nav class="konu-izgara" aria-label="Karşılaştırmalı hesaplar">',
-    '          <a href="../teklif-karsilastirma/"><strong>İki iş teklifi arasında</strong><small>Net ücreti ve yan hakları aynı dönemde karşılaştırın.</small><span class="konu-ok" aria-hidden="true">→</span></a>',
-    '          <a href="../borc-mu-birikim-mi/"><strong>Borcu kapatmak mı, birikim yapmak mı?</strong><small>Faiz maliyetini birikim getirisiyle karşılaştırın.</small><span class="konu-ok" aria-hidden="true">→</span></a>',
-    '          <a href="../ev-almak-mi-kiralamak-mi/"><strong>Satın almak mı, kiralamak mı?</strong><small>Peşinat, taksit ve kira için aynı zaman aralığını kullanın.</small><span class="konu-ok" aria-hidden="true">→</span></a>',
-    '          <a href="../calisma-bicimi-karsilastirma/"><strong>Çalışma biçimini değiştirmek</strong><small>Farklı çalışma biçimlerinde elinize kalan tutarı görün.</small><span class="konu-ok" aria-hidden="true">→</span></a>',
-    '        </nav>',
-    '        <nav class="chips katalog-cipler" aria-label="Kategoriler" data-katalog-cipler>',
-    '          <a class="chip" href="#tum-araclar" data-bolum="" aria-current="true">Tümü <span class="chip-sayi">' + liste.length + "</span></a>");
-  for (const b of bolum) out.push('          <a class="chip" href="#' + b.k + '" data-bolum="' + b.k + '">' + esc(b.ad) + ' <span class="chip-sayi">' + b.araclar.length + "</span></a>");
-  out.push("        </nav>", '        <p class="katalog-durum" role="status" aria-live="polite"></p>', '        <div id="tum-araclar">');
-  for (const b of bolum) {
-    out.push('        <section class="katalog-bolum" id="' + b.k + '" data-bolum-id="' + b.k + '" aria-labelledby="' + b.k + '-baslik">',
-      '          <h2 id="' + b.k + '-baslik">' + esc(b.ad) + ' <span class="katalog-sayi">' + b.araclar.length + " araç</span></h2>",
-      "          <p>" + esc(b.aciklama) + " " + rehberBag(b.k) + "</p>",
-      '          <ul class="project-grid">');
-    for (const a of b.araclar) out.push(kartUyarla(konuKarti(K[a.dosya.split("/")[0]], a.dosya.split("/")[0]), a));
-    out.push("          </ul>", "        </section>");
-  }
-  out.push("        </div>");
-  const ld = {
-    "@context": "https://schema.org",
-    "@graph": [
-      { "@type": "CollectionPage", "@id": SITE + "/araclar/#sayfa", url: SITE + "/araclar/", name: "Hesaplama araçları", inLanguage: "tr",
-        isPartOf: { "@id": SITE + "/#website" }, primaryImageOfPage: SITE + "/images/araclar-koray-oner.png",
-        mainEntity: { "@type": "ItemList", numberOfItems: liste.length,
-          itemListElement: liste.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: a.url, name: a.title })) } },
-      { "@type": "BreadcrumbList", "@id": SITE + "/araclar/#breadcrumb", itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Ana Sayfa", item: SITE + "/" },
-        { "@type": "ListItem", position: 2, name: "Araçlar", item: SITE + "/araclar/" }] }
-    ]
-  };
-  return { govde: out.join("\n"), ld: '<script type="application/ld+json">' + JSON.stringify(ld) + "</script>" };
-}
-
-function blok(html, ad, icerik) {
-  const bas = "<!-- " + ad + ":BASLANGIC -->", bit = "<!-- " + ad + ":BITIS -->";
-  const i = html.indexOf(bas), j = html.indexOf(bit);
-  if (i < 0 || j < 0) throw new Error("Blok yok: " + ad);
-  return html.slice(0, i + bas.length) + "\n" + icerik + "\n" + html.slice(j);
 }
 
 /* ---- Konum izi ------------------------------------------------------------
@@ -215,10 +116,12 @@ function zincir(s, adlar, icerik) {
   if (s.type === "arac" || (s.type === "metodoloji" && ata)) {
     const z = [ana, { ad: "Araçlar", url: SITE + "/araclar/" }];
     const grup = konu.get(s.dosya.split("/")[0]);
-    if (grup) z.push({ ad: grup.ad, url: SITE + "/araclar/#" + grup.id });
+    if (grup) z.push({ ad: grup.ad, url: SITE + "/araclar/#panel-" + PANEL[grup.id] });
     if (ata) z.push({ ad: adlar[ata.url], url: ata.url });
     return [...z, ben];
   }
+  /* Laboratuvar sayfaları (/araclar/<panel>/, scripts/build-labs.mjs). */
+  if (/^araclar\/[^/]+\/index\.html$/.test(s.dosya)) return [ana, { ad: "Araçlar", url: SITE + "/araclar/" }, ben];
   if (s.url === SITE + "/diyagramlar/") return [ana, { ad: adlar[SITE + "/grafikler/"], url: SITE + "/grafikler/" }, ben];
   if (s.url === SITE + "/grafikler/emsaller/") return [ana, { ad: adlar[SITE + "/grafikler/"], url: SITE + "/grafikler/" }, ben];
   return [ana, ben];
@@ -409,21 +312,9 @@ function ilgililer(degisen, adlar) {
 }
 
 export function sayfalar() {
-  const a = araclar();
-  let h = oku("araclar/index.html");
-  h = blok(h, "KATALOG", a.govde);
-  h = blok(h, "KATALOG-LD", a.ld);
-  const kart = Object.entries(kartlar()).filter(([,html]) => /\bdata-tags=/.test(html.split(">")[0])).map(([slug,html])=>konuKarti(html,slug));
-  const filters = [{id:"hepsi",ad:"Tümü",araclar:kart}, ...konular].map(({id,ad,araclar}) =>
-    `          <button type="button" class="chip" data-filter="${id}" aria-pressed="${id==="hepsi"}" data-adet="${araclar.length}">${esc(ad)} <span class="chip-sayi">${araclar.length}</span></button>`).join("\n");
-  const home = oku("index.html")
-    .replace(/(<div class="chips" role="group" aria-label="Kategori filtresi">)[\s\S]*?<\/div>/, "$1\n"+filters+"\n        </div>")
-    .replace(/<li class="project-card(?: reveal)?" data-one[^>]*>[\s\S]*?<\/li>/g, html=>konuKarti(html,html.match(/<h3><a href="(?:\.?\/)?([^/"]+)/)[1]));
   const out = {
-    "index.html": konuNav(home, true),
-    "rehber/index.html": rehberSayfasi(),
-    "araclar/index.html": h,
-    "ana-araclar.json": JSON.stringify(kart.filter((html) => !/\bdata-one\b/.test(html.split(">")[0]))) + "\n"
+    "index.html": konuNav(oku("index.html"), true),
+    "rehber/index.html": rehberSayfasi()
   };
   const iz = izler(out);
   Object.assign(out, iz.out);

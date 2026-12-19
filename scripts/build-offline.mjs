@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const origin = "https://korayoner.dev";
-const pages = ["/", "/maas-hesaplama/", "/kdv-hesaplama/", "/kidem-tazminati-hesaplama/", "/kredi-hesaplama/",
+const pages = ["/", "/maas-hesaplama/", "/kidem-tazminati-hesaplama/", "/kredi-hesaplama/",
   "/isten-ayrilma-hesaplama/", "/ne-zaman-emekli-olurum/"];
 const urls = new Set();
 const digest = createHash("sha256");
@@ -37,7 +37,6 @@ for (const page of pages) {
     if (asset) add(asset[1], base);
   }
 }
-add("/ana-araclar.json", origin);
 const release = { version: digest.digest("hex").slice(0, 16), pages, assets: [...urls] };
 const output = join(root, "offline-release.js");
 const content = "/* scripts/build-offline.mjs */\nself.offlineRelease = " + JSON.stringify(release, null, 2) + ";\n";

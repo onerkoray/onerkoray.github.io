@@ -67,12 +67,36 @@ _GIT = {}
 
 
 def git_tarihi(yol):
-    """Dosyanın son commit tarihi (YYYY-AA-GG); izlenmiyorsa None."""
+    """Dosyanın son commit tarihi (YYYY-AA-GG); izlenmiyorsa None.
+
+    Taşınan dosyanın geçmişi izlenir (--follow) ve "Tarih-nötr:" satırı
+    taşıyan commit'ler sayılmaz (tools/arac-guncelleme.py ile aynı kural).
+    19 Aralık 2026'da alt hesaplar modul/ altına taşınınca hesap kodu
+    değişmediği halde tarihleri bugüne kayıyordu."""
     if yol not in _GIT:
-        r = subprocess.run(["git", "log", "-1", "--format=%cs", "--", yol], cwd=ROOT,
+        r = subprocess.run(["git", "log", "--follow", "--format=%cs %H", "--", yol], cwd=ROOT,
                            capture_output=True, text=True, encoding="utf-8")
-        _GIT[yol] = r.stdout.strip() or None
+        _GIT[yol] = None
+        for satir in r.stdout.split("\n"):
+            if not satir.strip():
+                continue
+            tarih, h = satir.split()
+            if not _tarih_notr(h):
+                _GIT[yol] = tarih
+                break
     return _GIT[yol]
+
+
+_NOTR = {}
+TARIH_NOTR = re.compile(r"^Tarih-nötr:\s*\S.{19,}$", re.M)
+
+
+def _tarih_notr(h):
+    if h not in _NOTR:
+        r = subprocess.run(["git", "log", "-1", "--format=%B", h], cwd=ROOT,
+                           capture_output=True, text=True, encoding="utf-8")
+        _NOTR[h] = bool(TARIH_NOTR.search(r.stdout or ""))
+    return _NOTR[h]
 
 
 def uzun(iso):

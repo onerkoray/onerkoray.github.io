@@ -7,7 +7,7 @@
   panel.hidden = false;
 
   function ready() {
-    status.textContent = "Bordro, KDV, kıdem, kredi, işten ayrılma ve emeklilik tarihi bu tarayıcıda çevrimdışı açılabilir.";
+    status.textContent = "Bordro, kıdem, kredi, işten ayrılma ve emeklilik tarihi bu tarayıcıda çevrimdışı açılabilir.";
     button.hidden = true;
   }
 

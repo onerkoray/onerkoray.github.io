@@ -35,9 +35,7 @@ var path = require("path");
 var KOK = path.join(__dirname, "..");
 
 var GECE_YARISI_MUAF = [
-  "https://korayoner.dev/bordro/",
-  "https://korayoner.dev/fazla-mesai-hesaplama/",
-  "https://korayoner.dev/isveren-maliyeti-hesaplama/"
+  "https://korayoner.dev/bordro/"
 ];
 var AKISLAR = ["atom.xml", "makaleler/atom.xml", "araclar/atom.xml"];
 var BICIM = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)$/;

@@ -18,7 +18,7 @@
  *
  * HESAP BURADA DEĞİL. Emekli zammının kesinleşen kısmı finans/emekli-
  * zammi-motoru.js'ten, toplu sözleşme oranı finans/toplu-sozlesme.js'ten,
- * MTV oranı mtv-hesaplama/tarife.js'ten, yeniden değerleme oranı
+ * MTV oranı finans/tasit-tarife.js'ten, yeniden değerleme oranı
  * finans/endeksleme-serileri.js'ten okunuyor. Kesinleşen kısım yalnız
  * TEMMUZ ve AĞUSTOS 2026'ya dayanır: seri her gece uzasa da bu iki ay
  * değişmez, yazıdaki sayı bayatlamaz.
@@ -28,7 +28,7 @@
 (function (kok, fabrika) {
   if (typeof module === "object" && module.exports) {
     module.exports = fabrika(require("../../finans/tufe-serisi.js"), require("../../finans/toplu-sozlesme.js"),
-      require("../../finans/endeksleme-serileri.js"), require("../../mtv-hesaplama/tarife.js"));
+      require("../../finans/endeksleme-serileri.js"), require("../../finans/tasit-tarife.js"));
   } else {
     kok.OcakKalemleri = fabrika(kok.TufeSerisi, kok.TopluSozlesme, kok.EndekslemeSerileri, kok.MtvTarife);
   }

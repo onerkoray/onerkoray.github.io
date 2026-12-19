@@ -39,7 +39,7 @@ AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağu
 ALANLAR = [
     ("maas-tazminat", "Maaş, tazminat ve emeklilik", "Brütten nete maaş, kıdem ve ihbar, işsizlik maaşı, emekli aylığı ve zamları, SGK primleri.",
      ("maas-tazminat", "emeklilik-sosyal-guvenlik")),
-    ("vergi-belge", "Vergi ve belge", "Gelir vergisi beyannamesi, KDV ve tevkifat, stopaj, kira geliri, veraset, MTV ve ÖTV, fatura.",
+    ("vergi-belge", "Vergi ve belge", "Gelir vergisi beyannamesi, ücret vergisi, dilim kayması ve kira geliri.",
      ("vergi-belge", "mevzuat")),
     ("kredi-finans", "Kredi ve hane finansı", "Kredi maliyeti, mevduat, enflasyon, kira artışı, birikim ve finansal karar araçları.",
      ("kredi-finans",)),
@@ -129,7 +129,7 @@ M = manifest()
 def araclar():
     """Ana sayfada kartı olan araçlar; ad ve kısa açıklama karttan, alan ve
     tarih content.json'dan (kategori anahtarı, ilk yayın günü)."""
-    s = oku("index.html") + oku("tools/diger-arac-kartlari.txt")
+    s = oku("index.html") + oku("tools/arac-kartlari.txt")
     kart = {}
     for g in re.findall(r'<li class="project-card(?![^"]*--(?:soon|grafik))[^"]*"[^>]*>([\s\S]*?)</li>', s):
         m = re.search(r'<h3><a href="([^"#]+)">([^<]+)</a></h3>', g)
@@ -175,58 +175,6 @@ def cekirdek():
 
 
 # ---------------------------------------------------------------- büyüme çizgisi
-def buyume_svg(ar, yz):
-    """Yayındaki araç ve yazı sayısı, haftalık birikimli. Git tarihi olmayan
-    araç sayılmaz (henüz commit'lenmemiş)."""
-    olaylar = [(a["tarih"], "a") for a in ar if a["tarih"]] + [(y["tarih"], "y") for y in yz]
-    if not olaylar:
-        return ""
-    bas = dt.date.fromisoformat(min(o[0] for o in olaylar))
-    bas -= dt.timedelta(days=bas.weekday())
-    son = dt.date.fromisoformat(max(o[0] for o in olaylar))
-    haftalar = []
-    h = bas
-    while h <= son:
-        haftalar.append(h)
-        h += dt.timedelta(days=7)
-    def say(tur, gun):
-        return sum(1 for t, k in olaylar if k == tur and dt.date.fromisoformat(t) <= gun)
-    noktalar = [(h + dt.timedelta(days=6), say("a", h + dt.timedelta(days=6)), say("y", h + dt.timedelta(days=6))) for h in haftalar]
-    W, Hh, sol, sag, ust, alt = 960, 280, 44, 150, 16, 34
-    enbuyuk = max(max(n[1], n[2]) for n in noktalar)
-    tavan = ((enbuyuk + 19) // 20) * 20
-    def x(i):
-        return sol + (W - sol - sag) * (i / max(1, len(noktalar) - 1))
-    def y(v):
-        return ust + (Hh - ust - alt) * (1 - v / tavan)
-    p = ['<svg class="kd-buyume" viewBox="0 0 %d %d" role="img" aria-label="%s">' % (W, Hh, kacis(
-        "Yayındaki araç ve yazı sayısı, haftalık: %s'dan %s'e araç %d'den %d'ye, yazı %d'den %d'ye." % (
-            uzun_tarih(noktalar[0][0].isoformat()), uzun_tarih(noktalar[-1][0].isoformat()),
-            noktalar[0][1], noktalar[-1][1], noktalar[0][2], noktalar[-1][2])))]
-    for v in range(0, tavan + 1, 20):
-        p.append('<line class="kd-izgara" x1="%d" x2="%d" y1="%.1f" y2="%.1f"/><text class="kd-eksen kd-eksen-y" x="%d" y="%.1f">%d</text>'
-                 % (sol, W - sag, y(v), y(v), sol - 8, y(v) + 4, v))
-    ay_once = None
-    for i, n in enumerate(noktalar):
-        ay = n[0].strftime("%Y-%m")
-        if ay != ay_once:
-            p.append('<text class="kd-eksen kd-eksen-x" x="%.1f" y="%d">%s</text>' % (x(i), Hh - 10, AYLAR[n[0].month - 1][:3] + " " + str(n[0].year)))
-            ay_once = ay
-    for ind, sinif, ad in ((1, "kd-arac", "araç"), (2, "kd-yazi", "yazı")):
-        d = "M" + " L".join("%.1f %.1f" % (x(i), y(n[ind])) for i, n in enumerate(noktalar))
-        alan = d + " L%.1f %.1f L%.1f %.1f Z" % (x(len(noktalar) - 1), y(0), x(0), y(0))
-        p.append('<path class="kd-dolgu %s" d="%s"/><path class="kd-cizgi %s" d="%s"/>' % (sinif, alan, sinif, d))
-    son_n = noktalar[-1]
-    ya, yy = y(son_n[1]), y(son_n[2])
-    if abs(ya - yy) < 30:
-        orta = (ya + yy) / 2
-        ya, yy = (orta - 15, orta + 15) if son_n[1] >= son_n[2] else (orta + 15, orta - 15)
-    for deger, yk, sinif, ad in ((son_n[1], ya, "kd-arac", "araç"), (son_n[2], yy, "kd-yazi", "yazı")):
-        p.append('<text class="kd-son %s" x="%.1f" y="%.1f">%d %s</text>' % (sinif, W - sag + 10, yk + 5, deger, ad))
-    p.append("</svg>")
-    return "".join(p)
-
-
 # ---------------------------------------------------------------- sayfa gövdesi
 def secki(yayinlar):
     makale = next(y for y in yayinlar if y["doi"] == "10.5281/zenodo.24446986")
@@ -278,16 +226,8 @@ def govde():
       </div>
     </section>''' % (secki(yy), n_arac, n_yazi, n_yayin, n_ci, n_makale, n_yazilim))
 
-    p.append('''
-    <section class="content kd-bolum" id="buyume" aria-labelledby="buyume-title">
-      <div class="wrap">
-        <h2 id="buyume-title">Nasıl büyüdü</h2>
-        <p class="kd-aciklama">Sitedeki araç ve yazı sayısı, hafta hafta. Tarihler aracın siteye eklendiği commit'ten ve yazının yayın tarihinden okunuyor.</p>
-        <figure class="kd-grafik">%s
-          <figcaption><span class="kd-lejant kd-arac">Araçlar</span> <span class="kd-lejant kd-yazi">Yazılar</span></figcaption>
-        </figure>
-      </div>
-    </section>''' % buyume_svg(ar, yz))
+    # "Nasıl büyüdü" grafiği 19 Aralık 2026'da kaldırıldı: araç sayısı
+    # emekliye ayrılan araçlarla düştü, büyüme eğrisi yanıltıcı oldu.
 
     p.append('''
     <section class="content kd-bolum" id="alanlar" aria-labelledby="alanlar-title">

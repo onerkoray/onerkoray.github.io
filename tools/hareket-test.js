@@ -57,7 +57,7 @@ console.log("\n1. Kaldırılan dekor geri gelmedi");
 
 console.log("\n2. Görsel katman deterministik");
 /* Kimlik üretimi rastgelelik ister; çizim istemez. */
-var KIMLIK = { "fatura-olusturma/arsiv.js": 1, "finans/profil.js": 1 };
+var KIMLIK = { "finans/profil.js": 1 };
 var rastgele = js.filter(function (p) { return !KIMLIK[p] && /Math\.random\s*\(/.test(oku(p)); });
 ok("Math.random yalnız kimlik üretiminde", rastgele.length === 0, rastgele.join(", "));
 

@@ -166,7 +166,7 @@ kalan maddeleri CI göremez. Onları elle geç.
 
 - [ ] Kabuk şablondan kuruldu, gövde ezberden yazılmadı. [CI: Makale kabuğu ve sınıfları]
 - [ ] Üst başlık site standardında: marka adı `brand-name`, `tema-erken.js` ve `script.js` yüklü. [CI: Site başlığı tek standartta]
-- [ ] Menü her sayfada aynı yedi öğe: Araçlar · Makaleler · Grafikler · Bordro Motoru · Araştırma · Hakkımda · Ara ("Ara" arama paletini açar). Menüyü elle yazma, `python tools/menu.py` yazar; sayfa içi atlamalar (Hesapla, S.S.S.) "Bu sayfada" satırına gider. [CI: Menü her sayfada aynı mı]
+- [ ] Menü her sayfada aynı yedi öğe: Araçlar · Makaleler · Grafikler · Bordro Motoru · Araştırma · Hakkımda · Ara ("Ara" arama paletini açar). Menüyü ve sağdaki denetimleri (arama, vurgu rengi, dil, tema, GitHub) elle yazma, `python tools/menu.py` HTML'e yazar; betik bunları sonradan eklemez, yoksa sayfa yüklenirken kayar. Sayfa içi atlamalar (Hesapla, S.S.S.) "Bu sayfada" satırına, alt hesaplar başlığın altındaki sekmelere gider. [CI: Menü her sayfada aynı mı]
 - [ ] Form etiketi, giriş kutusu, buton, seçici, tablo ve grafik yazısı kendi ölçüsünü yazmıyor: `style.css`'teki `--type-*`, `--control-h`, `--secim-h`, `--tablo-pad-*` ve `.btn` / `.secim` sistemine düşüyor. [CI: Araç sayfalarında yazı ve bileşenler tek ölçekte]
 - [ ] Gövdede gerçek bir `<img>` var (Google Görseller). [CI: Görsel SEO regresyonları]
 - [ ] Bölüm 5'teki yasak dekor ve hareket kalıpları yok. [CI: Görsel ve hareket standardı]
@@ -271,6 +271,27 @@ işareti yalnız kurum kararıdır (TCMB, Resmî Gazete). Yasal dayanak ve kurum
 serbesttir. [CI: Siyasi içerik kapısı]
 
 [CI: Ayak izi kapısı]
+
+**Kaynak yayının aynısıdır.** Site sahibinin kararı (19 Aralık 2026).
+`scripts/publish.mjs` yalnız derler ve kopyalar; sayfa metnine dokunmaz.
+Yayında görünen her şey kaynakta yazılıdır ve `node scripts/build-all.mjs`
+ile üretilir:
+
+- Laboratuvar (`/araclar/`, `/araclar/<panel>/`) ve ana sayfa panelleri
+  `scripts/build-labs.mjs`'ten gelir. Panel altındaki araç listesi
+  `scripts/lab-araclar.json`'dadır; llms.txt de onu okur. `paneller.css`,
+  `paneller.js` ve `laboratuvar.js` `scripts/` altındaki parçalardan
+  üretilir, elle düzenlenmez.
+- Alt hesaplar (eski ayrı araçlar) `modul/<kimlik>/` altında tam sayfadır,
+  `noindex` taşır ve ev aracındaki sekmeden çerçeveyle açılır. Sekmeleri
+  `scripts/apply-shell.mjs` başlığın altına yazar (`MODLAR` bloğu); listesi
+  `scripts/emekli-araclar.json` içindeki `modlar`dır. Bir alt hesaba
+  bağlantı `ev-araci/#mod-<kimlik>` biçimindedir, `modul/` adresi verilmez.
+- Kaldırılan araç yönlendirilmez; adresi 404 döner. Klasörü silinir, adı
+  `kaldirilan` listesine eklenir ve sitedeki bağlantıları kaynakta düz metne
+  çevrilir. Son tam hâli `arsiv/araclar-2026-12` etiketindedir.
+- Yayında bir şeyi düzeltmek için publish.mjs'e metin değişikliği eklenmez;
+  üreteç ya da kaynak düzeltilir. [CI: Yayında görünür kusur yok mu]
 
 **Bitti demeden.** "Tamam" demek, workflow'daki CI komutlarının tamamının
 yerelde koşulup çıktısının görülmesi demektir. Seçilmiş bir alt küme yeşil

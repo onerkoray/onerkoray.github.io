@@ -29,7 +29,8 @@ var fs = require("fs");
 var path = require("path");
 
 var KOK = path.join(__dirname, "..");
-var ATLA = ["node_modules", ".git", "_cekirdek", "dist"];
+// modul/: alt hesap sayfaları çerçevede açılır, noindex; iz ev aracınındır.
+var ATLA = ["node_modules", ".git", "_cekirdek", "dist", "modul"];
 
 // Görünür izi olmayan ama BreadcrumbList taşıyan sayfalar. Kendi
 // tasarımları olan alt projeler ve profil sayfası; yol yine de doğru
@@ -73,12 +74,14 @@ var hata = [];
 var gorunurSayisi = 0, ldSayisi = 0, dortSeviye = 0, izsizGoruldu = {};
 
 var konular = JSON.parse(fs.readFileSync(path.join(KOK, "tools/arac-konulari.json"), "utf8"));
+/* Konu öğesi, konunun analiz paneline gider (scripts/build-pages.mjs, PANEL). */
+var PANEL = { "maas-tazminat": "net", calisma: "cap", "emeklilik-sosyal-guvenlik": "cap", "vergi-belge": "tax", "kredi-finans": "inflation", birikim: "inflation", konut: "inflation" };
 konular.forEach(function (g) {
   g.araclar.forEach(function (slug) {
     var kaynak = fs.readFileSync(path.join(KOK, slug, "index.html"), "utf8");
     var iz = izListeleri(kaynak)[0];
     var o = iz && iz.itemListElement;
-    if (!o || o.length !== 4 || o[2].name !== g.ad || o[2].item !== "https://korayoner.dev/araclar/#" + g.id)
+    if (!o || o.length !== 4 || o[2].name !== g.ad || o[2].item !== "https://korayoner.dev/araclar/#panel-" + PANEL[g.id])
       hata.push(slug + ": beklenen konu " + g.ad);
   });
 });

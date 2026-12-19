@@ -36,7 +36,7 @@ var path = require("path");
 var KOK = path.dirname(path.dirname(__dirname));
 var B = require(path.join(KOK, "bordro", "motor.js"));
 var Y = require(path.join(__dirname, "ydo.js"));
-var MTV = require(path.join(KOK, "mtv-hesaplama", "tarife.js"));
+var MTV = require(path.join(KOK, "finans", "tasit-tarife.js"));
 var HTML = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 
 var SON = B.sonYil();

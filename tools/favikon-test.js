@@ -146,6 +146,11 @@ var beklenenKok = ["gizlilik/index.html", "hakkimda/index.html",
   "ara/index.html",
   /* Araç kataloğu (2026-10-07): bütün araçların listesi, tek bir araç değil. */
   "araclar/index.html", "rehber/index.html",
+  /* Laboratuvar panelleri (2026-12-19): araç değil, kataloğun dört bölümü. */
+  "araclar/ucret/index.html", "araclar/sgk/index.html", "araclar/vergi/index.html", "araclar/birikim/index.html",
+  /* Ocak 2027 gündemi (2026-12-19): emekli zammı aracı alt hesap olunca
+     onun simgesi bırakıldı; sayfa bir takvim derlemesi, araç değil. */
+  "ocak-2027/index.html",
   /* İngilizce tanıtım (2026-10-20): hakkımda'nın İngilizce karşılığı. */
   "en/index.html"];
 var fazla = kokeDusen.filter(function (p) { return beklenenKok.indexOf(p) < 0; });

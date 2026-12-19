@@ -99,7 +99,7 @@ function emekliGovde() {
     '\n<p>En düşük aylığı alanlar için tablo farklı: taban tutar kanunla belirlenir ve Ocak zammı tabandakine kendiliğinden yansımaz. Ayrıntısı ' +
     '<a href="../en-dusuk-emekli-ayligi-ocak-2027/">Ocak 2027 zammı en düşük emekli aylığına yansır mı?</a> yazısında.</p>');
   h.push('<h2 id="takvim">Ne zaman belli olacak?</h2>\n<p>TÜİK kalan ayları şu günlerde açıklayacak: ' + takvimMetni() +
-    ". Son açıklamayla zam kesinleşir; sitedeki <a href=\"../../emekli-zammi-hesaplama/\">emekli zammı aracı</a> her açıklamanın ertesi günü kendiliğinden güncellenir. Bakanlığın yasal zamın üstüne çalıştığını açıkladığı iyileştirme bu rakamlara dahil değil; bilinenler <a href=\"../emekliye-ilave-iyilestirme-ocak-2027/\">ilave iyileştirme yazısında</a>.</p>");
+    ". Son açıklamayla zam kesinleşir; sitedeki <a href=\"../../ne-zaman-emekli-olurum/#mod-artis\">emekli zammı aracı</a> her açıklamanın ertesi günü kendiliğinden güncellenir. Bakanlığın yasal zamın üstüne çalıştığını açıkladığı iyileştirme bu rakamlara dahil değil; bilinenler <a href=\"../emekliye-ilave-iyilestirme-ocak-2027/\">ilave iyileştirme yazısında</a>.</p>");
   return h.join("\n\n");
 }
 

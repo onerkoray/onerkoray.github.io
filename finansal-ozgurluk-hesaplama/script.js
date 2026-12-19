@@ -37,7 +37,7 @@
     PK.bagla({
       hedef: document.getElementById("pk-alan"),
       alanlar: ["gelir", "gider", "varlik", "varsayim"],
-      yol: "../finansal-ikiz/",
+      yol: "#mod-ikiz",
       doldur: function (p) {
         var yapilan = [];
 

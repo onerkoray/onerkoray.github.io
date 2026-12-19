@@ -52,18 +52,17 @@ var ARAC_ADI = {
   "maas-hesaplama": "Brüt–net maaş",
   "isten-ayrilma-hesaplama": "İşten ayrılma paketi",
   "kidem-tazminati-hesaplama": "Kıdem ve ihbar",
-  "issizlik-maasi-hesaplama": "İşsizlik maaşı",
-  "serbest-meslek-makbuzu-hesaplama": "Serbest meslek makbuzu",
-  "calisma-bicimi-karsilastirma": "Çalışma biçimi",
-  "isveren-maliyeti-hesaplama": "İşveren maliyeti",
-  "fazla-mesai-hesaplama": "Fazla mesai",
+  "isten-ayrilma-hesaplama/#mod-odenek": "İşsizlik maaşı",
+  "beyanname-hesaplama/#mod-makbuz": "Serbest meslek makbuzu",
+  "teklif-karsilastirma/#mod-statu": "Çalışma biçimi",
+  "maas-hesaplama/#mod-maliyet": "İşveren maliyeti",
+  "maas-hesaplama/#mod-mesai": "Fazla mesai",
   "beyanname-hesaplama": "Yıllık beyanname",
-  "cikis-takvimi": "Çıkış takvimi",
-  "finansal-ikiz": "Finansal ikiz",
+  "isten-ayrilma-hesaplama/#mod-takvim": "Çıkış takvimi",
+  "finansal-ozgurluk-hesaplama/#mod-ikiz": "Finansal ikiz",
   "kira-geliri-vergisi-hesaplama": "Kira geliri vergisi",
-  "nakit-akisi-analizi": "Nakit akışı",
-  "prim-ikramiye-vergisi": "Prim ve ikramiye",
-  "ucret-kar-payi-optimizasyonu": "Ücret / kâr payı",
+  "vergi-kamasi-hesaplama/#mod-akis": "Nakit akışı",
+  "maas-hesaplama/#mod-prim": "Prim ve ikramiye",
   "vergi-kamasi-hesaplama": "Vergi kaması",
   "zam-hesaplama": "Zam hesabı"
 };
@@ -175,7 +174,7 @@ function motorEkosistemi() {
       ad: "Araçlar",
       glif: "tablo",
       yapraklar: araclar.map(function (a) {
-        return { ad: ARAC_ADI[a] || ARACLAR.find(function (x) { return x.slug === a; }).ad, ikon: aracIkon(a), href: "../" + a + "/" };
+        return { ad: ARAC_ADI[a] || ARACLAR.find(function (x) { return x.slug === a; }).ad, ikon: aracIkon(a), href: "../" + E.adres(a) };
       })
     },
     {
@@ -209,12 +208,12 @@ function motorEkosistemi() {
 
 var PRIZMA_ARACLARI = [
   ["maas-hesaplama", "12 aylık bordro dökümü", null, "ucret"],
-  ["isveren-maliyeti-hesaplama", "SGK ve işsizlik işveren payı", null, "ucret"],
-  ["fazla-mesai-hesaplama", "4857 m.41 · zamlı saat", null, "ucret"],
+  ["maas-hesaplama/#mod-maliyet", "SGK ve işsizlik işveren payı", null, "ucret"],
+  ["maas-hesaplama/#mod-mesai", "4857 m.41 · zamlı saat", null, "ucret"],
   ["bordro-denetim", "bordronuzla farkı ölçer", "Bordro denetimi", "ucret"],
   ["kidem-tazminati-hesaplama", "kıdem tavanı ve damga vergisi", null, "ayrilik"],
-  ["issizlik-maasi-hesaplama", "4447 m.50 · prim gün şartı", null, "ayrilik"],
-  ["cikis-takvimi", function () { return C.FESIH_TURLERI.length + " fesih türü · çıkış tarihi"; }, null, "ayrilik"],
+  ["isten-ayrilma-hesaplama/#mod-odenek", "4447 m.50 · prim gün şartı", null, "ayrilik"],
+  ["isten-ayrilma-hesaplama/#mod-takvim", function () { return C.FESIH_TURLERI.length + " fesih türü · çıkış tarihi"; }, null, "ayrilik"],
   ["beyanname-hesaplama", "çoklu gelir ve mahsup", null, "beyan"]
 ];
 // Renk araç ailesini söyler (--dv-1..3, sırası sabit); ad her zaman yazılı.
@@ -278,7 +277,7 @@ function tekKaynak() {
   var liste = PRIZMA_ARACLARI.map(function (p, i) {
     var ad = p[2] || ARAC_ADI[p[0]] || ARACLAR.find(function (x) { return x.slug === p[0]; }).ad;
     var alt = typeof p[1] === "function" ? p[1]() : p[1];
-    return '<li class="tk-' + p[3] + '"><a href="../' + p[0] + '/" data-i="' + i + '"><strong>' + esc(ad) + '</strong><small>' + esc(alt) + '</small></a></li>';
+    return '<li class="tk-' + p[3] + '"><a href="../' + E.adres(p[0]) + '" data-i="' + i + '"><strong>' + esc(ad) + '</strong><small>' + esc(alt) + '</small></a></li>';
   }).join("");
   return '<div class="tk-sahne">' +
     '<div class="tk-sol"><p class="tk-etiket tk-etiket-kaynak">Resmî Gazete <br>GİB · SGK</p>' + svg +

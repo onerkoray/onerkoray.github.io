@@ -33,7 +33,7 @@ var CIKTI = path.join(KOK, "images", "makale");
 var B = require(path.join(KOK, "bordro", "motor.js"));
 var CB = require(path.join(KOK, "bordro", "calisma-bicimi.js"));
 var CK = require(path.join(KOK, "bordro", "cikis.js"));
-var MTV = require(path.join(KOK, "mtv-hesaplama", "tarife.js"));
+var MTV = require(path.join(KOK, "finans", "tasit-tarife.js"));
 
 var CHROME = [
   "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
@@ -46,7 +46,7 @@ var CHROME = [
 /* --- renk rolleri --- */
 /* OTV kapagi tarifeyi DOGRUDAN araciN modulunden okur: kapaktaki
    sicrama ile aracin hesabi ayrisamaz. */
-var OTV = require(path.join(__dirname, "..", "otv-hesaplama", "tarife.js"));
+var OTV = require(path.join(__dirname, "..", "finans", "otv-tarife.js"));
 /* Fazla mesai kapagi zam katsayilarini ve saat bolenini bordro
    parametrelerinden okur; yazidaki tabloyla ayrisamaz. */
 var BORDRO = require(path.join(__dirname, "..", "bordro", "parametreler.js"));

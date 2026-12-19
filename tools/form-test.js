@@ -21,12 +21,10 @@ var KOK = path.dirname(__dirname);
 var B = require("../bordro/motor.js");
 var KR = require("../kredi-hesaplama/hesap.js");
 var EM = require("../ne-zaman-emekli-olurum/hesap.js");
-var F = require("../fatura-olusturma/fatura.js");
 var BY = require("../bordro/beyanname-motoru.js");
 var C = require("../bordro/cikis.js");
 var T = require("../finans/tufe-serisi.js");
 var V = require("../finans/veri-durumu.js");
-var ARAC_SAYISI = require("../content.json").sayaclar.arac;
 
 var CHROME = process.env.CHROME || [
   "C:/Program Files/Google/Chrome/Application/chrome.exe",
@@ -175,7 +173,8 @@ async function main() {
     ok("sıfır seri sonlu", sk.grafik([0,0,0]).flat().every(Number.isFinite));
     const sinir = sk.senaryolar(100, 10, x => x < 100 ? null : [x, x * 2]);
     ok("alt sınırda hesaplanamayan satır sıfır sayılmaz", !sinir[0].veri && sinir[2].veri[1] === 220);
-    for (const yol of ["maas-hesaplama","isveren-maliyeti-hesaplama","fazla-mesai-hesaplama","kidem-tazminati-hesaplama","emekli-calisan-maas-hesaplama","kdv-hesaplama","kredi-hesaplama","ne-kadar-kredi-cekebilirim","vadeli-mevduat-hesaplama","kira-getirisi-hesaplama","basabas-hesaplama","icra-masrafi-hesaplama"]) {
+    /* Alt hesaplar (modlar) modul/<kimlik>/ altında; ana aracın sekmesinde açılır. */
+    for (const yol of ["maas-hesaplama","modul/maliyet","modul/mesai","kidem-tazminati-hesaplama","modul/sgdp","kredi-hesaplama","modul/limit","modul/vade","modul/yatirimci"]) {
       await ac(yol + "/");
       ok(yol + " · iki ölçüt, üç oran ve üç senaryo", await js(`(() => {
         const k = document.querySelector(".sk-kiyas");
@@ -191,52 +190,34 @@ async function main() {
         });
       })()`));
     }
-    await ac("kdv-hesaplama/");
-    await js("__y('p1-matrah','1000');document.querySelectorAll('[data-adim]')[2].click()");
-    ok("KDV · üst senaryoda matrah 1200", await js("document.querySelector('.sk-kiyas tbody tr:last-child th span').textContent") === "1.200,00");
-    await ac("basabas-hesaplama/");
-    await js("__y('sabit','54000')");
-    ok("yeni hesap öncesi eski karşılaştırma gizlenir", await js("document.querySelector('.sk-kiyas').hidden"));
-    await js("document.getElementById('be-form').requestSubmit()");
-    ok("karşılaştırma yeni giderle hesaplandı", await js("document.querySelector('.sk-kiyas tbody tr:nth-child(2) th span').textContent") === "54.000,00");
-    console.log("Fatura");
-    await ac("fatura-olusturma/");
-    await js("(function(){var s=document.querySelector('#kalem-listesi .kalem-satir');" +
-      "function y(c,v){var e=s.querySelector(c);e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}" +
-      "y('.k-aciklama','Danışmanlık');y('.k-miktar','3');y('.k-fiyat','1.234,56');y('.k-kdv','20');})()");
-    var fh = F.hesapla({ kalemler: [{ aciklama: "Danışmanlık", miktar: "3", birimFiyat: "1234,56", iskonto: "", iskontoTur: "yuzde", kdvOran: "20" }] });
-    var ekranF = await js("__m('bl-toplam')");
-    ok("ödenecek tutar motorla aynı", ekranF.indexOf(F.para(fh.odenecek, "TRY")) >= 0, ekranF + " / " + F.para(fh.odenecek, "TRY"));
-    ok("kuruş hatası yok: 3 × 1.234,56 + %20", Math.abs(fh.odenecek - 4444.42) < 0.005, fh.odenecek);
-
     console.log("Çıkış aktarımı");
     await ac("isten-ayrilma-hesaplama/");
     await js("__y('in-brut','70.000');__y('in-ekler','8.000');__y('in-izin','9');__y('in-prim','900')");
-    var y = new Promise(function (r) { yuklendi = r; });
+    /* Dayanma testi aynı sayfanın "Gelir kesintisi" sekmesi: tıklama çapaya
+       gider, alt hesap çerçevede açılır ve aktarılan kaydı okur. */
     await js("document.getElementById('btn-dayanma').click()");
-    await y;
-    await bekle(300);
-    await gonder("Runtime.evaluate", { expression: YARDIM });
-    ok("adrese veri yazılmıyor", (await js("location.pathname+location.search+location.hash")) === "/finansal-emniyet-testi/");
+    await bekle(1500);
+    await js("window.__c=function(){return document.querySelector('.mod-cerceve').contentDocument};window.__cm=function(id){var e=__c().getElementById(id);return e?e.textContent.replace(/\\s+/g,' ').trim():null}");
+    ok("adrese veri yazılmıyor", (await js("location.pathname+location.search+location.hash")) === "/isten-ayrilma-hesaplama/#mod-dayanma");
     ok("kayıt okununca silindi", await js("sessionStorage.getItem('cikis-aktarim')") === null);
-    ok("şerit görünüyor", /aktarıldı/.test(await js("__m('ay-alan')")));
-    ok("form doldu", (await js("document.getElementById('d-brut').value")) === "70.000,00" || (await js("document.getElementById('d-brut').value")) === "70.000");
+    ok("şerit görünüyor", /aktarıldı/.test(await js("__cm('ay-alan')")));
+    ok("form doldu", (await js("__c().getElementById('d-brut').value")) === "70.000,00" || (await js("__c().getElementById('d-brut').value")) === "70.000");
     var cp2 = C.hesapla({ iseGiris: "2019-03-15", cikis: "2026-09-30", ciplakBrut: 70000, giydirmeEkleri: 8000, fesihTuru: "isveren", ihbarSuresiCalisildi: false,
       kullanilmayanIzinGunu: 9, son4AyBrutOrtalama: 65000, son3YilPrimGunu: 900, sigortaBaslangici: null });
-    var kalemMetin = await js("__m('r-kalemler')");
+    var kalemMetin = await js("__cm('r-kalemler')");
     ok("kıdem aynı", kalemMetin.indexOf(new Intl.NumberFormat("tr-TR").format(Math.round(cp2.kidem.net))) >= 0, kalemMetin);
 
     console.log("Veri durumu");
     var dm = V.metin(V.durum(T.sonAy, bugun));
-    for (var s of ["enflasyon-hesaplama/", "reel-maas-hesaplama/", "emekli-zammi-hesaplama/", "memur-zammi-hesaplama/"]) {
+    for (var s of ["enflasyon-hesaplama/", "modul/reel/", "modul/artis/", "memur-zammi-hesaplama/"]) {
       await ac(s);
       ok(s + " son ayı gösteriyor", (await js("(document.querySelector('[data-veri-durumu]')||{}).textContent")) === dm, await js("(document.querySelector('[data-veri-durumu]')||{}).textContent"));
     }
-    await ac("kira-artisi-hesaplama/");
+    await ac("modul/kira/");
     ok("kira sayfası son ayı gösteriyor", /Veri: TÜİK TÜFE/.test(await js("(document.querySelector('[data-veri-durumu]')||{}).textContent")));
 
     console.log("Senaryo ve takvim");
-    await ac("asgari-ucret-zam-senaryosu/");
+    await ac("modul/asgari/");
     ok("koruyan zam kartı görünüyor", /Alım gücünü koruyan/.test(await js("__m('as-sonuc')")));
     ok("enflasyon alanı TÜFE ile açılıyor", (await js("document.getElementById('as-enf').value")) === String(T.aylar[T.sonAy].yillik).replace(".", ","));
     await ac("mali-takvim/");
@@ -272,19 +253,11 @@ async function main() {
     ok("aya gelince o ay okunur", /^Temmuz:/.test(await js("__m('na-okuma')")), await js("__m('na-okuma')"));
     await js("document.querySelectorAll('#gn-cizim .gn-bolge')[23].dispatchEvent(new PointerEvent('pointerenter'))");
     ok("gündem grafiği son ayı okur", (await js("__m('gn-okuma')")).indexOf("%" + T.aylar[T.sonAy].yillik.toFixed(2).replace(".", ",")) >= 0, await js("__m('gn-okuma')"));
-    var gorunen = await js("document.querySelectorAll('.project-card[data-tags]:not(.is-hidden)').length");
-    ok("öne çıkan 12 araç görünüyor", gorunen === 12, gorunen);
-    ok("ilk yüklemede yalnızca seçki var", await js("document.querySelectorAll('.project-card[data-tags]').length") === 12);
-    await js("__y('tool-search-input','beyanname')");
-    for (var tur = 0; tur < 30 && !await js("document.querySelectorAll('.project-card[data-tags]').length > 12"); tur++) await new Promise(r => setTimeout(r, 100));
-    ok("arama tam katalogda sonuç bulur", /Beyanname/i.test(await js("Array.prototype.map.call(document.querySelectorAll('.project-card[data-tags]:not(.is-hidden) h3'),function(h){return h.textContent}).join('|')")));
-    await js("__y('tool-search-input','')");
-    await js("document.getElementById('tumu-goster').click()");
-    ok("düğme bütün araçları açar", await js("document.querySelectorAll('.project-card[data-tags]:not(.is-hidden)').length") === ARAC_SAYISI);
-    ok("sonradan gelen araçlar görünür", await js("[...document.querySelectorAll('.project-card[data-tags]')].every(c=>getComputedStyle(c).opacity==='1' && c.getClientRects().length)"));
-    ok("konu sayaçları görünen kartlarla aynı", await js("[...document.querySelectorAll('.chip[data-filter]')].every(b=>{b.click();const v=[...document.querySelectorAll('.project-card[data-tags]:not(.is-hidden)')];return v.length===Number(b.dataset.adet)&&v.every(c=>b.dataset.filter==='hepsi'||c.dataset.konu===b.dataset.filter)})"));
-    await js("document.querySelector('[data-filter=hepsi]').click()");
-    ok("gündem araçlardan önce", await js("document.getElementById('makaleler').compareDocumentPosition(document.getElementById('projects')) & 4") === 4);
+    /* 19 Aralık 2026'dan beri araç kartları yerine dört analiz paneli. */
+    for (var tur = 0; tur < 30 && await js("[...document.querySelectorAll('[data-paneller] .panel-grid output')].some(o=>o.textContent.trim()==='—')"); tur++) await new Promise(r => setTimeout(r, 100));
+    ok("dört panel değerini yazar", await js("[...document.querySelectorAll('[data-paneller] .panel-grid output')].filter(o=>o.textContent.trim()&&o.textContent.trim()!=='—').length") === 4);
+    ok("her panel laboratuvar sayfasına bağlı", await js("[...document.querySelectorAll('[data-paneller] .lab-open')].map(a=>a.pathname).join()") === "/araclar/ucret/,/araclar/sgk/,/araclar/vergi/,/araclar/birikim/");
+    ok("gündem panellerden önce", await js("document.getElementById('makaleler').compareDocumentPosition(document.getElementById('projects')) & 4") === 4);
     const takvim = await js("(function(){var today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});var rows=[...document.querySelectorAll('#gn-tarih li[data-tarih]')];return {expected: rows.filter(l=>l.dataset.tarih>=today).slice(0,5).map(l=>l.dataset.tarih),shown: rows.filter(l=>!l.hidden).map(l=>l.dataset.tarih)};})()");
     ok("İstanbul tarihine göre sıradaki en çok beş olay görünüyor", JSON.stringify(takvim.expected) === JSON.stringify(takvim.shown));
     ok("son veri TÜFE'yle aynı", (await js("document.querySelector('.gn-sayi').firstChild.textContent.trim()")) === "%" + T.aylar[T.sonAy].yillik.toFixed(2).replace(".", ","));

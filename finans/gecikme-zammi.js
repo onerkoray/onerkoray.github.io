@@ -22,7 +22,7 @@
  * borçlarında 5510 m.89 (gecikme cezası + zammı) ayrı bir kuraldır;
  * ceza alacaklarında zam uygulanmaz ya da farklı uygulanır.
  *
- * Lisans: MIT — Koray Öner, https://korayoner.dev/gecikme-zammi-hesaplama/
+ * Lisans: MIT — Koray Öner, https://korayoner.dev/makaleler/vergi-borcunu-geciktirmek-karli-mi/
  */
 (function (kok, fabrika) {
   if (typeof module === "object" && module.exports) module.exports = fabrika();
