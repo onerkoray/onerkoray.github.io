@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 67 hesaplama aracı ve arkalarındaki mevzuatı anlatan 88 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 17 Dec 2026 18:23:24 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 13:15:56 GMT</lastBuildDate>
+    <item>
+      <title>SGK İdari Para Cezası Hesaplama 2026</title>
+      <link>https://korayoner.dev/sgk-idari-para-cezasi-hesaplama/</link>
+      <guid>https://korayoner.dev/sgk-idari-para-cezasi-hesaplama/</guid>
+      <pubDate>Thu, 22 Oct 2026 12:40:15 GMT</pubDate>
+      <dcterms:modified>2026-12-19T13:15:56+00:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>İşe giriş, işten ayrılış, işyeri bildirgesi, muhtasar ve denetim cezaları: 5510 m.102'ye göre tebliğ edilecek tutar, 30 ve 15 gün indirimleri, tavanlar.</description>
+    </item>
     <item>
       <title>TCMB Döviz Kurları — 17 Aralık 2026</title>
       <link>https://korayoner.dev/doviz-kurlari/</link>
@@ -197,11 +206,20 @@
       <description>Karşı vekâlet ücreti, icra ve arabuluculuk ücreti: 2026-2027 AAÜT'ye göre nispi ve maktu tutar, kısmi kabul, tazminat ve usulden ret kuralları.</description>
     </item>
     <item>
+      <title>Kira Artışı Hesaplama — Aralık 2026: %31,13</title>
+      <link>https://korayoner.dev/kira-artisi-hesaplama/</link>
+      <guid>https://korayoner.dev/kira-artisi-hesaplama/</guid>
+      <pubDate>Fri, 17 Jul 2026 19:21:49 GMT</pubDate>
+      <dcterms:modified>2026-12-13T20:07:44+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Aralık 2026'da yenilenen kiralarda yasal azami artış %31,13. Yeni kiranızı, sözleşmeden bugüne yasal kiranızı ve 2022'den beri her ayın oranını görün.</description>
+    </item>
+    <item>
       <title>Eski ve Yeni Kiracı Arasındaki Kira Farkı</title>
       <link>https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/</link>
       <guid>https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/</guid>
       <pubDate>Sun, 13 Dec 2026 17:07:44 GMT</pubDate>
-      <dcterms:modified>2026-12-13T20:31:08+03:00</dcterms:modified>
+      <dcterms:modified>2026-12-13T20:07:44+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Ocak 2022'den beri yasal azami artışla oturan kiracı, aynı evin yeni kiracı kirasının %29'unu ödüyor. 70 başlangıç ayı, beşinci yıl ve on yıllık uzama takvimi.</description>
     </item>
@@ -210,18 +228,9 @@
       <link>https://korayoner.dev/makaleler/ocak-2027-kira-artis-orani/</link>
       <guid>https://korayoner.dev/makaleler/ocak-2027-kira-artis-orani/</guid>
       <pubDate>Sun, 13 Dec 2026 17:07:44 GMT</pubDate>
-      <dcterms:modified>2026-12-13T20:31:08+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Ocak 2027'de yenilenen kiraya en yüksek artış %31,04 ile %31,54 arasında olacak. Aralık enflasyonu oranı yalnız 0,12 puan oynatıyor. Senaryolar ve örnekler.</description>
-    </item>
-    <item>
-      <title>Kira Artışı Hesaplama — Aralık 2026: %31,13</title>
-      <link>https://korayoner.dev/kira-artisi-hesaplama/</link>
-      <guid>https://korayoner.dev/kira-artisi-hesaplama/</guid>
-      <pubDate>Fri, 17 Jul 2026 19:21:49 GMT</pubDate>
       <dcterms:modified>2026-12-13T20:07:44+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
-      <description>Aralık 2026'da yenilenen kiralarda yasal azami artış %31,13. Yeni kiranızı, sözleşmeden bugüne yasal kiranızı ve 2022'den beri her ayın oranını görün.</description>
+      <description>Ocak 2027'de yenilenen kiraya en yüksek artış %31,04 ile %31,54 arasında olacak. Aralık enflasyonu oranı yalnız 0,12 puan oynatıyor. Senaryolar ve örnekler.</description>
     </item>
     <item>
       <title>İŞKUR Gençlik Maaşı Ne Kadar? Günde 1.375 TL</title>
@@ -627,15 +636,6 @@
       <dcterms:modified>2026-10-25T20:35:08+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>2015'te konan hedef: 2025'te bankacılığın %15'i. Gerçekleşen %9,22. Hedefin TL karşılığı enflasyonla kendiliğinden aşıldı. BDDK verisiyle ölçüm, dünyadaki yer.</description>
-    </item>
-    <item>
-      <title>SGK İdari Para Cezası Hesaplama 2026</title>
-      <link>https://korayoner.dev/sgk-idari-para-cezasi-hesaplama/</link>
-      <guid>https://korayoner.dev/sgk-idari-para-cezasi-hesaplama/</guid>
-      <pubDate>Thu, 22 Oct 2026 12:40:15 GMT</pubDate>
-      <dcterms:modified>2026-10-22T17:00:06+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>İşe giriş, işten ayrılış, işyeri bildirgesi, muhtasar ve denetim cezaları: 5510 m.102'ye göre tebliğ edilecek tutar, 30 ve 15 gün indirimleri, tavanlar.</description>
     </item>
     <item>
       <title>2027 Bütçesinde Faiz ve Vergi</title>
@@ -1475,15 +1475,6 @@
       <description>İşsizlik maaşı hesaplama: son 4 aylık brüt kazanca ve prim gün sayısına göre aylık ödeneği, tavanı ve kaç ay alacağınızı hesaplayın.</description>
     </item>
     <item>
-      <title>FIRE Simülasyonu Metodolojisi</title>
-      <link>https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/</link>
-      <guid>https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/</guid>
-      <pubDate>Tue, 08 Sep 2026 16:26:45 GMT</pubDate>
-      <dcterms:modified>2026-09-13T21:02:55+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Monte Carlo nasıl kuruldu? Getiri ve enflasyonun korelasyonlu üretimi, Student-t birim varyans tuzağı, sequence-of-returns ve 40 test.</description>
-    </item>
-    <item>
       <title>Ev Almak mı Kiralamak mı — Metodoloji</title>
       <link>https://korayoner.dev/ev-almak-mi-kiralamak-mi/metodoloji/</link>
       <guid>https://korayoner.dev/ev-almak-mi-kiralamak-mi/metodoloji/</guid>
@@ -1500,6 +1491,15 @@
       <dcterms:modified>2026-09-09T18:39:58+03:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>Şirket ortağı için optimum ücret nasıl bulunur? Beyan eşiği uçurumu, ikiye bölmeyle çözüm, çekirdek tutarlılığı ve 34 test.</description>
+    </item>
+    <item>
+      <title>FIRE Simülasyonu Metodolojisi</title>
+      <link>https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/</link>
+      <guid>https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/</guid>
+      <pubDate>Tue, 08 Sep 2026 16:26:45 GMT</pubDate>
+      <dcterms:modified>2026-09-08T19:26:45+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Monte Carlo nasıl kuruldu? Getiri ve enflasyonun korelasyonlu üretimi, Student-t birim varyans tuzağı, sequence-of-returns ve 40 test.</description>
     </item>
     <item>
       <title>Kredi Hesabı Metodolojisi</title>

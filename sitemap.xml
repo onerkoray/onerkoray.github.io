@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://korayoner.dev/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/koray-oner-kapak.png</image:loc>
       <image:title>Koray Öner — Maaş, Vergi ve Finans Hesaplama Araçları</image:title>
@@ -23,7 +23,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/en/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/en-koray-oner.png</image:loc>
       <image:title>Koray Öner — Turkish Payroll, Open Source and Research</image:title>
@@ -39,7 +39,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/hakkimda/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/hakkimda-koray-oner.png</image:loc>
       <image:title>Koray Öner Kimdir? — Yazılım Geliştirici | Hakkımda</image:title>
@@ -59,7 +59,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/koray-oner/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/calisma-dizini-koray-oner.png</image:loc>
       <image:title>Çalışma Dizini: Araçlar, Yazılar ve Yayınlar — Koray Öner</image:title>
@@ -575,7 +575,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/sgk-idari-para-cezasi-hesaplama/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/sgk-idari-para-cezasi-hesaplama-koray-oner.png</image:loc>
       <image:title>SGK İdari Para Cezası Hesaplama 2026 — Koray Öner</image:title>
@@ -703,7 +703,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/</loc>
-    <lastmod>2026-09-13</lastmod>
+    <lastmod>2026-09-08</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/fire-metodoloji-koray-oner.png</image:loc>
       <image:title>FIRE Simülasyonu Metodolojisi — Koray Öner</image:title>
