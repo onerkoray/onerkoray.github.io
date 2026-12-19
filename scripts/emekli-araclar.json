@@ -1,0 +1,178 @@
+{
+ "_aciklama": "Yayından kaldırılan araçlar ve başka bir aracın sekmesine (mod) dönüşen araçlar. Tek kaynak: scripts/publish.mjs, tools/hizli-panel.py ve diğer betikler buradan okur. Kaldırılan adres yönlendirilmez, 404 döner (AGENTS.md, emekliye ayırma).",
+ "kaldirilan": [
+  "otv-hesaplama",
+  "vekalet-ucreti-hesaplama",
+  "fatura-olusturma",
+  "gecikme-zammi-hesaplama",
+  "veraset-ve-intikal-vergisi-hesaplama",
+  "mtv-hesaplama",
+  "engelli-arac-otv-istisnasi-hesaplama",
+  "nakit-koprusu",
+  "ucret-kar-payi-optimizasyonu",
+  "basabas-hesaplama",
+  "yatirim-fizibilite-hesaplama",
+  "dava-harci-hesaplama",
+  "icra-masrafi-hesaplama",
+  "kdv-hesaplama",
+  "gumruk-vergisi-hesaplama",
+  "doviz-kurlari"
+ ],
+ "modlar": {
+  "finansal-emniyet-testi": {
+   "ev": "isten-ayrilma-hesaplama",
+   "kimlik": "dayanma",
+   "ad": "Gelir kesintisi"
+  },
+  "prim-ikramiye-vergisi": {
+   "ev": "maas-hesaplama",
+   "kimlik": "prim",
+   "ad": "Prim ve ikramiye"
+  },
+  "isveren-maliyeti-hesaplama": {
+   "ev": "maas-hesaplama",
+   "kimlik": "maliyet",
+   "ad": "İşveren maliyeti"
+  },
+  "fazla-mesai-hesaplama": {
+   "ev": "maas-hesaplama",
+   "kimlik": "mesai",
+   "ad": "Fazla mesai"
+  },
+  "cikis-takvimi": {
+   "ev": "isten-ayrilma-hesaplama",
+   "kimlik": "takvim",
+   "ad": "Çıkış takvimi"
+  },
+  "calisma-bicimi-karsilastirma": {
+   "ev": "teklif-karsilastirma",
+   "kimlik": "statu",
+   "ad": "Çalışma biçimi"
+  },
+  "issizlik-maasi-hesaplama": {
+   "ev": "isten-ayrilma-hesaplama",
+   "kimlik": "odenek",
+   "ad": "İşsizlik ödeneği"
+  },
+  "emekli-zammi-hesaplama": {
+   "ev": "ne-zaman-emekli-olurum",
+   "kimlik": "artis",
+   "ad": "Emekli zammı"
+  },
+  "emekli-ayligi-hesaplama": {
+   "ev": "ne-zaman-emekli-olurum",
+   "kimlik": "aylik",
+   "ad": "Emekli aylığı"
+  },
+  "sigortalilik-statuleri": {
+   "ev": "ne-zaman-emekli-olurum",
+   "kimlik": "sigorta",
+   "ad": "Sigortalılık"
+  },
+  "rapor-parasi-hesaplama": {
+   "ev": "isten-ayrilma-hesaplama",
+   "kimlik": "rapor",
+   "ad": "Rapor parası"
+  },
+  "bag-kur-ve-borclanma-hesaplama": {
+   "ev": "ne-zaman-emekli-olurum",
+   "kimlik": "primler",
+   "ad": "Prim ve borçlanma"
+  },
+  "serbest-meslek-makbuzu-hesaplama": {
+   "ev": "beyanname-hesaplama",
+   "kimlik": "makbuz",
+   "ad": "Serbest meslek"
+  },
+  "kredi-karti-borcu-hesaplama": {
+   "ev": "kredi-hesaplama",
+   "kimlik": "kart",
+   "ad": "Kart borcu"
+  },
+  "erken-kapatma-analizi": {
+   "ev": "kredi-hesaplama",
+   "kimlik": "erken",
+   "ad": "Erken kapatma"
+  },
+  "borc-kapatma-plani": {
+   "ev": "kredi-hesaplama",
+   "kimlik": "plan",
+   "ad": "Borç planı"
+  },
+  "borc-mu-birikim-mi": {
+   "ev": "birikim-hesaplama",
+   "kimlik": "oncelik",
+   "ad": "Borç veya birikim"
+  },
+  "pesin-mi-taksit-mi": {
+   "ev": "kredi-hesaplama",
+   "kimlik": "taksit",
+   "ad": "Peşin veya taksit"
+  },
+  "finansal-ikiz": {
+   "ev": "finansal-ozgurluk-hesaplama",
+   "kimlik": "ikiz",
+   "ad": "Finansal ikiz"
+  },
+  "nakit-akisi-analizi": {
+   "ev": "vergi-kamasi-hesaplama",
+   "kimlik": "akis",
+   "ad": "Nakit akışı"
+  },
+  "altin-mi-dolar-mi-mevduat-mi": {
+   "ev": "birikim-hesaplama",
+   "kimlik": "gecmis",
+   "ad": "Geçmiş getiriler"
+  },
+  "tl-mi-doviz-mi-hesaplama": {
+   "ev": "birikim-hesaplama",
+   "kimlik": "kur",
+   "ad": "Başabaş kur"
+  },
+  "kira-artisi-hesaplama": {
+   "ev": "ev-almak-mi-kiralamak-mi",
+   "kimlik": "kira",
+   "ad": "Kira artışı"
+  },
+  "asgari-ucret-zam-senaryosu": {
+   "ev": "zam-hesaplama",
+   "kimlik": "asgari",
+   "ad": "Asgari ücret senaryosu"
+  },
+  "reel-maas-hesaplama": {
+   "ev": "zam-hesaplama",
+   "kimlik": "reel",
+   "ad": "Reel maaş"
+  },
+  "emekli-calisan-maas-hesaplama": {
+   "ev": "maas-hesaplama",
+   "kimlik": "sgdp",
+   "ad": "Emekli çalışan"
+  },
+  "faiz-donusturucu": {
+   "ev": "kredi-hesaplama",
+   "kimlik": "oran",
+   "ad": "Faiz dönüşümü"
+  },
+  "ne-kadar-kredi-cekebilirim": {
+   "ev": "kredi-hesaplama",
+   "kimlik": "limit",
+   "ad": "Kredi limiti"
+  },
+  "kisisel-enflasyon": {
+   "ev": "enflasyon-hesaplama",
+   "kimlik": "sepet",
+   "ad": "Kişisel sepet"
+  },
+  "vadeli-mevduat-hesaplama": {
+   "ev": "birikim-hesaplama",
+   "kimlik": "vade",
+   "ad": "Vadeli mevduat"
+  },
+  "kira-getirisi-hesaplama": {
+   "ev": "ev-almak-mi-kiralamak-mi",
+   "kimlik": "yatirimci",
+   "ad": "Kira getirisi"
+  }
+ }
+}

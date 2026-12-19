@@ -166,3 +166,9 @@ tr.net-up > th, tr.net-up > td {
   .sekme-govde[hidden] { display: block !important; }
   .payroll thead { display: table-header-group; }
 }
+
+/* Sonuç kutusu ve altına eklenen senaryo karşılaştırması sayfa açılınca
+   betikle dolar (~770 px). İlk boyamada yerleri ayrılır; altındaki yıllık
+   maliyet vurgusu ve sekmeler kaymaz (CLS). Telefonda ilk boyama zaten
+   hesaptan sonra geliyor (ölçüldü), orada ayırmaya gerek yok. */
+@media (min-width: 861px) { .js #sonuc:empty { min-height: 48rem; } }
