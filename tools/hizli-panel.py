@@ -110,12 +110,25 @@ KISA = {
 }
 
 
+def yayin_disi():
+    """Yayına çıkmayan araçlar: kaldırılanlar ve başka aracın sekmesi olanlar.
+    Panel bunları "son eklenen" sayarsa yayında liste boş kalıyordu
+    (Aralık 2026: son üç öğe kaldırılan araçlardı, başlık boş göründü)."""
+    import json
+    with open(os.path.join(KOK, "scripts", "emekli-araclar.json"), encoding="utf-8") as f:
+        plan = json.load(f)
+    return set(plan["kaldirilan"]) | set(plan["modlar"])
+
+
+YAYIN_DISI = yayin_disi()
+
+
 def adaylar():
     """Panele girebilecek sayfalar: araçlar, metodolojileri ve makaleler."""
     out = []
     for ad in sorted(os.listdir(KOK)):
         yol = os.path.join(KOK, ad)
-        if not os.path.isdir(yol) or ad.startswith(".") or ad in HARIC_KOK:
+        if not os.path.isdir(yol) or ad.startswith(".") or ad in HARIC_KOK or ad in YAYIN_DISI:
             continue
         if os.path.exists(os.path.join(yol, "index.html")):
             out.append(ad)

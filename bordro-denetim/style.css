@@ -35,7 +35,11 @@
   align-items: end;
 }
 
+/* Kendi satırında: etiket her yazı tipinde iki satır kalır. Satır sonu
+   yazı tipine bağlı olunca alan yazı tipi gelince tek satıra iniyor, altındaki
+   bordro bölümü 20 px kayıyordu (19 Aralık 2026). */
 .bd-ops {
+  display: block;
   font-weight: 400;
   color: var(--text-muted);
   font-size: var(--step--1);

@@ -151,7 +151,7 @@
               <p>İşe giriş, işten ayrılış, işyeri bildirgesi, muhtasar ve denetim cezaları: tebliğ edilecek tutar,
               30 gün içinde kendiliğinden verme ve 15 günde ödeme indirimleri, tavanlar.</p>
               <p class="project-links"><a href="sgk-idari-para-cezasi-hesaplama/">Aracı aç</a> · <a href="makaleler/ise-giris-bildirgesi-gecikirse-ceza/">İşe giriş cezası</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-10-22">22 Ekim 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-19">19 Aralık 2026</time></p>
             </div>
           </li>
 <li class="project-card reveal" data-cat="maas" data-tags="işkur gençlik programı hesaplama işkur 19 bin tl işkur cep harçlığı günlük 1375 tl neet işgücü uyum programı iup üniversite öğrencisi işkur ödemesi 140 gün hane geliri şartı">
@@ -328,7 +328,7 @@
               <p class="card-badges" aria-hidden="true"><span>Yeni</span></p>
               <p>Diğer hesaplayıcılar tek bir gelecek gösterir. Asıl soru: bu plan hangi olasılıkla tutar? Binlerce senaryo üretir ve Türkiye için kritik farkla getiri ile enflasyonu birlikte rastgeleleştirir.</p>
               <p class="project-links"><a href="finansal-ozgurluk-hesaplama/">Aracı aç</a> · <a href="finansal-ozgurluk-hesaplama/metodoloji/">Metodoloji</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-09-14">14 Eylül 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-19">19 Aralık 2026</time></p>
             </div>
           </li>
 <li class="project-card reveal" data-cat="finans" data-tags="birikim bes bireysel emeklilik devlet katkısı bileşik faiz reel getiri enflasyon stopaj emeklilik birikimi hedef tasarruf fire">

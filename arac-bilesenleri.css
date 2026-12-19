@@ -103,6 +103,11 @@
 @media print { .rs-tool .rs-scroll { overflow:visible; } .rs-tool .rs-surface { break-inside:avoid; } }
 
 #hesapla .maas-ornekleri, #hesapla .rs-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .75rem; }
+/* Örnek tutarlar tek satır: telefonda dört çip sınırda sığıyor; yazı tipi
+   gelmeden önceki geniş yedekte sonuncusu alt satıra düşüp geri dönüyor,
+   hesap alanını 44 px kaydırıyordu (19 Aralık 2026). Sığmazsa yana kayar. */
+#hesapla .maas-ornekleri { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+#hesapla .maas-ornekleri > * { flex: none; }
 #hesapla .rs-actions svg { vertical-align: -3px; margin-inline-end: .25rem; }
 #hesapla .hesap-baglanti { width: min(100%, 42rem); }
 .rs-tool .maas-aylik-tablo { font-variant-numeric: tabular-nums lining-nums; }

@@ -19,6 +19,13 @@
    serisi tokenlarıdır; renk tek başına anlam taşımaz, her satırda tür yazılı. */
 .mt-panel { padding-block: 0 1.5rem; }
 .mt-panel[hidden] { display: none; }
+/* Panel betikle dolar; ilk boyamada yerini ayırır, aşağıdaki takvim kaymaz.
+   Yükseklikler dolu panelin ölçüsü (kök yazı 14 px; 19 Aralık 2026'da
+   rem ile 16 px varsayılınca masaüstünde 5 px kısa kalıp CLS 0,11 veriyordu). */
+.js .mt-panel[hidden] { display: block; visibility: hidden; min-height: 720px; }
+@media (min-width: 600px) { .js .mt-panel[hidden] { min-height: 484px; } }
+@media (min-width: 900px) { .js .mt-panel[hidden] { min-height: 385px; } }
+@media (min-width: 1200px) { .js .mt-panel[hidden] { min-height: 364px; } }
 .mt-kartlar { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; }
 .mt-kart { padding: 1.25rem 1.4rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-control, 10px); }
 .mt-kart p { margin: 0; }

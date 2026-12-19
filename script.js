@@ -47,7 +47,7 @@
     }
   });
 
-  /* ---- Renk paleti seçici (header'a otomatik eklenir) ---- */
+  /* ---- Renk paleti seçici (işaretleme: tools/menu.py) ---- */
   var ACCENT_KEY = "onerkoray.accent";
   /* 10 Aralık 2026: varsayılan indigo (asof ve Translationum ile aynı).
      Eski seçimler en yakın tona taşınır; karşılığı olmayan varsayılana döner. */
@@ -58,7 +58,6 @@
     ["yesil", "#0e7c66", "Yeşil"],
     ["bordo", "#8e2b3d", "Bordo"]
   ];
-  var accentLabelsEn = { indigo: "Indigo", grafit: "Graphite", yesil: "Green", bordo: "Burgundy" };
   var ESKI_ACCENT = { mavi: "indigo", lacivert: "indigo", gul: "bordo" };
   function kayitliAccent() {
     var r = localStorage.getItem(ACCENT_KEY) || VARSAYILAN_ACCENT;
@@ -78,48 +77,10 @@
   }
   applyAccent(kayitliAccent());
 
-  /* Widget yoksa header'a enjekte et (tüm alt sayfalarda markup gerektirmez) */
-  var headerInner = document.querySelector(".site-header .header-inner");
-  if (headerInner && !headerInner.querySelector(".palette")) {
-    var pal = document.createElement("div");
-    pal.className = "palette";
-    var renk = en ? "Color" : "Renk";
-    var palet = en ? "Choose a color palette" : "Renk paleti seç";
-    pal.innerHTML =
-      '<button class="theme-toggle palette-toggle" type="button" aria-expanded="false" aria-label="' + palet + '" title="' + palet + '">' +
-      '<span class="palette-dot" aria-hidden="true"></span><span class="theme-toggle-label">' + renk + '</span></button>' +
-      '<div class="palette-pop" hidden>' +
-      ACCENTS.map(function (a) {
-        var ad = en ? accentLabelsEn[a[0]] : a[2];
-        return '<button type="button" data-accent="' + a[0] + '" style="--sw:' + a[1] + '" aria-label="' + ad + '" title="' + ad + '"></button>';
-      }).join("") +
-      "</div>";
-    var themeBtn = headerInner.querySelector("#themeToggle");
-    headerInner.insertBefore(pal, themeBtn);
-    applyAccent(kayitliAccent());
-    if (themeBtn) {
-      themeBtn.insertAdjacentHTML("beforebegin", en ? '<a class="theme-toggle" href="/hakkimda/" hreflang="tr">TR</a>' : '<a class="theme-toggle" href="/en/" hreflang="en" aria-label="English">EN</a>');
-      themeBtn.insertAdjacentHTML("afterend", '<a class="theme-toggle ust-bag--git" href="https://github.com/onerkoray" aria-label="GitHub" title="GitHub"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.88.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg></a>');
-    }
-  }
-
-  /* Sol menünün alt grupları (geniş ekran). Genel menü statiktir
-     (tools/menu.py); bunlar kısayoldur, betiksiz açılışta eksikleri duyulmaz. */
-  var yan = document.querySelector(".site-nav");
-  if (yan && !en && !yan.querySelector(".yan-ek")) {
-    var grup = function (baslik, ogeler) {
-      return '<div class="yan-ek"><h2>' + baslik + "</h2><ul>" + ogeler.map(function (o) {
-        var burada = o[1] === location.pathname ? ' aria-current="page"' : "";
-        return '<li><a href="' + o[1] + '"' + burada + ">" + o[0] + "</a></li>";
-      }).join("") + "</ul></div>";
-    };
-    yan.insertAdjacentHTML("beforeend",
-      grup("Konular", [["Maaş ve çalışma hayatı", "/rehber/#bordro"], ["SGK ve emeklilik", "/rehber/#sgk"],
-        ["Vergi ve mali takvim", "/rehber/#vergi"], ["Hane ve işletme finansı", "/rehber/#finans"]]) +
-      grup("Sık kullanılan", [["Brüt–net maaş", "/maas-hesaplama/"], ["Ne zaman emekli olurum?", "/ne-zaman-emekli-olurum/"],
-        ["İşten ayrılma paketi", "/isten-ayrilma-hesaplama/"], ["Kira artışı", "/kira-artisi-hesaplama/"], ["Mali takvim", "/mali-takvim/"]]) +
-      '<p class="yan-imza"><a href="https://veri.korayoner.dev/">Türkiye Verisi</a> · <a href="https://asof.korayoner.dev/">asof</a> · <a href="https://translationum.korayoner.dev/">Translationum</a></p>');
-  }
+  /* Palet, dil bağlantısı, GitHub düğmesi ve sol menünün "Konular" / "Sık
+     kullanılan" grupları HTML'de durur (tools/menu.py yazar). 19 Aralık 2026'ya
+     kadar burada sonradan ekleniyorlardı; her açılışta başlık ve içerik yerinden
+     oynuyordu. Burada yalnızca davranış bağlanır. */
 
   var palToggle = document.querySelector(".palette-toggle");
   var palPop = document.querySelector(".palette-pop");
