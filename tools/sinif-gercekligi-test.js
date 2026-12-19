@@ -46,8 +46,6 @@ var KANCA = {
   "d-day": "kıdem aracında tarih seçicilerini JS'e bağlayan kanca",
   "d-month": "kıdem aracında tarih seçicilerini JS'e bağlayan kanca",
   "d-year": "kıdem aracında tarih seçicilerini JS'e bağlayan kanca",
-  "calc-out": "çıkış takviminde JS'in doldurduğu kapsayıcı; düzeni içeriği veriyor",
-  "proj-title": "çıkış takviminde düz h3; sitenin h3 stili yeterli",
   "report-title": "baskı raporu başlığı; ekranda .report-head gizli",
   "report-meta": "baskı raporu başlığı; ekranda .report-head gizli",
   "report-actions": "yazdır düğmesi kapsayıcısı; düğmenin kendisi .btn ile stilli",
@@ -165,7 +163,7 @@ function dogru(iddia, kosul, aciklama) {
 
 // --- KONTROL ---------------------------------------------------------
 // Ölçüm körleşirse yeşil vermesin.
-dogru("araç sayfaları tarandı", sayfa >= 30, "taranan: " + sayfa);
+dogru("araç sayfaları tarandı", sayfa >= 15, "taranan: " + sayfa);
 dogru("sınıflar denetlendi", denetlenen >= 1000, "denetlenen: " + denetlenen);
 
 // Kör nokta kontrolü: .panel-q genel style.css'te VAR ama yalnızca baskıda.

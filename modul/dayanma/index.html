@@ -1,0 +1,542 @@
+<!DOCTYPE html><html lang="tr" data-theme="auto"><head>
+  <!-- Ölçüm onay kapısı: onay gelmeden analitik yüklenmez -->
+  
+  <meta charset="UTF-8">
+  <script src="../../tema-erken.js?v=86ac7506"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acil Durum Fonu Hesaplama: Kaç Ay Dayanırım? | Koray Öner</title>
+  <meta name="description" content="İşsiz kalırsanız birikim, kıdem, ihbar ve işsizlik ödeneğiyle kaç ay dayanırsınız? Enflasyonla artan giderleri ay ay yürütür, eksik acil durum fonunu hesaplar.">
+  <meta name="author" content="Koray Öner">
+  <link rel="author" href="https://github.com/onerkoray">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, follow">
+  <meta name="gecerlilik" content="2027-01-15 | 2027 bordro parametreleri (asgari ücret, kıdem tavanı, GSS oranı) girildi mi? Girildiyse örnek hane node tools/dayanma-ornek.js ile yeniden üretilmeli ve çıkış tarihi sınırı yeni yıla açılmalı.">
+  <link rel="canonical" href="https://korayoner.dev/isten-ayrilma-hesaplama/">
+  <!-- AKIS:BASLANGIC -->
+  
+  
+  <!-- AKIS:BITIS -->
+  <!-- ARAMA:BASLANGIC -->
+  
+  <!-- ARAMA:BITIS -->
+
+  
+  
+  
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Koray Öner">
+  <meta property="og:title" content="İşsiz kalırsam kaç ay dayanırım?">
+  <meta property="og:description" content="Birikim, kıdem, ihbar ve işsizlik ödeneğiyle kaç ay dayanırsınız? Fiyat artışı ve GSS primi dahil, ay ay hesap ve eksik acil durum fonu.">
+  <meta property="og:url" content="https://korayoner.dev/finansal-emniyet-testi/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://korayoner.dev/images/finansal-emniyet-testi-koray-oner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="İşsiz kalırsam kaç ay dayanırım? Acil durum fonu hesaplama">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@korayonerdev">
+  <meta name="twitter:creator" content="@korayonerdev">
+  <meta name="twitter:title" content="İşsiz kalırsam kaç ay dayanırım?">
+  <meta name="twitter:description" content="Kıdem, ihbar, işsizlik ödeneği, enflasyon ve GSS primiyle ay ay dayanma süresi ve eksik acil durum fonu.">
+  <meta name="twitter:image" content="https://korayoner.dev/images/finansal-emniyet-testi-koray-oner.png">
+
+  <link rel="stylesheet" href="../../style.css?v=eab7be02">
+  <link rel="stylesheet" href="style.css?v=e3b6669e">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "dateModified": "2026-11-06",
+        "image": "https://korayoner.dev/images/finansal-emniyet-testi-koray-oner.png",
+        "@id": "https://korayoner.dev/finansal-emniyet-testi/#app",
+        "name": "İşsiz Kalırsam Kaç Ay Dayanırım? Acil Durum Fonu Hesaplama",
+        "url": "https://korayoner.dev/finansal-emniyet-testi/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "tr",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "TRY"
+        },
+        "author": {
+          "@id": "https://korayoner.dev/#oner-koray"
+        },
+        "publisher": {
+          "@id": "https://korayoner.dev/#oner-koray"
+        },
+        "featureList": "Dayanma süresi, ay ay nakit tablosu, kıdem ve ihbar tazminatı, işsizlik ödeneği süresi ve tutarı, genel sağlık sigortası primi, enflasyonla artan giderler, iş arama süresine göre eksik fon, büyük harcama ve kredi kararının etkisi",
+        "description": "İşsiz kalınca birikim, kıdem ve ihbar tazminatı, işsizlik ödeneği ve hanedeki diğer gelirin, fiyatlar artarken giderleri kaç ay karşıladığını ay ay hesaplar; seçilen iş arama süresi için acil durum fonunun eksiğini verir."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Ana Sayfa",
+            "item": "https://korayoner.dev/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Araçlar",
+            "item": "https://korayoner.dev/araclar/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Birikim ve alım gücü",
+            "item": "https://korayoner.dev/araclar/#birikim"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "İşsiz Kalırsam Kaç Ay Dayanırım?",
+            "item": "https://korayoner.dev/finansal-emniyet-testi/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Acil durum fonu kaç aylık olmalı?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tek doğru sayı yok, çünkü asıl belirleyen yeni iş bulma süreniz ve işten çıkarken ne alacağınız. Aynı birikim, kıdemi ve ödenek hakkı olan biri için bir yıl, istifa eden biri için birkaç ay eder. Bu yüzden araç bir kural dayatmaz; iş arama süresini siz seçersiniz, araç o süre için fonunuzun yetip yetmediğini hesaplar."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "İstifa edersem işsizlik maaşı alır mıyım?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hayır. İşsizlik ödeneği kendi istek ve kusuru dışında işsiz kalanlara bağlanır; istifada kıdem ve ihbar tazminatı da doğmaz. Ücretin ödenmemesi gibi haklı nedenle yapılan fesih ayrıdır: orada kıdem ve ödenek hakkı doğar. Araçtaki ayrılış şekli seçeneği bu farkları hesaba yansıtır."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "İşsizlik ödeneği kaç ay sürer ve ne kadar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Son 3 yılda 600 gün prim için 180 gün, 900 gün için 240 gün, 1080 gün için 300 gün ödenir. Aylık tutar son dört ayın brüt ortalamasının %40'ıdır ama 2026'da 26.424,00 TL brüt tavanını geçemez. Tutarı ayrıntılı görmek için işsizlik maaşı hesaplayıcısı."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Ödenek bitince sağlık sigortam ne olur?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ödenek süresince prim fondan ödenir. Ödenek bitince eşiniz ya da anne-babanız üzerinden bakmakla yükümlü olunan kişi değilseniz genel sağlık sigortası primini siz ödersiniz; hanede kişi başı gelir asgari ücretin üçte birinin altındaysa gelir testiyle prim devlete geçer. Bu kalem çoğu hesapta unutulur; araç onu ödenek bittiği aydan başlatır."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kıdem tazminatı ne zaman ödenir?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Kıdem ve ihbar tazminatı iş sözleşmesi sona erdiğinde ödenmesi gereken alacaklardır. Pratikte gecikebilir ya da uyuşmazlığa düşebilir; araç bu yüzden \"kıdem ve ihbar ödenmezse\" satırını ayrıca gösterir. Aşağıdaki örnek hanede bu iki kalem gelmezse dayanma süresi 14,8 aydan 7,2 aya iner."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://korayoner.dev/#oner-koray",
+        "mainEntityOfPage": {
+          "@id": "https://korayoner.dev/hakkimda/#profilepage"
+        },
+        "name": "Koray Öner",
+        "url": "https://korayoner.dev/"
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="calculator-page">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  
+  
+
+  <main id="main">
+    
+
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Acil durum fonu hesaplama · <span data-s="yil">2026</span></p>
+        <h1>İşsiz kalırsam kaç ay dayanırım?</h1>
+        <p class="lede">
+          Birikiminiz, kıdem ve ihbar tazminatınız, işsizlik ödeneğiniz ve hanedeki diğer gelir,
+          fiyatlar artarken giderlerinizi kaç ay karşılar? Araç bunu ay ay yürüterek hesaplar ve
+          seçtiğiniz iş arama süresi için acil durum fonunuzun yetip yetmediğini, yetmiyorsa ne
+          kadar eksik olduğunu söyler.
+        </p>
+        <p class="muted kunye-satiri">
+          Kıdem, ihbar ve ödenek <a href="../../bordro/" target="_top">bordro motorundan</a> ·
+          fiyat artışı <a href="../../enflasyon-hesaplama/" target="_top">TÜFE serisinden</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="hesapla" class="calc" aria-label="Dayanma süresi hesaplayıcısı">
+      <div class="wrap">
+        <div class="dy-duzen">
+          <form class="dy-form" id="dy-form" novalidate>
+            <div id="ay-alan" tabindex="-1" role="status"></div>
+            <div id="pk-alan"><p class="pk-sessiz">Bu alanları her seferinde doldurmak yerine <a href="../../finansal-ozgurluk-hesaplama/#mod-ikiz">Finansal İkiz</a> profilinizden çekebilirsiniz. Profil yalnızca sizin cihazınızda durur.</p></div>
+
+            <fieldset class="dy-grup">
+              <legend><span class="dy-no">1</span> İşiniz</legend>
+              <div class="dy-grid">
+                <div class="dy-alan">
+                  <label for="d-brut">Aylık brüt maaş (TL)</label>
+                  <input type="text" inputmode="decimal" id="d-brut" value="90.000" aria-describedby="d-brut-not">
+                  <small id="d-brut-not">Kıdem, ihbar ve ödenek brütten hesaplanır.</small>
+                </div>
+                <div class="dy-alan">
+                  <label for="d-fesih">İşten nasıl ayrılıyorsunuz?</label>
+                  <select id="d-fesih"></select>
+                </div>
+                <div class="dy-alan">
+                  <label for="d-giris">İşe giriş tarihi</label>
+                  <input type="date" id="d-giris" value="2021-10-01">
+                </div>
+                <div class="dy-alan">
+                  <label for="d-cikis">İşten çıkış tarihi</label>
+                  <input type="date" id="d-cikis" value="2026-10-01">
+                </div>
+                <div class="dy-alan">
+                  <label for="d-prim">Son 3 yıldaki prim günü</label>
+                  <input type="text" inputmode="numeric" id="d-prim" value="1080" aria-describedby="d-prim-not">
+                  <small id="d-prim-not">Kesintisiz çalıştıysanız 1080. e-Devlet hizmet dökümünden bakılır.</small>
+                </div>
+                <div class="dy-alan">
+                  <label for="d-izin">Kullanılmayan yıllık izin (gün)</label>
+                  <input type="text" inputmode="numeric" id="d-izin" value="5">
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="dy-grup">
+              <legend><span class="dy-no">2</span> Birikiminiz</legend>
+              <div class="dy-grid">
+                <div class="dy-alan">
+                  <label for="d-nakit">Nakit ve mevduat (TL)</label>
+                  <input type="text" inputmode="decimal" id="d-nakit" value="150.000">
+                </div>
+                <div class="dy-alan">
+                  <label for="d-yatirim">Altın, döviz, fon, hisse (TL)</label>
+                  <input type="text" inputmode="decimal" id="d-yatirim" value="100.000" aria-describedby="d-yatirim-not">
+                  <small id="d-yatirim-not">Bugünkü piyasa değeriyle. Ev ve araba girmez: birkaç ayda nakde dönmez.</small>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="dy-grup">
+              <legend><span class="dy-no">3</span> Aylık bütçeniz</legend>
+              <div class="dy-grid">
+                <div class="dy-alan">
+                  <label for="d-zorunlu">Zorunlu gider (TL/ay)</label>
+                  <input type="text" inputmode="decimal" id="d-zorunlu" value="45.000" aria-describedby="d-zorunlu-not">
+                  <small id="d-zorunlu-not">Kira, market, fatura, ulaşım, okul. Kredi taksiti hariç.</small>
+                </div>
+                <div class="dy-alan">
+                  <label for="d-istege">İsteğe bağlı gider (TL/ay)</label>
+                  <input type="text" inputmode="decimal" id="d-istege" value="15.000">
+                </div>
+                <div class="dy-alan">
+                  <label for="d-kisinti">İşsizken bundan ne kadarını keserim? (%)</label>
+                  <input type="text" inputmode="numeric" id="d-kisinti" value="50">
+                </div>
+                <div class="dy-alan">
+                  <label for="d-borc">Kredi ve kart taksitleri (TL/ay)</label>
+                  <input type="text" inputmode="decimal" id="d-borc" value="5.000">
+                </div>
+                <div class="dy-alan">
+                  <label for="d-diger">Hanedeki diğer net gelir (TL/ay)</label>
+                  <input type="text" inputmode="decimal" id="d-diger" value="0" aria-describedby="d-diger-not">
+                  <small id="d-diger-not">Eşin maaşı, kira geliri. İşsiz kaldığınızda da süren gelir.</small>
+                </div>
+                <div class="dy-alan">
+                  <label for="d-gss">Genel sağlık sigortası</label>
+                  <select id="d-gss">
+                    <option value="odeyecegim">Ödenek bitince primi ben öderim</option>
+                    <option value="kapsamda">Eşim ya da ailem üzerinden kapsamdayım</option>
+                    <option value="gelirTesti">Hane geliri düşük, devlet öder</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="dy-grup">
+              <legend><span class="dy-no">4</span> Varsayım</legend>
+              <div class="dy-grid">
+                <div class="dy-alan">
+                  <label for="d-enf">Yıllık fiyat artışı (%)</label>
+                  <input type="text" inputmode="decimal" id="d-enf" value="30" aria-describedby="d-enf-not">
+                  <small id="d-enf-not">Giderler her ay bu hızla büyür; ödenek ve taksit sabit kalır.</small>
+                </div>
+              </div>
+            </fieldset>
+            <p class="dy-hata" id="d-hata" role="alert"></p>
+          </form>
+
+          <aside class="dy-sonuc" id="dy-sonuc" aria-live="polite" aria-labelledby="dy-cevap-bas">
+            <p class="dy-ust" id="dy-cevap-bas">Dayanma süreniz</p>
+            <p class="dy-cevap"><span id="r-ay">—</span></p>
+            <p class="dy-bitis" id="r-bitis"></p>
+
+            <div class="dy-hedef">
+              <p class="dy-ust" id="dy-hedef-bas">İş arama süresi</p>
+              <div class="dy-secimler" role="group" aria-labelledby="dy-hedef-bas">
+                <button type="button" class="secim" data-hedef="3" aria-pressed="false">3 ay</button>
+                <button type="button" class="secim" data-hedef="6" aria-pressed="true">6 ay</button>
+                <button type="button" class="secim" data-hedef="9" aria-pressed="false">9 ay</button>
+                <button type="button" class="secim" data-hedef="12" aria-pressed="false">12 ay</button>
+              </div>
+              <p class="dy-hedef-sonuc" id="r-hedef"></p>
+            </div>
+
+            <figure class="dy-grafik">
+              <div id="r-grafik"></div>
+              <figcaption id="r-grafik-not">Kasadaki para, ay sonunda. Mavi bant işsizlik ödeneği ayları.</figcaption>
+            </figure>
+
+            <dl class="dy-kalemler" id="r-kalemler"></dl>
+          </aside>
+        </div>
+
+        <section class="dy-panel" aria-labelledby="dy-duyar-bas">
+          <h2 id="dy-duyar-bas">Ne olursa ne değişir?</h2>
+          <p class="dy-panel-not">Her satır tek bir varsayımı değiştirir; geri kalan her şey yukarıdaki gibi.</p>
+          <div class="dy-tablo-kap">
+            <table>
+              <caption>Tek varsayım değişince dayanma süresi</caption>
+              <thead><tr><th scope="col">Durum</th><th scope="col" class="sayi">Dayanma</th><th scope="col" class="sayi">Fark</th></tr></thead>
+              <tbody id="r-duyar"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="dy-panel" id="karar" aria-labelledby="dy-karar-bas">
+          <h2 id="dy-karar-bas">Büyük bir harcama ya da kredi planlıyorsanız</h2>
+          <p class="dy-panel-not">Araba, tadilat, düğün: kararın dayanma sürenizi ne kadar kısalttığını ve seçtiğiniz iş arama süresini bozmadan en fazla ne kadar peşin harcayabileceğinizi görün.</p>
+          <div class="dy-grid dy-karar-grid">
+            <div class="dy-alan"><label for="k-tutar">Toplam tutar (TL)</label><input type="text" inputmode="decimal" id="k-tutar" value="0"></div>
+            <div class="dy-alan"><label for="k-pesinat">Peşinat (TL)</label><input type="text" inputmode="decimal" id="k-pesinat" value="0"></div>
+            <div class="dy-alan"><label for="k-tur">Kredi türü</label>
+              <select id="k-tur"><option value="ihtiyac">İhtiyaç kredisi</option><option value="tasit">Taşıt kredisi</option><option value="konut">Konut kredisi</option></select></div>
+            <div class="dy-alan"><label for="k-vade">Vade (ay)</label><input type="text" inputmode="numeric" id="k-vade" value="36"></div>
+            <div class="dy-alan"><label for="k-faiz">Aylık faiz (%)</label><input type="text" inputmode="decimal" id="k-faiz" value="2,89"></div>
+            <div class="dy-alan"><label for="k-ekgider">Karardan doğan aylık gider (TL)</label><input type="text" inputmode="decimal" id="k-ekgider" value="0" aria-describedby="k-ekgider-not"><small id="k-ekgider-not">Yakıt, sigorta, bakım, aidat.</small></div>
+            <div class="dy-alan"><label for="k-tek">Tek seferlik masraf (TL)</label><input type="text" inputmode="decimal" id="k-tek" value="0"></div>
+          </div>
+          <div class="dy-karar-sonuc" id="r-karar"></div>
+        </section>
+
+        <details class="dy-panel dy-aylar">
+          <summary>Ay ay nakit tablosu</summary>
+          <div class="dy-tablo-kap">
+            <table>
+              <caption>Çıkıştan sonraki aylar · TL</caption>
+              <thead><tr><th scope="col">Ay</th><th scope="col" class="sayi">Ödenek</th><th scope="col" class="sayi">Diğer gelir</th><th scope="col" class="sayi">Gider</th><th scope="col" class="sayi">GSS</th><th scope="col" class="sayi">Ay sonu kasa</th></tr></thead>
+              <tbody id="r-aylar"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <article class="content" id="nasil">
+      <div class="wrap prose">
+        <h2>Nasıl hesaplanır?</h2>
+        <p>Tek bir bölme işlemi değil, ay ay yürütülen bir kasa. "Birikim ÷ aylık gider" iki şeyi kaçırır: işten çıkarken gelen paraları ve fiyatların yükselmesini. Araç ikisini de hesaba katar.</p>
+        <ol>
+          <li><strong>Çıkış günü kasası.</strong> Birikiminize kıdem tazminatı, ihbar tazminatı, kullanılmayan izin ücreti ve son ayın çalışılan günleri eklenir. Hangisinin doğduğu ayrılış şeklinize bağlıdır: istifada kıdem, ihbar ve işsizlik ödeneği doğmaz. Kıdem ve ihbar <a href="../../kidem-tazminati-hesaplama/" target="_top">kıdem hesaplayıcıyla</a> aynı motordan gelir; kıdemde yılın tavanı uygulanır.</li>
+          <li><strong>İşsizlik ödeneği.</strong> Son 3 yılda en az 600 gün prim ve son 120 gün kesintisiz çalışma şartıyla, prim gününüze göre 6, 8 ya da 10 ay bağlanır. Tutar son dört ayın brüt ortalamasının %40'ıdır, asgari ücretin %80'ini geçemez; yalnız damga vergisi kesilir. İlk ödeme başvuruyu izleyen ayda gelir (4447 sayılı Kanun m.50-51).</li>
+          <li><strong>Giderler ve fiyat artışı.</strong> Zorunlu gider ve kesmediğiniz isteğe bağlı gider her ay yıllık fiyat artışının aylık karşılığı kadar büyür. Ödenek, kredi taksiti ve hanedeki diğer gelir sabit kalır: ödenek geçmiş kazançtan hesaplanır, taksit sözleşmeyle sabittir.</li>
+          <li><strong>Genel sağlık sigortası.</strong> Ödenek süresince GSS primi İşsizlik Sigortası Fonu'ndan ödenir. Ödenek bitince, eşiniz ya da aileniz üzerinden kapsamda değilseniz ve hane geliri testi prim ödemenizi gerektiriyorsa prim sizden çıkar: <span data-s="gssMetin">2026'da aylık 1.981,80 TL (asgari ücret × %6)</span>.</li>
+          <li><strong>Dayanma süresi.</strong> Kasa sıfırın altına indiği ay bulunur; o aydaki kısmi dayanma da sayılır. Seçtiğiniz iş arama süresi içinde kasanın gördüğü en düşük değer, fonun yetip yetmediğini ve eksik tutarı verir.</li>
+        </ol>
+
+        <h2 id="ornek">Örnek hane</h2>
+<!-- DY-ORNEK:BASLANGIC -->
+<div class="dy-ornek">
+<p>1 Ekim 2026'da işveren feshiyle işten çıkan, 1 Ekim 2021'den beri aylık 90.000 TL brüt çalışan, son üç yılda 1080 gün primi olan biri. Birikimi 250.000 TL (150.000 TL nakit, 100.000 TL altın ve fon); aylık zorunlu gideri 45.000 TL, isteğe bağlı gideri 15.000 TL ve bunun yarısını kesiyor; kredi taksiti 5.000 TL. Ödenek bitince GSS primini kendisi ödüyor. Yıllık fiyat artışı varsayımı %30.</p>
+<dl>
+<dt>Kıdem tazminatı, net</dt><dd>366.052 TL</dd>
+<dt>İhbar tazminatı, net</dt><dd>121.365 TL</dd>
+<dt>İzin ücreti ve son ay ücreti</dt><dd>12.870 TL</dd>
+<dt>Çıkış günü kasası</dt><dd>750.287 TL</dd>
+<dt>İşsizlik ödeneği</dt><dd>26.223 TL × 10 ay</dd>
+<dt>Ödenekten sonra GSS primi</dt><dd>1.982 TL / ay</dd>
+<dt>Dayanma süresi</dt><dd>14,8 ay (Ocak 2028)</dd>
+<dt>6 ay iş arama</dt><dd>yeterli, kasada en az 537.340 TL kalır</dd>
+<dt>12 ay iş arama</dt><dd>yeterli, kasada en az 220.282 TL kalır</dd>
+</dl>
+<p>Aynı kişi istifa etseydi kıdem, ihbar ve ödenek doğmayacak, dayanma 4,2 ay olacaktı. Kıdem ve ihbar ödenmezse 7,2 ay, fiyatlar hiç artmasaydı 17,4 ay.</p>
+</div>
+<!-- DY-ORNEK:BITIS -->
+
+        <h2 id="sss">Sık sorulan sorular</h2>
+        <h3>Acil durum fonu kaç aylık olmalı?</h3>
+        <p>Tek doğru sayı yok, çünkü asıl belirleyen yeni iş bulma süreniz ve işten çıkarken ne alacağınız. Aynı birikim, kıdemi ve ödenek hakkı olan biri için bir yıl, istifa eden biri için birkaç ay eder. Bu yüzden araç bir kural dayatmaz; iş arama süresini siz seçersiniz, araç o süre için fonunuzun yetip yetmediğini hesaplar.</p>
+        <h3>İstifa edersem işsizlik maaşı alır mıyım?</h3>
+        <p>Hayır. İşsizlik ödeneği kendi istek ve kusuru dışında işsiz kalanlara bağlanır; istifada kıdem ve ihbar tazminatı da doğmaz. Ücretin ödenmemesi gibi haklı nedenle yapılan fesih ayrıdır: orada kıdem ve ödenek hakkı doğar. Araçtaki ayrılış şekli seçeneği bu farkları hesaba yansıtır.</p>
+        <h3>İşsizlik ödeneği kaç ay sürer ve ne kadar?</h3>
+        <p>Son 3 yılda 600 gün prim için 180 gün, 900 gün için 240 gün, 1080 gün için 300 gün ödenir. Aylık tutar son dört ayın brüt ortalamasının %40'ıdır ama <span data-s="odenekTavan">2026'da 26.424,00 TL brüt</span> tavanını geçemez. Tutarı ayrıntılı görmek için <a href="/isten-ayrilma-hesaplama/#mod-odenek" target="_top">işsizlik maaşı hesaplayıcısı</a>.</p>
+        <h3>Ödenek bitince sağlık sigortam ne olur?</h3>
+        <p>Ödenek süresince prim fondan ödenir. Ödenek bitince eşiniz ya da anne-babanız üzerinden bakmakla yükümlü olunan kişi değilseniz genel sağlık sigortası primini siz ödersiniz; hanede kişi başı gelir asgari ücretin üçte birinin altındaysa gelir testiyle prim devlete geçer. Bu kalem çoğu hesapta unutulur; araç onu ödenek bittiği aydan başlatır.</p>
+        <h3>Kıdem tazminatı ne zaman ödenir?</h3>
+        <p>Kıdem ve ihbar tazminatı iş sözleşmesi sona erdiğinde ödenmesi gereken alacaklardır. Pratikte gecikebilir ya da uyuşmazlığa düşebilir; araç bu yüzden "kıdem ve ihbar ödenmezse" satırını ayrıca gösterir. Aşağıdaki örnek hanede bu iki kalem gelmezse dayanma süresi <span data-s="ornekTazminatsiz">14,8 aydan 7,2 aya</span> iner.</p>
+
+        <details><summary>Yöntem, dayanaklar ve testler</summary>
+    
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Açık defter · MIT lisanslı · ay ay kasa</p>
+        
+        <p class="lede">
+          "İşsiz kalırsam kaç ay dayanırım?" aracının yöntemi: hangi yasal kalem nereden
+          geliyor, fiyat artışı nasıl işliyor, dayanma süresi ve eksik fon hangi formülle
+          bulunuyor ve araç neyi <em>bilerek hesaba katmıyor</em>.
+        </p>
+      </div>
+    </section>
+
+    <article class="content">
+      <div class="wrap prose">
+        <p class="byline muted">Hazırlayan <a href="../../hakkimda/" rel="author" target="_top">Koray Öner</a> · Yayın: 7 Eylül 2026 · Güncelleme: <time datetime="2026-09-29">29 Eylül 2026</time> · <a href="../../" target="_top">Aracı aç</a></p>
+
+        <h2 id="neden">Neden skor yok?</h2>
+        <p>Bu adresteki araç 29 Eylül 2026'ya kadar bir "finansal emniyet skoru" veriyordu: beş bileşenin ağırlıklı ortalaması, 0-100 arası. Ağırlıklar ve puan eğrileri kodun kendisinde "seçilmiştir, kalibre edilmemiştir" diye işaretliydi. Para konusunda savunulamayacak bir sayıyı öne koymak yerine araç yeniden kuruldu: her çıktı artık bir <strong>ay sayısı</strong> ya da bir <strong>tutar</strong> ve her biri ay ay yürütülen bir kasa tablosundan okunuyor. Skor tamamen kaldırıldı.</p>
+
+        <h2 id="takvim">Zaman çizelgesi</h2>
+        <ul>
+          <li><strong>Ay 0, çıkış günü.</strong> Birikim ve çıkış paketi kasadadır. Kıdem ve ihbar tazminatı iş sözleşmesi sona erdiğinde ödenmesi gereken alacaklardır.</li>
+          <li><strong>Ay 1, 2, …</strong> Çıkıştan sonraki takvim ayları. Her ay gelir girer, gider çıkar; ay sonu kasası bir sonraki ayın başlangıcıdır. En fazla 60 ay yürütülür.</li>
+          <li><strong>İşsizlik ödeneği</strong> bordro motorunun verdiği ilk ödeme ayından başlar (başvuruyu izleyen ayın 5'i) ve hak edilen gün ÷ 30 ay sürer.</li>
+        </ul>
+
+        <h2 id="kalemler">Yasal kalemler: kural, dayanak, kaynak</h2>
+        <p>Bu araçta hiçbir yasal kural ikinci kez yazılmıyor; hepsi sitenin <a href="../../bordro/" target="_top">bordro motorundan</a> çağrılıyor. Aynı rakamı <a href="../../isten-ayrilma-hesaplama/" target="_top">işten ayrılma paketi</a> ve <a href="/isten-ayrilma-hesaplama/#mod-odenek" target="_top">işsizlik maaşı</a> araçları da veriyor.</p>
+        <div class="table-scroll">
+          <table class="payroll">
+            <caption>Çıkış paketi ve ödenek</caption>
+            <thead><tr><th scope="col">Kalem</th><th scope="col">Kural</th><th scope="col">Dayanak</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Kıdem tazminatı</th><td>Her hizmet yılı için 30 günlük giydirilmiş brüt, artan süre oranlanır; esas ücret yılın kıdem tavanını aşamaz. Yalnız damga vergisi kesilir. En az bir yıl çalışma gerekir; istifada ve işverenin haklı feshinde doğmaz.</td><td>1475 s.K. m.14</td></tr>
+              <tr><th scope="row">İhbar tazminatı</th><td>Hizmet süresine göre 2, 4, 6 ya da 8 haftalık ücret; gelir ve damga vergisine tabi. İhbar süresi çalıştırıldıysa ayrıca ödenmez.</td><td>4857 s.K. m.17</td></tr>
+              <tr><th scope="row">İzin ücreti ve son ay</th><td>Kullanılmayan yıllık izin günü ve son ayın çalışılan günleri ücret olarak ödenir.</td><td>4857 s.K. m.59</td></tr>
+              <tr><th scope="row">İşsizlik ödeneği</th><td>Son 3 yılda 600 gün prim ve son 120 gün kesintisiz çalışma şartı; 600 gün için 180, 900 gün için 240, 1080 gün için 300 gün. Tutar son dört ayın brüt ortalamasının %40'ı, asgari ücretin brüt %80'ini aşamaz; yalnız damga vergisi kesilir. Kendi istek ve kusuruyla ayrılana bağlanmaz.</td><td>4447 s.K. m.50-51</td></tr>
+              <tr><th scope="row">Genel sağlık sigortası</th><td>Ödenek alınan günler için prim İşsizlik Sigortası Fonu'ndan ödenir. Sonrasında, bakmakla yükümlü olunan kişi değilseniz ve gelir testi prim ödemenizi gerektiriyorsa asgari ücret × GSS oranı kadar prim ödersiniz.</td><td>İŞKUR; 5510 s.K. m.60, m.82</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="formul">Formüller</h2>
+        <p><strong>Fiyat artışı.</strong> Yıllık oran π ise aylık oran <code>i = (1 + π)^(1/12) − 1</code>. Zorunlu gider ve kesilmeyen isteğe bağlı gider m. ayda <code>G_m = G_0 · (1 + i)^m</code> olur. Ödenek, kredi taksiti ve hanedeki diğer gelir nominal sabittir: ödenek geçmiş kazançtan hesaplanır, taksit sözleşmeyle sabittir, diğer gelir için bir artış varsaymak iyimser olurdu. GSS primi bugünkü asgari ücretle sabittir; gelecek yılın asgari ücreti belli değil. Sayfa, yıllık oranı sitenin <a href="../../enflasyon-hesaplama/" target="_top">TÜFE serisinin</a> son 12 aylık değişiminden önerir; değeri değiştirebilirsiniz.</p>
+        <p><strong>Kasa.</strong> <code>K_0 = birikim + kıdem + ihbar + izin + son ay − (varsa) peşinat ve tek seferlik masraf</code>; her ay <code>K_m = K_(m−1) + gelir_m − gider_m</code>.</p>
+        <p><strong>Dayanma süresi.</strong> Kasanın ilk kez sıfırın altına indiği ay m ise <code>d = (m − 1) + K_(m−1) ÷ (gider_m − gelir_m)</code>. İkinci terim o ayın kaçta kaçının karşılanabildiğidir. 60 ay boyunca sıfırın altına inilmezse ve son ayda gelir gideri karşılıyorsa sonuç "tükenmiyor" olarak verilir.</p>
+        <p><strong>Eksik fon.</strong> T aylık iş arama süresi için <code>E_T = max(0, −min(K_1 … K_T))</code>. Bugün bu kadar ek birikim olsaydı kasa T. aya kadar sıfırın altına inmezdi. Tersi de aynı tanımdan çıkar: T hedefini bozmayan en büyük peşin harcama <code>max(0, min(K_1 … K_T))</code>.</p>
+
+        <h2 id="duyarlilik">Ne olursa ne değişir?</h2>
+        <p>Duyarlılık tablosunun her satırı tek bir varsayımı değiştirip hesabı baştan yürütür: isteğe bağlı giderin tamamını kesmek, fiyatların hiç artmaması, fiyat artışının yıllık 10 puan daha yüksek olması, altın, döviz ve yatırımların %30 değer kaybetmesi, kıdem ve ihbarın ödenmemesi ya da gecikmesi, ödeneğin bağlanmaması ve planlanan harcamanın yapılmaması. Satırlar bir olasılık iddiası taşımaz; hangi varsayımın sonucu ne kadar taşıdığını gösterir.</p>
+
+        <h2 id="yontem-karar">Büyük harcama ve kredi</h2>
+        <p>Peşinat ve tek seferlik masraf çıkış günü kasasından düşülür. Kredi taksiti sitenin <a href="../../kredi-hesaplama/" target="_top">kredi çekirdeğinden</a> gelir: kredi türüne göre KKDF ve BSMV dahil eşit taksit. Taksit vade boyunca, karardan doğan aylık gider (yakıt, sigorta, aidat) fiyat artışıyla birlikte her ay kasadan çıkar.</p>
+
+        <h2 id="test">Testler ne sınıyor?</h2>
+        <p>Testler çekirdeğin içinden değil, ikinci bir yoldan kurulur: yasal kalemlerin bordro motoruyla birebir aynı olması; ödenek süresinin 599, 600, 899, 900, 1079 ve 1080 gün sınırlarında doğru değişmesi; tavanın asgari brüt × %80 olması; GSS priminin ödenek bitince başlaması; sabit giderde dayanmanın kasa ÷ aylık gider, fiyat artışında geometrik seriyle aynı çıkması; eksik tutar eklenince hedef ayda kasanın tam sıfıra inmesi; kredi taksitinin kredi çekirdeğiyle aynı olması. Sayfadaki örnek hane ve SSS yapısal verisi aynı çekirdekten üretilir; ayrışırsa sürekli entegrasyon kırmızı yanar. Kod ve testler <a href="https://github.com/onerkoray/hesap-cekirdegi" rel="noopener" target="_top">açık kaynak</a>.</p>
+
+        <h2 id="sinirlar">Sınırlar</h2>
+        <ul>
+          <li><strong>İş bulma süresi tahmin edilmez.</strong> Ortalama bir süreyi herkese uygulamak yanıltır; araç süreyi size bırakır ve 3, 6, 9, 12 ay için sonucu verir.</li>
+          <li><strong>Kıdem gecikebilir.</strong> Yasal olarak fesihle ödenmesi gerekse de pratikte gecikebilir ya da uyuşmazlığa düşebilir; bu yüzden "ödenmezse" satırı ayrıca gösterilir.</li>
+          <li><strong>Ödenek başvurusu.</strong> Fesihten sonraki 30 gün içinde yapılmazsa geciken süre ödenekten düşer; araç zamanında başvuru varsayar.</li>
+          <li><strong>Kapsam dışı:</strong> ev ve araba gibi birkaç ayda nakde dönmeyen varlıklar, BES birikimi, ek iş ya da serbest çalışma geliri, vergi iadesi, yeni işte alınacak maaş. Tek kişinin bordrosu hesaplanır; hanedeki ikinci ücretli "diğer gelir" olarak girer.</li>
+          <li><strong>Yıl:</strong> kıdem tavanı, asgari ücret ve GSS oranı çıkış yılının parametreleridir. Yeni yılın parametreleri açıklanıp motora girilene kadar çıkış tarihi o yılla sınırlıdır.</li>
+        </ul>
+      </div>
+    </article>
+
+    <section class="content" aria-labelledby="kaynak-title">
+      <div class="wrap">
+        <div class="sources">
+          <h2 id="kaynak-title">Dayanaklar</h2>
+          <ul>
+            <li>İşsizlik ödeneğinin şartları, süresi ve tutarı — <a href="https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4447&amp;MevzuatTur=1&amp;MevzuatTertip=5" rel="noopener" target="_top">4447 sayılı İşsizlik Sigortası Kanunu</a>, m.50-51</li>
+            <li>Ödenek süresince genel sağlık sigortası primi — <a href="https://www.iskur.gov.tr/is-arayan/issizlik-sigortasi/issizlik-odenegi/" rel="noopener" target="_top">İŞKUR, İşsizlik Ödeneği</a></li>
+            <li>Kıdem tazminatı — 1475 sayılı İş Kanunu m.14; tavan: Hazine ve Maliye Bakanlığı Mali ve Sosyal Haklar Genelgeleri (<a href="../../bordro/#parametreler" target="_top">bordro parametreleri</a>)</li>
+            <li>İhbar tazminatı ve izin ücreti — 4857 sayılı İş Kanunu m.17 ve m.59</li>
+            <li>GSS oranı ve asgari ücret — 5510 sayılı Kanun m.82 ve SGK 2026/2 Genelgesi (<a href="../../bordro/#parametreler" target="_top">bordro parametreleri</a>)</li>
+            <li>Tüketici fiyatları — <a href="https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Enflasyon+Verileri/Tuketici+Fiyatlari" rel="noopener" target="_top">TCMB, Tüketici Fiyatları (TÜİK verisi)</a></li>
+            <li>Kredi taksiti, KKDF ve BSMV — sitenin <a href="../../kredi-hesaplama/" target="_top">kredi çekirdeği</a></li>
+            <li>Kaynak kodu ve testler — <a href="https://github.com/onerkoray/hesap-cekirdegi" rel="noopener" target="_top">açık kaynak çekirdek (MIT)</a></li>
+          </ul>
+          <p class="muted-note">
+            Bilgilendirme amaçlıdır; hukuki danışmanlık değildir. Bir bilgi güncelliğini
+            yitirdiyse <a href="../../iletisim/" target="_top">bana bildirin</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </details>
+      </div>
+    </article>
+
+    
+
+    <!-- ILGILI:BASLANGIC -->
+    
+    <!-- ILGILI:BITIS -->
+
+  <!-- METODOLOJI-BLOGU:BASLANGIC -->
+  <section class="method" aria-labelledby="metod-title">
+    <div class="wrap">
+      <div class="method-card">
+        <img class="method-portrait" src="../../images/koray-oner-portre-360.webp" width="84" height="84"
+             alt="Koray Öner" loading="lazy" decoding="async">
+        <div class="method-body">
+          <h2 id="metod-title">Bu aracı kim yaptı, nasıl hesaplıyor?</h2>
+          <p>Bu aracı <a href="../../hakkimda/" rel="author"><strong>Koray Öner</strong></a> geliştirdi ve sürdürüyor. Kullanılan oran ve tutarların dayandığı mevzuat ile resmî kaynaklar bu sayfadaki <em>Dayanaklar</em> bölümünde tek tek belirtilir. Ücret ve bordro hesaplarında kullanılan ortak çekirdek olan <a href="../../bordro/">Bordro Motoru</a> ise metodolojisi, parametreleri ve değişiklik günlüğüyle birlikte açık yayımlanır.</p>
+          <p><a href="/yayin-ilkeleri/">Yayın ilkeleri, kapsam ve düzeltmeler</a></p>
+          <dl class="method-meta">
+            <div><dt>Geliştiren</dt><dd><a href="../../hakkimda/" rel="author">Koray Öner</a></dd></div>
+            <div><dt>Yöntem</dt><dd>Sayfadaki <em>Dayanaklar</em> bölümü</dd></div>
+            <div><dt>Kaynak kod</dt><dd><a href="https://github.com/onerkoray/hesap-cekirdegi" rel="noopener">GitHub</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- METODOLOJI-BLOGU:BITIS -->
+
+  </main>
+
+  
+
+  <script src="../../bordro/parametreler.js?v=c65ed265" defer></script>
+  <script src="../../bordro/motor.js?v=2de19617" defer></script>
+  <script src="../../bordro/cikis.js?v=8f58aabf" defer></script>
+  <script src="../../kredi-hesaplama/hesap.js?v=15e5fae2" defer></script>
+  <script src="../../finans/tufe-serisi.js?v=0e179356" defer></script>
+  <script src="hesap.js?v=d672d119" defer></script>
+  <script src="../../finans/profil.js?v=6c4b3529" defer></script>
+  <script src="../../finans/profil-kopru.js?v=bb21002d" defer></script>
+  <script src="../../finans/cikis-aktarim.js?v=8c49c0fd" defer></script>
+  <script src="script.js?v=f40e5205" defer></script>
+  <script src="../../script.js?v=90a0b140" defer></script>
+
+
+</body></html>

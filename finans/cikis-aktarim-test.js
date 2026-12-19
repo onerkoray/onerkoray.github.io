@@ -9,7 +9,7 @@
 "use strict";
 var A = require("./cikis-aktarim.js");
 var C = require("../bordro/cikis.js");
-var D = require("../finansal-emniyet-testi/hesap.js");
+var D = require("../modul/dayanma/hesap.js");
 
 var gecen = 0, kalan = 0;
 function ok(ad, kosul, ek) {

@@ -209,7 +209,7 @@ gecer("zam oranı %25", "%" + Math.round((F.fazlaSureliKat - 1) * 100));
 });
 
 console.log("\nİç bağlantılar");
-[["fazla mesai aracı", "../../fazla-mesai-hesaplama/"],
+[["fazla mesai aracı", "../../maas-hesaplama/#mod-mesai"],
  ["kümülatif matrah yazısı", "../maasim-neden-dustu/"],
  ["bordro motoru", "../../bordro/"],
  ["makale listesi", "../"]].forEach(function (x) {

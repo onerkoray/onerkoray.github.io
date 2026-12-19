@@ -2368,3 +2368,16 @@ html:root body { font-family: var(--font-body); }
   :root body .site-nav > ul > li > a { padding-inline: 3px; font-size: var(--kd-note); }
   :root body .site-nav > ul > li:nth-child(4) > a { width: 54px; }
 }
+
+/* ---- Alt hesap (mod) sekmeleri ----
+   Başlığın altında sekme çubuğu; seçilen alt hesap sekmeden sonraki içeriğin
+   yerine modul/<kimlik>/ çerçevesinde açılır (modlar.js). Seçili sekme alt
+   çizgiyle işaretlenir; hesap bölümünün üst çizgisi sekme tabanı olur. */
+.mod-sekmeler { margin-top: .5rem; scroll-margin-top: 5rem; }
+.mod-sekmeler ul { display: flex; gap: 1.5rem; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.mod-sekme { display: block; padding: .7rem 0 .65rem; border-bottom: 2px solid transparent; color: var(--text-muted);
+  font: 500 var(--kd-nav, 14px)/1.2 var(--font-body); text-decoration: none; white-space: nowrap; }
+.mod-sekme:hover { color: var(--text); }
+.mod-sekme[aria-current="true"] { color: var(--text); border-bottom-color: var(--brand); font-weight: 600; }
+.mod-cerceve { display: block; width: 100%; border: 0; height: 80vh; }
+.mod-cerceve[hidden], [data-mod-gizli] { display: none !important; }

@@ -95,15 +95,15 @@ var h1 = sahteHedef();
 K.bagla({ hedef: h1, alanlar: ["gelir"], doldur: function () { return ["olmamali"]; } });
 dogru("buton YOK", h1.innerHTML.indexOf("pk-doldur") < 0);
 dogru("sessiz satir var", h1.innerHTML.indexOf("pk-sessiz") >= 0);
-dogru("Ikiz'e baglanti var", h1.innerHTML.indexOf("finansal-ikiz") >= 0);
+dogru("Ikiz'e baglanti var", h1.innerHTML.indexOf("mod-ikiz") >= 0);
 dogru("verinin cihazda kaldigi soyleniyor",
   /cihaz/i.test(h1.innerHTML));
 
 console.log("\nOzel yol verilebiliyor");
 var h2 = sahteHedef();
-K.bagla({ hedef: h2, alanlar: ["gelir"], yol: "../finansal-ikiz/",
+K.bagla({ hedef: h2, alanlar: ["gelir"], yol: "../finansal-ozgurluk-hesaplama/#mod-ikiz",
   doldur: function () { return []; } });
-dogru("verilen yol kullaniliyor", h2.innerHTML.indexOf("../finansal-ikiz/") >= 0);
+dogru("verilen yol kullaniliyor", h2.innerHTML.indexOf("../finansal-ozgurluk-hesaplama/#mod-ikiz") >= 0);
 
 /* ------------------------------------------------------------------ */
 console.log("\nPROFIL VARKEN — buton ve NE DOLDURULDUGU");
@@ -116,7 +116,7 @@ var h3 = sahteHedef();
 var cagrildi = 0;
 var gelenProfil = null;
 K.bagla({
-  hedef: h3, alanlar: ["gelir", "gider"], yol: "../finansal-ikiz/",
+  hedef: h3, alanlar: ["gelir", "gider"], yol: "../finansal-ozgurluk-hesaplama/#mod-ikiz",
   doldur: function (p) { cagrildi++; gelenProfil = p; return ["brüt maaş", "3 gider"]; }
 });
 dogru("buton VAR", h3.innerHTML.indexOf("pk-doldur") >= 0);

@@ -126,7 +126,7 @@ KABUK_BETIK = re.compile(
 # (Arac > Metodoloji, Makaleler > Kategori > Yazi); okura sunulan icerik
 # degismedi.
 KABUK_IZ = re.compile(r'<nav class="breadcrumb[^"]*"[^>]*>.*?</nav>', re.S)
-KABUK_BLOK = re.compile(r'<!-- (AKIS|ARAMA|ILGILI|DIL-DAGILIMI|ISARET):BASLANGIC -->.*?<!-- \1:BITIS -->', re.S)
+KABUK_BLOK = re.compile(r'<!-- (AKIS|ARAMA|ILGILI|DIL-DAGILIMI|ISARET|MODLAR):BASLANGIC -->.*?<!-- \1:BITIS -->', re.S)
 LD = re.compile(r'(<script type="application/ld\+json"[^>]*>)(.*?)(</script>)', re.S)
 
 
@@ -469,7 +469,7 @@ def main():
         return 0
 
     mevcut = io.open(SAYFA, encoding="utf-8", newline="").read()
-    ek_yol = os.path.join(KOK, "tools", "diger-arac-kartlari.txt")
+    ek_yol = os.path.join(KOK, "tools", "arac-kartlari.txt")
     ek = io.open(ek_yol, encoding="utf-8", newline="").read()
     yeni, kayit = sayfayi_uret(mevcut)
     ek_yeni, ek_kayit = sayfayi_uret(ek)

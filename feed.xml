@@ -3,7 +3,7 @@
   <channel>
     <title>Koray Öner — Araçlar ve Yazılar</title>
     <link>https://korayoner.dev/</link>
-    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 67 hesaplama aracı ve arkalarındaki mevzuatı anlatan 88 yazı.</description>
+    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 88 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Sat, 19 Dec 2026 15:29:42 GMT</lastBuildDate>
@@ -35,15 +35,6 @@
       <description>İşe giriş, işten ayrılış, işyeri bildirgesi, muhtasar ve denetim cezaları: 5510 m.102'ye göre tebliğ edilecek tutar, 30 ve 15 gün indirimleri, tavanlar.</description>
     </item>
     <item>
-      <title>TCMB Döviz Kurları — 17 Aralık 2026</title>
-      <link>https://korayoner.dev/doviz-kurlari/</link>
-      <guid>https://korayoner.dev/doviz-kurlari/</guid>
-      <pubDate>Fri, 04 Sep 2026 19:11:41 GMT</pubDate>
-      <dcterms:modified>2026-12-17T18:23:24+00:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>17 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 51,31 TL, euro 54,86 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.</description>
-    </item>
-    <item>
       <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
       <link>https://korayoner.dev/grafikler/emsaller/</link>
       <guid>https://korayoner.dev/grafikler/emsaller/</guid>
@@ -62,60 +53,6 @@
       <description>Türkiye'de fiyatlar, enflasyon, faiz, kur, altın, asgari ücret ve büyüme 2005'ten bugüne, G20 ile. TCMB, TÜİK, BIS ve Dünya Bankası verisi.</description>
     </item>
     <item>
-      <title>Başabaş ve Hedef Kâr Hesaplama</title>
-      <link>https://korayoner.dev/basabas-hesaplama/</link>
-      <guid>https://korayoner.dev/basabas-hesaplama/</guid>
-      <pubDate>Tue, 22 Sep 2026 15:15:53 GMT</pubDate>
-      <dcterms:modified>2026-12-16T16:58:34+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Kaç satışla giderlerinizi karşılıyorsunuz? Komisyon dahil başabaş adedi, hedef kâr, kapasite kontrolü ve gerekli satış fiyatını hesaplayın.</description>
-    </item>
-    <item>
-      <title>Emekli Çalışan Maaş Hesaplama 2026 (SGDP)</title>
-      <link>https://korayoner.dev/emekli-calisan-maas-hesaplama/</link>
-      <guid>https://korayoner.dev/emekli-calisan-maas-hesaplama/</guid>
-      <pubDate>Fri, 02 Oct 2026 01:28:22 GMT</pubDate>
-      <dcterms:modified>2026-12-16T16:58:34+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Emekli olup çalışanın net maaşı ve işverene maliyeti: SGDP %7,5 işçi, %22,5 işveren, işsizlik primi yok. Emekli olmayan çalışanla karşılaştırma, 2026.</description>
-    </item>
-    <item>
-      <title>Fazla Mesai Ücreti Hesaplama 2026</title>
-      <link>https://korayoner.dev/fazla-mesai-hesaplama/</link>
-      <guid>https://korayoner.dev/fazla-mesai-hesaplama/</guid>
-      <pubDate>Sun, 06 Sep 2026 21:00:00 GMT</pubDate>
-      <dcterms:modified>2026-12-16T16:58:34+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Fazla mesai ücreti: %50 ve %25 zamlı saatlerin brüt karşılığı ve — asıl önemlisi — elinize geçen net. Aynı mesai ocakta ve aralıkta farklı para bırakır.</description>
-    </item>
-    <item>
-      <title>İcra Masrafı Hesaplama 2026</title>
-      <link>https://korayoner.dev/icra-masrafi-hesaplama/</link>
-      <guid>https://korayoner.dev/icra-masrafi-hesaplama/</guid>
-      <pubDate>Tue, 15 Dec 2026 13:09:28 GMT</pubDate>
-      <dcterms:modified>2026-12-16T16:58:34+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>İcra takibi açma masrafı ve borcu kapatma tutarı: tahsil harcı, vekâlet ücreti, kanuni faiz ve cezaevi harcı, ödemenin yapıldığı aşamaya göre. 2026 tarifesi.</description>
-    </item>
-    <item>
-      <title>İşveren Maliyeti Hesaplama 2026</title>
-      <link>https://korayoner.dev/isveren-maliyeti-hesaplama/</link>
-      <guid>https://korayoner.dev/isveren-maliyeti-hesaplama/</guid>
-      <pubDate>Sun, 06 Sep 2026 21:00:00 GMT</pubDate>
-      <dcterms:modified>2026-12-16T16:58:34+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Çalışan işverene ne kadara mal oluyor? Brüt ya da net ücretten aylık ve yıllık maliyet, SGK işveren payı ve prim indirimi (imalat dışı 2, imalat 5 puan), 2026.</description>
-    </item>
-    <item>
-      <title>KDV Hesaplama — Dahil ve Hariç Tutar</title>
-      <link>https://korayoner.dev/kdv-hesaplama/</link>
-      <guid>https://korayoner.dev/kdv-hesaplama/</guid>
-      <pubDate>Tue, 14 Jul 2026 20:15:36 GMT</pubDate>
-      <dcterms:modified>2026-12-16T16:58:34+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>KDV hesaplama aracı: KDV hariç tutara KDV ekleyin veya KDV dahil tutardan KDV'yi ayırın. %1, %10 ve %20 oranlarıyla anında KDV hesaplama.</description>
-    </item>
-    <item>
       <title>Kıdem ve İhbar Tazminatı Hesaplama 2026</title>
       <link>https://korayoner.dev/kidem-tazminati-hesaplama/</link>
       <guid>https://korayoner.dev/kidem-tazminati-hesaplama/</guid>
@@ -125,15 +62,6 @@
       <description>2026 kıdem tazminatı hesaplama: güncel tavan, giydirilmiş brüt ücret, damga vergisi ve ihbar tazminatıyla gün gün hesaplayın, PDF rapor alın.</description>
     </item>
     <item>
-      <title>Kira Getirisi ve Amortisman Hesaplama</title>
-      <link>https://korayoner.dev/kira-getirisi-hesaplama/</link>
-      <guid>https://korayoner.dev/kira-getirisi-hesaplama/</guid>
-      <pubDate>Fri, 25 Sep 2026 20:49:14 GMT</pubDate>
-      <dcterms:modified>2026-12-16T16:58:34+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Yatırımlık konut ne kazandırır? Brüt ve net kira getirisi, kira vergisi, amortisman süresi ve mevduatı yakalamak için gereken yıllık değer artışı.</description>
-    </item>
-    <item>
       <title>Kredi Hesaplama ve Gerçek Maliyet</title>
       <link>https://korayoner.dev/kredi-hesaplama/</link>
       <guid>https://korayoner.dev/kredi-hesaplama/</guid>
@@ -141,24 +69,6 @@
       <dcterms:modified>2026-12-16T16:58:34+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Bankanın ilan ettiği faiz ödeyeceğiniz maliyet değildir. KKDF, BSMV ve masraflarla yıllık maliyet oranı, ödeme planı, erken kapama ve ek ödeme senaryoları.</description>
-    </item>
-    <item>
-      <title>Ne Kadar Kredi Çekebilirim?</title>
-      <link>https://korayoner.dev/ne-kadar-kredi-cekebilirim/</link>
-      <guid>https://korayoner.dev/ne-kadar-kredi-cekebilirim/</guid>
-      <pubDate>Fri, 25 Sep 2026 20:49:14 GMT</pubDate>
-      <dcterms:modified>2026-12-16T16:58:34+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Maaşımla ne kadar kredi çekebilirim? Gelirinizden ayırabileceğiniz taksitten KKDF ve BSMV dahil çekilebilecek ihtiyaç, taşıt ya da konut kredisi tutarı.</description>
-    </item>
-    <item>
-      <title>Vadeli Mevduat Faizi Hesaplama 2026</title>
-      <link>https://korayoner.dev/vadeli-mevduat-hesaplama/</link>
-      <guid>https://korayoner.dev/vadeli-mevduat-hesaplama/</guid>
-      <pubDate>Fri, 17 Jul 2026 20:08:46 GMT</pubDate>
-      <dcterms:modified>2026-12-16T16:58:34+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Vadeli mevduat faizi hesaplama: anapara, faiz oranı ve vadeye göre brüt faiz, stopaj kesintisi ve net getiri. Güncel stopaj oranlarıyla.</description>
     </item>
     <item>
       <title>Emekliye İlave İyileştirme: Ocak 2027 Hesabı</title>
@@ -195,33 +105,6 @@
       <dcterms:modified>2026-12-15T17:36:52+03:00</dcterms:modified>
       <category>Emeklilik &amp; Sosyal Güvenlik</category>
       <description>Gençlere ayda 19 bin TL maaş değil: kamu kurumunda katılınan her gün için 1.375 TL. Kimler alır, ayda kaç gün, emekliliğe sayılır mı ve programlar nerede.</description>
-    </item>
-    <item>
-      <title>Dava Harcı Hesaplama 2026</title>
-      <link>https://korayoner.dev/dava-harci-hesaplama/</link>
-      <guid>https://korayoner.dev/dava-harci-hesaplama/</guid>
-      <pubDate>Tue, 15 Dec 2026 13:09:28 GMT</pubDate>
-      <dcterms:modified>2026-12-15T16:40:42+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Dava açarken yatırılacak harç ve gider avansı, dava sonunda iki tarafın ödeyeceği masraf ve karşı vekâlet ücreti: 2026 tarifesi, kabul oranına göre.</description>
-    </item>
-    <item>
-      <title>Vekâlet Ücreti Hesaplama 2026-2027 (AAÜT)</title>
-      <link>https://korayoner.dev/vekalet-ucreti-hesaplama/</link>
-      <guid>https://korayoner.dev/vekalet-ucreti-hesaplama/</guid>
-      <pubDate>Tue, 15 Dec 2026 13:09:28 GMT</pubDate>
-      <dcterms:modified>2026-12-15T16:40:42+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Karşı vekâlet ücreti, icra ve arabuluculuk ücreti: 2026-2027 AAÜT'ye göre nispi ve maktu tutar, kısmi kabul, tazminat ve usulden ret kuralları.</description>
-    </item>
-    <item>
-      <title>Kira Artışı Hesaplama — Aralık 2026: %31,13</title>
-      <link>https://korayoner.dev/kira-artisi-hesaplama/</link>
-      <guid>https://korayoner.dev/kira-artisi-hesaplama/</guid>
-      <pubDate>Fri, 17 Jul 2026 19:21:49 GMT</pubDate>
-      <dcterms:modified>2026-12-13T20:07:44+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Aralık 2026'da yenilenen kiralarda yasal azami artış %31,13. Yeni kiranızı, sözleşmeden bugüne yasal kiranızı ve 2022'den beri her ayın oranını görün.</description>
     </item>
     <item>
       <title>Eski ve Yeni Kiracı Arasındaki Kira Farkı</title>
@@ -368,24 +251,6 @@
       <description>Meclis 1 Ekim'de açıldı. Ocak 2027'de maaşa, aylığa ve vergiye dokunan 11 kalemin 7'si Meclis oyuna bağlı değil. Kim karar veriyor, bugün ne kesin?</description>
     </item>
     <item>
-      <title>Altın mı, Dolar mı, Mevduat mı? Getiri Hesabı</title>
-      <link>https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/</link>
-      <guid>https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/</guid>
-      <pubDate>Mon, 28 Sep 2026 15:06:55 GMT</pubDate>
-      <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Aralık 2005'te 100.000 TL: altında 28,23 milyon TL, dolarda 3,77 milyon TL, mevduatta 2,51 milyon TL. Kendi tarihlerinizle, enflasyondan sonra hesaplayın.</description>
-    </item>
-    <item>
-      <title>Ocak 2027 Emekli Zammı Hesaplama</title>
-      <link>https://korayoner.dev/emekli-zammi-hesaplama/</link>
-      <guid>https://korayoner.dev/emekli-zammi-hesaplama/</guid>
-      <pubDate>Wed, 23 Sep 2026 15:34:10 GMT</pubDate>
-      <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Ocak 2027 SSK ve Bağ-Kur zammı için Temmuz–Kasım 2026 enflasyonu açıklandı: birikim %9,49. Kalan 1 ay için senaryolar ve aylığınızın yeni tutarı.</description>
-    </item>
-    <item>
       <title>Ocak 2027 Emekli Zammı Ne Kadar Olacak?</title>
       <link>https://korayoner.dev/makaleler/ocak-2027-emekli-zammi/</link>
       <guid>https://korayoner.dev/makaleler/ocak-2027-emekli-zammi/</guid>
@@ -420,15 +285,6 @@
       <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>Ocak 2027 memur ve memur emeklisi zammı en az %7,44. Temmuz–Kasım 2026 enflasyonu %9,49; senaryolar, enflasyon farkı eşiği ve maaşınızın yeni tutarı.</description>
-    </item>
-    <item>
-      <title>Kredi Kartı Borcu Kaç Ayda Biter? | Kart Borcu Rotası</title>
-      <link>https://korayoner.dev/kredi-karti-borcu-hesaplama/</link>
-      <guid>https://korayoner.dev/kredi-karti-borcu-hesaplama/</guid>
-      <pubDate>Thu, 24 Sep 2026 13:16:24 GMT</pubDate>
-      <dcterms:modified>2026-12-01T05:12:33+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Kredi kartı borcunuzu asgari ödeme, aylık bütçe ve hedef tarihle karşılaştırın. Ay ay kalan borcu, faiz ve vergiyi, gereken aylık ödemeyi görün.</description>
     </item>
     <item>
       <title>Asgari Ödersem Borcum Ne Zaman Biter?</title>
@@ -548,15 +404,6 @@
       <description>Sayıştay raporlarıyla hesap: harcama ödeneğin %0,1 altında, net borçlanma limiti yıl içinde 1,94 trilyondan 2,73 trilyon TL'ye çıktı. 2027 için ne söyler?</description>
     </item>
     <item>
-      <title>2027'de Maaşım Ne Olur? Asgari Ücret Senaryosu</title>
-      <link>https://korayoner.dev/asgari-ucret-zam-senaryosu/</link>
-      <guid>https://korayoner.dev/asgari-ucret-zam-senaryosu/</guid>
-      <pubDate>Fri, 25 Sep 2026 15:52:41 GMT</pubDate>
-      <dcterms:modified>2026-11-06T05:59:45+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>2027 asgari ücret zammı yüzde kaç olursa net ne olur? Zam ve dilim artışını girin: net asgari ücret, SGK tavanı, maaşınızın neti ve dilimler geride kalırsa kaybınız.</description>
-    </item>
-    <item>
       <title>Enflasyon Hesaplama — Paranın Bugünkü Değeri</title>
       <link>https://korayoner.dev/enflasyon-hesaplama/</link>
       <guid>https://korayoner.dev/enflasyon-hesaplama/</guid>
@@ -564,24 +411,6 @@
       <dcterms:modified>2026-11-06T05:29:18+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Geçmişteki bir tutar bugün kaç TL eder? 2005'ten bu yana aylık TÜFE ile iki tarih arası enflasyon, yıllık ortalama ve alım gücü kaybı.</description>
-    </item>
-    <item>
-      <title>Acil Durum Fonu Hesaplama: Kaç Ay Dayanırım?</title>
-      <link>https://korayoner.dev/finansal-emniyet-testi/</link>
-      <guid>https://korayoner.dev/finansal-emniyet-testi/</guid>
-      <pubDate>Tue, 08 Sep 2026 17:34:34 GMT</pubDate>
-      <dcterms:modified>2026-11-06T05:29:18+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>İşsiz kalırsanız birikim, kıdem, ihbar ve işsizlik ödeneğiyle kaç ay dayanırsınız? Enflasyonla artan giderleri ay ay yürütür, eksik acil durum fonunu hesaplar.</description>
-    </item>
-    <item>
-      <title>Reel Maaş Hesaplama — Enflasyona Yenildi mi?</title>
-      <link>https://korayoner.dev/reel-maas-hesaplama/</link>
-      <guid>https://korayoner.dev/reel-maas-hesaplama/</guid>
-      <pubDate>Fri, 25 Sep 2026 15:52:41 GMT</pubDate>
-      <dcterms:modified>2026-11-06T05:29:18+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Maaşınız enflasyona yenildi mi? İki tarihteki netinizi TÜFE ile karşılaştırın: alım gücü değişimi, olması gereken maaş ve asgari ücretin kaç katı.</description>
     </item>
     <item>
       <title>İşe Giriş Bildirgesi Gecikirse SGK Cezası</title>
@@ -600,42 +429,6 @@
       <dcterms:modified>2026-11-04T14:46:17+03:00</dcterms:modified>
       <category>Emeklilik &amp; Sosyal Güvenlik</category>
       <description>Bugünkü kuralla 360 gün daha prim aylığı %5 artırır, ertelenen 12 aylık 20 yılda geri gelir; düşük kazançta artış sıfır. Program'ın reform başlığı için hesap.</description>
-    </item>
-    <item>
-      <title>4/a, 4/b, 4/c Emeklilik Şartları 2026</title>
-      <link>https://korayoner.dev/sigortalilik-statuleri/</link>
-      <guid>https://korayoner.dev/sigortalilik-statuleri/</guid>
-      <pubDate>Tue, 27 Oct 2026 16:15:22 GMT</pubDate>
-      <dcterms:modified>2026-10-27T19:15:22+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>4/a, 4/b, 4/c ve isteğe bağlı sigorta: kim hangi statüde, giriş tarihine göre emeklilik yaşı, prim günü ve 2026 primi. Kanun metninden, testli.</description>
-    </item>
-    <item>
-      <title>Gümrük Vergisi Hesaplama 2026 — Yurt Dışı</title>
-      <link>https://korayoner.dev/gumruk-vergisi-hesaplama/</link>
-      <guid>https://korayoner.dev/gumruk-vergisi-hesaplama/</guid>
-      <pubDate>Sat, 18 Jul 2026 06:34:44 GMT</pubDate>
-      <dcterms:modified>2026-10-26T08:07:04+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>2026 yurt dışı alışverişte ithalat maliyetini planlayın. Teklifteki vergi, kargo ve hizmet bedellerini ekleyin; telefon IMEI harcını hesaplayın.</description>
-    </item>
-    <item>
-      <title>MTV Hesaplama 2026 — Motorlu Taşıtlar Vergisi</title>
-      <link>https://korayoner.dev/mtv-hesaplama/</link>
-      <guid>https://korayoner.dev/mtv-hesaplama/</guid>
-      <pubDate>Sat, 18 Jul 2026 06:34:44 GMT</pubDate>
-      <dcterms:modified>2026-10-26T08:07:04+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>2026 MTV hesaplama: motor hacmi, yaş ve değere göre taşıt vergisi. Elektrikli araçta kW bantları, 2018 öncesi tescilde (I/A) tarifesi, taksitler ve projeksiyon.</description>
-    </item>
-    <item>
-      <title>Serbest Meslek Makbuzu Hesaplama 2026</title>
-      <link>https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/</link>
-      <guid>https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/</guid>
-      <pubDate>Sat, 18 Jul 2026 06:08:00 GMT</pubDate>
-      <dcterms:modified>2026-10-26T08:07:04+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>Serbest meslek makbuzu hesaplama: brütten nete, netten brüte; %20 stopaj, KDV ve KDV tevkifatı dahil, 2026 oranlarıyla. Ücretsiz.</description>
     </item>
     <item>
       <title>Katılım Bankacılığı %15 Hedefi Tuttu mu?</title>
@@ -683,33 +476,6 @@
       <description>1999 ve 2008 reformları ile 2023 düzenlemesi emekliliği nasıl değiştirdi? Aynı kariyer, üç kural: emeklilik yaşı, prim yılı ve bağlama oranı kanundan ölçüldü.</description>
     </item>
     <item>
-      <title>Fatura ve Teklif Oluşturma Merkezi</title>
-      <link>https://korayoner.dev/fatura-olusturma/</link>
-      <guid>https://korayoner.dev/fatura-olusturma/</guid>
-      <pubDate>Mon, 07 Sep 2026 03:55:03 GMT</pubDate>
-      <dcterms:modified>2026-10-06T06:36:34+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>Teklif hazırlayın, tek tuşla faturaya çevirin. KDV, iskonto, tevkifat, müşteri defteri, belge arşivi ve tahsilat özeti.</description>
-    </item>
-    <item>
-      <title>Engelli Araç ÖTV İstisnası Hesaplama 2026</title>
-      <link>https://korayoner.dev/engelli-arac-otv-istisnasi-hesaplama/</link>
-      <guid>https://korayoner.dev/engelli-arac-otv-istisnasi-hesaplama/</guid>
-      <pubDate>Sun, 04 Oct 2026 10:54:52 GMT</pubDate>
-      <dcterms:modified>2026-10-04T13:54:52+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>Engelli raporuyla ÖTV'siz araç: 2.873.900 TL sınırı, %40 yerli katkı, 10 yıl kuralı. Uygun musunuz, ne kadar ödersiniz, MTV ve 5 yıl içinde satış.</description>
-    </item>
-    <item>
-      <title>Rapor Parası Hesaplama 2026</title>
-      <link>https://korayoner.dev/rapor-parasi-hesaplama/</link>
-      <guid>https://korayoner.dev/rapor-parasi-hesaplama/</guid>
-      <pubDate>Sat, 03 Oct 2026 15:45:39 GMT</pubDate>
-      <dcterms:modified>2026-10-03T20:34:52+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>SGK rapor parası (geçici iş göremezlik ödeneği) ne kadar? Hastalık, iş kazası ve doğum raporu; son 12 ayın kazancından günlük ödenek ve raporlu ayda elinize geçen.</description>
-    </item>
-    <item>
       <title>Ne Zaman Emekli Olurum? Emeklilik Hesaplama</title>
       <link>https://korayoner.dev/ne-zaman-emekli-olurum/</link>
       <guid>https://korayoner.dev/ne-zaman-emekli-olurum/</guid>
@@ -717,15 +483,6 @@
       <dcterms:modified>2026-09-30T10:29:59+03:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>EYT, 1999–2008 ya da 2008 sonrası: yaş, prim günü ve sigortalılık süresinden emeklilik tarihinizi, bağlayıcı şartı ve borçlanmanın etkisini hesaplar.</description>
-    </item>
-    <item>
-      <title>Dayanma Süresi Hesabı: Yöntem ve Dayanaklar</title>
-      <link>https://korayoner.dev/finansal-emniyet-testi/metodoloji/</link>
-      <guid>https://korayoner.dev/finansal-emniyet-testi/metodoloji/</guid>
-      <pubDate>Tue, 08 Sep 2026 17:34:34 GMT</pubDate>
-      <dcterms:modified>2026-09-29T21:49:39+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>İşsiz kalınca dayanma süresi nasıl hesaplanıyor? Kıdem, ihbar, işsizlik ödeneği ve GSS kuralları, fiyat artışı, eksik fon formülleri ve sınırlar.</description>
     </item>
     <item>
       <title>Uzun Vadeli Yatırım Nasıl Yapılır? Reel Getiri</title>
@@ -744,15 +501,6 @@
       <dcterms:modified>2026-09-29T18:55:05+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>İşverenin 100 lirası nereye gidiyor, net maaş yıl içinde neden düşüyor, kredi taksitinin ne kadarı faiz? Sitenin hesap motorlarından çizilen dört diyagram.</description>
-    </item>
-    <item>
-      <title>Peşin mi Taksit mi Hesaplama</title>
-      <link>https://korayoner.dev/pesin-mi-taksit-mi/</link>
-      <guid>https://korayoner.dev/pesin-mi-taksit-mi/</guid>
-      <pubDate>Tue, 15 Sep 2026 08:19:03 GMT</pubDate>
-      <dcterms:modified>2026-09-27T12:09:32+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Peşin fiyatı üç taksit teklifiyle karşılaştırın. Peşinat, ücret, net getiri, enflasyon ve bütçeyle bugünkü maliyeti ve başa baş getiri oranını hesaplayın.</description>
     </item>
     <item>
       <title>Asgari Ücretin İşverene Maliyeti 2020–2026</title>
@@ -836,42 +584,6 @@
       <description>Dilimler asgari ücretten her 10 puan geride kalınca ikinci eşiği aşan yılda 2.800 TL, üçüncüyü aşan 14.800 TL fazla vergi öder. Asgari ücretli etkilenmez.</description>
     </item>
     <item>
-      <title>Bağ-Kur ve Borçlanma Hesaplama 2026</title>
-      <link>https://korayoner.dev/bag-kur-ve-borclanma-hesaplama/</link>
-      <guid>https://korayoner.dev/bag-kur-ve-borclanma-hesaplama/</guid>
-      <pubDate>Fri, 25 Sep 2026 20:49:14 GMT</pubDate>
-      <dcterms:modified>2026-09-25T23:49:14+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>2026 Bağ-Kur primi, isteğe bağlı sigorta primi, GSS primi ve askerlik ya da doğum borçlanması ne kadar? SGK 2026/2 Genelgesi oranlarıyla hesaplayın.</description>
-    </item>
-    <item>
-      <title>Faiz Dönüştürücü: Aylık, Yıllık, Bileşik Faiz</title>
-      <link>https://korayoner.dev/faiz-donusturucu/</link>
-      <guid>https://korayoner.dev/faiz-donusturucu/</guid>
-      <pubDate>Fri, 25 Sep 2026 20:49:14 GMT</pubDate>
-      <dcterms:modified>2026-09-25T23:49:14+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Aylık faiz yıllık kaç eder? Aylık, yıllık, bileşik ve günlük faizi çevirin; kredi faizine vergiyi, mevduata stopajı ekleyip reel karşılığı görün.</description>
-    </item>
-    <item>
-      <title>Gecikme Zammı Hesaplama 2026</title>
-      <link>https://korayoner.dev/gecikme-zammi-hesaplama/</link>
-      <guid>https://korayoner.dev/gecikme-zammi-hesaplama/</guid>
-      <pubDate>Fri, 25 Sep 2026 20:49:14 GMT</pubDate>
-      <dcterms:modified>2026-09-25T23:49:14+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>Vadesinde ödenmeyen vergi borcu bugün ne kadar oldu? GİB oran tablosuyla gecikme zammı: her oran dönemi ayrı, tam ay ve gün hesabıyla, 2010'dan bugüne.</description>
-    </item>
-    <item>
-      <title>Şahıs mı Limited mi Maaşlı mı? 2026</title>
-      <link>https://korayoner.dev/calisma-bicimi-karsilastirma/</link>
-      <guid>https://korayoner.dev/calisma-bicimi-karsilastirma/</guid>
-      <pubDate>Sat, 05 Sep 2026 06:45:30 GMT</pubDate>
-      <dcterms:modified>2026-09-25T20:50:06+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Aynı parayı maaşlı, şahıs işletmesi veya limited şirket olarak kazansanız elinizde ne kalır? Vergi, prim ve gider dahil dört senaryoyu yan yana karşılaştırın.</description>
-    </item>
-    <item>
       <title>Şahıs mı, Limited mi? Gerçek Karşılaştırma</title>
       <link>https://korayoner.dev/makaleler/sahis-mi-limited-mi/</link>
       <guid>https://korayoner.dev/makaleler/sahis-mi-limited-mi/</guid>
@@ -888,24 +600,6 @@
       <dcterms:modified>2026-09-25T20:50:06+03:00</dcterms:modified>
       <category>Vergi &amp; Belge</category>
       <description>İşveren maliyetinin ne kadarı vergi ve prim? Ortalama ve marjinal kamayı ücret ekseni boyunca hesaplar, zirveyi bulur ve kapalı formla doğrular.</description>
-    </item>
-    <item>
-      <title>TL mi Döviz mi? Başabaş Kur Hesaplama</title>
-      <link>https://korayoner.dev/tl-mi-doviz-mi-hesaplama/</link>
-      <guid>https://korayoner.dev/tl-mi-doviz-mi-hesaplama/</guid>
-      <pubDate>Fri, 25 Sep 2026 15:52:41 GMT</pubDate>
-      <dcterms:modified>2026-09-25T20:18:44+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Parayı TL mevduatta mı döviz mevduatında mı tutmalı? Faiz, stopaj ve kur makasıyla başabaş kuru hesaplayın: dolar vade sonunda ne kadar artarsa döviz kazanır.</description>
-    </item>
-    <item>
-      <title>Veraset ve İntikal Vergisi Hesaplama 2026</title>
-      <link>https://korayoner.dev/veraset-ve-intikal-vergisi-hesaplama/</link>
-      <guid>https://korayoner.dev/veraset-ve-intikal-vergisi-hesaplama/</guid>
-      <pubDate>Fri, 25 Sep 2026 15:52:41 GMT</pubDate>
-      <dcterms:modified>2026-09-25T20:18:44+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>Miras ve bağışta 2026 veraset ve intikal vergisi: mirasçı başına pay, istisna, matrah ve vergi. Eş, çocuk ve ana-baba için yasal paylarla, 6 taksit planıyla.</description>
     </item>
     <item>
       <title>Asgari Ücret Enflasyona Yenildi mi? 2020–2026</title>
@@ -969,15 +663,6 @@
       <dcterms:modified>2026-09-25T12:57:41+03:00</dcterms:modified>
       <category>Vergi &amp; Belge</category>
       <description>Yeniden değerleme oranı nedir? TÜFE değil, Yİ-ÜFE'nin ekim ortalaması. Ve hiçbir tutar tam olarak o oranla artmıyor: kanun kesirlerin atılmasına izin veriyor.</description>
-    </item>
-    <item>
-      <title>Nakit Köprüsü: İşletme Sermayesi Hesabı</title>
-      <link>https://korayoner.dev/nakit-koprusu/</link>
-      <guid>https://korayoner.dev/nakit-koprusu/</guid>
-      <pubDate>Thu, 24 Sep 2026 05:21:30 GMT</pubDate>
-      <dcterms:modified>2026-09-24T08:55:46+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Kârlı işletme ne zaman nakitsiz kalır? 12 aylık satış, stok, tahsilat ve tedarikçi vadelerini birleştirin; gereken işletme sermayesini ve senaryoları hesaplayın.</description>
     </item>
     <item>
       <title>Asgari Ücret Nasıl Belirlenir? 2027 Takvimi</title>
@@ -1268,15 +953,6 @@
       <description>%30 brüt zam nete %26,5 yansıyor — ama her maaşta değil. 300.000 TL brütte aynı zam nete %31,8 yansıyor. 2026 rakamlarıyla hesaplanmış tam tablo.</description>
     </item>
     <item>
-      <title>Yatırım Fizibilitesi: NBD ve İç Verim Oranı</title>
-      <link>https://korayoner.dev/yatirim-fizibilite-hesaplama/</link>
-      <guid>https://korayoner.dev/yatirim-fizibilite-hesaplama/</guid>
-      <pubDate>Sun, 13 Sep 2026 18:02:55 GMT</pubDate>
-      <dcterms:modified>2026-09-23T17:32:11+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Yatırımın net bugünkü değerini, iç verim oranını ve geri ödeme süresini hesaplayın. Yıllık nakit akışları, üç senaryo, grafik ve CSV raporuyla analiz edin.</description>
-    </item>
-    <item>
       <title>Bordro Denetimi 2026 — Maaş Bordronuz Doğru mu?</title>
       <link>https://korayoner.dev/bordro-denetim/</link>
       <guid>https://korayoner.dev/bordro-denetim/</guid>
@@ -1286,15 +962,6 @@
       <description>Bordronuzdaki kesinti satırlarını beklenen tutarla karşılaştırın. Fark varsa o rakamı hangi kümülatif matrahın ürettiğini gösterir.</description>
     </item>
     <item>
-      <title>Çıkış Takvimi — İşten Ayrılma Tarihinin Bedeli</title>
-      <link>https://korayoner.dev/cikis-takvimi/</link>
-      <guid>https://korayoner.dev/cikis-takvimi/</guid>
-      <pubDate>Mon, 14 Sep 2026 14:53:37 GMT</pubDate>
-      <dcterms:modified>2026-09-23T17:26:12+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>İşten ne zaman ayrılmalı? Kıdem tavanı, ihbar kademesi ve ödenek süresi eşiklerini kendi tarihlerinize göre tarar; hangi günün kaç lira değiştirdiğini söyler.</description>
-    </item>
-    <item>
       <title>İki İş Teklifi Karşılaştırma 2026</title>
       <link>https://korayoner.dev/teklif-karsilastirma/</link>
       <guid>https://korayoner.dev/teklif-karsilastirma/</guid>
@@ -1302,15 +969,6 @@
       <dcterms:modified>2026-09-23T17:26:12+03:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>İki iş teklifini yıllık toplam net üzerinden karşılaştırın. Ocakta önde görünen teklif yılda geride kalabilir; araç bunu ölçüp söyler.</description>
-    </item>
-    <item>
-      <title>Krediyi Erken Kapatmak mı, Yatırım mı?</title>
-      <link>https://korayoner.dev/erken-kapatma-analizi/</link>
-      <guid>https://korayoner.dev/erken-kapatma-analizi/</guid>
-      <pubDate>Sun, 13 Sep 2026 06:55:39 GMT</pubDate>
-      <dcterms:modified>2026-09-22T11:01:19+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Elinizdeki parayla krediyi kapatmak mı, yatırım yapmak mı? Kararın tersine döndüğü getiri eşiğini ve erken ödeme tazminatının yasal sınırını hesaplar.</description>
     </item>
     <item>
       <title>Yıllık Gelir Vergisi Beyannamesi Hesaplama 2026</title>
@@ -1338,33 +996,6 @@
       <dcterms:modified>2026-09-21T09:49:28+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Reel getiri neden çıkarmayla değil Fisher denklemiyle bulunur? BES devlet katkısı, tavanı, hak kazanma ve stopaj nasıl hesaplanıyor? Formüller ve 72 test.</description>
-    </item>
-    <item>
-      <title>Finansal İkiz</title>
-      <link>https://korayoner.dev/finansal-ikiz/</link>
-      <guid>https://korayoner.dev/finansal-ikiz/</guid>
-      <pubDate>Sun, 13 Sep 2026 12:30:16 GMT</pubDate>
-      <dcterms:modified>2026-09-21T07:45:28+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Finansal hayatınızın dijital ikizi: gelir, gider, varlık ve borçlarınızdan 20 yıllık servet projeksiyonu. Üç senaryo ve en etkili değişken.</description>
-    </item>
-    <item>
-      <title>Nakit Akışı Analizi: Paranız Nereye Gidiyor?</title>
-      <link>https://korayoner.dev/nakit-akisi-analizi/</link>
-      <guid>https://korayoner.dev/nakit-akisi-analizi/</guid>
-      <pubDate>Sun, 13 Sep 2026 08:08:01 GMT</pubDate>
-      <dcterms:modified>2026-09-21T07:45:28+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>İşveren maliyetinden her gider kalemine kadar paranızın tüm akışı tek diyagramda. Her giderin ömür bedeli, tasarruf oranınız ve vergi kaması.</description>
-    </item>
-    <item>
-      <title>Prim ve İkramiye Vergisi: Ne Kadarı Kalır?</title>
-      <link>https://korayoner.dev/prim-ikramiye-vergisi/</link>
-      <guid>https://korayoner.dev/prim-ikramiye-vergisi/</guid>
-      <pubDate>Sun, 13 Sep 2026 07:25:55 GMT</pubDate>
-      <dcterms:modified>2026-09-21T07:45:28+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Prim, ikramiye ve bonusun net ne kadarı elinize geçer? Marjinal kesinti oranı, SGK tavanı etkisi ve hangi ayda almanın gerçekten fark ettiği — 2026 parametreleriyle.</description>
     </item>
     <item>
       <title>Vergi Kaması Metodolojisi</title>
@@ -1403,33 +1034,6 @@
       <description>Kira geliri vergisi hesaplama: mesken istisnası, götürü ve gerçek gider karşılaştırması, işyeri stopaj mahsubu ve ödenecek vergi tek ekranda.</description>
     </item>
     <item>
-      <title>Borç Kapatma Planı ve Strateji Karşılaştırma</title>
-      <link>https://korayoner.dev/borc-kapatma-plani/</link>
-      <guid>https://korayoner.dev/borc-kapatma-plani/</guid>
-      <pubDate>Sat, 12 Sep 2026 12:40:02 GMT</pubDate>
-      <dcterms:modified>2026-09-14T08:49:31+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Birden çok borcu ay ay simüle eder; çığ, kartopu ve asgari ödeme stratejilerini yarıştırır. Hangi borca önce saldıracağınızı ve kurtulan faizi gösterir.</description>
-    </item>
-    <item>
-      <title>Borç mu Kapatmalı, Birikim mi Yapmalı?</title>
-      <link>https://korayoner.dev/borc-mu-birikim-mi/</link>
-      <guid>https://korayoner.dev/borc-mu-birikim-mi/</guid>
-      <pubDate>Sat, 12 Sep 2026 14:53:11 GMT</pubDate>
-      <dcterms:modified>2026-09-14T08:49:31+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Fazladan paranız nereye gitmeli? Her hedefin vergi ve enflasyon sonrası gerçek getirisini hesaplar, acil durum fonu kısıtı altında aylık dağılımı çıkarır.</description>
-    </item>
-    <item>
-      <title>Emekli Aylığı Hesaplama 2026</title>
-      <link>https://korayoner.dev/emekli-ayligi-hesaplama/</link>
-      <guid>https://korayoner.dev/emekli-ayligi-hesaplama/</guid>
-      <pubDate>Sat, 12 Sep 2026 12:18:26 GMT</pubDate>
-      <dcterms:modified>2026-09-14T08:49:31+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Emekli aylığı hesaplama: prim gününüze ve kazancınıza göre aylık bağlama oranını (ABO), üç dönemin kısmi aylıklarını ve alt sınır aylığı hesaplayın.</description>
-    </item>
-    <item>
       <title>Ev Almak mı Kiralamak mı? Hesaplama</title>
       <link>https://korayoner.dev/ev-almak-mi-kiralamak-mi/</link>
       <guid>https://korayoner.dev/ev-almak-mi-kiralamak-mi/</guid>
@@ -1439,42 +1043,6 @@
       <description>Peşinatı yatırsaydınız ne olurdu? Kira ile satın almayı fark yatırımı, masraflar ve enflasyonla karşılaştırır; başabaş yılını ve başabaş kirayı bulur.</description>
     </item>
     <item>
-      <title>Kişisel Enflasyon Hesaplama</title>
-      <link>https://korayoner.dev/kisisel-enflasyon/</link>
-      <guid>https://korayoner.dev/kisisel-enflasyon/</guid>
-      <pubDate>Sun, 13 Sep 2026 08:18:28 GMT</pubDate>
-      <dcterms:modified>2026-09-14T08:49:31+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Kendi harcamanızdan kişisel enflasyonunuzu hesaplayın: hangi kalem kaç puan ekledi, zammınız yetti mi? Resmî oran bir sepet ortalamasıdır, sizinki değil.</description>
-    </item>
-    <item>
-      <title>Ücret mi Kâr Payı mı? Optimum Dağılım</title>
-      <link>https://korayoner.dev/ucret-kar-payi-optimizasyonu/</link>
-      <guid>https://korayoner.dev/ucret-kar-payi-optimizasyonu/</guid>
-      <pubDate>Wed, 09 Sep 2026 15:39:58 GMT</pubDate>
-      <dcterms:modified>2026-09-14T08:49:31+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Şirket ortağı gelirini ücret ve kâr payı arasında nasıl paylaştırmalı? Optimum ücreti hesaplar ve beyan eşiğindeki net kaybı uçurumunu gösterir.</description>
-    </item>
-    <item>
-      <title>Araç ÖTV Hesaplama 2026 — Anahtar Teslim Fiyat</title>
-      <link>https://korayoner.dev/otv-hesaplama/</link>
-      <guid>https://korayoner.dev/otv-hesaplama/</guid>
-      <pubDate>Sat, 18 Jul 2026 06:34:44 GMT</pubDate>
-      <dcterms:modified>2026-09-14T08:24:02+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>Araç ÖTV hesaplama: matraha göre ÖTV, KDV ve anahtar teslim fiyat. Hibritte elektrik motor gücü, şarjlıda menzil ve emisyon koşullarıyla.</description>
-    </item>
-    <item>
-      <title>İşsizlik Maaşı Hesaplama 2026</title>
-      <link>https://korayoner.dev/issizlik-maasi-hesaplama/</link>
-      <guid>https://korayoner.dev/issizlik-maasi-hesaplama/</guid>
-      <pubDate>Fri, 17 Jul 2026 20:08:46 GMT</pubDate>
-      <dcterms:modified>2026-09-13T21:40:02+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>İşsizlik maaşı hesaplama: son 4 aylık brüt kazanca ve prim gün sayısına göre aylık ödeneği, tavanı ve kaç ay alacağınızı hesaplayın.</description>
-    </item>
-    <item>
       <title>Ev Almak mı Kiralamak mı — Metodoloji</title>
       <link>https://korayoner.dev/ev-almak-mi-kiralamak-mi/metodoloji/</link>
       <guid>https://korayoner.dev/ev-almak-mi-kiralamak-mi/metodoloji/</guid>
@@ -1482,15 +1050,6 @@
       <dcterms:modified>2026-09-10T14:01:39+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Ev almakla kiralamayı dürüst karşılaştırmanın tek kuralı: fark yatırılır. Peşinatın fırsat maliyeti, geri dönmeyen masraflar, başabaş yılı ve 31 test.</description>
-    </item>
-    <item>
-      <title>Ücret–Kâr Payı Metodolojisi</title>
-      <link>https://korayoner.dev/ucret-kar-payi-optimizasyonu/metodoloji/</link>
-      <guid>https://korayoner.dev/ucret-kar-payi-optimizasyonu/metodoloji/</guid>
-      <pubDate>Wed, 09 Sep 2026 15:39:58 GMT</pubDate>
-      <dcterms:modified>2026-09-09T18:39:58+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Şirket ortağı için optimum ücret nasıl bulunur? Beyan eşiği uçurumu, ikiye bölmeyle çözüm, çekirdek tutarlılığı ve 34 test.</description>
     </item>
     <item>
       <title>FIRE Simülasyonu Metodolojisi</title>
@@ -1509,15 +1068,6 @@
       <dcterms:modified>2026-09-07T20:13:38+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Kredi taksiti, KKDF ve BSMV, yıllık maliyet oranı ve erken kapama nasıl hesaplanıyor? Formüller, kuruş aritmetiği, 64 test ve oranların neden koda gömülmediği.</description>
-    </item>
-    <item>
-      <title>Fatura Merkezi Metodolojisi</title>
-      <link>https://korayoner.dev/fatura-olusturma/metodoloji/</link>
-      <guid>https://korayoner.dev/fatura-olusturma/metodoloji/</guid>
-      <pubDate>Mon, 07 Sep 2026 08:41:54 GMT</pubDate>
-      <dcterms:modified>2026-09-07T13:43:29+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>Fatura Merkezi nasıl hesaplıyor, veri nerede duruyor? Kuruş aritmetiği, iskonto dağıtımı, tevkifat, VKN ve IBAN doğrulaması, 159 test.</description>
     </item>
     <item>
       <title>2026 Brüt–Net Maaş Tablosu</title>

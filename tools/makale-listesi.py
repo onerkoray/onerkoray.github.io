@@ -224,8 +224,8 @@ def kategori_blogu(yazilar, kategoriler, bas, bit):
             "maas-tazminat": [("bordro", "Bordro kontrolü"), ("calisma", "İşten ayrılma")],
             "emeklilik-sosyal-guvenlik": [("sgk", "Emeklilik planı")],
             "vergi-belge": [("vergi", "Beyan ve ödeme")],
-            "kredi-finans": [("finans", "Borç"), ("birikim", "Birikim"), ("konut", "Konut"), ("isletme", "İşletme")],
-            "mevzuat": [("hukuk", "Dava ve takip giderleri"), ("vergi", "Mali takvim")],
+            "kredi-finans": [("finans", "Borç"), ("birikim", "Birikim"), ("konut", "Konut")],
+            "mevzuat": [("vergi", "Mali takvim")],
         }
         if k in yollar:
             baglar = ['<a href="../rehber/#%s">%s</a>' % x for x in yollar[k]]

@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="tr" data-theme="auto"><head>
+  <!-- Ölçüm onay kapısı: onay gelmeden analitik yüklenmez -->
+  
+  <meta charset="UTF-8">
+  <script src="../../tema-erken.js?v=86ac7506"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emekli Çalışan Maaş Hesaplama 2026 (SGDP) | Koray Öner</title>
+  <meta name="description" content="Emekli olup çalışanın net maaşı ve işverene maliyeti: SGDP %7,5 işçi, %22,5 işveren, işsizlik primi yok. Emekli olmayan çalışanla karşılaştırma, 2026.">
+  <meta name="gecerlilik" content="2027-01-15 | 2027 asgari ücreti ve bordro parametreleri girildi mi? Girildiyse SSS'deki örnekler node modul/sgdp/test.js ile yeniden doğrulanmalı. SGDP oranı (5510 geçici m.14/a) ya da kısa vadeli oran (m.81/1-c) değişti mi? mevzuat.gov.tr'den yeniden okunmalı.">
+  <meta name="author" content="Koray Öner">
+  <link rel="author" href="https://github.com/onerkoray">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://korayoner.dev/maas-hesaplama/">
+  <!-- AKIS:BASLANGIC -->
+  
+  
+  <!-- AKIS:BITIS -->
+  <!-- ARAMA:BASLANGIC -->
+  
+  <!-- ARAMA:BITIS -->
+
+  
+  
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Koray Öner">
+  <meta property="og:title" content="Emekli çalışan maaş hesaplama 2026 (SGDP)">
+  <meta property="og:description" content="Emekli çalışanın neti ve işverene maliyeti: brütte anlaşınca işverene pahalı, netle anlaşınca ucuz. Emekli olmayan çalışanla yan yana.">
+  <meta property="og:url" content="https://korayoner.dev/emekli-calisan-maas-hesaplama/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://korayoner.dev/images/emekli-calisan-maas-hesaplama-koray-oner.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Emekli çalışan maaş hesaplama aracı">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@korayonerdev">
+  <meta name="twitter:creator" content="@korayonerdev">
+  <meta name="twitter:title" content="Emekli çalışan maaş hesaplama 2026 (SGDP)">
+  <meta name="twitter:description" content="Emekli çalışanın neti ve işverene maliyeti: brütte anlaşınca işverene pahalı, netle anlaşınca ucuz.">
+  <meta name="twitter:image" content="https://korayoner.dev/images/emekli-calisan-maas-hesaplama-koray-oner.png">
+
+  <link rel="stylesheet" href="../../style.css?v=eab7be02">
+  <link rel="stylesheet" href="style.css?v=5543e932">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "dateModified": "2026-12-16",
+        "@id": "https://korayoner.dev/emekli-calisan-maas-hesaplama/#app",
+        "name": "Emekli Çalışan Maaş Hesaplama (SGDP)",
+        "url": "https://korayoner.dev/emekli-calisan-maas-hesaplama/",
+        "image": "https://korayoner.dev/images/emekli-calisan-maas-hesaplama-koray-oner.png",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "tr",
+        "isBasedOn": { "@id": "https://korayoner.dev/bordro/#motor" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+        "author": { "@id": "https://korayoner.dev/#oner-koray" },
+        "publisher": { "@id": "https://korayoner.dev/#oner-koray" },
+        "description": "Emekli olup 4/a kapsamında çalışanın sosyal güvenlik destek primi kesintisiyle net ücretini ve işverene maliyetini hesaplar; aynı brütte ve aynı nette emekli olmayan çalışanla karşılaştırır."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Ana Sayfa", "item": "https://korayoner.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Araçlar", "item": "https://korayoner.dev/araclar/" },
+          { "@type": "ListItem", "position": 3, "name": "Emeklilik ve SGK", "item": "https://korayoner.dev/araclar/#emeklilik-sosyal-guvenlik" },
+          { "@type": "ListItem", "position": 4, "name": "Emekli Çalışan Maaş Hesaplama", "item": "https://korayoner.dev/emekli-calisan-maas-hesaplama/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Emekli çalışanın maaşından ne kesilir?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Prime esas kazancın %7,5'i sosyal güvenlik destek primi (SGDP), gelir vergisi ve damga vergisi. İşsizlik sigortası primi kesilmez. Emekli olmayan çalışanda prim kesintisi %15'tir (%14 SGK, %1 işsizlik)." }
+          },
+          {
+            "@type": "Question",
+            "name": "Asgari ücretle çalışan emeklinin net maaşı 2026'da ne kadar?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Ocak ayında 30.181,16 TL. Brüt 33.030 TL'den 2.477,25 TL SGDP ve 371,59 TL gelir vergisi kesilir. Asgari ücret istisnası standart asgari ücret matrahı üzerinden hesaplandığı için emekli asgari ücretli az da olsa gelir vergisi öder. Emekli olmayan asgari ücretlinin neti 28.075,50 TL'dir." }
+          },
+          {
+            "@type": "Question",
+            "name": "Emekli çalıştırmak işverene daha mı ucuz?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Brüt ücrette anlaşıldıysa hayır. 2026'da emekli çalışan için işveren brütün %24,75'ini öder (%22,5 SGDP, %2,25 kısa vadeli sigorta). Emekli olmayan çalışan için bu oran %23,75'tir ve şartları sağlayan işveren 2 puan (imalatta 5 puan) indirim alır; bu indirim SGDP'ye uygulanmaz. Net ücrette anlaşıldıysa evet: aynı neti vermek için emeklinin brütü daha düşük olur. Ayda 60.000 TL net için yıllık maliyet emeklide 1.161.457,92 TL, indirimli emekli olmayan çalışanda 1.234.782,77 TL'dir. İstisna asgari ücrete yakın netlerdir: 2026'da 28.622,76 TL netin altında emeklinin brütü asgari ücrete takılır ve emekli yine pahalıdır." }
+          },
+          {
+            "@type": "Question",
+            "name": "SGDP emekli aylığını artırır mı?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Hayır. 5510 sayılı Kanun geçici madde 14 uyarınca SGDP'ye tabi çalışanlar hakkında yalnızca iş kazası ve meslek hastalığı sigortası hükümleri uygulanır. Ödenen prim yeni bir aylık hakkı doğurmaz, mevcut aylığı da kesmez." }
+          }
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://korayoner.dev/#oner-koray",
+        "mainEntityOfPage": { "@id": "https://korayoner.dev/hakkimda/#profilepage" },
+        "name": "Koray Öner",
+        "url": "https://korayoner.dev/"
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../../senaryo.css?v=54d3cf50">
+</head>
+<body class="calculator-page">
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+
+  
+  
+
+  <main id="main">
+    
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Bordro · SGDP</p>
+        <div class="tool-logo tool-emblem" aria-hidden="true"><svg focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="7" r="3"></circle><path d="M3 20v-1.5a5 5 0 0 1 8.5-3.5"></path><rect x="13" y="13" width="8" height="7" rx="1.5"></rect><path d="M15.5 13v-1.5h3V13"></path></svg></div>
+        <h1 id="hero-title">Emekli çalışan maaş hesaplama 2026</h1>
+        <p class="lede">
+          Emekli olup bir işyerinde çalışanın maaşından %15 yerine <strong>%7,5 prim</strong> kesilir;
+          işveren ise %24,75 öder ve prim indiriminden yararlanamaz. Sonuç anlaşmaya bağlı:
+          <strong>brütte anlaşınca emekli işverene pahalı, netle anlaşınca çoğunlukla ucuz.</strong>
+          Araç farkı, dönüm noktasını ve emekli aylığıyla birlikte ele geçeni 2020–2026 için hesaplar.
+        </p>
+        <p class="muted ec-kunye">
+          Dayanak: 5510 s.K. geçici m.14/a ve m.81 · Hesap: <a href="../../bordro/" target="_top">Bordro Motoru</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="hesapla" class="calc" aria-labelledby="calc-title">
+      <div class="wrap">
+        <h2 id="calc-title" class="visually-hidden">Emekli çalışan maaş hesaplama aracı</h2>
+        <form id="ec-form" class="panel" novalidate>
+          <div class="ec-alanlar">
+            <div class="ec-alan">
+              <span class="ec-etiket" id="ec-mod-bas">Anlaşma</span>
+              <div class="ec-secimler" role="group" aria-labelledby="ec-mod-bas">
+                <button type="button" class="secim" data-secim="mod" data-deger="brut" aria-pressed="true">Brüt</button>
+                <button type="button" class="secim" data-secim="mod" data-deger="net" aria-pressed="false">Net</button>
+              </div>
+            </div>
+            <p class="panel-q">
+              <label for="ec-tutar" id="ec-tutar-etiket">Aylık brüt ücret (TL)</label>
+              <input type="text" id="ec-tutar" inputmode="decimal" autocomplete="off" value="80.000">
+            </p>
+            <p class="panel-q">
+              <label for="ec-aylik">Emekli aylığı (TL, isteğe bağlı)</label>
+              <input type="text" id="ec-aylik" inputmode="decimal" autocomplete="off" placeholder="örn. 20.000">
+            </p>
+            <p class="panel-q">
+              <label for="ec-yil">Yıl</label>
+              <select id="ec-yil"></select>
+            </p>
+            <p class="panel-q">
+              <label for="ec-giris">İşe giriş ayı</label>
+              <select id="ec-giris">
+                <option value="1" selected>Ocak (tam yıl)</option>
+                <option value="2">Şubat</option><option value="3">Mart</option><option value="4">Nisan</option>
+                <option value="5">Mayıs</option><option value="6">Haziran</option><option value="7">Temmuz</option>
+                <option value="8">Ağustos</option><option value="9">Eylül</option><option value="10">Ekim</option>
+                <option value="11">Kasım</option><option value="12">Aralık</option>
+              </select>
+            </p>
+            <p class="panel-q">
+              <label for="ec-tesvik">Emekli olmayanda prim indirimi</label>
+              <select id="ec-tesvik">
+                <option value="">Yok</option>
+                <option value="genel" selected>İmalat dışı</option>
+                <option value="imalat">İmalat</option>
+              </select>
+            </p>
+          </div>
+          <p class="muted-note ec-not">İndirim (5510 m.81/ı) yalnız emekli olmayan çalışana uygulanır; SGDP'li çalışana kanun gereği uygulanmaz. Oranı yıla göre parametrelerden okunur.</p>
+        </form>
+
+        <div id="ec-sonuc" aria-live="polite"></div>
+
+        <figure class="ec-cizelge">
+          <div id="ec-grafik"></div>
+          <figcaption>Emekli çalıştırmanın işverene yıllık maliyet farkı (emekli − emekli olmayan), seçili yıl ve indirimle.
+            Sıfırın üstü: emekli pahalı. Brütte anlaşınca her ücrette pahalı; netle anlaşınca eşiğin üstünde ucuz.
+            Eşiğin altında emeklinin brütü asgari ücrete takılır ve ona fazladan net ödenir.
+            <span id="ec-esik-yazi"></span></figcaption>
+        </figure>
+        <div id="ec-detay"></div>
+        <p class="muted-note" id="ec-mesaj">Tutarı girin; hesap otomatik çalışır.</p>
+      </div>
+    </section>
+
+    <article class="content">
+      <div class="wrap prose">
+        <h2 id="nasil">Nasıl hesaplanır?</h2>
+        <p>
+          Emekli olup 4/a kapsamında (işçi olarak) çalışanların aylığı kesilmez; bunun yerine
+          <strong>sosyal güvenlik destek primi</strong> (SGDP) ödenir. Oran, kısa vadeli sigorta kolları
+          primine %30 eklenerek bulunur. %30'un dörtte biri çalışandan, dörtte üçü işverenden alınır;
+          kısa vadeli primin tamamını işveren öder (5510 s.K. geçici m.14/a, m.81/1-c).
+        </p>
+        <p class="formula">Çalışandan: prime esas kazanç × %7,5   (işsizlik primi yok)</p>
+        <p class="formula">İşverenden: prime esas kazanç × (%22,5 + %2,25) = %24,75</p>
+        <p>
+          Prime esas kazancın alt sınırı asgari ücret, üst sınırı tavandır; emeklide de aynıdır.
+          Gelir vergisi her çalışanda olduğu gibi kümülatif matraha uygulanır. Matrah, brütten yalnızca
+          %7,5 düşüldüğü için emekli olmayan çalışanınkinden yüksektir. <strong>Asgari ücret
+          istisnası değişmez</strong>: istisna, asgari ücretin standart kesintilerle bulunan matrahının
+          vergisidir. Bu yüzden asgari ücretle çalışan emekli de az bir gelir vergisi öder.
+        </p>
+
+        <h2 id="isveren">Emekli çalıştırmak işverene ucuz mu?</h2>
+        <p>
+          Anlaşmanın biçimine bağlı. <strong>Brütte anlaşıldıysa pahalı.</strong> Emekli olmayan
+          çalışan için işveren 2026'da %21,75 SGK ve %2 işsizlik, toplam %23,75 öder; şartları
+          sağlarsa imalat dışında 2, imalatta 5 puan indirim alır. Emekli çalışanda oran %24,75'tir ve
+          indirim yoktur. Brüt 80.000 TL'lik bir çalışan işverene ayda 99.800,00 TL'ye mal olur;
+          emekli olmayan aynı çalışan indirimle 97.400,00 TL'ye.
+        </p>
+        <p>
+          <strong>Netle anlaşıldıysa çoğunlukla ucuz.</strong> Emeklinin kesintisi az olduğundan aynı net
+          daha düşük bir brütle verilir. Ayda 60.000 TL net için ocak brütü emeklide 71.325,07 TL, emekli
+          olmayan çalışanda 77.685,27 TL'dir. Yıllık maliyet emeklide 1.161.457,92 TL, indirimli emekli
+          olmayan çalışanda 1.234.782,77 TL; fark 73.324,85 TL.
+        </p>
+        <p>
+          <strong>İstisna asgari ücret bölgesi.</strong> Brüt, asgari ücretten az olamaz. Emekli asgari
+          ücretlinin neti 30.181,16 TL, emekli olmayanınki 28.075,50 TL'dir. Bu ikisinin arasındaki bir
+          netle anlaşılırsa emeklinin brütü asgari ücrete takılır, ona fazladan net ödenir ve emekli yine
+          pahalıya gelir. 2026'da sınır, imalat dışı indirimle karşılaştırıldığında 28.622,76 TL net;
+          indirimsiz 28.254,97 TL, imalatta 29.197,67 TL. Grafikteki eşik noktası budur.
+        </p>
+        <p>
+          Bu üç sonuç 2020'den 2026'ya her yılda ve her indirim türünde aynıdır; motor testi her yıl
+          için brüt ve net eğrisini ayrı ayrı tarar.
+        </p>
+
+        <h2 id="kapsam">Kimler SGDP öder, araç neyi kapsamaz?</h2>
+        <ul>
+          <li><strong>Kapsanan:</strong> 1 Ekim 2008'den önce sigortalı olmuş, emekli aylığı alırken 4/a kapsamında (bir işverene bağlı) çalışanlar.</li>
+          <li><strong>Esnaf emekli (4/b):</strong> 2016'dan beri SGDP ödemez (geçici m.14, 6663 s.K.). Bu araç ona göre değil.</li>
+          <li><strong>İlk kez 1 Ekim 2008'den sonra sigortalı olanlar:</strong> emekli olduktan sonra 4/a kapsamında çalışırsa aylığı kesilir, tam prim ödenir (5510 m.30). Bu durumda <a href="../../maas-hesaplama/" target="_top">brüt-net maaş aracı</a> doğru sonucu verir.</li>
+          <li><strong>Kapsam dışı:</strong> emekli memurun yeniden memur (4/c) olarak çalışması, engellilik indirimi, birden fazla işverenden ücret, yan haklar.</li>
+        </ul>
+      </div>
+    </article>
+
+    <section class="content" aria-labelledby="kaynak-title">
+      <div class="wrap">
+        <div class="sources">
+          <h2 id="kaynak-title">Veri kaynakları ve güncelleme</h2>
+          <ul>
+            <li>5510 sayılı <strong>Kanun geçici m.14</strong> — SGDP oranı ve kapsamı; <strong>m.81/1-c</strong> kısa vadeli sigorta kolları primi; <strong>m.81/ı</strong> prim indirimi ve SGDP istisnası — <a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.5510.pdf" rel="noopener" target="_top">Mevzuat Bilgi Sistemi</a> (2 Ekim 2026'da okundu)</li>
+            <li>5510 sayılı <strong>Kanun m.82</strong> — prime esas kazancın alt ve üst sınırı — <a href="https://www.sgk.gov.tr/" rel="noopener" target="_top">Sosyal Güvenlik Kurumu</a></li>
+            <li>193 sayılı <strong>Gelir Vergisi Kanunu</strong> m.103 ve m.23/1-(18) — <a href="https://www.gib.gov.tr/" rel="noopener" target="_top">Gelir İdaresi Başkanlığı</a></li>
+            <li>Parametreler, hesap adımları ve doğrulama testleri — <a href="../../bordro/" target="_top">Bordro Motoru metodolojisi</a></li>
+          </ul>
+          <p class="muted-note">
+            Bu araç bilgilendirme amaçlıdır; mali müşavirlik hizmeti yerine geçmez.
+            Bir bilgi güncelliğini yitirdiyse <a href="../../iletisim/" target="_top">bana bildirin</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sss" class="faq">
+      <div class="wrap prose">
+        <h2>Sık sorulan sorular</h2>
+        <div class="faq-list">
+          <details><summary>Emekli çalışanın maaşından ne kesilir?</summary><p>Prime esas kazancın %7,5'i sosyal güvenlik destek primi (SGDP), gelir vergisi ve damga vergisi. İşsizlik sigortası primi kesilmez. Emekli olmayan çalışanda prim kesintisi %15'tir (%14 SGK, %1 işsizlik).</p></details>
+          <details><summary>Asgari ücretle çalışan emeklinin net maaşı 2026'da ne kadar?</summary><p>Ocak ayında 30.181,16 TL. Brüt 33.030 TL'den 2.477,25 TL SGDP ve 371,59 TL gelir vergisi kesilir. Emekli olmayan asgari ücretlinin neti 28.075,50 TL'dir. İşverene maliyet emeklide 41.204,93 TL, emekli olmayanda teşviksiz 40.874,63 TL.</p></details>
+          <details><summary>Emekli çalıştırmak işverene daha mı ucuz?</summary><p>Brüt ücrette anlaşıldıysa hayır: işveren emekliye %24,75, emekli olmayana %23,75 öder ve indirim yalnız emekli olmayana uygulanır. Net ücrette anlaşıldıysa evet: ayda 60.000 TL net için yıllık maliyet emeklide 1.161.457,92 TL, indirimli emekli olmayan çalışanda 1.234.782,77 TL. İstisna asgari ücrete yakın netlerdir: 2026'da 28.622,76 TL netin altında emeklinin brütü asgari ücrete takılır ve emekli yine pahalıdır.</p></details>
+          <details><summary>SGDP emekli aylığını artırır mı?</summary><p>Hayır. SGDP'ye tabi çalışanlar hakkında yalnızca iş kazası ve meslek hastalığı sigortası hükümleri uygulanır (5510 geçici m.14/a). Ödenen prim yeni bir aylık hakkı doğurmaz, mevcut aylığı da kesmez.</p></details>
+          <details><summary>Emekli çalışan işsizlik maaşı alabilir mi?</summary><p>Hayır. SGDP'li çalışandan işsizlik sigortası primi alınmaz; bu çalışma işsizlik ödeneği hakkı doğurmaz.</p></details>
+        </div>
+      </div>
+    </section>
+
+    
+
+    <!-- ILGILI:BASLANGIC -->
+    
+    <!-- ILGILI:BITIS -->
+
+  <!-- METODOLOJI-BLOGU:BASLANGIC -->
+  <section class="method" aria-labelledby="metod-title">
+    <div class="wrap">
+      <div class="method-card">
+        <img class="method-portrait" src="../../images/koray-oner-portre-360.webp" width="84" height="84"
+             alt="Koray Öner" loading="lazy" decoding="async">
+        <div class="method-body">
+          <h2 id="metod-title">Bu aracı kim yaptı, nasıl hesaplıyor?</h2>
+          <p>Bu aracı <a href="../../hakkimda/" rel="author"><strong>Koray Öner</strong></a> geliştirdi ve sürdürüyor. Kullanılan oran ve tutarların dayandığı mevzuat ile resmî kaynaklar bu sayfadaki <em>Veri kaynakları ve güncelleme</em> bölümünde tek tek belirtilir. Ücret ve bordro hesaplarında kullanılan ortak çekirdek olan <a href="../../bordro/">Bordro Motoru</a> ise metodolojisi, parametreleri ve değişiklik günlüğüyle birlikte açık yayımlanır.</p>
+          <p><a href="/yayin-ilkeleri/">Yayın ilkeleri, kapsam ve düzeltmeler</a></p>
+          <dl class="method-meta">
+            <div><dt>Geliştiren</dt><dd><a href="../../hakkimda/" rel="author">Koray Öner</a></dd></div>
+            <div><dt>Yöntem</dt><dd>Sayfadaki <em>Veri kaynakları ve güncelleme</em> bölümü</dd></div>
+            <div><dt>Kaynak kod</dt><dd><a href="https://github.com/onerkoray/hesap-cekirdegi" rel="noopener">GitHub</a></dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- METODOLOJI-BLOGU:BITIS -->
+
+  </main>
+  
+
+  <script src="../../bordro/parametreler.js?v=c65ed265" defer></script>
+  <script src="../../bordro/motor.js?v=2de19617" defer></script>
+  <script src="../../bordro/sgdp.js?v=afecd0ad" defer></script>
+  <script src="../../senaryo.js?v=c7e4d979" defer></script>
+  <script src="script.js?v=754839c4" defer></script>
+  <script src="../../script.js?v=90a0b140" defer></script>
+
+
+</body></html>

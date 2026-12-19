@@ -3,7 +3,7 @@
  * "KDV tevkifatı nedir, faturaya nasıl yazılır?" yazısının sayıları.
  *
  * Tablolar, yazının "hesabı görmek isterseniz" diye yönlendirdiği fatura
- * çekirdeğinden (fatura-olusturma/fatura.js) üretiliyor. Yazı ile araç
+ * çekirdeğinden (finans/fatura.js) üretiliyor. Yazı ile araç
  * farklı bir tevkifat tutarı söyleyemez.
  *
  * Yazının tek iddiası da sınanıyor: tevkifat oranı ne olursa olsun
@@ -16,7 +16,7 @@
 
 var path = require("path");
 var S = require("../../tools/makale-sayi.js");
-var F = require(path.join(S.KOK, "fatura-olusturma", "fatura.js"));
+var F = require(path.join(S.KOK, "finans", "fatura.js"));
 var t = S.yazi(__dirname);
 
 var MATRAH = 100000, KDV = 20;

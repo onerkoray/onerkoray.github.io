@@ -18,7 +18,7 @@
 
 var path = require("path");
 var S = require("../../tools/makale-sayi.js");
-var F = require(path.join(S.KOK, "fatura-olusturma", "fatura.js"));
+var F = require(path.join(S.KOK, "finans", "fatura.js"));
 var t = S.yazi(__dirname);
 
 var KALEM = 1000, ISKONTO = 10;

@@ -1,0 +1,90 @@
+[
+ [
+  {
+   "slug": "maas-hesaplama",
+   "ad": "Brüt ve net ücret"
+  },
+  {
+   "slug": "zam-hesaplama",
+   "ad": "Zam ve reel ücret"
+  },
+  {
+   "slug": "teklif-karsilastirma",
+   "ad": "İki iş teklifini kıyasla"
+  },
+  {
+   "slug": "bordro-denetim",
+   "ad": "Bordro denetimi"
+  },
+  {
+   "slug": "memur-zammi-hesaplama",
+   "ad": "Memur zammı"
+  }
+ ],
+ [
+  {
+   "slug": "isten-ayrilma-hesaplama",
+   "ad": "İşten ayrılma paketi"
+  },
+  {
+   "slug": "kidem-tazminati-hesaplama",
+   "ad": "Kıdem ve ihbar"
+  },
+  {
+   "slug": "iskur-genclik-programi-hesaplama",
+   "ad": "İŞKUR Gençlik Programı"
+  },
+  {
+   "slug": "ne-zaman-emekli-olurum",
+   "ad": "Emeklilik yolları"
+  },
+  {
+   "slug": "sgk-idari-para-cezasi-hesaplama",
+   "ad": "SGK idari para cezaları"
+  }
+ ],
+ [
+  {
+   "slug": "beyanname-hesaplama",
+   "ad": "Gelir vergisi beyannamesi"
+  },
+  {
+   "slug": "kira-geliri-vergisi-hesaplama",
+   "ad": "Kira geliri vergisi"
+  },
+  {
+   "slug": "dilim-kaymasi-hesaplama",
+   "ad": "Dilim kayması"
+  },
+  {
+   "slug": "vergi-kamasi-hesaplama",
+   "ad": "Vergi kaması"
+  },
+  {
+   "slug": "mali-takvim",
+   "ad": "Mali takvim"
+  }
+ ],
+ [
+  {
+   "slug": "enflasyon-hesaplama",
+   "ad": "Enflasyon"
+  },
+  {
+   "slug": "birikim-hesaplama",
+   "ad": "Birikim ve BES"
+  },
+  {
+   "slug": "kredi-hesaplama",
+   "ad": "Kredinin gerçek maliyeti"
+  },
+  {
+   "slug": "ev-almak-mi-kiralamak-mi",
+   "ad": "Ev almak veya kiralamak"
+  },
+  {
+   "slug": "finansal-ozgurluk-hesaplama",
+   "ad": "Finansal özgürlük"
+  }
+ ]
+]

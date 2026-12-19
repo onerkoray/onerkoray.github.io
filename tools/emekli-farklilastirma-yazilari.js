@@ -157,7 +157,7 @@ function yasGovde() {
   out.push('<h2 id="takvim">Bundan sonra</h2>\n<ul>' +
     "<li><strong>Aralık:</strong> Çalışmanın tamamlanması ve bütçe sonrası bir kanun teklifi bekleniyor. Metin gelince bu yazı seçilen yaş sınırlarıyla yeniden hesaplanır.</li>" +
     "<li><strong>4 Ocak 2027:</strong> Aralık TÜFE'si ile yasal zam kesinleşir; <a href=\"../ocak-2027-emekli-zammi/\">Ocak 2027 emekli zammı</a> yazısı kendini günceller.</li>" +
-    "<li><strong>Kendi aylığınız:</strong> <a href=\"../../emekli-zammi-hesaplama/\">emekli zammı hesaplama</a> aracı yalnız yasal zamı hesaplar; açıklanmamış bir iyileştirmeyi eklemez.</li></ul>");
+    "<li><strong>Kendi aylığınız:</strong> <a href=\"../../ne-zaman-emekli-olurum/#mod-artis\">emekli zammı hesaplama</a> aracı yalnız yasal zamı hesaplar; açıklanmamış bir iyileştirmeyi eklemez.</li></ul>");
 
   out.push('<h2 id="varsayim">Varsayımlar ve sınırlar</h2>\n<ul>' +
     "<li>Üç dağıtım da <strong>varsayımsaldır</strong>; hiçbiri açıklanmış bir kural değil. Ölçü birimi ayda 1.000 TL eşit artıştır.</li>" +

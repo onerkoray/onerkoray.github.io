@@ -18,7 +18,39 @@
     <lastmod>2026-12-17</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/araclar-koray-oner.png</image:loc>
-      <image:title>Hesaplama Araçları: Maaş, Vergi, Kredi — Koray Öner</image:title>
+      <image:title>Ekonomik Analiz Laboratuvarı — Koray Öner</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://korayoner.dev/araclar/birikim/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://korayoner.dev/images/araclar-koray-oner.png</image:loc>
+      <image:title>Alım gücü ve birikim — Koray Öner</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://korayoner.dev/araclar/sgk/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://korayoner.dev/images/araclar-koray-oner.png</image:loc>
+      <image:title>SGK ve işten ayrılma — Koray Öner</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://korayoner.dev/araclar/ucret/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://korayoner.dev/images/araclar-koray-oner.png</image:loc>
+      <image:title>Ücret ve bordro — Koray Öner</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://korayoner.dev/araclar/vergi/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image>
+      <image:loc>https://korayoner.dev/images/araclar-koray-oner.png</image:loc>
+      <image:title>Vergi ve beyan — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
@@ -118,38 +150,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/altin-mi-dolar-mi-mevduat-mi-koray-oner.png</image:loc>
-      <image:title>Altın mı, Dolar mı, Mevduat mı? Getiri Hesabı — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/asgari-ucret-zam-senaryosu/</loc>
-    <lastmod>2026-11-06</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/asgari-ucret-zam-senaryosu-koray-oner.png</image:loc>
-      <image:title>2027'de Maaşım Ne Olur? Asgari Ücret Senaryosu — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/bag-kur-ve-borclanma-hesaplama/</loc>
-    <lastmod>2026-09-25</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/bag-kur-ve-borclanma-hesaplama-koray-oner.png</image:loc>
-      <image:title>Bağ-Kur ve Borçlanma Hesaplama 2026 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/basabas-hesaplama/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/basabas-hesaplama-koray-oner.png</image:loc>
-      <image:title>Başabaş ve Hedef Kâr Hesaplama — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://korayoner.dev/beyanname-hesaplama/</loc>
     <lastmod>2026-09-21</lastmod>
     <image:image>
@@ -166,51 +166,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://korayoner.dev/borc-kapatma-plani/</loc>
-    <lastmod>2026-09-14</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/borc-kapatma-plani-koray-oner.png</image:loc>
-      <image:title>Borç Kapatma Planı ve Strateji Karşılaştırma — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/borc-mu-birikim-mi/</loc>
-    <lastmod>2026-09-14</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/borc-mu-birikim-mi-koray-oner.png</image:loc>
-      <image:title>Borç mu Kapatmalı, Birikim mi Yapmalı? — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://korayoner.dev/bordro-denetim/</loc>
     <lastmod>2026-09-23</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/bordro-denetim-koray-oner.png</image:loc>
       <image:title>Bordro Denetimi 2026 — Maaş Bordronuz Doğru mu? — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/calisma-bicimi-karsilastirma/</loc>
-    <lastmod>2026-09-25</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/calisma-bicimi-karsilastirma-koray-oner.png</image:loc>
-      <image:title>Şahıs mı Limited mi Maaşlı mı? 2026 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/cikis-takvimi/</loc>
-    <lastmod>2026-09-23</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/cikis-takvimi-koray-oner.png</image:loc>
-      <image:title>Çıkış Takvimi — İşten Ayrılma Tarihinin Bedeli — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/dava-harci-hesaplama/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/dava-harci-hesaplama-koray-oner.png</image:loc>
-      <image:title>Dava Harcı Hesaplama 2026 — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
@@ -222,59 +182,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://korayoner.dev/doviz-kurlari/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/doviz-kurlari-koray-oner.png</image:loc>
-      <image:title>TCMB Döviz Kurları — 17 Aralık 2026 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/emekli-ayligi-hesaplama/</loc>
-    <lastmod>2026-09-14</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/emekli-ayligi-hesaplama-koray-oner.png</image:loc>
-      <image:title>Emekli Aylığı Hesaplama 2026 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/emekli-calisan-maas-hesaplama/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/emekli-calisan-maas-hesaplama-koray-oner.png</image:loc>
-      <image:title>Emekli Çalışan Maaş Hesaplama 2026 (SGDP) — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/emekli-zammi-hesaplama/</loc>
-    <lastmod>2026-12-04</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/emekli-zammi-hesaplama-koray-oner.png</image:loc>
-      <image:title>Ocak 2027 Emekli Zammı Hesaplama — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://korayoner.dev/enflasyon-hesaplama/</loc>
     <lastmod>2026-11-06</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/enflasyon-hesaplama-koray-oner.png</image:loc>
       <image:title>Enflasyon Hesaplama — Paranın Bugünkü Değeri — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/engelli-arac-otv-istisnasi-hesaplama/</loc>
-    <lastmod>2026-10-04</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/engelli-arac-otv-istisnasi-hesaplama-koray-oner.png</image:loc>
-      <image:title>Engelli Araç ÖTV İstisnası Hesaplama 2026 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/erken-kapatma-analizi/</loc>
-    <lastmod>2026-09-22</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/erken-kapatma-analizi-koray-oner.png</image:loc>
-      <image:title>Krediyi Erken Kapatmak mı, Yatırım mı? — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
@@ -286,75 +198,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://korayoner.dev/faiz-donusturucu/</loc>
-    <lastmod>2026-09-25</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/faiz-donusturucu-koray-oner.png</image:loc>
-      <image:title>Faiz Dönüştürücü: Aylık, Yıllık, Bileşik Faiz — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/fatura-olusturma/</loc>
-    <lastmod>2026-10-06</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/fatura-olusturma-koray-oner.png</image:loc>
-      <image:title>Fatura ve Teklif Oluşturma Merkezi — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/fazla-mesai-hesaplama/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/fazla-mesai-hesaplama-koray-oner.png</image:loc>
-      <image:title>Fazla Mesai Ücreti Hesaplama 2026 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/finansal-emniyet-testi/</loc>
-    <lastmod>2026-11-06</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/finansal-emniyet-testi-koray-oner.png</image:loc>
-      <image:title>Acil Durum Fonu Hesaplama: Kaç Ay Dayanırım? — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/finansal-ikiz/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/finansal-ikiz-koray-oner.png</image:loc>
-      <image:title>Finansal İkiz — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://korayoner.dev/finansal-ozgurluk-hesaplama/</loc>
     <lastmod>2026-12-19</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/finansal-ozgurluk-hesaplama-koray-oner.png</image:loc>
       <image:title>Finansal Özgürlük (FIRE) Hesaplama — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/gecikme-zammi-hesaplama/</loc>
-    <lastmod>2026-09-25</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/gecikme-zammi-hesaplama-koray-oner.png</image:loc>
-      <image:title>Gecikme Zammı Hesaplama 2026 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/gumruk-vergisi-hesaplama/</loc>
-    <lastmod>2026-10-26</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/gumruk-vergisi-hesaplama-koray-oner.png</image:loc>
-      <image:title>Gümrük Vergisi Hesaplama 2026 — Yurt Dışı — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/icra-masrafi-hesaplama/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/icra-masrafi-hesaplama-koray-oner.png</image:loc>
-      <image:title>İcra Masrafı Hesaplama 2026 — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
@@ -366,35 +214,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://korayoner.dev/issizlik-maasi-hesaplama/</loc>
-    <lastmod>2026-09-13</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/issizlik-maasi-hesaplama-koray-oner.png</image:loc>
-      <image:title>İşsizlik Maaşı Hesaplama 2026 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://korayoner.dev/isten-ayrilma-hesaplama/</loc>
     <lastmod>2026-11-29</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/isten-ayrilma-hesaplama-koray-oner.png</image:loc>
       <image:title>İşten Ayrılma Hesaplama 2026 — Çıkış Paketi — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/isveren-maliyeti-hesaplama/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/isveren-maliyeti-hesaplama-koray-oner.png</image:loc>
-      <image:title>İşveren Maliyeti Hesaplama 2026 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/kdv-hesaplama/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/kdv-hesaplama-koray-oner.png</image:loc>
-      <image:title>KDV Hesaplama — Dahil ve Hariç Tutar — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
@@ -406,14 +230,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://korayoner.dev/kira-artisi-hesaplama/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/kira-artisi-hesaplama-koray-oner.png</image:loc>
-      <image:title>Kira Artışı Hesaplama — Aralık 2026: %31,13 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://korayoner.dev/kira-geliri-vergisi-hesaplama/</loc>
     <lastmod>2026-09-19</lastmod>
     <image:image>
@@ -422,35 +238,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://korayoner.dev/kira-getirisi-hesaplama/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/kira-getirisi-hesaplama-koray-oner.png</image:loc>
-      <image:title>Kira Getirisi ve Amortisman Hesaplama — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/kisisel-enflasyon/</loc>
-    <lastmod>2026-09-14</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/kisisel-enflasyon-koray-oner.png</image:loc>
-      <image:title>Kişisel Enflasyon Hesaplama — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://korayoner.dev/kredi-hesaplama/</loc>
     <lastmod>2026-12-16</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/kredi-hesaplama-koray-oner.png</image:loc>
       <image:title>Kredi Hesaplama ve Gerçek Maliyet — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/kredi-karti-borcu-hesaplama/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/kart-borcu-rotasi.png</image:loc>
-      <image:title>Kredi Kartı Borcu Kaç Ayda Biter? | Kart Borcu Rotası — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
@@ -486,91 +278,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://korayoner.dev/mtv-hesaplama/</loc>
-    <lastmod>2026-10-26</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/mtv-hesaplama-koray-oner.png</image:loc>
-      <image:title>MTV Hesaplama 2026 — Motorlu Taşıtlar Vergisi — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/nakit-akisi-analizi/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/nakit-akisi-analizi-koray-oner.png</image:loc>
-      <image:title>Nakit Akışı Analizi: Paranız Nereye Gidiyor? — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/nakit-koprusu/</loc>
-    <lastmod>2026-09-24</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/nakit-koprusu-koray-oner.png</image:loc>
-      <image:title>Nakit Köprüsü: İşletme Sermayesi Hesabı — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/ne-kadar-kredi-cekebilirim/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/ne-kadar-kredi-cekebilirim-koray-oner.png</image:loc>
-      <image:title>Ne Kadar Kredi Çekebilirim? — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://korayoner.dev/ne-zaman-emekli-olurum/</loc>
     <lastmod>2026-09-30</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/ne-zaman-emekli-olurum-koray-oner.png</image:loc>
       <image:title>Ne Zaman Emekli Olurum? Emeklilik Hesaplama — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/otv-hesaplama/</loc>
-    <lastmod>2026-09-14</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/otv-hesaplama-koray-oner.png</image:loc>
-      <image:title>Araç ÖTV Hesaplama 2026 — Anahtar Teslim Fiyat — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/pesin-mi-taksit-mi/</loc>
-    <lastmod>2026-09-27</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/pesin-mi-taksit-mi-koray-oner.png</image:loc>
-      <image:title>Peşin mi Taksit mi Hesaplama — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/prim-ikramiye-vergisi/</loc>
-    <lastmod>2026-09-21</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/prim-ikramiye-vergisi-koray-oner.png</image:loc>
-      <image:title>Prim ve İkramiye Vergisi: Ne Kadarı Kalır? — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/rapor-parasi-hesaplama/</loc>
-    <lastmod>2026-10-03</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/rapor-parasi-hesaplama-koray-oner.png</image:loc>
-      <image:title>Rapor Parası Hesaplama 2026 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/reel-maas-hesaplama/</loc>
-    <lastmod>2026-11-06</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/reel-maas-hesaplama-koray-oner.png</image:loc>
-      <image:title>Reel Maaş Hesaplama — Enflasyona Yenildi mi? — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/</loc>
-    <lastmod>2026-10-26</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/serbest-meslek-makbuzu-hesaplama-koray-oner.png</image:loc>
-      <image:title>Serbest Meslek Makbuzu Hesaplama 2026 — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
@@ -582,14 +294,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://korayoner.dev/sigortalilik-statuleri/</loc>
-    <lastmod>2026-10-27</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/sigortalilik-statuleri-koray-oner.png</image:loc>
-      <image:title>4/a, 4/b, 4/c Emeklilik Şartları 2026 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://korayoner.dev/teklif-karsilastirma/</loc>
     <lastmod>2026-09-23</lastmod>
     <image:image>
@@ -598,59 +302,11 @@
     </image:image>
   </url>
   <url>
-    <loc>https://korayoner.dev/tl-mi-doviz-mi-hesaplama/</loc>
-    <lastmod>2026-09-25</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/tl-mi-doviz-mi-hesaplama-koray-oner.png</image:loc>
-      <image:title>TL mi Döviz mi? Başabaş Kur Hesaplama — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/ucret-kar-payi-optimizasyonu/</loc>
-    <lastmod>2026-09-14</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/ucret-kar-payi-optimizasyonu-koray-oner.png</image:loc>
-      <image:title>Ücret mi Kâr Payı mı? Optimum Dağılım — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/vadeli-mevduat-hesaplama/</loc>
-    <lastmod>2026-12-16</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/vadeli-mevduat-hesaplama-koray-oner.png</image:loc>
-      <image:title>Vadeli Mevduat Faizi Hesaplama 2026 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/vekalet-ucreti-hesaplama/</loc>
-    <lastmod>2026-12-15</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/vekalet-ucreti-hesaplama-koray-oner.png</image:loc>
-      <image:title>Vekâlet Ücreti Hesaplama 2026-2027 (AAÜT) — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/veraset-ve-intikal-vergisi-hesaplama/</loc>
-    <lastmod>2026-09-25</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/veraset-ve-intikal-vergisi-hesaplama-koray-oner.png</image:loc>
-      <image:title>Veraset ve İntikal Vergisi Hesaplama 2026 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://korayoner.dev/vergi-kamasi-hesaplama/</loc>
     <lastmod>2026-09-25</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/vergi-kamasi-hesaplama-koray-oner.png</image:loc>
       <image:title>Vergi Kaması Hesaplama 2026 — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/yatirim-fizibilite-hesaplama/</loc>
-    <lastmod>2026-09-23</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/koray-oner-kapak.png</image:loc>
-      <image:title>Yatırım Fizibilitesi: NBD ve İç Verim Oranı — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
@@ -686,22 +342,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://korayoner.dev/fatura-olusturma/metodoloji/</loc>
-    <lastmod>2026-09-07</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/fatura-metodoloji-koray-oner.png</image:loc>
-      <image:title>Fatura Merkezi Metodolojisi — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/finansal-emniyet-testi/metodoloji/</loc>
-    <lastmod>2026-09-29</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/emniyet-metodoloji-koray-oner.png</image:loc>
-      <image:title>Dayanma Süresi Hesabı: Yöntem ve Dayanaklar — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
     <loc>https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/</loc>
     <lastmod>2026-09-08</lastmod>
     <image:image>
@@ -715,14 +355,6 @@
     <image:image>
       <image:loc>https://korayoner.dev/images/kredi-metodoloji-koray-oner.png</image:loc>
       <image:title>Kredi Hesabı Metodolojisi — Koray Öner</image:title>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://korayoner.dev/ucret-kar-payi-optimizasyonu/metodoloji/</loc>
-    <lastmod>2026-09-09</lastmod>
-    <image:image>
-      <image:loc>https://korayoner.dev/images/ucret-kar-payi-metodoloji-koray-oner.png</image:loc>
-      <image:title>Ücret–Kâr Payı Metodolojisi — Koray Öner</image:title>
     </image:image>
   </url>
   <url>

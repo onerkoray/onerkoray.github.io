@@ -47,8 +47,8 @@ function bas() {
   ];
 }
 
-/* Kısa özet. Öne çıkan araçlar elle listelenmez: ana sayfadaki data-one
-   kartlarının sırası neyse o. */
+/* Kısa özet. Öne çıkan araçlar elle listelenmez: dört analiz panelinin
+   altındaki araçlar (scripts/lab-araclar.json), panel sırasıyla. */
 const DIZINLER = ["/araclar/", "/makaleler/", "/bordro/", "/grafikler/", "/grafikler/emsaller/", "/diyagramlar/", "/yayinlar/",
   "/mali-takvim/", "/ocak-2027/", "/yayin-ilkeleri/", "/hakkimda/", "/en/"];
 const SON_YAZI = 10;
@@ -60,10 +60,8 @@ export function llms() {
     if (!s) throw new Error("llms.txt: dizine açık sayfa bulunamadı: " + yol);
     return s;
   };
-  const ana = readFileSync(join(KOK, "index.html"), "utf8");
-  const one = [...ana.matchAll(/<li class="project-card[^"]*" data-one[^>]*>[\s\S]*?<a [^>]*href="([^"]+)"/g)]
-    .map((m) => "/" + m[1].replace(/^\.?\//, ""));
-  if (one.length < 6) throw new Error("llms.txt: ana sayfada öne çıkan araç bulunamadı (" + one.length + ")");
+  const one = JSON.parse(readFileSync(join(KOK, "scripts", "lab-araclar.json"), "utf8")).flat().map((a) => "/" + a.slug + "/");
+  if (one.length < 6) throw new Error("llms.txt: panellerde öne çıkan araç bulunamadı (" + one.length + ")");
   const yazilar = acik.filter((s) => s.type === "makale").sort((a, b) => (a.published < b.published ? 1 : -1));
   return bas().concat(
     "## Dizinler", "", ...DIZINLER.map((y) => satir(bul(y))), "",

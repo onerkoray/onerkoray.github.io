@@ -38,8 +38,8 @@ ok("Aralık 2026 verisi 4 Ocak 2027", tufe.some(function (o) { return o.tarih ==
 ok("kira takvimiyle aynı", tufe.every(function (o) {
   var ay = /^(\S+) (\d{4})/.exec(o.ad), a = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"].indexOf(ay[1]) + 1;
   return K.aciklamaTarihi(ay[2] + "-" + (a < 10 ? "0" : "") + a) === o.tarih; }));
-ok("bağlantıların hedefi var", L.every(function (o) { return o.araclar.every(function (a) { return fs.existsSync(path.join(__dirname, "..", a.yol, "index.html")); }); }) &&
-  M.BEKLEYENLER.every(function (b) { return fs.existsSync(path.join(__dirname, "..", b.arac.yol, "index.html")); }));
+ok("bağlantıların hedefi var", L.every(function (o) { return o.araclar.every(function (a) { return fs.existsSync(path.join(__dirname, "..", a.yol.split("#")[0], "index.html")); }); }) &&
+  M.BEKLEYENLER.every(function (b) { return fs.existsSync(path.join(__dirname, "..", b.arac.yol.split("#")[0], "index.html")); }));
 
 console.log("Süzgeç ve şerit");
 ok("her olayın kimi var", L.every(function (o) { return o.kim && o.kim.length && o.kim.every(function (k) { return M.KIMLER.some(function (x) { return x.kod === k; }); }); }));

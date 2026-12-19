@@ -19,9 +19,9 @@
 var fs = require("fs");
 var path = require("path");
 var KOK = path.join(__dirname, "..");
-var SAYFA = path.join(KOK, "altin-mi-dolar-mi-mevduat-mi", "index.html");
+var SAYFA = path.join(KOK, "modul", "gecmis", "index.html");
 var V = require(path.join(KOK, "finans", "varlik-motoru.js"));
-var G = require(path.join(KOK, "altin-mi-dolar-mi-mevduat-mi", "gorunum.js"));
+var G = require(path.join(KOK, "modul", "gecmis", "gorunum.js"));
 var Ek = require(path.join(__dirname, "grafikler-sayfa.js"));
 var Ortak = require(path.join(__dirname, "zam-sayfa-ortak.js"));
 

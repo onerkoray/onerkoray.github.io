@@ -20,8 +20,8 @@
 var fs = require("fs");
 var path = require("path");
 var KOK = path.join(__dirname, "..");
-var SAYFA = path.join(KOK, "finansal-emniyet-testi", "index.html");
-var D = require(path.join(KOK, "finansal-emniyet-testi", "hesap.js"));
+var SAYFA = path.join(KOK, "modul", "dayanma", "index.html");
+var D = require(path.join(KOK, "modul", "dayanma", "hesap.js"));
 var B = require(path.join(KOK, "bordro", "motor.js"));
 
 var ORNEK = {

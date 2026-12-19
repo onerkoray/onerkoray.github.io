@@ -35,7 +35,8 @@ var fs = require("fs");
 var path = require("path");
 
 var KOK = path.join(__dirname, "..");
-var ana = fs.readFileSync(path.join(KOK, "index.html"), "utf8") + fs.readFileSync(path.join(KOK, "tools", "diger-arac-kartlari.txt"), "utf8");
+// Kartlar tools/arac-kartlari.txt'te; ana sayfa JSON-LD'si ve rehber bağlantıları index.html'de.
+var ana = fs.readFileSync(path.join(KOK, "index.html"), "utf8") + fs.readFileSync(path.join(KOK, "tools", "arac-kartlari.txt"), "utf8");
 var css = fs.readFileSync(path.join(KOK, "style.css"), "utf8");
 var ikonlar = JSON.parse(fs.readFileSync(path.join(KOK, "tools", "card-icons.json"), "utf8"));
 var makaleler = JSON.parse(fs.readFileSync(path.join(KOK, "tools", "makaleler.json"), "utf8"));
@@ -107,16 +108,14 @@ dogru("iki kategori aynı izi paylaşmıyor",
   " (" + ozelIz.join(", ") + ")");
 
 var konular = JSON.parse(fs.readFileSync(path.join(KOK, "tools", "arac-konulari.json"), "utf8"));
-var filtreler = Array.from(ana.matchAll(/data-filter="([^"]+)"/g), x=>x[1]).filter(a=>a!=="hepsi");
-dogru("konu ve filtre sırası aynı", filtreler.join() === konular.map(k=>k.id).join());
 var rehber = fs.readFileSync(path.join(KOK, "rehber/index.html"), "utf8");
-var dizin = fs.readFileSync(path.join(KOK, "araclar/index.html"), "utf8");
 dogru("rehber çapaları benzersiz", new Set(konular.map(g=>g.rehber)).size===konular.length);
-dogru("ana sayfa, rehber ve araçlar karşılıklı bağlı", konular.every(g=>{
+/* 19 Aralık 2026'dan beri rehber her konuyu ilgili analiz paneline bağlar
+   (/araclar/#panel-…); araç kataloğu ve ana sayfa filtresi kalktı. */
+dogru("ana sayfa ve rehber karşılıklı, rehber panellere bağlı", konular.every(g=>{
   const bolum = rehber.split('<section class="rehber-konu" id="'+g.rehber+'"')[1]?.split('</section>')[0];
   return ana.includes('href="rehber/#'+g.rehber+'"') && bolum &&
-    bolum.includes('href="../araclar/#'+g.id+'"') && bolum.includes('href="../'+g.okuma+'"') &&
-    dizin.includes('href="../rehber/#'+g.rehber+'"');
+    /href="\.\.\/araclar\/#panel-(net|cap|tax|inflation)"/.test(bolum) && bolum.includes('href="../'+g.okuma+'"');
 }));
 var secim = konular.flatMap(k=>k.araclar);
 dogru("her araç tek konuda", new Set(secim).size===kartlar.length && secim.length===kartlar.length);
@@ -186,11 +185,11 @@ dogru("ItemList sıra numaraları ardışık", ldUrl.length > 0 && (function () 
 })());
 
 /* --- KONTROLLER ---------------------------------------------------- */
-dogru("KONTROL: kırktan fazla araç kartı okundu", kartlar.length > 40,
+dogru("KONTROL: on beşten fazla araç kartı okundu", kartlar.length > 15,
   String(kartlar.length));
 dogru("KONTROL: otuzdan fazla makale okundu", makaleler.length > 30,
   String(makaleler.length));
-dogru("KONTROL: ItemList okundu (kırktan fazla öğe)", ldUrl.length > 40, String(ldUrl.length));
+dogru("KONTROL: ItemList okundu (on beşten fazla öğe)", ldUrl.length > 15, String(ldUrl.length));
 dogru("KONTROL: en az üç araç kategorisi var", adlar.length >= 3,
   String(adlar.length));
 

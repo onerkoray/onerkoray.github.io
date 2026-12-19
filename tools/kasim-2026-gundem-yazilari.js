@@ -74,7 +74,7 @@ function teklifGovde() {
         var ekli = i < 4;
         return [s.grup, s.ay + " ay", tl(T.toplam(s.ay, b, false)) + " TL", ekli ? (s.ay + T.ISKUR_EK_AY) + " ay, " + tl(T.toplam(s.ay + T.ISKUR_EK_AY, b, false)) + " TL" : "—"];
       })) + "\n" +
-    "<p>Destekten aynı sigortalı için bir kez yararlanılır. Süre dolmadan işten ayrılan kişi için kalan süre başka işverene geçmez. Kamu ihalesiyle yürüyen işyerleri ve kamu kurumları kapsam dışında. Kendi bordronuzun işverene maliyetini <a href=\"../../isveren-maliyeti-hesaplama/\">işveren maliyeti hesaplama</a> aracında görebilirsiniz.</p>");
+    "<p>Destekten aynı sigortalı için bir kez yararlanılır. Süre dolmadan işten ayrılan kişi için kalan süre başka işverene geçmez. Kamu ihalesiyle yürüyen işyerleri ve kamu kurumları kapsam dışında. Kendi bordronuzun işverene maliyetini <a href=\"../../maas-hesaplama/#mod-maliyet\">işveren maliyeti hesaplama</a> aracında görebilirsiniz.</p>");
 
   out.push('<h2 id="gss">2017 öncesi GSS borcu: kimin borcu, neden 2017?</h2>\n' +
     "<p>5510 m.60/1-(g), başka hiçbir kapsamda sağlık güvencesi olmayan vatandaşı genel sağlık sigortalısı sayar. Bu kişiler primi kendileri öder; aile içi geliri asgari ücretin üçte birinin altındaysa prim devletçe ödenir. Kanun bu kişiler için resen tescil öngördü; gelir testine başvurmayanlar için prim tahakkuk etti (5510 geçici m.53 bu durumdakilere 2014'te bir başvuru süresi tanımıştı).</p>\n" +
@@ -148,7 +148,7 @@ function raporGovde() {
     tablo("6 ay vadeli TL mevduat, yılda iki kez yenilenir, stopaj %" + v1(s), ["Karşılanacak enflasyon", "Gereken brüt yıllık faiz"], [
       ["2027 sonu tahmini " + yp(H[2027]), y2(bb)],
       ["2026 sonu tahmini " + yp(H[2026]), y2(bb26)]]) + "\n" +
-    "<p>Hesap, faizin her 6 ayda bir anaparaya eklendiğini ve stopajın her vadede kesildiğini varsayar. Kendi mevduatınızın net getirisini <a href=\"../../faiz-donusturucu/\">faiz dönüştürücü</a> ile, enflasyona göre gerçek değişimini <a href=\"../../enflasyon-hesaplama/\">enflasyon hesaplama</a> aracıyla bulabilirsiniz.</p>\n" +
+    "<p>Hesap, faizin her 6 ayda bir anaparaya eklendiğini ve stopajın her vadede kesildiğini varsayar. Kendi mevduatınızın net getirisini <a href=\"../../kredi-hesaplama/#mod-oran\">faiz dönüştürücü</a> ile, enflasyona göre gerçek değişimini <a href=\"../../enflasyon-hesaplama/\">enflasyon hesaplama</a> aracıyla bulabilirsiniz.</p>\n" +
     "<p><strong>Kredi.</strong> İleriye dönük reel faizin yüksek olması, bugün alınan TL kredinin geri ödemesinin TCMB'nin tahmini tutarsa alım gücü olarak pahalı kalacağını gösterir. Tahmin yukarı saparsa borçlu lehine, aşağı saparsa aleyhine işler.</p>");
 
   out.push('<h2 id="varsayim">Varsayımlar ve sınırlar</h2>\n<ul>' +

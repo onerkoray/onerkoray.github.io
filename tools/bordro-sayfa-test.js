@@ -10,10 +10,10 @@ var E = require("./bordro-envanter.js");
 var kok = path.dirname(__dirname);
 var html = fs.readFileSync(path.join(kok, "bordro/index.html"), "utf8");
 var araclar = E.araclar();
-["beyanname-hesaplama", "prim-ikramiye-vergisi", "zam-hesaplama", "finansal-ikiz"].forEach(function (slug) {
+["beyanname-hesaplama", "maas-hesaplama/#mod-prim", "zam-hesaplama", "finansal-ozgurluk-hesaplama/#mod-ikiz"].forEach(function (slug) {
   assert(araclar.some(function (a) { return a.slug === slug && a.cekirdek; }), slug);
 });
-["borc-kapatma-plani", "emekli-ayligi-hesaplama"].forEach(function (slug) {
+["kredi-hesaplama/#mod-plan", "ne-zaman-emekli-olurum/#mod-aylik"].forEach(function (slug) {
   assert(araclar.some(function (a) { return a.slug === slug && !a.cekirdek; }), slug);
 });
 assert(!araclar.some(function (a) { return a.slug === "bordro"; }));

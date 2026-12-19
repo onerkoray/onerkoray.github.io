@@ -35,7 +35,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (P) {
   "use strict";
 
-  var IKIZ_YOLU = "/finansal-ikiz/";
+  var IKIZ_YOLU = "/finansal-ozgurluk-hesaplama/#mod-ikiz";
 
   /** Profilde bu araç için kullanılabilir veri var mı? */
   function veriVar(p, alanlar) {
@@ -126,7 +126,7 @@
    *   hedef     HTMLElement — şeridin yerleştirileceği yer
    *   alanlar   ["gelir","gider","borc","varlik","varsayim"]
    *   doldur    function(profil) -> [string] doldurulan alanların adları
-   *   yol       İkiz sayfasına göreli yol (örn "../finansal-ikiz/")
+   *   yol       İkiz sayfasına göreli yol (örn "../finansal-ozgurluk-hesaplama/#mod-ikiz")
    *   uygunMu   function(profil) -> boolean (isteğe bağlı) — alan TÜRÜ
    *             doğru ama içerik bu araca uymuyorsa burada elenir.
    *             Gereken yer somut: erken kapatma aracı yalnızca sabit

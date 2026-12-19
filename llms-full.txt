@@ -1,84 +1,37 @@
 # Koray Öner — korayoner.dev
 
-> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. 67 araç, 88 yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.
+> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. 20 araç, 88 yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.
 
 Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değiştikçe sayfalar güncellenir; her sayfanın güncelleme tarihi site haritasında (https://korayoner.dev/sitemap.xml) ve akışlarda aynıdır. Yazar ve sorumlu: Koray Öner.
 
 ## Araçlar: Maaş & Tazminat
 
-- [Asgari Ücret Zammı Senaryosu](https://korayoner.dev/asgari-ucret-zam-senaryosu/): 2027 asgari ücret zammı yüzde kaç olursa net ne olur? Zam ve dilim artışını girin: net asgari ücret, SGK tavanı, maaşınızın neti ve dilimler geride kalırsa kaybınız.
-- [Bağ-Kur ve Borçlanma Hesaplama](https://korayoner.dev/bag-kur-ve-borclanma-hesaplama/): 2026 Bağ-Kur primi, isteğe bağlı sigorta primi, GSS primi ve askerlik ya da doğum borçlanması ne kadar? SGK 2026/2 Genelgesi oranlarıyla hesaplayın.
 - [Bordro Denetimi](https://korayoner.dev/bordro-denetim/): Bordronuzdaki kesinti satırlarını beklenen tutarla karşılaştırın. Fark varsa o rakamı hangi kümülatif matrahın ürettiğini gösterir.
-- [Çalışma Biçimi Karşılaştırma](https://korayoner.dev/calisma-bicimi-karsilastirma/): Aynı parayı maaşlı, şahıs işletmesi veya limited şirket olarak kazansanız elinizde ne kalır? Vergi, prim ve gider dahil dört senaryoyu yan yana karşılaştırın.
-- [Çıkış Takvimi](https://korayoner.dev/cikis-takvimi/): İşten ne zaman ayrılmalı? Kıdem tavanı, ihbar kademesi ve ödenek süresi eşiklerini kendi tarihlerinize göre tarar; hangi günün kaç lira değiştirdiğini söyler.
-- [Emekli Aylığı Hesaplama](https://korayoner.dev/emekli-ayligi-hesaplama/): Emekli aylığı hesaplama: prim gününüze ve kazancınıza göre aylık bağlama oranını (ABO), üç dönemin kısmi aylıklarını ve alt sınır aylığı hesaplayın.
-- [Emekli Çalışan Maaş Hesaplama](https://korayoner.dev/emekli-calisan-maas-hesaplama/): Emekli olup çalışanın net maaşı ve işverene maliyeti: SGDP %7,5 işçi, %22,5 işveren, işsizlik primi yok. Emekli olmayan çalışanla karşılaştırma, 2026.
-- [Emekli Zammı Hesaplama](https://korayoner.dev/emekli-zammi-hesaplama/): Ocak 2027 SSK ve Bağ-Kur zammı için Temmuz–Kasım 2026 enflasyonu açıklandı: birikim %9,49. Kalan 1 ay için senaryolar ve aylığınızın yeni tutarı.
-- [Fazla Mesai Ücreti Hesaplama](https://korayoner.dev/fazla-mesai-hesaplama/): Fazla mesai ücreti: %50 ve %25 zamlı saatlerin brüt karşılığı ve — asıl önemlisi — elinize geçen net. Aynı mesai ocakta ve aralıkta farklı para bırakır.
 - [İŞKUR Gençlik Programı Ödeme Hesaplama](https://korayoner.dev/iskur-genclik-programi-hesaplama/): İŞKUR Gençlik Programı ve NEET İşgücü Uyum Programı: günde 1.375 TL, ay ay ne kadar, 140 gün sınırı ne zaman dolar, hane geliri şartı ve emeklilik primi.
-- [İşsizlik Maaşı Hesaplama](https://korayoner.dev/issizlik-maasi-hesaplama/): İşsizlik maaşı hesaplama: son 4 aylık brüt kazanca ve prim gün sayısına göre aylık ödeneği, tavanı ve kaç ay alacağınızı hesaplayın.
 - [İşten Ayrılma Hesaplama](https://korayoner.dev/isten-ayrilma-hesaplama/): İşten ayrılınca eline ne zaman ne geçer? Fesih türüne göre kıdem, ihbar, yıllık izin, son ay ücreti ve işsizlik maaşı — tek ekranda, ödeme takvimiyle.
-- [İşveren Maliyeti Hesaplama](https://korayoner.dev/isveren-maliyeti-hesaplama/): Çalışan işverene ne kadara mal oluyor? Brüt ya da net ücretten aylık ve yıllık maliyet, SGK işveren payı ve prim indirimi (imalat dışı 2, imalat 5 puan), 2026.
 - [Kıdem Tazminatı Hesaplama](https://korayoner.dev/kidem-tazminati-hesaplama/): 2026 kıdem tazminatı hesaplama: güncel tavan, giydirilmiş brüt ücret, damga vergisi ve ihbar tazminatıyla gün gün hesaplayın, PDF rapor alın.
 - [Maaş Hesaplama](https://korayoner.dev/maas-hesaplama/): 2026 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2026 geçmiş yıllar ve netten brüte dahil.
 - [Memur Zammı Hesaplama](https://korayoner.dev/memur-zammi-hesaplama/): Ocak 2027 memur ve memur emeklisi zammı en az %7,44. Temmuz–Kasım 2026 enflasyonu %9,49; senaryolar, enflasyon farkı eşiği ve maaşınızın yeni tutarı.
 - [Ne Zaman Emekli Olurum?](https://korayoner.dev/ne-zaman-emekli-olurum/): EYT, 1999–2008 ya da 2008 sonrası: yaş, prim günü ve sigortalılık süresinden emeklilik tarihinizi, bağlayıcı şartı ve borçlanmanın etkisini hesaplar.
-- [Prim ve İkramiye Vergisi](https://korayoner.dev/prim-ikramiye-vergisi/): Prim, ikramiye ve bonusun net ne kadarı elinize geçer? Marjinal kesinti oranı, SGK tavanı etkisi ve hangi ayda almanın gerçekten fark ettiği — 2026 parametreleriyle.
-- [Rapor Parası Hesaplama](https://korayoner.dev/rapor-parasi-hesaplama/): SGK rapor parası (geçici iş göremezlik ödeneği) ne kadar? Hastalık, iş kazası ve doğum raporu; son 12 ayın kazancından günlük ödenek ve raporlu ayda elinize geçen.
-- [Reel Maaş Hesaplama](https://korayoner.dev/reel-maas-hesaplama/): Maaşınız enflasyona yenildi mi? İki tarihteki netinizi TÜFE ile karşılaştırın: alım gücü değişimi, olması gereken maaş ve asgari ücretin kaç katı.
 - [SGK İdari Para Cezası Hesaplama](https://korayoner.dev/sgk-idari-para-cezasi-hesaplama/): İşe giriş, işten ayrılış, işyeri bildirgesi, muhtasar ve denetim cezaları: 5510 m.102'ye göre tebliğ edilecek tutar, 30 ve 15 gün indirimleri, tavanlar.
-- [Sigortalılık Statüleri](https://korayoner.dev/sigortalilik-statuleri/): 4/a, 4/b, 4/c ve isteğe bağlı sigorta: kim hangi statüde, giriş tarihine göre emeklilik yaşı, prim günü ve 2026 primi. Kanun metninden, testli.
 - [Teklif Karşılaştırma](https://korayoner.dev/teklif-karsilastirma/): İki iş teklifini yıllık toplam net üzerinden karşılaştırın. Ocakta önde görünen teklif yılda geride kalabilir; araç bunu ölçüp söyler.
-- [Ücret–Kâr Payı Optimizasyonu](https://korayoner.dev/ucret-kar-payi-optimizasyonu/): Şirket ortağı gelirini ücret ve kâr payı arasında nasıl paylaştırmalı? Optimum ücreti hesaplar ve beyan eşiğindeki net kaybı uçurumunu gösterir.
 - [Zam Hesaplama](https://korayoner.dev/zam-hesaplama/): Brüt zam oranı net zam oranı değildir. Zammın elinize ne geçeceğini, hedeflediğiniz net için brütte ne istemeniz gerektiğini hesaplayın.
 
 ## Araçlar: Vergi & Belge
 
 - [Beyanname hesaplama](https://korayoner.dev/beyanname-hesaplama/): Beyanname vermem gerekir mi? Ücret, kira, menkul sermaye iradı ve serbest meslek gelirini birlikte değerlendirir, GVK m.86 sınırını uygular.
 - [Dilim Kayması Hesaplama](https://korayoner.dev/dilim-kaymasi-hesaplama/): Vergi dilimleri enflasyonla büyüseydi maaşınızdan ne kadar gelir vergisi kesilirdi? 2026 tarifesini üç ölçütle kendi ücretinizde ölçün.
-- [Engelli Araç ÖTV İstisnası Hesaplama](https://korayoner.dev/engelli-arac-otv-istisnasi-hesaplama/): Engelli raporuyla ÖTV'siz araç: 2.873.900 TL sınırı, %40 yerli katkı, 10 yıl kuralı. Uygun musunuz, ne kadar ödersiniz, MTV ve 5 yıl içinde satış.
-- [Fatura ve Teklif Merkezi](https://korayoner.dev/fatura-olusturma/): Teklif hazırlayın, tek tuşla faturaya çevirin. KDV, iskonto, tevkifat, müşteri defteri, belge arşivi ve tahsilat özeti.
-- [Gecikme Zammı Hesaplama](https://korayoner.dev/gecikme-zammi-hesaplama/): Vadesinde ödenmeyen vergi borcu bugün ne kadar oldu? GİB oran tablosuyla gecikme zammı: her oran dönemi ayrı, tam ay ve gün hesabıyla, 2010'dan bugüne.
-- [Gümrük Vergisi Hesaplama](https://korayoner.dev/gumruk-vergisi-hesaplama/): 2026 yurt dışı alışverişte ithalat maliyetini planlayın. Teklifteki vergi, kargo ve hizmet bedellerini ekleyin; telefon IMEI harcını hesaplayın.
-- [KDV Hesaplama](https://korayoner.dev/kdv-hesaplama/): KDV hesaplama aracı: KDV hariç tutara KDV ekleyin veya KDV dahil tutardan KDV'yi ayırın. %1, %10 ve %20 oranlarıyla anında KDV hesaplama.
 - [Kira Geliri Vergisi Hesaplama](https://korayoner.dev/kira-geliri-vergisi-hesaplama/): Kira geliri vergisi hesaplama: mesken istisnası, götürü ve gerçek gider karşılaştırması, işyeri stopaj mahsubu ve ödenecek vergi tek ekranda.
 - [Mali Takvim](https://korayoner.dev/mali-takvim/): Enflasyon açıklamaları, Ocak ve Temmuz zamları, MTV, emlak ve gelir vergisi son günleri. Hangi tarihin hangi hesabı değiştirdiği, takvime eklenebilir.
-- [MTV Hesaplama](https://korayoner.dev/mtv-hesaplama/): 2026 MTV hesaplama: motor hacmi, yaş ve değere göre taşıt vergisi. Elektrikli araçta kW bantları, 2018 öncesi tescilde (I/A) tarifesi, taksitler ve projeksiyon.
-- [Araç ÖTV Hesaplama](https://korayoner.dev/otv-hesaplama/): Araç ÖTV hesaplama: matraha göre ÖTV, KDV ve anahtar teslim fiyat. Hibritte elektrik motor gücü, şarjlıda menzil ve emisyon koşullarıyla.
-- [Serbest Meslek Makbuzu Hesaplama](https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/): Serbest meslek makbuzu hesaplama: brütten nete, netten brüte; %20 stopaj, KDV ve KDV tevkifatı dahil, 2026 oranlarıyla. Ücretsiz.
-- [Veraset ve İntikal Vergisi Hesaplama](https://korayoner.dev/veraset-ve-intikal-vergisi-hesaplama/): Miras ve bağışta 2026 veraset ve intikal vergisi: mirasçı başına pay, istisna, matrah ve vergi. Eş, çocuk ve ana-baba için yasal paylarla, 6 taksit planıyla.
 - [Vergi Kaması Hesaplama](https://korayoner.dev/vergi-kamasi-hesaplama/): İşveren maliyetinin ne kadarı vergi ve prim? Ortalama ve marjinal kamayı ücret ekseni boyunca hesaplar, zirveyi bulur ve kapalı formla doğrular.
 
 ## Araçlar: Kredi & Finans
 
-- [Altın mı, Dolar mı, Mevduat mı?](https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/): Aralık 2005'te 100.000 TL: altında 28,23 milyon TL, dolarda 3,77 milyon TL, mevduatta 2,51 milyon TL. Kendi tarihlerinizle, enflasyondan sonra hesaplayın.
-- [Başabaş ve Hedef Kâr](https://korayoner.dev/basabas-hesaplama/): Kaç satışla giderlerinizi karşılıyorsunuz? Komisyon dahil başabaş adedi, hedef kâr, kapasite kontrolü ve gerekli satış fiyatını hesaplayın.
 - [Birikim ve BES Hesaplama](https://korayoner.dev/birikim-hesaplama/): Nominal getiri yanıltır. Enflasyona göre reel getiri, BES devlet katkısı ve hak kazanma, hedef için aylık katkı ve birikimin kaç yıl yeteceği tek ekranda.
-- [Borç Kapatma Planı](https://korayoner.dev/borc-kapatma-plani/): Birden çok borcu ay ay simüle eder; çığ, kartopu ve asgari ödeme stratejilerini yarıştırır. Hangi borca önce saldıracağınızı ve kurtulan faizi gösterir.
-- [Borç mu, Birikim mi?](https://korayoner.dev/borc-mu-birikim-mi/): Fazladan paranız nereye gitmeli? Her hedefin vergi ve enflasyon sonrası gerçek getirisini hesaplar, acil durum fonu kısıtı altında aylık dağılımı çıkarır.
-- [Dava Harcı Hesaplama](https://korayoner.dev/dava-harci-hesaplama/): Dava açarken yatırılacak harç ve gider avansı, dava sonunda iki tarafın ödeyeceği masraf ve karşı vekâlet ücreti: 2026 tarifesi, kabul oranına göre.
-- [TCMB Döviz Kurları](https://korayoner.dev/doviz-kurlari/): 17 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 51,31 TL, euro 54,86 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.
 - [Enflasyon Hesaplama](https://korayoner.dev/enflasyon-hesaplama/): Geçmişteki bir tutar bugün kaç TL eder? 2005'ten bu yana aylık TÜFE ile iki tarih arası enflasyon, yıllık ortalama ve alım gücü kaybı.
-- [Erken Kapatma Analizi](https://korayoner.dev/erken-kapatma-analizi/): Elinizdeki parayla krediyi kapatmak mı, yatırım yapmak mı? Kararın tersine döndüğü getiri eşiğini ve erken ödeme tazminatının yasal sınırını hesaplar.
 - [Ev Almak mı Kiralamak mı](https://korayoner.dev/ev-almak-mi-kiralamak-mi/): Peşinatı yatırsaydınız ne olurdu? Kira ile satın almayı fark yatırımı, masraflar ve enflasyonla karşılaştırır; başabaş yılını ve başabaş kirayı bulur.
-- [Faiz Dönüştürücü](https://korayoner.dev/faiz-donusturucu/): Aylık faiz yıllık kaç eder? Aylık, yıllık, bileşik ve günlük faizi çevirin; kredi faizine vergiyi, mevduata stopajı ekleyip reel karşılığı görün.
-- [İşsiz Kalırsam Kaç Ay Dayanırım?](https://korayoner.dev/finansal-emniyet-testi/): İşsiz kalırsanız birikim, kıdem, ihbar ve işsizlik ödeneğiyle kaç ay dayanırsınız? Enflasyonla artan giderleri ay ay yürütür, eksik acil durum fonunu hesaplar.
-- [Finansal İkiz](https://korayoner.dev/finansal-ikiz/): Finansal hayatınızın dijital ikizi: gelir, gider, varlık ve borçlarınızdan 20 yıllık servet projeksiyonu. Üç senaryo ve en etkili değişken.
 - [Finansal Özgürlük Hesaplama](https://korayoner.dev/finansal-ozgurluk-hesaplama/): Planınız hangi olasılıkla tutar? Monte Carlo ile getiri ve enflasyonu birlikte rastgeleleştirir, başarı oranını ve sürdürülebilir çekimi hesaplar.
-- [İcra Masrafı Hesaplama](https://korayoner.dev/icra-masrafi-hesaplama/): İcra takibi açma masrafı ve borcu kapatma tutarı: tahsil harcı, vekâlet ücreti, kanuni faiz ve cezaevi harcı, ödemenin yapıldığı aşamaya göre. 2026 tarifesi.
-- [Kira Artışı Hesaplama](https://korayoner.dev/kira-artisi-hesaplama/): Aralık 2026'da yenilenen kiralarda yasal azami artış %31,13. Yeni kiranızı, sözleşmeden bugüne yasal kiranızı ve 2022'den beri her ayın oranını görün.
-- [Kira Getirisi Hesaplama](https://korayoner.dev/kira-getirisi-hesaplama/): Yatırımlık konut ne kazandırır? Brüt ve net kira getirisi, kira vergisi, amortisman süresi ve mevduatı yakalamak için gereken yıllık değer artışı.
-- [Kişisel Enflasyon](https://korayoner.dev/kisisel-enflasyon/): Kendi harcamanızdan kişisel enflasyonunuzu hesaplayın: hangi kalem kaç puan ekledi, zammınız yetti mi? Resmî oran bir sepet ortalamasıdır, sizinki değil.
 - [Kredi Hesaplama](https://korayoner.dev/kredi-hesaplama/): Bankanın ilan ettiği faiz ödeyeceğiniz maliyet değildir. KKDF, BSMV ve masraflarla yıllık maliyet oranı, ödeme planı, erken kapama ve ek ödeme senaryoları.
-- [Kart Borcu Rotası](https://korayoner.dev/kredi-karti-borcu-hesaplama/): Kredi kartı borcunuzu asgari ödeme, aylık bütçe ve hedef tarihle karşılaştırın. Ay ay kalan borcu, faiz ve vergiyi, gereken aylık ödemeyi görün.
-- [Nakit Akışı Analizi](https://korayoner.dev/nakit-akisi-analizi/): İşveren maliyetinden her gider kalemine kadar paranızın tüm akışı tek diyagramda. Her giderin ömür bedeli, tasarruf oranınız ve vergi kaması.
-- [Nakit Köprüsü](https://korayoner.dev/nakit-koprusu/): Kârlı işletme ne zaman nakitsiz kalır? 12 aylık satış, stok, tahsilat ve tedarikçi vadelerini birleştirin; gereken işletme sermayesini ve senaryoları hesaplayın.
-- [Ne Kadar Kredi Çekebilirim?](https://korayoner.dev/ne-kadar-kredi-cekebilirim/): Maaşımla ne kadar kredi çekebilirim? Gelirinizden ayırabileceğiniz taksitten KKDF ve BSMV dahil çekilebilecek ihtiyaç, taşıt ya da konut kredisi tutarı.
-- [Peşin mi, taksit mi?](https://korayoner.dev/pesin-mi-taksit-mi/): Peşin fiyatı üç taksit teklifiyle karşılaştırın. Peşinat, ücret, net getiri, enflasyon ve bütçeyle bugünkü maliyeti ve başa baş getiri oranını hesaplayın.
-- [TL mi Döviz mi? Başabaş Kur](https://korayoner.dev/tl-mi-doviz-mi-hesaplama/): Parayı TL mevduatta mı döviz mevduatında mı tutmalı? Faiz, stopaj ve kur makasıyla başabaş kuru hesaplayın: dolar vade sonunda ne kadar artarsa döviz kazanır.
-- [Vadeli Mevduat Faizi Hesaplama](https://korayoner.dev/vadeli-mevduat-hesaplama/): Vadeli mevduat faizi hesaplama: anapara, faiz oranı ve vadeye göre brüt faiz, stopaj kesintisi ve net getiri. Güncel stopaj oranlarıyla.
-- [Vekâlet Ücreti Hesaplama](https://korayoner.dev/vekalet-ucreti-hesaplama/): Karşı vekâlet ücreti, icra ve arabuluculuk ücreti: 2026-2027 AAÜT'ye göre nispi ve maktu tutar, kısmi kabul, tazminat ve usulden ret kuralları.
-- [Yatırım Fizibilitesi](https://korayoner.dev/yatirim-fizibilite-hesaplama/): Yatırımın net bugünkü değerini, iç verim oranını ve geri ödeme süresini hesaplayın. Yıllık nakit akışları, üç senaryo, grafik ve CSV raporuyla analiz edin.
 
 ## Yazılar: Maaş & Tazminat
 
@@ -189,13 +142,10 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [Bordro Motoru](https://korayoner.dev/bordro/): Koray Öner'in maaş araçlarını çalıştıran açık bordro motoru: 2020-2026 vergi dilimleri, asgari ücret, SGK tavanı, istisnalar, hesap adımları ve değişiklikler.
 - [Diyagramlar](https://korayoner.dev/diyagramlar/): İşverenin 100 lirası nereye gidiyor, net maaş yıl içinde neden düşüyor, kredi taksitinin ne kadarı faiz? Sitenin hesap motorlarından çizilen dört diyagram.
 - [Metodoloji](https://korayoner.dev/ev-almak-mi-kiralamak-mi/metodoloji/): Ev almakla kiralamayı dürüst karşılaştırmanın tek kuralı: fark yatırılır. Peşinatın fırsat maliyeti, geri dönmeyen masraflar, başabaş yılı ve 31 test.
-- [Metodoloji](https://korayoner.dev/fatura-olusturma/metodoloji/): Fatura Merkezi nasıl hesaplıyor, veri nerede duruyor? Kuruş aritmetiği, iskonto dağıtımı, tevkifat, VKN ve IBAN doğrulaması, 159 test.
-- [Metodoloji](https://korayoner.dev/finansal-emniyet-testi/metodoloji/): İşsiz kalınca dayanma süresi nasıl hesaplanıyor? Kıdem, ihbar, işsizlik ödeneği ve GSS kuralları, fiyat artışı, eksik fon formülleri ve sınırlar.
 - [Metodoloji](https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/): Monte Carlo nasıl kuruldu? Getiri ve enflasyonun korelasyonlu üretimi, Student-t birim varyans tuzağı, sequence-of-returns ve 40 test.
 - [Grafikler](https://korayoner.dev/grafikler/): Türkiye'de fiyatlar, enflasyon, faiz, kur, altın, asgari ücret ve büyüme 2005'ten bugüne, G20 ile. TCMB, TÜİK, BIS ve Dünya Bankası verisi.
 - [Emsaller](https://korayoner.dev/grafikler/emsaller/): Türkiye; enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede Brezilya, Meksika, Polonya, Güney Afrika ve diğer emsallerin arasında nerede? Açık veriyle.
 - [Metodoloji](https://korayoner.dev/kredi-hesaplama/metodoloji/): Kredi taksiti, KKDF ve BSMV, yıllık maliyet oranı ve erken kapama nasıl hesaplanıyor? Formüller, kuruş aritmetiği, 64 test ve oranların neden koda gömülmediği.
-- [Metodoloji](https://korayoner.dev/ucret-kar-payi-optimizasyonu/metodoloji/): Şirket ortağı için optimum ücret nasıl bulunur? Beyan eşiği uçurumu, ikiye bölmeyle çözüm, çekirdek tutarlılığı ve 34 test.
 - [Metodoloji](https://korayoner.dev/vergi-kamasi-hesaplama/metodoloji/): Vergi kaması nasıl ölçüldü? OECD tanımı, marjinal oranın kapalı formdan türetilmesi, SGK tavanı zirvesi ve 39 test.
 - [Metodoloji](https://korayoner.dev/zam-hesaplama/metodoloji/): Brüt zam oranı neden nete aynen yansımaz? Kümülatif matrah, SGK tavanı ve üç bölge. Pazarlık için geriye çözüm ve 40 test.
 - [Türkiye Veri Araştırmaları](https://veri.korayoner.dev/): Makroekonomi serileri, veri kataloğu ve açık API.
@@ -206,12 +156,16 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 ## Optional
 
 - [Koray Öner — Maaş, Vergi ve Finans Hesaplama Araçları](https://korayoner.dev/): Koray Öner'in sitesi: maaş, vergi, SGK, kira ve kredi için testli hesaplama araçları; mevzuat yazıları, yayımlanmış çalışmalar ve sosyal hesaplar.
-- [Araçlar](https://korayoner.dev/araclar/): Maaş ve tazminat, vergi ve belge, kredi ve finans için hesaplama araçları; kategoriye göre, güncelleme tarihi ve metodolojisiyle.
-- [Koray Öner — Turkish Payroll, Open Source and Research](https://korayoner.dev/en/): Koray Öner (Koray Oner) builds 67 Turkish payroll, tax and pension calculators, open-source database tools and research projects in Türkiye.
+- [Araçlar](https://korayoner.dev/araclar/): Dört panelde ücret, SGK, vergi ve birikim senaryolarını aylık verilerle karşılaştırın.
+- [Alım gücü ve birikim](https://korayoner.dev/araclar/birikim/): Aynı tutarı faizsiz TL, dolar ve aylık bileşik getiriyle izleyin. Alım gücünü korumak için gereken getiriyi hesaplayın.
+- [SGK ve işten ayrılma](https://korayoner.dev/araclar/sgk/): SGK prim tavanı ile kıdem tavanını ayrı izleyin. Aynı ücret ve hizmet süresi için iki farklı ayrılış tarihini kıyaslayın.
+- [Ücret ve bordro](https://korayoner.dev/araclar/ucret/): Net asgari ücretin seyrini fiyatlarla karşılaştırın. Kendi ücretiniz için aynı alım gücünü sağlayacak zammı bulun.
+- [Vergi ve beyan](https://korayoner.dev/araclar/vergi/): İlk dilimin üst sınırını, fiyatlarla birlikte artsaydı ulaşacağı düzey ve biriken matrahınızla karşılaştırın.
+- [Koray Öner — Turkish Payroll, Open Source and Research](https://korayoner.dev/en/): Koray Öner (Koray Oner) builds 20 Turkish payroll, tax and pension calculators, open-source database tools and research projects in Türkiye.
 - [Gizlilik Politikası](https://korayoner.dev/gizlilik/): Bu sitede hangi veriler işleniyor, hangi çerezler kullanılıyor ve haklarınız neler? Hesaplama verileriniz cihazınızdan çıkmaz.
 - [Hakkımda](https://korayoner.dev/hakkimda/): Koray Öner kimdir? Serbest çalışan yazılım geliştirici. Bordro ve vergi araçlarındaki her sayıyı yasal parametreden türetip her değişiklikte yeniden doğruluyor.
 - [İletişim](https://korayoner.dev/iletisim/): Koray Öner ile iletişim: hata bildirimi, yeni araç önerisi, işbirliği ve KVKK başvuruları için doğru kanallar.
-- [Çalışma dizini](https://korayoner.dev/koray-oner/): Koray Öner'in çalışmaları tek yerde: 67 hesaplama aracı, 88 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.
+- [Çalışma dizini](https://korayoner.dev/koray-oner/): Koray Öner'in çalışmaları tek yerde: 20 hesaplama aracı, 88 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.
 - [Kullanım Koşulları](https://korayoner.dev/kullanim-kosullari/): Hesaplama araçlarının kapsamı, doğruluk taahhüdü, sorumluluk sınırları ve lisans bilgileri. Araçlar bilgilendirme amaçlıdır.
 - [2026 Brüt–Net Tablosu](https://korayoner.dev/maas-hesaplama/brut-net-tablosu/): 2026 brüt net maaş tablosu: 35.000 TL'den 500.000 TL'ye kadar brüt maaşların net karşılıkları ve her tutar için ay ay bordro dökümü.
 - [Makaleler](https://korayoner.dev/makaleler/): Emeklilik, bordro, tazminat ve vergi konularında kaynağı gösterilen, güncel tutulan rehberler. Mevzuat değiştikçe güncellenir.

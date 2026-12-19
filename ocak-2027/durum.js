@@ -101,7 +101,7 @@ function kalemler() {
       aciklama: tamam
         ? "Temmuz–Aralık 2026 TÜFE birikimi; 5510 m.55."
         : ayAdi(AYLAR[0]) + "–" + ayAdi(t.sonAy) + " açıklandı: %" + yuzde(t.birikim) + ". Kalan " + t.kalan + " ay geçen yılın aynı aylarıyla.",
-      ne: aralikTufe, merci: "Kanundaki formül (5510 m.55)", baglanti: "emekli-zammi-hesaplama/"
+      ne: aralikTufe, merci: "Kanundaki formül (5510 m.55)", baglanti: "ne-zaman-emekli-olurum/#mod-artis"
     },
     {
       id: "memur", ad: "Memur ve memur emeklisi zammı", birim: "oran",
@@ -131,7 +131,7 @@ function kalemler() {
       durum: var2027 ? "kesin" : "bekleniyor",
       deger: var2027 ? a27.brut : a26.brut, net: var2027 ? a27.net : a26.net,
       aciklama: var2027 ? "2027 tutarı; net " + tl(a27.net, 2) + " TL." : "Bugün 2026 tutarı. Asgari Ücret Tespit Komisyonu Aralık'ta karar verir.",
-      ne: "2027-01-01", merci: "Asgari Ücret Tespit Komisyonu", baglanti: "asgari-ucret-zam-senaryosu/"
+      ne: "2027-01-01", merci: "Asgari Ücret Tespit Komisyonu", baglanti: "zam-hesaplama/#mod-asgari"
     },
     {
       id: "sgk", ad: "SGK prime esas kazanç tavanı", birim: "tl",

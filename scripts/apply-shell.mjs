@@ -5,6 +5,10 @@
  *   - <head>'de Atom akışı bağlantıları (rel="alternate"): her sayfada genel
  *     akış; yazılarda ve Makaleler sayfasında yazı akışı; araçlarda ve ana
  *     sayfada araç akışı. Kök yollu yazılır: her sayfada aynı satır.
+ *   - Alt hesabı olan araçlarda başlığın (hero) hemen altında mod sekmeleri
+ *     (scripts/emekli-araclar.json): "Ana hesap" ve her alt hesap için bir
+ *     sekme, alt hesabı açan çerçeve ve /modlar.js. 19 Aralık 2026'ya kadar
+ *     yayın betiği bunları her derlemede sayfaya ekliyordu; artık kaynakta.
  *   - <head>'de site içi arama modülü (/arama.js): başlıktaki "Ara"
  *     bağlantısını, Ctrl/Cmd+K ve "/" kısayollarını arama paletine bağlar.
  *     Dizin sayfaların kendisinden değil, derlemede manifestten kurulan bir
@@ -27,6 +31,10 @@ const KOK = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const M = JSON.parse(readFileSync(join(KOK, "content.json"), "utf8"));
 const BAS = "<!-- AKIS:BASLANGIC -->", BIT = "<!-- AKIS:BITIS -->";
 const ABAS = "<!-- ARAMA:BASLANGIC -->", ABIT = "<!-- ARAMA:BITIS -->";
+const MBAS = "<!-- MODLAR:BASLANGIC -->", MBIT = "<!-- MODLAR:BITIS -->";
+const PLAN = JSON.parse(readFileSync(join(KOK, "scripts/emekli-araclar.json"), "utf8"));
+const MODLAR = {};
+for (const m of Object.values(PLAN.modlar)) (MODLAR[m.ev] ??= []).push(m);
 
 function akislar(p) {
   const l = [AKISLAR[0]];
@@ -55,7 +63,26 @@ function blokYaz(html, bas, bit, blok, sonra) {
   return html.slice(0, yer) + "\n" + blok + html.slice(yer);
 }
 
+function modBlogu(liste, damga) {
+  const sekme = (href, ad, mod) => '<li><a class="mod-sekme" href="' + href + '"' + (mod ? ' data-mod="/modul/' + mod + '/"' : ' aria-current="true"') + ">" + ad + "</a></li>";
+  return MBAS + '<nav class="wrap mod-sekmeler" data-modlar aria-label="Hesap seçenekleri"><ul>' + sekme("#hesapla", "Ana hesap") +
+    liste.map((m) => sekme("#mod-" + m.kimlik, m.ad, m.kimlik)).join("") +
+    '</ul></nav><iframe class="mod-cerceve" hidden title="Hesap"></iframe><script src="/modlar.js' + damga + '" defer></script>' + MBIT;
+}
+
 export function kabuk(html, p) {
+  const ev = p.dosya.replace(/\/index\.html$/, "");
+  if (MODLAR[ev]) {
+    const damga = (html.match(/src="\/modlar\.js(\?v=[0-9a-f]+)"/) || [, ""])[1];
+    const blok = modBlogu(MODLAR[ev], damga);
+    const i = html.indexOf(MBAS), j = html.indexOf(MBIT);
+    if (i >= 0 && j > i) html = html.slice(0, i) + blok + html.slice(j + MBIT.length);
+    else {
+      const h = html.indexOf('<section class="hero"'), son = h < 0 ? -1 : html.indexOf("</section>", h);
+      if (son < 0) throw new Error("Mod sekmeleri için başlık bölümü yok: " + p.dosya);
+      html = html.slice(0, son + 10) + "\n    " + blok + html.slice(son + 10);
+    }
+  }
   html = blokYaz(html, BAS, BIT, akisBlogu(p), /\n[ \t]*<link rel="canonical"[^>]*>/);
   const damga = (html.match(/src="\/arama\.js(\?v=[0-9a-f]+)"/) || [, ""])[1];
   html = blokYaz(html, ABAS, ABIT, aramaBlogu(damga), BIT);

@@ -22,7 +22,7 @@
 (function (kok, fabrika) {
   if (typeof module === "object" && module.exports) {
     module.exports = fabrika(require("./yi-ufe-2026-09.json"), require("../../bordro/motor.js"),
-      require("../../finans/endeksleme-serileri.js"), require("../../mtv-hesaplama/tarife.js"));
+      require("../../finans/endeksleme-serileri.js"), require("../../finans/tasit-tarife.js"));
   } else {
     kok.YDO2027 = fabrika(kok.YI_UFE, kok.Bordro, kok.EndekslemeSerileri, kok.MtvTarife);
   }

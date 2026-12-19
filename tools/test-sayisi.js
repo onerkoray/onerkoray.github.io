@@ -19,18 +19,16 @@ var path = require("path");
 var cp = require("child_process");
 var KOK = path.dirname(__dirname);
 
-/* Aracın dizini -> bağlandığı test dosyaları. Fatura iki dosyayı ayrı ayrı da sayar. */
+/* Aracın dizini -> bağlandığı test dosyaları. Alt hesaplar modul/<kimlik>/ altında. */
 var ARACLAR = {
   "birikim-hesaplama": ["birikim-hesaplama/test.js"],
   "ev-almak-mi-kiralamak-mi": ["ev-almak-mi-kiralamak-mi/test.js"],
-  "fatura-olusturma": ["fatura-olusturma/test.js", "fatura-olusturma/arsiv-test.js"],
-  "finansal-ikiz": ["finans/ikiz-test.js"],
+  "modul/ikiz": ["finans/ikiz-test.js"],
   "finansal-ozgurluk-hesaplama": ["finansal-ozgurluk-hesaplama/test.js"],
-  "kisisel-enflasyon": ["finans/kisisel-enflasyon-test.js"],
+  "modul/sepet": ["finans/kisisel-enflasyon-test.js"],
   "kredi-hesaplama": ["kredi-hesaplama/test.js"],
-  "nakit-akisi-analizi": ["finans/nakit-akisi-test.js"],
-  "prim-ikramiye-vergisi": ["bordro/ek-odeme-test.js"],
-  "ucret-kar-payi-optimizasyonu": ["ucret-kar-payi-optimizasyonu/test.js"],
+  "modul/akis": ["finans/nakit-akisi-test.js"],
+  "modul/prim": ["bordro/ek-odeme-test.js"],
   "vergi-kamasi-hesaplama": ["vergi-kamasi-hesaplama/test.js"],
   "zam-hesaplama": ["zam-hesaplama/test.js"]
 };

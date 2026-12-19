@@ -242,7 +242,7 @@
       satir.push('<p><span class="em-rozet em-iyi">Şartlar doluyor</span> Borçlanmasız dolmayan şart borçlanmayla doluyor.</p>');
     } else {
       satir.push('<p><span class="em-rozet em-uyar">Tarih değişmiyor</span> Bağlayıcı şart ' + esc((sonra.enErken && sonra.enErken.bagli || "").toLowerCase()) +
-        ": borçlanma prim gününü artırır ama bu tarihi öne çekmez. Aylık tutarı artırabilir; bunun için <a href=\"../emekli-ayligi-hesaplama/\">emekli aylığı hesaplayıcısı</a>.</p>");
+        ": borçlanma prim gününü artırır ama bu tarihi öne çekmez. Aylık tutarı artırabilir; bunun için <a href=\"#mod-aylik\">emekli aylığı hesaplayıcısı</a>.</p>");
     }
     kutu.innerHTML = satir.join("") + ipucu;
   }

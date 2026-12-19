@@ -43,7 +43,7 @@
   <meta name="twitter:description" content="İşverenin 100 lirası nereye gidiyor, net maaş neden yıl içinde düşüyor, kredi taksitinin ne kadarı faiz.">
   <meta name="twitter:image" content="https://korayoner.dev/images/diyagramlar-koray-oner.png">
 
-  <link rel="stylesheet" href="../style.css?v=e1230ff7">
+  <link rel="stylesheet" href="../style.css?v=eab7be02">
   <link rel="stylesheet" href="diyagramlar.css?v=6f96d4c3">
 
   <script type="application/ld+json">
@@ -201,7 +201,7 @@
           </details>
           <figcaption class="dg-antet"><b>Şekil 1</b><span>Aylık brüt <span data-s="brutAy">66.060 TL</span> · kaynak: <a href="../bordro/">bordro/motor.js</a></span><span data-s="yil">2026</span></figcaption>
         </figure>
-        <p class="dg-arac">Kendi maaşınızla: <a href="../isveren-maliyeti-hesaplama/">işveren maliyeti hesaplama</a> · <a href="../maas-hesaplama/">brütten nete maaş</a> · <a href="../vergi-kamasi-hesaplama/">vergi kaması</a></p>
+        <p class="dg-arac">Kendi maaşınızla: <a href="../maas-hesaplama/#mod-maliyet">işveren maliyeti hesaplama</a> · <a href="../maas-hesaplama/">brütten nete maaş</a> · <a href="../vergi-kamasi-hesaplama/">vergi kaması</a></p>
       </div>
     </section>
 
@@ -330,14 +330,14 @@
         <dl class="dg-tanimlar">
           <div><dt>Parametreler</dt><dd><span data-s="yil">2026</span> bordro parametreleri: asgari ücret, SGK tavanı, prim oranları ve gelir vergisi tarifesi, <a href="../bordro/">Bordro Motoru</a>'nun parametre dosyasından. Dayanaklar motorun <a href="../bordro/#metodoloji">metodoloji sayfasında</a>.</dd></div>
           <div><dt>Temsili maaş</dt><dd>Asgari ücretin 1, 2, 3 ve 5 katı; yıl boyu aynı brüt, tek işveren, ücret dışı gelir yok. Ülke ortalaması değil: kademeler istisnanın, dilimlerin ve SGK tavanının nerede devreye girdiğini göstermek için seçildi.</dd></div>
-          <div><dt>İşveren primi</dt><dd>İndirimsiz hesaplandı. 5510 sayılı Kanun m.81/ı prim indirimini alan işverende işveren payı daha düşüktür ve çalışana kalan pay biraz artar. Kendi durumunuz için <a href="../isveren-maliyeti-hesaplama/">işveren maliyeti aracı</a> teşviki seçtirir.</dd></div>
+          <div><dt>İşveren primi</dt><dd>İndirimsiz hesaplandı. 5510 sayılı Kanun m.81/ı prim indirimini alan işverende işveren payı daha düşüktür ve çalışana kalan pay biraz artar. Kendi durumunuz için <a href="../maas-hesaplama/#mod-maliyet">işveren maliyeti aracı</a> teşviki seçtirir.</dd></div>
           <div><dt>Kredi</dt><dd>Eşit taksitli plan. Aylık maliyet oranı = akdi faiz × (1 + KKDF + BSMV); taksit bu oranla kurulur, her ay kalan borca işleyen maliyet faiz, KKDF ve BSMV'ye ayrılır. Tahsis ücreti ve sigorta taksite girmediği için şekilde yok; kredi aracının yıllık maliyet oranı onları da sayar.</dd></div>
           <div><dt>Kesinti eğrisi</dt><dd>Asgari ücretin 1 ile 40 katı arası, logaritmik ölçekte eşit aralıklı noktalar ve SGK tavanının kendisi. Son liradan kesilen pay, aylık brüte 1 TL eklenince yıllık kesintinin artışının on ikide biri. İşveren primi dahil değil: eğri çalışanın bordrosunu anlatır.</dd></div>
           <div><dt>Doğrulama</dt><dd>Sayfa <a href="https://korayoner.dev/diyagramlar/hesap.js">diyagramlar/hesap.js</a>'ten üretilir; <a href="https://korayoner.dev/diyagramlar/test.js">diyagramlar/test.js</a> her rakamı ikinci bir yoldan yeniden kurar: akışlar toplamı korur, aylık katmanlar brüte, kredi satırları taksite eşit; taksit anüite formülüyle, tavan asgari ücret × 9 ile sınanır. Sayfadaki metin hesapla ayrışırsa CI kırmızı yanar.</dd></div>
         </dl>
         <ul class="dg-ilgili" aria-label="İlgili araçlar ve sayfalar">
           <li><a href="../maas-hesaplama/">Brütten nete maaş</a></li>
-          <li><a href="../isveren-maliyeti-hesaplama/">İşveren maliyeti</a></li>
+          <li><a href="../maas-hesaplama/#mod-maliyet">İşveren maliyeti</a></li>
           <li><a href="../kredi-hesaplama/">Kredi hesaplama</a></li>
           <li><a href="../vergi-kamasi-hesaplama/">Vergi kaması</a></li>
           <li><a href="../grafikler/">Ekonomi grafikleri</a></li>
@@ -392,6 +392,6 @@
   <script src="hesap.js?v=89895642" defer></script>
   <script src="cizim.js?v=09efea06" defer></script>
   <script src="diyagramlar.js?v=eaf03a38" defer></script>
-  <script src="../script.js?v=69d7b30b" defer></script>
+  <script src="../script.js?v=90a0b140" defer></script>
 </body>
 </html>

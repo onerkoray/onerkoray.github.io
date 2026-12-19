@@ -78,7 +78,7 @@ for (const d of sayfalar) {
     if (u.origin !== SITE) continue;
     let yol = decodeURIComponent(u.pathname).replace(/^\//, "");
     const hedef = yol === "" || yol.endsWith("/") ? yol + "index.html" : yol;
-    if (!existsSync(join(KOK, hedef)) && !/^pagefind\//.test(yol)) kirik.push(d + " → " + h);
+    if (!existsSync(join(KOK, hedef)) && !/^(?:pagefind|api\/paneller)\//.test(yol)) kirik.push(d + " → " + h);
     const tu = SITE + "/" + yol.replace(/index\.html$/, "");
     if (tu !== taban) { if (!gelen.has(tu)) gelen.set(tu, new Set()); gelen.get(tu).add(d); }
   }
@@ -87,7 +87,7 @@ kirmizi("kırık iç bağlantı yok", [...new Set(kirik)]);
 
 /* 4. Tarih eşitliği. */
 const M = JSON.parse(oku("content.json"));
-const ana = oku("index.html") + oku("tools/diger-arac-kartlari.txt"), kart = {};
+const ana = oku("index.html") + oku("tools/arac-kartlari.txt"), kart = {};
 for (const m of ana.matchAll(/<li class="project-card[^"]*"[^>]*>[\s\S]*?<h3><a href="([^"]+)"[\s\S]*?card-updated">[^<]*<time datetime="([\d-]+)"/g)) kart[SITE + "/" + m[1].replace(/^\.?\//, "")] = m[2];
 const liste = {};
 for (const m of oku("makaleler/index.html").matchAll(/href="([a-z0-9-]+\/)"[\s\S]{0,1500}?(?:Güncelleme|Yayın)[^<]*<time datetime="([\d-]+)"/g)) if (!liste[SITE + "/makaleler/" + m[1]]) liste[SITE + "/makaleler/" + m[1]] = m[2];
@@ -120,10 +120,9 @@ kirmizi("her URL'de tarihler birebir aynı", tarih);
    ScholarlyArticle, yazar ve iki tarih. DOI'si yayinlar/yayin.js'te kayıtlı
    yazı: ScholarlyArticle + sameAs DOI. Bilinçli istisnalar aşağıda. */
 const LD_ISTISNA = {
-  "https://korayoner.dev/doviz-kurlari/": "veri sayfası: Dataset (her gece şablondan yazılır)",
   "https://korayoner.dev/maas-hesaplama/brut-net-tablosu/": "maaş aracının tablo alt sayfası; uygulama ana araçta"
 };
-const KATEGORI_ISTISNA = { "https://korayoner.dev/fatura-olusturma/": "BusinessApplication" };
+const KATEGORI_ISTISNA = {};
 const DOI = Object.fromEntries((await import("node:module")).createRequire(import.meta.url)("../yayinlar/yayin.js").CALISMALAR
   .filter((c) => c.sayfa).map((c) => [SITE + "/" + c.sayfa.replace(/\/$/, "") + "/", c.doi]));
 const ldHata = [];
