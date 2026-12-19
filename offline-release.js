@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "4ffd71bba0239bb2",
+  "version": "888ed8a942c84817",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -20,7 +20,7 @@ self.offlineRelease = {
     "/favicon.svg?v=a93f7b1e",
     "/apple-touch-icon.png?v=f37ad915",
     "/manifest.webmanifest",
-    "/style.css?v=04aeafe5",
+    "/style.css?v=e1230ff7",
     "/yazi/inter-latin-wght-normal.woff2",
     "/yazi/inter-latin-ext-wght-normal.woff2",
     "/yazi/jetbrains-mono-latin-wght-normal.woff2",
@@ -44,7 +44,7 @@ self.offlineRelease = {
     "/home.js?v=41cf33a5",
     "/maas-hesaplama/",
     "/maas-hesaplama/favicon.svg?v=3a70d32f",
-    "/arac-bilesenleri.css?v=e5f4a746",
+    "/arac-bilesenleri.css?v=d59a649d",
     "/senaryo.css?v=54d3cf50",
     "/finans/profil.js?v=6c4b3529",
     "/finans/profil-kopru.js?v=b7e6ab34",
