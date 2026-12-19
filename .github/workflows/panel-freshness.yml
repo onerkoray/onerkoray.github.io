@@ -9,6 +9,9 @@ on:
       - '.github/workflows/panel-freshness.yml'
 permissions:
   contents: read
+concurrency:
+  group: panel-freshness-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   kontrol:
     runs-on: ubuntu-latest
@@ -17,6 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - run: node scripts/panel-issue-test.cjs
       - run: node scripts/panel-check.mjs
       - name: Revizyon ve güncellik regresyon testi
         run: |
@@ -25,3 +29,27 @@ jobs:
           git diff --exit-code
       - if: github.event_name != 'push'
         run: node scripts/panel-check.mjs --live
+
+  takip:
+    needs: kontrol
+    if: >-
+      always() && github.ref == 'refs/heads/main' &&
+      (needs.kontrol.result == 'failure' ||
+       (needs.kontrol.result == 'success' && github.event_name != 'push'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/panel-issue.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        env:
+          RESULT: ${{ needs.kontrol.result }}
+        with:
+          script: |
+            await require('./scripts/panel-issue.cjs')({github,context,result:process.env.RESULT});
