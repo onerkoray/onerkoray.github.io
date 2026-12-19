@@ -18,5 +18,10 @@ jobs:
         with:
           persist-credentials: false
       - run: node scripts/panel-check.mjs
+      - name: Revizyon ve güncellik regresyon testi
+        run: |
+          npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+          node scripts/panel-regression.mjs
+          git diff --exit-code
       - if: github.event_name != 'push'
         run: node scripts/panel-check.mjs --live
