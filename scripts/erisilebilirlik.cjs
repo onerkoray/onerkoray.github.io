@@ -77,11 +77,12 @@ async function inspect(browser, origin, { url, viewport, colorScheme }) {
         const h = document.querySelector(".site-header");
         return getComputedStyle(h).position === "sticky" && h.getBoundingClientRect().top === 0;
       });
-      await link.evaluate((a, h) => scrollBy(0, a.getBoundingClientRect().top - h + 8), height);
+      await link.evaluate((a, h) => scrollBy(0, a.getBoundingClientRect().top - h + 18), height);
       await page.waitForFunction(() => {
         const a = document.querySelector('.home-kimlik a[href$="yayin-ilkeleri/#kaynaklar"]');
         const r = a.getBoundingClientRect();
-        return r.height >= 24 && [r.top + 1, r.bottom - 1].every(y =>
+        const toggle = document.querySelector(".site-header .dizin-ac").getBoundingClientRect();
+        return toggle.bottom <= 0 && r.height >= 24 && [r.top + 1, r.bottom - 1].every(y =>
           a.contains(document.elementFromPoint(r.left + r.width / 2, y)));
       });
       await link.focus();
