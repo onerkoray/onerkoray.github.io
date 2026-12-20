@@ -42,4 +42,15 @@ function panelRows(series, range) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = {panelMonths, panelRows};
+function reelOzet(row) {
+  const keys=['wageIndex','capIndex','taxIndex','cashIndex'];
+  const names=['Net asgari ücret','SGK tavanı','İlk dilim sınırı','Faizsiz TL'];
+  const gains=keys.filter(k=>row[k]>=100.005);
+  const loss=keys.filter(k=>row[k]<=99.995);
+  if(!gains.length && !loss.length)return 'Dört göstergede de reel değişim sıfıra yakın.';
+  const k=gains.length===1?gains[0]:keys.reduce((a,b)=>Math.abs(row[a]-100)>=Math.abs(row[b]-100)?a:b);
+  const amount=Math.abs(row[k]-100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  return names[keys.indexOf(k)]+' reel olarak %'+amount+(row[k]>100?' arttı.':' azaldı.')+
+    (gains.length===1&&loss.length===3?' Diğer üç gösterge enflasyonun gerisinde kaldı.':'');
+}
+if (typeof module !== 'undefined') module.exports = {panelMonths, panelRows, reelOzet};

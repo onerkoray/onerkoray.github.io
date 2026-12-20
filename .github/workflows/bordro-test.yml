@@ -1456,7 +1456,9 @@ jobs:
         # CLS, 160 karakteri aşan 28 açıklama ve telefonda 24 px altı dokunma
         # alanları hiçbir kontrole takılmadan yayına çıkmıştı. Bir önceki
         # adımın kurduğu site-dist ağacını başsız Chrome'da ölçer.
-        run: node tools/yayin-kalite-test.js
+        run: |
+          node scripts/ekonomi.mjs
+          node tools/yayin-kalite-test.js
 
       - name: Tüm sayfalarda erişilebilirlik ve ilk yükleme bütçesi (açık/koyu, masaüstü/mobil)
         timeout-minutes: 25

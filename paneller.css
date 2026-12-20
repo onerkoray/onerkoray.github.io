@@ -1,5 +1,10 @@
 [data-paneller] svg{color:var(--accent);display:block;max-width:320px}[data-paneller] a{color:var(--text);text-decoration:none}[data-paneller] a:hover{text-decoration:underline}[data-paneller] a:last-child{color:var(--accent);font-size:.93rem}[data-paneller] .konu-izgara>div{min-width:0}[data-paneller] strong{font-size:1.12rem}[data-paneller] [data-fark]{margin:0 0 1rem}[data-paneller]{margin:1.5rem 0}[data-paneller] .konu-izgara>div{padding:1.2rem;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}[data-paneller] small,[data-paneller] output{display:block;margin:.5rem 0}[data-paneller] output{font-size:1.55rem;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums}[data-paneller] select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.35rem .6rem;border-radius:.35rem}[data-paneller] option{color:CanvasText;background:Canvas}[data-paneller] .donem{display:flex;flex-wrap:wrap;align-items:end;gap:1rem}
-[data-paneller] select{display:block;margin-top:.35rem;min-height:42px}
+[data-paneller] select{display:block;margin-top:.35rem;min-height:44px;border:1px solid var(--border-2);border-radius:var(--radius-sm);padding:.5rem .8rem;background-color:var(--bg);color:var(--text);font:inherit;cursor:pointer}
+[data-paneller] .donem label{font-size:.94rem;font-weight:550}
+@media not (forced-colors:active){
+ [data-paneller] .donem select,.lab .lab-controls select{appearance:none;padding-right:2.3rem;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 1.14rem center,right .84rem center;background-size:.32rem .32rem;background-repeat:no-repeat}
+}
+[data-paneller] .donem select:is(:hover,:focus-visible),.lab .lab-controls select:is(:hover,:focus-visible){border-color:var(--brand-strong)}
 [data-paneller] button{min-height:42px;cursor:pointer}
 [data-paneller] [role=status]{font-size:.86rem;color:var(--text-muted);margin:1rem 0}
 .panel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--text-muted)}
@@ -48,7 +53,7 @@
 .reel-satir>*:nth-last-child(-n+2){text-align:right}
 .reel-eksen{position:relative;height:1.25rem}
 .reel-eksen::before{content:"";position:absolute;inset:0 auto 0 50%;border-left:1px solid currentColor}
-.reel-eksen i{width:0;position:absolute;top:25%;height:50%;left:50%;background:var(--text)}
+.reel-eksen i{width:0;position:absolute;top:25%;height:50%;left:50%;background:var(--brand-strong)}
 .reel-eksen .eksi{left:auto;right:50%;background:var(--text-muted)}
 [data-paneller] .reel-kiyas small a,[data-paneller] .reel-kiyas .reel-satir a{color:var(--text);text-decoration:underline;text-underline-offset:.2em}
 .reel-kiyas small{display:block}
@@ -237,3 +242,5 @@
 
 .lab-bridge{display:block;margin-block:.5rem;color:var(--text-muted)}
 .lab .lab-bridge a{color:var(--text);text-underline-offset:.2em}
+
+.reel-kiyas .reel-ozet{color:var(--text);font-size:1rem;font-weight:550;line-height:1.5;margin:.65rem 0}
