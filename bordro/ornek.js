@@ -209,13 +209,14 @@
       b.type = "button";
       b.setAttribute("aria-pressed", String(m.ay === a.ay));
       b.disabled = d[i] === 0;
-      b.setAttribute("aria-label", m.ayAdi + (d[i] === 0 ? ": bordro yok" : ": net " + nf.format(m.net) + (m.dilimGecisi ? ", yeni dilim %" + Math.round(m.dilim * 100) : "")));
+      var ayrinti = m.ayAdi + (d[i] === 0 ? ": bordro yok" : ": net " + nf.format(m.net) + (m.dilimGecisi ? ", yeni dilim %" + Math.round(m.dilim * 100) : ""));
       var ust = el("span", "bi-ay-deger", d[i] === 0 ? "—" : kisa(m.net));
       var kol = el("span", "bi-ay-kol"), dol = el("span", "bi-ay-dolgu");
       dol.style.height = (d[i] === 0 ? 0 : Math.max(4, m.net / enYuksek * 100)).toFixed(1) + "%";
       kol.appendChild(dol);
       if (m.dilimGecisi) { var t = el("span", "bi-ay-dilim", "%" + Math.round(m.dilim * 100)); kol.appendChild(t); }
       b.appendChild(ust); b.appendChild(kol); b.appendChild(el("span", "bi-ay-ad", m.ayAdi.slice(0, 3)));
+      b.setAttribute("aria-label", b.textContent + ", " + ayrinti);
       b.addEventListener("click", function () { ay.value = String(i); hesapla(); });
       kap.appendChild(b);
     });

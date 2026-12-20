@@ -521,9 +521,9 @@
     bag.textContent = "Bağlantıyı kopyala";
     svgDugme.textContent = "SVG indir";
     avifDugme.textContent = "AVIF indir";
-    bag.setAttribute("aria-label", ad + " grafik bağlantısını kopyala");
-    svgDugme.setAttribute("aria-label", ad + " grafiğini SVG olarak indir");
-    avifDugme.setAttribute("aria-label", ad + " grafiğini AVIF olarak indir");
+    bag.setAttribute("aria-label", bag.textContent + " · " + ad);
+    svgDugme.setAttribute("aria-label", svgDugme.textContent + " · " + ad);
+    avifDugme.setAttribute("aria-label", avifDugme.textContent + " · " + ad);
     avifDugme.hidden = typeof Worker !== "function" || typeof WebAssembly !== "object" || typeof Image.prototype.decode !== "function";
     elle.readOnly = true;
     elle.hidden = true;

@@ -51,7 +51,9 @@ function kopyala(dir=''){
   copyFileSync(f,join(out,f));
  }
 }
+import {paketle} from "./paketle.mjs";
 kopyala();
+paketle(out);
 
 verifyPanels(feed);
 writePanelFiles(put);

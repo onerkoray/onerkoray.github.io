@@ -184,7 +184,7 @@ def kontroller_html(gyol, girinti):
                  '<span class="theme-toggle-label">%s</span></button><div class="palette-pop" hidden>%s</div></div>'
                  % (palet, palet, renk, dugmeler))
     parca.append('<a class="theme-toggle" href="/hakkimda/" hreflang="tr">TR</a>' if ingilizce
-                 else '<a class="theme-toggle" href="/en/" hreflang="en" aria-label="English">EN</a>')
+                 else '<a class="theme-toggle" href="/en/" hreflang="en" aria-label="EN · English">EN</a>')
     tema = ("Change theme", "System") if ingilizce else ("Temayı değiştir", "Sistem")
     parca.append('<button class="theme-toggle" type="button" id="themeToggle" aria-label="%s">'
                  '<span class="theme-toggle-icon" aria-hidden="true"></span>'

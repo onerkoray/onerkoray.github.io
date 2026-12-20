@@ -437,3 +437,50 @@
     });
   });
 })();
+
+/* Yatay kaydırılan tabloları klavyeyle de erişilebilir kıl. */
+(function () {
+  var selector = ".table-scroll, .table-wrap, .tablo-genis, .kira-tablo-kap";
+  function update(table) {
+    var box = table.closest(selector);
+    if (!box || box.hasAttribute("tabindex") && !box.hasAttribute("data-scroll-focus")) return;
+    if ((box.scrollWidth > box.clientWidth || box.scrollHeight > box.clientHeight) && box.clientWidth) {
+      box.setAttribute("data-scroll-focus", "");
+      box.tabIndex = 0;
+    } else {
+      box.removeAttribute("tabindex");
+      box.removeAttribute("data-scroll-focus");
+    }
+  }
+  var observer = window.ResizeObserver && new ResizeObserver(function (entries) {
+    entries.forEach(function (entry) { update(entry.target); });
+  });
+  function scan() {
+    document.querySelectorAll("table").forEach(function (table) {
+      if (!table.closest(selector)) return;
+      update(table);
+      if (observer) observer.observe(table);
+    });
+  }
+  scan();
+  window.addEventListener("load", scan, { once: true });
+})();
+
+// Dizin kapakları yalnızca görünür alana yaklaşınca indirilir.
+(function () {
+  var covers = document.querySelectorAll("img[data-cover]");
+  function load(image) {
+    image.src = image.dataset.cover;
+    image.removeAttribute("data-cover");
+  }
+  if (!covers.length) return;
+  if (!window.IntersectionObserver) return covers.forEach(load);
+  var observer = new IntersectionObserver(function (items) {
+    items.forEach(function (item) {
+      if (!item.isIntersecting) return;
+      observer.unobserve(item.target);
+      load(item.target);
+    });
+  }, {rootMargin: "160px"});
+  covers.forEach(function (image) { observer.observe(image); });
+})();

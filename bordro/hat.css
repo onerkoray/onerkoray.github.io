@@ -2,7 +2,7 @@
    İçerik tools/diyagram.js ile motordan üretilir; burada yalnız çizim.
    Renkler site tokenlarından; vurgu yalnız seçili hatta ve etkin adımda. */
 
-.tk-bolum, .bh-bolum { --hat-cizgi: var(--rule); --hat-vurgu: var(--marka); }
+.tk-bolum, .bh-bolum { --hat-cizgi: var(--rule); --hat-vurgu: var(--brand-strong); }
 
 .tk-bas { max-width: 46rem; }
 .tk-ust {
