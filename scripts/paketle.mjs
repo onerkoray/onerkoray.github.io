@@ -31,13 +31,21 @@ export function paketle(root) {
     write(url, data);
     return url;
   }
+  const mark = "data:image/svg+xml;base64," + Buffer.from(read("logo.svg")).toString("base64");
   function page(file) {
     const url = new URL(file, origin);
     let html = read(file);
-    // Tema ve izin betikleri ile arama modülü kendi yürütme sırasını korur.
+    // Erken tema betiği ve arama modülü ayrı kalır. Defer betiklerinin kendi sırası korunur.
     const resolve = name => new URL(name,url).pathname;
+    // Küçük marka işaretini HTML ile gönder. Manifest ve sayfa aynı SVG'yi kullansın.
+    html = html.replace(/(<img class="brand-mark" src=")([^"]+)"/g, (tag, start, name) =>
+      resolve(name) === "/logo.svg" ? start + mark + '"' : tag);
+    const icon = /<link rel="icon" href="([^"]*favicon\.svg)(?:\?[^"]*)?"[^>]*>/;
+    const ico = /<link rel="icon" href="[^"]*favicon\.ico(?:\?[^"]*)?"[^>]*>/g;
+    html = html.replace(ico, icon.test(html) ? "" : '<link rel="icon" href="/favicon.svg" type="image/svg+xml">')
+      .replace(icon, (tag, name) => resolve(name) === "/favicon.svg" ? '<link rel="icon" href="/favicon.svg" type="image/svg+xml">' : tag);
     const scripts = /<script src="([^"]+\.js(?:\?v=[\da-f]+)?)" defer><\/script>/g;
-    const list = [...html.matchAll(scripts)].filter(m=>resolve(m[1])!=="/onay.js" && new URL(m[1],url).origin===origin);
+    const list = [...html.matchAll(scripts)].filter(m=>new URL(m[1],url).origin===origin);
     if (list.length) {
       const src = pack(list.map(m=>resolve(m[1])), "js");
       const indices = new Set(list.map(m=>m.index));
