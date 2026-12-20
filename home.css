@@ -324,6 +324,9 @@
 #eko-real .power-period input { flex:1; background:transparent; padding:0; accent-color:var(--brand-strong); cursor:pointer; }
 .power-period span { min-width:5rem; text-align:right; }
 .power-export button { font:600 .92rem var(--font-body); color:var(--brand-contrast); background:var(--brand); border:1px solid transparent; border-radius:var(--radius-sm); cursor:pointer; padding:.75rem 1rem; min-height:44px; }
+.power-export [data-pdf]::before { content:"↓"; margin-right:.55rem; }
+.power-export [data-html] { background:var(--bg); color:var(--brand-strong); border-color:var(--border-2); }
+.power-export [role=status] { color:var(--text-muted); font-size:.85rem; }
 .power-export button:disabled { opacity:.65; cursor:not-allowed; }
 .power-export button:hover { text-decoration:underline; }
 .power-export { margin-bottom:1rem; }
