@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 90 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 20 Dec 2026 12:47:13 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 17:02:16 GMT</lastBuildDate>
+    <item>
+      <title>Ekonomi Grafikleri: Enflasyon, Faiz, Kur</title>
+      <link>https://korayoner.dev/grafikler/</link>
+      <guid>https://korayoner.dev/grafikler/</guid>
+      <pubDate>Sat, 26 Sep 2026 09:57:20 GMT</pubDate>
+      <dcterms:modified>2026-12-20T20:02:16+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Türkiye'de fiyatlar, enflasyon, faiz, kur, altın, asgari ücret ve büyüme 2005'ten bugüne, G20 ile. TCMB, TÜİK, BIS ve Dünya Bankası verisi.</description>
+    </item>
     <item>
       <title>5 günlük raporun kaç gününü SGK öder?</title>
       <link>https://korayoner.dev/makaleler/hastalik-raporu-kac-gun-odenir/</link>
@@ -105,15 +114,6 @@
       <dcterms:modified>2026-12-17T18:23:24+00:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Türkiye; enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede Brezilya, Meksika, Polonya, Güney Afrika ve diğer emsallerin arasında nerede? Açık veriyle.</description>
-    </item>
-    <item>
-      <title>Ekonomi Grafikleri: Enflasyon, Faiz, Kur</title>
-      <link>https://korayoner.dev/grafikler/</link>
-      <guid>https://korayoner.dev/grafikler/</guid>
-      <pubDate>Sat, 26 Sep 2026 09:57:20 GMT</pubDate>
-      <dcterms:modified>2026-12-17T16:51:14+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Türkiye'de fiyatlar, enflasyon, faiz, kur, altın, asgari ücret ve büyüme 2005'ten bugüne, G20 ile. TCMB, TÜİK, BIS ve Dünya Bankası verisi.</description>
     </item>
     <item>
       <title>Kıdem ve İhbar Tazminatı Hesaplama 2026</title>
