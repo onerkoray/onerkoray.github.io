@@ -2407,21 +2407,7 @@ html:root body { font-family: var(--font-body); }
   .calculator-page .hero .hero-inner h1 { max-width:32ch; letter-spacing:-.045em; }
   .calc .panel input:not([type=radio],[type=checkbox],[type=range],[type=button],[type=submit]),
   .calc .panel select { background-color:var(--bg); }
-  .wrap:has(> #results #maas-yil-karsilastirma) .maas-ornekleri { display:flex; flex-wrap:wrap; gap:.4rem; }
-  .maas-ornekleri button.chip { padding:.35rem .6rem; border:1px solid var(--border-2); background:var(--bg); border-radius:6px; }
-  .maas-ornekleri button.chip:hover { color:var(--brand); border-color:currentColor; }
 }
-@media screen and (min-width:960px) {
-  .calc .wrap:has(> #results #maas-yil-karsilastirma) {
-    display:grid; grid-template-columns:minmax(0, 34fr) minmax(0, 66fr);
-    align-items:start; column-gap:2rem; grid-template-rows:repeat(7,auto) 1fr;
-  }
-  .calc .wrap:has(> #results #maas-yil-karsilastirma) > * { grid-column:1; min-width:0; }
-  .calc .wrap > #results:has(#maas-yil-karsilastirma) {
-    grid-column:2; grid-row:1/10; margin-top:0; border-top:3px solid var(--brand);
-  }
-  .calc .wrap:has(> #results #maas-yil-karsilastirma) .panel-q label { display:block; margin-bottom:.55rem; }
-  .calc .wrap:has(> #results #maas-yil-karsilastirma) > .year-row { flex-wrap:wrap; }
-  .calc .wrap:has(> #results #maas-yil-karsilastirma) .year-note { flex-basis:100%; }
+@media screen and (min-width:861px) {
   body .site-header .site-nav > ul > li > a[aria-current="page"]:not(.kd-brand) { box-shadow:none; border-radius:0; }
 }
