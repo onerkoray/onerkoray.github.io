@@ -258,6 +258,8 @@ function baslat() {
      açılışta /ara/ sayfasına gider, burada komut paletine bağlanır. Kutu
      varken menüdeki "Ara" gizlenir (style.css bölüm 17). */
   document.querySelectorAll(".site-header .ara-dugme").forEach((b) => {
+    const label = b.querySelector(".theme-toggle-label");
+    if (label) label.textContent = document.documentElement.lang === "en" ? "Search" : "Ara";
     if (/Mac|iPhone|iPad/.test(navigator.platform)) {
       const k = b.querySelector("kbd");
       if (k) k.textContent = "⌘ K";

@@ -90,58 +90,84 @@
   });
 })();
 
-/* Okuma katmanı: üstte ilerleme çizgisi, geniş ekranda kenarda "Bu yazıda"
-   dizini. Dizin sayfadaki h2[id] başlıklarından kurulur; okunan bölüm
-   işaretlenir. Geniş tablo ya da grafik dizinin hizasına gelince dizin
-   kenara çekilir, içeriğin üstüne binmez. */
+/* Metindeki kalıcı bağlantıları koru, eksik bölüm hedeflerini tamamla. */
 (function () {
-  "use strict";
-  var govde = document.querySelector(".ed-body");
-  if (!govde) return;
-  var basliklar = Array.prototype.filter.call(govde.querySelectorAll("h2[id]"), function (h) { return h.textContent.trim(); });
-
-  var cizgi = document.createElement("div");
-  cizgi.className = "ed-ilerleme";
-  cizgi.setAttribute("aria-hidden", "true");
-  document.body.appendChild(cizgi);
-
-  var dizin = null, baglar = [];
-  if (basliklar.length >= 4) {
-    dizin = document.createElement("nav");
-    dizin.className = "ed-dizin";
-    dizin.setAttribute("aria-label", "Bu yazıda");
-    var ad = document.createElement("p");
-    ad.textContent = "Bu yazıda";
-    var ol = document.createElement("ol");
-    basliklar.forEach(function (h) {
-      var li = document.createElement("li"), a = document.createElement("a");
-      a.href = "#" + h.id;
-      a.textContent = h.textContent.trim();
-      li.appendChild(a); ol.appendChild(li); baglar.push(a);
-    });
-    dizin.appendChild(ad); dizin.appendChild(ol);
-    document.body.appendChild(dizin);
-  }
-
-  var genisler = govde.querySelectorAll(".tablo-genis, .table-scroll, .ed-grafik, figure"), bekliyor = false;
-  function olc() {
-    bekliyor = false;
-    var r = govde.getBoundingClientRect(), boy = r.height - window.innerHeight;
-    var oran = boy > 0 ? Math.min(1, Math.max(0, -r.top / boy)) : 0;
-    cizgi.style.transform = "scaleX(" + oran.toFixed(4) + ")";
-    if (!dizin) return;
-    var etkin = -1;
-    basliklar.forEach(function (h, i) { if (h.getBoundingClientRect().top < window.innerHeight * 0.3) etkin = i; });
-    baglar.forEach(function (a, i) { if (i === etkin) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-    var d = dizin.getBoundingClientRect(), cakisiyor = r.top > window.innerHeight * 0.6 || r.bottom < d.bottom;
-    for (var i = 0; i < genisler.length && !cakisiyor; i++) {
-      var g = genisler[i].getBoundingClientRect();
-      if (g.right > d.left - 8 && g.bottom > d.top && g.top < d.bottom) cakisiyor = true;
+  'use strict';
+  const body = document.querySelector('.ed-body');
+  if (!body) return;
+  const headings = [...body.querySelectorAll('h2')].filter(h =>
+    h.textContent.trim() && !h.closest('details,[hidden],nav,aside'));
+  if (headings.length < 3) return;
+  const wide = matchMedia('(min-width: 1240px)');
+  const nav = document.createElement('nav');
+  nav.className = 'ed-dizin';
+  nav.setAttribute('aria-label','Yazı bölümleri');
+  const box = document.createElement('details');
+  const title = document.createElement('summary');
+  title.textContent = 'Bu yazıda';
+  const count = document.createElement('span');
+  count.textContent = headings.length+' bölüm';
+  title.append(count);
+  const list = document.createElement('ol');
+  const links = headings.map((h,i)=>{
+    if (!h.id) {
+      let id='bolum-'+(i+1);
+      while (document.getElementById(id)) id+='-alt';
+      h.id=id;
     }
-    dizin.classList.toggle("ed-dizin-gizli", cakisiyor);
+    const li=document.createElement('li'), a=document.createElement('a');
+    a.href='#'+encodeURIComponent(h.id);
+    a.textContent=h.textContent.trim();
+    li.append(a);
+    list.append(li);
+    a.addEventListener('click',event=>{
+      if (wide.matches || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      box.open=false;
+      h.tabIndex=-1;
+      h.focus({preventScroll:true});
+    });
+    return a;
+  });
+  box.append(title,list);
+  nav.append(box);
+  body.before(nav);
+  const meta = document.querySelector('.ed-article-hero .ed-meta');
+  if (meta) {
+    const duration = document.createElement('span');
+    duration.textContent = '·  Yaklaşık '+Math.max(1, Math.ceil(body.textContent.trim().split(/\s+/).length/220))+' dk okuma';
+    meta.append(duration);
   }
-  function iste() { if (!bekliyor) { bekliyor = true; window.requestAnimationFrame(olc); } }
-  window.addEventListener("scroll", iste, { passive: true });
-  window.addEventListener("resize", iste);
-  olc();
+  let waiting=false;
+  const figures=body.querySelectorAll('.table-scroll, .ed-grafik, figure, table');
+  function update(){
+    waiting=false;
+    if(!wide.matches) return;
+    const bounds=body.getBoundingClientRect(), rail=nav.getBoundingClientRect();
+    const hide=bounds.top>innerHeight*.85 || bounds.bottom<rail.bottom ||
+      [...figures].some(node=>{
+        const r=node.getBoundingClientRect();
+        return r.right>rail.left-10 && r.bottom>rail.top && r.top<rail.bottom;
+      });
+    nav.classList.toggle('ed-dizin-gizli',hide && !nav.contains(document.activeElement));
+    if(hide || !box.open) return;
+    let current=-1;
+    headings.forEach((h,i)=>{ if(h.getBoundingClientRect().top<=innerHeight*.3) current=i; });
+    links.forEach((a,i)=>{
+      if(i===current) a.setAttribute('aria-current','location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  function schedule(){
+    if(!waiting && wide.matches){ waiting=true; requestAnimationFrame(update); }
+  }
+  function layout(){
+    box.open=wide.matches;
+    nav.classList.remove('ed-dizin-gizli');
+    update();
+  }
+  layout();
+  wide.addEventListener('change',layout);
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule);
+  box.addEventListener('toggle',schedule);
 })();
