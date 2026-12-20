@@ -7,6 +7,7 @@ const path = require("node:path");
 const { once } = require("node:events");
 const { chromium } = require("playwright-core");
 const { server, measure, within } = require("./yayin-olcum.cjs");
+const ui = require("./arayuz-test.cjs");
 const axe = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 // --live yalnızca sabit üretim adresine gider. site-dist sayfa listesini sağlar.
 const live = process.argv.includes("--live");
@@ -15,6 +16,9 @@ const routes = fs.readdirSync(root, { recursive: true })
   .map(name => name.split(path.sep).join("/"))
   .filter(name => name === "404.html" || /(^|\/)index\.html$/.test(name))
   .map(name => "/" + name.replace(/index\.html$/, "")).sort();
+const articles = new Set(routes.filter(url => /^\/makaleler\/[^/]+\/$/.test(url) &&
+  fs.readFileSync(path.join(root, url.slice(1), "index.html"), "utf8").includes("ed-body")));
+let sections = 0;
 const sizes = [[1366, 900], [390, 844]];
 const themes = ["light", "dark"];
 const tasks = routes.flatMap(url => sizes.flatMap(([width, height]) =>
@@ -152,6 +156,13 @@ async function inspect(browser, origin, { url, viewport, colorScheme }) {
         a.getBoundingClientRect().top >= document.querySelector(".site-header").getBoundingClientRect().bottom),
         "Kaynaklar bağlantısı üst menünün altında");
     }
+    if (url === "/") {
+      await ui.search(page, live);
+      await ui.salary(page);
+    }
+    const links = articles.has(url) ? await ui.contents(page, url === ui.article) : 0;
+    if (errors.size) throw Error([...errors].join(" | "));
+    sections += links;
     results.push(budget);
   } finally {
     await page.context().close();
@@ -161,6 +172,7 @@ async function inspect(browser, origin, { url, viewport, colorScheme }) {
 async function main() {
   assert.ok(within([14, 199999]) && !within([15, 199999]) && !within([14, 200000]));
   for (const url of ["/", "/bordro/", "/404.html"]) assert.ok(routes.includes(url), url + " eksik");
+  assert.ok(articles.has(ui.article), "Bölüm geçişi için örnek makale eksik");
   const executablePath = [process.env.CHROME, "/usr/bin/google-chrome", "/usr/bin/chromium",
     "C:/Program Files/Google/Chrome/Application/chrome.exe"].find(p => p && fs.existsSync(p));
   assert.ok(executablePath, "CHROME ile tarayıcı yolunu belirtin");
@@ -195,6 +207,7 @@ async function main() {
     }
     await Promise.all(Array.from({ length: live ? 2 : 4 }, worker));
     console.log(routes.length, "sayfa,", tasks.length, "tarama,", failed, "hata");
+    console.log("Arama ve maaş grafiği,", articles.size, "makale,", sections, "bölüm kontrolü");
     console.log("En yüksek", Math.max(...results.map(r => r[0])), "istek,", Math.max(...results.map(r => r[1])), "bayt");
     if (failed || results.length !== tasks.length) process.exitCode = 1;
   } finally {
