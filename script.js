@@ -438,28 +438,32 @@
   });
 })();
 
-/* Yatay kaydırılan tabloları klavyeyle de erişilebilir kıl. */
+/* Yalnızca taşan tablo, grafik ve kod alanlarını sekme sırasına ekle. */
 (function () {
-  var selector = ".table-scroll, .table-wrap, .tablo-genis, .kira-tablo-kap";
-  function update(table) {
-    var box = table.closest(selector);
-    if (!box || box.hasAttribute("tabindex") && !box.hasAttribute("data-scroll-focus")) return;
-    if ((box.scrollWidth > box.clientWidth || box.scrollHeight > box.clientHeight) && box.clientWidth) {
-      box.setAttribute("data-scroll-focus", "");
+  var selector = ".table-scroll, .table-wrap, .tablo-genis, .kira-tablo-kap, pre, " +
+    ".grafik-kap, .ed-grafik-kap, .sk-sarmal, .ih-sarmal, .bt-sarmal, .ss-kaydir, " +
+    ".kl-tablo, .fi-duyarlilik, .na-omur, .ke-katki";
+  var managed = new WeakSet();
+  function update(box) {
+    if (box.hasAttribute("tabindex") && !managed.has(box)) return;
+    var style = getComputedStyle(box);
+    var x = box.scrollWidth > box.clientWidth && /auto|scroll/.test(style.overflowX);
+    var y = box.scrollHeight > box.clientHeight && /auto|scroll/.test(style.overflowY);
+    if ((x || y) && box.clientWidth) {
+      managed.add(box);
       box.tabIndex = 0;
-    } else {
+    } else if (managed.has(box)) {
       box.removeAttribute("tabindex");
-      box.removeAttribute("data-scroll-focus");
+      managed.delete(box);
     }
   }
   var observer = window.ResizeObserver && new ResizeObserver(function (entries) {
     entries.forEach(function (entry) { update(entry.target); });
   });
   function scan() {
-    document.querySelectorAll("table").forEach(function (table) {
-      if (!table.closest(selector)) return;
-      update(table);
-      if (observer) observer.observe(table);
+    document.querySelectorAll(selector).forEach(function (box) {
+      update(box);
+      if (observer) observer.observe(box);
     });
   }
   scan();

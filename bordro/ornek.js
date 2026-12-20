@@ -216,7 +216,7 @@
       kol.appendChild(dol);
       if (m.dilimGecisi) { var t = el("span", "bi-ay-dilim", "%" + Math.round(m.dilim * 100)); kol.appendChild(t); }
       b.appendChild(ust); b.appendChild(kol); b.appendChild(el("span", "bi-ay-ad", m.ayAdi.slice(0, 3)));
-      b.setAttribute("aria-label", b.textContent + ", " + ayrinti);
+      b.setAttribute("aria-description", ayrinti);
       b.addEventListener("click", function () { ay.value = String(i); hesapla(); });
       kap.appendChild(b);
     });

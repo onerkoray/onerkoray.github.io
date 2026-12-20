@@ -7,7 +7,7 @@ const cacheName = prefix + version;
 const allowedPages = new Set(pages);
 const allowedAssets = new Set(assets.filter((url) => !url.endsWith("/")));
 const installedAt = "/__offline_saved_at__";
-const fallbackCss = assets.find((url) => url.startsWith("/style.css?v=")) || "/style.css";
+const fallbackCss = assets.find((url) => url.startsWith("/style.css?v=") || (url.startsWith("/paket/") && url.endsWith(".css"))) || "/style.css";
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {

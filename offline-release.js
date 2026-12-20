@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "7f169e6722e475ff",
+  "version": "7c4b0774da9795e9",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -37,7 +37,7 @@ self.offlineRelease = {
     "/images/makale/eski-kiraci-yeni-kiraci-kira-farki-kart.svg",
     "/paneller.js?v=8b548d94",
     "/images/koray-oner-portre.jpg",
-    "/script.js?v=c0b93e2a",
+    "/script.js?v=7899f926",
     "/live.js?v=5740cf9e",
     "/bordro/parametreler.js?v=c65ed265",
     "/bordro/motor.js?v=2de19617",
