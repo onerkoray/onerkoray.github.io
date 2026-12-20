@@ -248,9 +248,7 @@ $('[data-copy]').onclick=()=>{touched=true;alternate(true);compareCases()};
 
 function render(){
   const range=chosen();
-  for(const link of root.querySelectorAll('.lab-nav a')){
-    link.hash='donem='+start.value+'_'+end.value;
-  }
+  bindExplorer(bridge,root,start.value,end.value);
   for(const opt of start.options)opt.disabled=opt.value>=end.value;
   for(const opt of end.options)opt.disabled=opt.value<=start.value;
   const last=months.indexOf(end.value);
@@ -388,18 +386,16 @@ async function sync(){
     feed=data;
     months=available;
     source='Panel API';
-    if(!touched){end.value=months.at(-1);period(12);sample()}
+    if(!touched){
+      bridge=panelBridge(location.hash,months);
+      [start.value,end.value]=bridge.selected;
+      sample();
+    }
   }catch{source='Yayın kaydı · API doğrulanamadı'}
   render();
 }
-end.value=months.at(-1);
-period(12);
-const [from,to]=location.hash.slice(1).replace(/^donem=/,'').split('_');
-if(months.includes(from)&&months.includes(to)&&from<to){
-  start.value=from;
-  end.value=to;
-  touched=true;
-}
+let bridge=panelBridge(location.hash,months);
+[start.value,end.value]=bridge.selected;
 sample();
 render();
 sync().then(loadLedger);

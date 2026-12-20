@@ -42,9 +42,7 @@ function chart(section,values,unit) {
 
 function render(){
   const a=start.value, b=end.value;
-  for(const link of document.querySelectorAll('.lab-nav a,.panel-grid h3 a,.panel-grid .lab-open')){
-    link.hash='donem='+a+'_'+b;
-  }
+  bindExplorer(bridge,document,a,b);
   const range=months.filter(m=>m>=a&&m<=b);
   box.querySelector('[data-year]').disabled=months.indexOf(b)<12;
   for(const opt of start.options) opt.disabled=opt.value>=b;
@@ -58,8 +56,6 @@ function render(){
     const section=compare.parentElement;
     section.querySelector('p').textContent=label(a)+' – '+label(b)+' · '+n+' ay. '+(previous?
       'Önceki dönem '+label(months[prior])+' – '+label(a)+'.':'Önceki '+n+' ay için yeterli veri yok.');
-    const begin=a.split('-'), finish=b.split('-');
-    section.querySelector('[data-baglam]').hash='g=bis-tufe-yillik-tr,bis-politika-faizi-tr&s=aylik&b='+begin[0]+'&p='+Number(begin[1])+'&e='+finish[0]+'&q='+Number(finish[1]);
     const keys=['wageIndex','capIndex','taxIndex','cashIndex'];
     const limit=Math.max(1,...keys.map(k=>Math.abs(y[k]-100)));
     keys.forEach((key,i)=>{
@@ -67,7 +63,6 @@ function render(){
       const bar=row.querySelector('i');
       bar.style.width=(Math.abs(delta)<.005?0:50*Math.abs(delta)/limit)+'%';
       bar.className=delta<0?'eksi':'arti';
-      row.querySelector('a').hash='donem='+a+'_'+b;
       row.children[2].textContent=previous?pct(previous[key]-100):'—';
       row.lastElementChild.textContent=pct(delta);
     });
@@ -127,8 +122,9 @@ box.querySelector('[data-download]').onclick=()=>{
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
 start.onchange=end.onchange=plot.onchange=render;
-end.value=months.at(-1);
-year();
+let bridge=panelBridge(box.querySelector('[data-reel]')?location.hash:'',months);
+[start.value,end.value]=bridge.selected;
+render();
 
 async function update(){
   try {
@@ -137,13 +133,17 @@ async function update(){
     const next=await res.json();
     const available=panelMonths(next);
     if(!months.every(m=>available.includes(m))) throw Error();
-    const follow=end.value===feed.through && months.indexOf(end.value)-months.indexOf(start.value)===12;
+    const follow=!bridge.range && end.value===feed.through && months.indexOf(end.value)-months.indexOf(start.value)===12;
     for(const m of available.filter(m=>!months.includes(m))){
       for(const select of [start,end]) select.add(new Option(label(m),m),select.options[0]);
     }
     feed=next;
     months=available;
     source='Panel API · TCMB ve Bordro Motoru';
+    if(bridge.range && start.value===bridge.selected[0] && end.value===bridge.selected[1]){
+      bridge=panelBridge(location.hash,months);
+      [start.value,end.value]=bridge.selected;
+    }
     if(follow) {
       end.value=feed.through;
       year();

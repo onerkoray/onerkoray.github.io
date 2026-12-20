@@ -60,7 +60,7 @@ function initialComparison(){
  const caption=date(ms.at(-13))+' – '+date(ms.at(-1))+' · 12 ay. '+(prev?'Önceki dönem '+date(ms.at(-25))+' – '+date(ms.at(-13))+'.':'Önceki 12 ay için yeterli veri yok.');
  const rows=['wageIndex','capIndex','taxIndex','cashIndex'].map((key,i)=>
   '<div class="reel-satir"><a href="/araclar/'+labs[i].slug+'/">'+['Net asgari ücret','SGK tavanı','İlk dilim sınırı','Faizsiz TL'][i]+'</a><span class="reel-eksen" aria-hidden="true"><i></i></span><span>'+(prev?pct(prev[key]-100):'—')+'</span><strong>'+pct(current[key]-100)+'</strong></div>').join('');
- return '<section class="reel-kiyas"><h2>Enflasyondan sonra ne değişti?</h2><p>'+caption+'</p><div class="reel-satir"><span>Gösterge</span><span>Önceki</span><span>Seçilen</span></div><div data-reel>'+rows+'</div><small>Çizginin solu reel kaybı, sağı artışı gösterir. <a data-baglam href="https://veri.korayoner.dev/gezgin#g=bis-tufe-yillik-tr,bis-politika-faizi-tr">TÜFE ile politika faizini karşılaştır →</a></small></section>';
+ return '<section class="reel-kiyas"><h2>Enflasyondan sonra ne değişti?</h2><p>'+caption+'</p><div class="reel-satir"><span>Gösterge</span><span>Önceki</span><span>Seçilen</span></div><div data-reel>'+rows+'</div><small>Çizginin solu reel kaybı, sağı artışı gösterir. <span data-donem-not></span> <a data-baglam href="https://veri.korayoner.dev/gezgin#g=bis-tufe-yillik-tr,bis-politika-faizi-tr">TÜFE ile politika faizini karşılaştır →</a></small></section>';
 }
 function panelHTML(full){
  const cards=panels.map(([name,label,field],i)=>{
@@ -95,8 +95,8 @@ const damga=s=>createHash('sha256').update(s.replace(/\r\n/g,'\n')).digest('hex'
 const out={};
 const sar=s=>'(() => {\n'+s+'\n})();\n';
 out['paneller.css']=css+read('scripts/analiz.css')+read('scripts/lab.css');
-out['paneller.js']=sar(read('scripts/panel-model.js')+'\n'+read('scripts/paneller.js'));
-out['laboratuvar.js']=sar(['panel-model.js','lab-model.js','panel-age.js','laboratuvar.js'].map(f=>read('scripts/'+f)).join('\n'));
+out['paneller.js']=sar(read('scripts/panel-bridge.js')+'\n'+read('scripts/panel-model.js')+'\n'+read('scripts/paneller.js'));
+out['laboratuvar.js']=sar(['panel-bridge.js','panel-model.js','lab-model.js','panel-age.js','laboratuvar.js'].map(f=>read('scripts/'+f)).join('\n'));
 const V=Object.fromEntries(Object.entries(out).map(([f,s])=>[f,damga(s)]));
 const stilBagi='<link rel="stylesheet" href="/paneller.css?v='+V['paneller.css']+'">';
 const panelBlok=full=>panelHTML(full).replace('src="/paneller.js"','src="/paneller.js?v='+V['paneller.js']+'"');
