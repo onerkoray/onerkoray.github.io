@@ -27,7 +27,7 @@
 var fs = require("fs");
 var os = require("os");
 var path = require("path");
-var http = require("http");
+var olcum = require("../scripts/yayin-olcum.cjs");
 var cp = require("child_process");
 
 var KOK = path.resolve(__dirname, "..");
@@ -122,24 +122,7 @@ async function tarayici() {
   var CHROME = [process.env.CHROME, "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser",
     "C:/Program Files/Google/Chrome/Application/chrome.exe"].filter(function (p) { return p && fs.existsSync(p); })[0];
   if (!CHROME) { ok("Chrome bulundu (CHROME ortam değişkeni)", false); return; }
-  var TUR = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
-    ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".xml": "application/xml" };
-  var sunucu = http.createServer(function (q, s) {
-    var yol = decodeURIComponent(q.url.split(/[?#]/)[0]);
-    var p = path.join(DIST, yol);
-    if (!p.startsWith(DIST)) { s.writeHead(403); return s.end(); }
-    if (yol.endsWith("/")) p = path.join(p, "index.html");
-    fs.readFile(p, function (h, d) {
-      if (h) { s.writeHead(404); return s.end(); }
-      var headers = { "Content-Type": TUR[path.extname(p)] || "application/octet-stream" };
-      if (/\.(html|css|js|svg|json)$/.test(p)) {
-        headers["Content-Encoding"] = "gzip";
-        d = require("node:zlib").gzipSync(d);
-      }
-      s.writeHead(200, headers);
-      s.end(d);
-    });
-  });
+  var sunucu = olcum.server(DIST);
   await new Promise(function (r) { sunucu.listen(0, "127.0.0.1", r); });
   var kok = "http://127.0.0.1:" + sunucu.address().port + "/";
   var port = 9600 + Math.floor(Math.random() * 150);
@@ -199,13 +182,9 @@ async function tarayici() {
       }
       ok("/" + liste[s] + " CLS " + en.top.toFixed(3), en.top < CLS_SINIRI, en.kaynak);
       // Önbelleksiz ilk görünüm, etkileşim öncesi aynı kökenden gelen sıkıştırılmış gövdeler.
-      var butce = await js(`(function () {
-        var dosyalar = performance.getEntriesByType("navigation").concat(performance.getEntriesByType("resource"))
-          .filter(function (e) { return e.name.startsWith(location.origin + "/"); });
-        return [dosyalar.length, dosyalar.reduce(function (n, e) { return n + e.encodedBodySize; }, 0)];
-      })()`);
+      var butce = await js("(" + olcum.measure.toString() + ")()");
       ok("/" + liste[s] + " ilk yükleme " + JSON.stringify(butce),
-        butce && butce[0] > 1 && butce[0] < 15 && butce[1] > 0 && butce[1] < 200000,
+        butce && olcum.within(butce),
         "15 istek ve 200.000 bayt altında kalmalı");
       if (liste[s] === "") {
         var dizin = await js(`(function () {

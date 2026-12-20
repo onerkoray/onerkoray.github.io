@@ -1,0 +1,100 @@
+// node scripts/erisilebilirlik.cjs — scripts/publish.mjs sonrasında çalışır.
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const { once } = require("node:events");
+const { chromium } = require("playwright-core");
+const { server, measure, within } = require("./yayin-olcum.cjs");
+const axe = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+const root = path.resolve(__dirname, "../site-dist");
+const routes = fs.readdirSync(root, { recursive: true })
+  .map(name => name.split(path.sep).join("/"))
+  .filter(name => name === "404.html" || /(^|\/)index\.html$/.test(name))
+  .map(name => "/" + name.replace(/index\.html$/, "")).sort();
+const sizes = [[1366, 900], [390, 844]];
+const themes = ["light", "dark"];
+const tasks = routes.flatMap(url => sizes.flatMap(([width, height]) =>
+  themes.map(colorScheme => ({ url, viewport: { width, height }, colorScheme }))));
+const results = [];
+let failed = 0;
+
+async function inspect(browser, origin, { url, viewport, colorScheme }) {
+  const page = await browser.newPage({ viewport, colorScheme, serviceWorkers: "block", reducedMotion: "reduce" });
+  const errors = new Set();
+  try {
+    page.setDefaultTimeout(15000);
+    await page.route("**/*", route => {
+      const req = route.request();
+      return req.url().startsWith(origin + "/") && req.method() === "GET" ? route.continue() : route.abort();
+    });
+    page.on("pageerror", error => errors.add(error.message));
+    page.on("response", res => {
+      if (res.status() >= 400) errors.add(res.status() + " " + new URL(res.url()).pathname);
+    });
+    await page.goto(origin + url);
+    if (url === "/bordro/") {
+      await page.waitForSelector("#mevzuat-vergi-kaynak a");
+      assert.ok(await page.locator("#mevzuat-tutarlar a").count() >= 5, "Bordro kaynakları eksik");
+    }
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(350);
+    const budget = await page.evaluate(measure);
+    results.push(budget);
+    if (!within(budget)) errors.add(budget[0] + " istek, " + budget[1] + " bayt");
+    const theme = await page.evaluate(() => {
+      const pref = document.documentElement.dataset.theme;
+      return pref && pref !== "auto" ? pref : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    });
+    assert.equal(theme, colorScheme);
+    await page.evaluate(axe);
+    const findings = await page.evaluate(async () => {
+      const report = await axe.run(document, {
+        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] },
+        resultTypes: ["violations"]
+      });
+      if (!report.passes.length) throw Error("axe taraması sonuç üretmedi");
+      return report.violations.map(v => v.id + " " + v.nodes.slice(0, 3).map(n => n.target.join(" ")).join(", "));
+    });
+    for (const finding of findings) errors.add(finding);
+    if (errors.size) throw Error([...errors].join(" | "));
+  } finally {
+    await page.context().close();
+  }
+}
+
+async function main() {
+  assert.ok(within([14, 199999]) && !within([15, 199999]) && !within([14, 200000]));
+  for (const url of ["/", "/bordro/", "/404.html"]) assert.ok(routes.includes(url), url + " eksik");
+  const executablePath = [process.env.CHROME, "/usr/bin/google-chrome", "/usr/bin/chromium",
+    "C:/Program Files/Google/Chrome/Application/chrome.exe"].find(p => p && fs.existsSync(p));
+  assert.ok(executablePath, "CHROME ile tarayıcı yolunu belirtin");
+  const host = server(root);
+  host.listen(0, "127.0.0.1");
+  await once(host, "listening");
+  const origin = "http://127.0.0.1:" + host.address().port;
+  let browser;
+  try {
+    browser = await chromium.launch({ executablePath });
+    const queue = tasks.values();
+    async function worker() {
+      for (const task of queue) {
+        try { await inspect(browser, origin, task); }
+        catch (error) {
+          failed++;
+          if (failed <= 30) console.error(task.url, task.viewport.width, task.colorScheme, error.message.slice(0, 400));
+        }
+      }
+    }
+    await Promise.all(Array.from({ length: 4 }, worker));
+    console.log(routes.length, "sayfa,", tasks.length, "tarama,", failed, "hata");
+    console.log("En yüksek", Math.max(...results.map(r => r[0])), "istek,", Math.max(...results.map(r => r[1])), "bayt");
+    if (failed || results.length !== tasks.length) process.exitCode = 1;
+  } finally {
+    host.close();
+    await browser?.close();
+  }
+}
+
+main().catch(error => { console.error(error.message); process.exitCode = 1; });
