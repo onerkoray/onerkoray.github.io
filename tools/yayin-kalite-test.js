@@ -193,6 +193,23 @@ async function tarayici() {
         if (top < CLS_SINIRI) break;
       }
       ok("/" + liste[s] + " CLS " + en.top.toFixed(3), en.top < CLS_SINIRI, en.kaynak);
+      if (liste[s] === "") {
+        var dizin = await js(`(function () {
+          var btn = document.querySelector(".dizin-ac");
+          var box = document.getElementById("dizin-menu");
+          if (!btn || !box || !box.hidden) return false;
+          btn.click();
+          var rect = box.getBoundingClientRect();
+          var acik = btn.getAttribute("aria-expanded") === "true" &&
+            rect.width > 0 && rect.left >= 0 && rect.right <= innerWidth + 1 &&
+            rect.top >= 0 && rect.bottom <= innerHeight + 1;
+          box.querySelector("a").focus();
+          document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape"}));
+          return acik && box.hidden && btn.getAttribute("aria-expanded") === "false" &&
+            document.activeElement === btn;
+        })()`);
+        ok(ad + " konu menüsü görünür, Escape odağı geri verir", dizin === true);
+      }
       if (cihazlar[c][3]) {
         var kucuk = (await js(KUCUK)) || [];
         if (kucuk.length) ok("/" + liste[s] + " dokunma alanları", false, kucuk.slice(0, 4).map(function (o) { return o.ad + " " + o.w + "×" + o.h; }).join(" | "));

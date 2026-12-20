@@ -58,10 +58,10 @@
   <meta name="twitter:description" content="Koray Öner'in sitesi: maaş, vergi, SGK, kira ve kredi için testli hesaplama araçları; mevzuat yazıları, yayımlanmış çalışmalar ve sosyal hesaplar.">
   <meta name="twitter:image" content="https://korayoner.dev/images/koray-oner-kapak.png">
 
-  <link rel="stylesheet" href="style.css?v=01049350">
+  <link rel="stylesheet" href="style.css?v=4e64c1b3">
   <link rel="stylesheet" href="live.css?v=dfc18218">
   <link rel="stylesheet" href="makaleler/editoryal.css?v=d3451b9e">
-  <link rel="stylesheet" href="home.css?v=dd5fcbd8">
+  <link rel="stylesheet" href="home.css?v=24776b5d">
 
   <script type="application/ld+json">
 {
@@ -520,7 +520,7 @@
          tamamen gizler. Bu geçersiz kılma olmadan sayfa boş görünüyordu. -->
     <style>.reveal{opacity:1 !important;transform:none !important}</style>
   </noscript>
-  <link rel="stylesheet" href="/paneller.css?v=acd7ea12">
+  <link rel="stylesheet" href="/paneller.css?v=92a0a948">
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">İçeriğe geç</a>
@@ -560,9 +560,9 @@
         <div class="hero-copy">
           <p class="eyebrow">Koray Öner · Yazılım geliştirici</p>
           <h1 id="hero-title">Bordro, sosyal güvenlik ve finans</h1>
-          <p class="lede">Türkiye’de ücret, emeklilik, vergi ve finans kararlarını inceliyorum. Hesaplama araçları, mevzuat yazıları ve araştırmalar üzerinden sonucun nasıl elde edildiğini görebilirsiniz.</p>
+          <p class="lede">Maaşınızın yıl içinde neden değiştiğini, emekli aylığınızın nasıl hesaplandığını ve enflasyonun birikiminize etkisini verilerle inceliyorum.</p>
           <div class="hero-actions reveal" style="--reveal-delay:200ms">
-            <a class="btn btn-primary" href="#konular">Konu seç</a>
+            <a class="btn btn-primary" href="#konular">Konuları keşfet</a>
             <a class="btn" href="araclar/">Panelleri incele</a>
           </div>
           <p class="home-kimlik"><a href="hakkimda/">Hakkımda</a> <a href="yayinlar/">Araştırmalar</a> <a href="https://research.korayoner.dev/" hreflang="en">Akademik dizin (EN)</a> <a href="yayin-ilkeleri/#kaynaklar">Kaynaklar</a></p>
@@ -575,7 +575,10 @@
             <span class="na-kutu"><input id="na-brut" type="text" inputmode="numeric" data-tl-girdi autocomplete="off" value="60.000" disabled><span aria-hidden="true">TL</span></span>
           </div>
           <input id="na-kaydirac" type="range" min="33000" max="400000" step="500" value="60000" aria-label="Brüt maaşı kaydırarak değiştir" disabled>
-          <p class="na-sonuc"><span id="na-net">47.357</span> <span class="na-birim">TL net, Ocak</span></p>
+          <div class="na-sonuc">
+            <p><span class="na-birim">Ocak neti</span><span id="na-net">47.357</span> <small>TL</small></p>
+            <p hidden><span class="na-birim">Aralık neti</span><span id="na-aralik"></span> <small>TL</small></p>
+          </div>
           <div class="na-grafik" hidden>
             <svg id="na-cizim" viewBox="0 0 360 132" role="img" aria-labelledby="na-cizim-ad"><title id="na-cizim-ad">Net maaşın 12 ay boyunca seyri</title></svg>
           </div>
@@ -852,17 +855,17 @@
           </div>
           <!-- DIL-DAGILIMI:BASLANGIC -->
           <div class="lang-wrap">
-            <div class="lang-bar" role="group" aria-label="Bu sitenin deposunda dil dağılımı: HTML %53, JavaScript %39, CSS %5, Python %3">
-              <span data-lang="HTML" data-pct="53" style="flex-grow:53"></span>
+            <div class="lang-bar" role="group" aria-label="Bu sitenin deposunda dil dağılımı: HTML %52, JavaScript %39, CSS %5, Python %4">
+              <span data-lang="HTML" data-pct="52" style="flex-grow:52"></span>
               <span data-lang="JavaScript" data-pct="39" style="flex-grow:39"></span>
               <span data-lang="CSS" data-pct="5" style="flex-grow:5"></span>
-              <span data-lang="Python" data-pct="3" style="flex-grow:3"></span>
+              <span data-lang="Python" data-pct="4" style="flex-grow:4"></span>
             </div>
             <ul class="lang-legend">
-              <li>HTML <b>%53</b></li>
+              <li>HTML <b>%52</b></li>
               <li>JavaScript <b>%39</b></li>
               <li>CSS <b>%5</b></li>
-              <li>Python <b>%3</b></li>
+              <li>Python <b>%4</b></li>
             </ul>
           </div>
           <!-- DIL-DAGILIMI:BITIS -->
@@ -951,11 +954,11 @@
     </div>
   </footer>
 
-  <script src="script.js?v=90a0b140" defer></script>
+  <script src="script.js?v=572c5471" defer></script>
   <script src="live.js?v=5740cf9e" defer></script>
   <script src="bordro/parametreler.js?v=c65ed265" defer></script>
   <script src="bordro/motor.js?v=2de19617" defer></script>
   <script src="/offline.js?v=f19a7333" defer></script>
-  <script src="home.js?v=41cf33a5" defer></script>
+  <script src="home.js?v=2c4ed4a5" defer></script>
 </body>
 </html>
