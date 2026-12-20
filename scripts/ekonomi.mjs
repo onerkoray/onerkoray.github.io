@@ -89,6 +89,22 @@ const html=`<!-- EKONOMI -->
                 <a href="/araclar/birikim/">Birikim paneli →</a>
               </section>
             </div>
+            <div class="power">
+              <h3>Alternatifleri karşılaştır</h3>
+              <p id="power-note">Her nokta, o ayda biten 12 aylık dönemin reel değişimini gösterir. Aynı tutar ve oranlar her döneme ayrı ayrı uygulanır. Kesikli çizgi alternatifi, dikey işaret seçili dönemi gösterir.</p>
+              <div class="real-grid">
+                <section aria-label="Zam karşılaştırması">
+                  <label>Alternatif yıllık zam (%)<input type="text" autocomplete="off" inputmode="decimal" maxlength="10" value="30"></label>
+                  <div class="power-body"></div>
+                </section>
+                <section aria-label="Getiri karşılaştırması">
+                  <label>Alternatif yıllık net getiri (%)<input type="text" autocomplete="off" inputmode="decimal" maxlength="10" value="40"></label>
+                  <div class="power-body"></div>
+                </section>
+              </div>
+              <label class="power-period">Dönem sonu <input type="range" min="0" step="1"><span></span></label>
+              <div class="power-export"><button type="button">Analiz raporunu indir</button><p>HTML · Çevrimdışı açılır, PDF olarak yazdırılabilir. Dosya girdiğiniz tutarları içerir.</p></div>
+            </div>
             <p>Reel tutar, dönem sonundaki tutarın enflasyon katsayısına (1 + TÜFE / 100) bölünmesiyle bulunur. İki ondalığa yuvarlanan BIS yıllık TÜFE oranı kullanılır. Birikime para eklenmediği veya çekilmediği varsayılır. Net getiriyi vergi ve masraflar sonrası girin.</p>
           </section>
           <section hidden id="eko-view" aria-label="Dönem karşılaştırması">
