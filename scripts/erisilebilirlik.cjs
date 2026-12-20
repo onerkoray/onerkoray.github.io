@@ -98,7 +98,7 @@ async function inspect(browser, origin, { url, viewport, colorScheme }) {
       assert.ok((await real.locator('.real-result').last().innerText()).includes('−12.345,67 TL'));
       await fields.nth(0).fill('');
       assert.equal(await fields.nth(0).getAttribute('aria-invalid'), 'true');
-      const save = real.locator('.power-export button');
+      const save = real.locator('[data-html]');
       assert.ok(await save.isDisabled());
       await real.locator('.real-head button').click();
       const seek = real.locator('.power-period input');
@@ -115,6 +115,17 @@ async function inspect(browser, origin, { url, viewport, colorScheme }) {
         assert.ok(html.includes('Alım gücü analizi') && !html.includes('<script'));
         assert.ok(html.includes(await real.locator('.power-body b').last().innerText()));
       } finally { await file.delete(); }
+      const pdf = real.locator('[data-pdf]');
+      const [report] = await Promise.all([page.waitForEvent("download"),pdf.click()]);
+      try {
+        assert.match(report.suggestedFilename(),/^alim-gucu-\d{4}-\d{2}\.pdf$/);
+        const bytes = fs.readFileSync(await report.path()).toString("latin1");
+        assert.ok(bytes.startsWith("%PDF-1.7") && bytes.endsWith("%%EOF\n"));
+        assert.equal((bytes.match(/\/Type \/Page\b/g)||[]).length,2);
+        assert.equal((bytes.match(/\/ToUnicode /g)||[]).length,2);
+        const xref=Number(bytes.split("startxref\n").pop().split("\n")[0]);
+        assert.equal(bytes.slice(xref,xref+4),"xref");
+      } finally { await report.delete(); }
       assert.equal(await fields.nth(0).inputValue(), '40.000');
       assert.ok(await real.evaluate(el=>el.scrollWidth <= el.clientWidth));
       await scenario.click();

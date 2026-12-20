@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "f39de10082f594eb",
+  "version": "43ba9fc506c464f3",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -26,7 +26,7 @@ self.offlineRelease = {
     "/yazi/jetbrains-mono-ext-tr.woff2",
     "/live.css?v=883e721b",
     "/makaleler/editoryal.css?v=d3451b9e",
-    "/home.css?v=3c5b59af",
+    "/home.css?v=866ac1cf",
     "/paneller.css?v=4f24abbd",
     "/logo.svg?v=434f8565",
     "/images/koray-oner-portre-360.webp",
@@ -42,7 +42,7 @@ self.offlineRelease = {
     "/bordro/parametreler.js?v=c65ed265",
     "/bordro/motor.js?v=2de19617",
     "/offline.js?v=f19a7333",
-    "/home.js?v=474ee576",
+    "/home.js?v=1b8bba63",
     "/maas-hesaplama/",
     "/maas-hesaplama/favicon.svg?v=3a70d32f",
     "/arac-bilesenleri.css?v=77c62c38",
@@ -78,6 +78,8 @@ self.offlineRelease = {
     "/bordro/sgk-prim.js?v=b4899b33",
     "/bordro/emeklilik-parametreleri.js?v=8f8b9c51",
     "/ne-zaman-emekli-olurum/hesap.js?v=6b8c308f",
-    "/ne-zaman-emekli-olurum/script.js?v=29b94d15"
+    "/ne-zaman-emekli-olurum/script.js?v=29b94d15",
+    "/alim-gucu-pdf.js",
+    "/yazi/rapor.json"
   ]
 };

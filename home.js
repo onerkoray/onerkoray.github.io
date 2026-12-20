@@ -394,7 +394,7 @@
   }
   const power=real.querySelector('.power');
   const seek=power.querySelector('input[type=range]');
-  const download=power.querySelector('button');
+  const download=power.querySelector('[data-html]');
   const months=[...cpi.data.keys()];
   seek.max=months.length-1;
   const annual=t=>Number(cpi.data.get(t).toFixed(2));
@@ -440,6 +440,53 @@
       </tbody></table>
       <p>Alternatifin alım gücü farkı: <b>${signed(alt.adjusted-base.adjusted)}</b></p>`;
     return {html,rows,start,gain,alternative};
+  }
+  const pdfButton=power.querySelector('[data-pdf]');
+  const status=power.querySelector('[role=status]');
+  let resources, preparing=false;
+  async function savePDF(items,index){
+    preparing=true;
+    pdfButton.disabled=true;
+    status.textContent='PDF hazırlanıyor…';
+    try{
+      // İki sabit yerel kaynak. Hesap girdileri tarayıcıdan çıkmaz.
+      resources ??= Promise.all([
+        import('/alim-gucu-pdf.js'),
+        fetch('/yazi/rapor.json').then(res=>{
+          if(!res.ok) throw Error('font');
+          return res.json();
+        })
+      ]);
+      const [{createReport},fonts]=await resources;
+      const t=months[index];
+      const pages=items.map(item=>{
+        const {base,alt}=item.rows[index];
+        function summary(rate,a){
+          return {rate:signed(rate,true),values:[cash(a.end),cash(a.adjusted),signed(a.diff)]};
+        }
+        return {
+          period:date(t-12)+' – '+date(t),selected:index,
+          start:cash(item.start),goal:cash(base.goal),gap:signed(alt.adjusted-base.adjusted),
+          base:summary(item.gain,base),alt:summary(item.alternative,alt),
+          rows:item.rows.map(r=>({
+            date:date(r.t),cpi:'%'+num.format(annual(r.t)),rates:[r.base.change,r.alt.change],
+            base:signed(r.base.change,true),alt:signed(r.alt.change,true)
+          }))
+        };
+      });
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(createReport(fonts,pages));
+      link.download='alim-gucu-'+Math.floor(t/12)+'-'+String(t%12+1).padStart(2,'0')+'.pdf';
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      status.textContent='PDF hazır.';
+    }catch{
+      resources=null;
+      status.textContent='PDF hazırlanamadı. Yeniden deneyin veya HTML raporunu indirin.';
+    }finally{
+      preparing=false;
+      pdfButton.disabled=download.disabled;
+    }
   }
   function report(items,index){
     const t=months[index], title='Alım gücü analizi';
@@ -520,6 +567,9 @@
       items.push(item);
     }
     download.disabled=items.length!==2;
+    status.textContent='';
+    pdfButton.disabled=preparing || download.disabled;
+    pdfButton.onclick=download.disabled?null:()=>savePDF(items,index);
     download.onclick=download.disabled?null:()=>report(items,index);
   }
   function showReal(show){

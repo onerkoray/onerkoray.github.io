@@ -103,7 +103,7 @@ const html=`<!-- EKONOMI -->
                 </section>
               </div>
               <label class="power-period">Dönem sonu <input type="range" min="0" step="1"><span></span></label>
-              <div class="power-export"><button type="button">Analiz raporunu indir</button><p>HTML · Çevrimdışı açılır, PDF olarak yazdırılabilir. Dosya girdiğiniz tutarları içerir.</p></div>
+              <div class="power-export"><button type="button" data-pdf>PDF indir</button><button type="button" data-html>HTML indir</button><p>2 sayfa · Rapor girdiğiniz tutarları içerir.</p><span role="status"></span></div>
             </div>
             <p>Reel tutar, dönem sonundaki tutarın enflasyon katsayısına (1 + TÜFE / 100) bölünmesiyle bulunur. İki ondalığa yuvarlanan BIS yıllık TÜFE oranı kullanılır. Birikime para eklenmediği veya çekilmediği varsayılır. Net getiriyi vergi ve masraflar sonrası girin.</p>
           </section>
