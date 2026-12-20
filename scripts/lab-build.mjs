@@ -56,6 +56,7 @@ export function labMain({lab,i,ad:name,kind,panels,options,feed,sources:legislat
         <label>Ölçek<select data-scale><option value="real">Reel TL</option><option value="nominal">Nominal TL</option></select></label>
         <small role="status"></small>
       </div>
+      <small class="lab-bridge"><span data-donem-not></span> <a data-baglam href="https://veri.korayoner.dev/gezgin#g=bis-tufe-yillik-tr,bis-politika-faizi-tr">TÜFE ile politika faizini karşılaştır →</a></small>
       <div class="lab-kpis"></div>
       <a class="lab-skip" href="#senaryo">Kendi senaryomu hesapla ↓</a>
       <div class="lab-body">

@@ -234,3 +234,6 @@
   .lab-kpis { padding:1rem; gap:.9rem .5rem; }
   [data-paneller] .donem { padding:.9rem; }
 }
+
+.lab-bridge{display:block;margin-block:.5rem;color:var(--text-muted)}
+.lab .lab-bridge a{color:var(--text);text-underline-offset:.2em}
