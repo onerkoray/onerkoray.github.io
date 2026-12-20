@@ -1,5 +1,17 @@
 [
   {
+    "slug": "isten-ayrilinca-sgk-saglik-hakki",
+    "kicker": "Emeklilik ve sosyal güvenlik",
+    "alt": "Zorunlu sigortalılığı son bir yılda 89 gün olan çalışanın sağlık hakkı 10 gün, 90 gün olanınki 100 gün sürüyor.",
+    "altyazi": "İşten ayrılan iki 4/a çalışanı da ayrılış öncesinde sağlık hizmetlerinden yararlanabiliyor. Çubuklar yalnızca sona eren işten gelen süreyi gösteriyor."
+  },
+  {
+    "slug": "hastalik-raporu-kac-gun-odenir",
+    "kicker": "Emeklilik ve sosyal güvenlik",
+    "alt": "Tek hastalık raporunda 2 gün için ödenek yok. 3 günlük raporda 1, 5 günlük raporda 3, 7 günlük raporda 5 gün ödenek var.",
+    "altyazi": "Çubuklar SGK’nın ödenek hesabına giren günleri gösteriyor. Örnek, koşulları sağlayan 4/a çalışanının kesintisiz tek hastalık raporu içindir."
+  },
+  {
     "slug": "eski-kiraci-yeni-kiraci-kira-farki",
     "kicker": "Finans",
     "alt": "Yasal azamiyle artan konut kirasının aynı evin yeni kiracı kirasına oranı, Ekim 2026, kiranın başladığı aya göre: Ocak 2020'de başlayan %19, Ocak 2022'de başlayan %29; Ağustos 2023 ve sonrasında başlayanlar %82 ile %109 arasında.",

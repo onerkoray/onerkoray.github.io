@@ -2008,6 +2008,19 @@ function sgkArtis() {
 }
 
 /* 6 — İndirim sonrası işveren SGK payı, üç dönem. */
+function sgkGunleri(baslik, alt, etiket, satirlar) {
+  var s = baslikSatirlari(baslik, alt, etiket);
+  var max = Math.max(...satirlar.map(row => row[1]));
+  satirlar.forEach(function (row, i) {
+    var y = 108 + i * (200 / (satirlar.length - 1));
+    var uzunluk = row[1] * 375 / max;
+    s += cubukEtiket(55, y + 6, row[0] + " gün", 16);
+    s += '<rect x="110" y="' + (y-13) + '" width="' + uzunluk + '" height="26" rx="3" fill="' + R.s1 + '"/>';
+    s += cubukEtiket(155 + uzunluk, y + 6, row[1] + " gün", 16);
+  });
+  return s + "</svg>";
+}
+
 function primIndirimi() {
   function o(y, ay, t) { var x = B.oranlarAy(B.parametre(y), ay); return (x.sgkIsveren - B.tesvikOrani(x, { tesvik: t })) * 100; }
   var d = [["Ocak 2025", o(2025, 1, "genel"), o(2025, 1, "imalat")], ["Şub–Ara 2025", o(2025, 2, "genel"), o(2025, 2, "imalat")], ["2026", o(2026, 1, "genel"), o(2026, 1, "imalat")]];
@@ -3126,6 +3139,24 @@ var KAPAKLAR = {
     baslik: "Mevsimlik çalışan ne zaman emekli olur?",
     alt: "Eşik yılda 136 gün; 120 günde 70, 90 günde 85 yaş",
     cizim: mevsimEmeklilikYasi
+  },
+  "isten-ayrilinca-sgk-saglik-hakki": {
+    kicker: "Sosyal güvenlik · SGK",
+    baslik: "İşten sonra sağlık hakkı",
+    alt: "Son bir yıldaki zorunlu sigorta gününe göre toplam süre",
+    cizim: function () {
+      const m = require("../makaleler/isten-ayrilinca-sgk-saglik-hakki/hesap.js");
+      return sgkGunleri("Bir günün değiştirdiği sağlık süresi", "Son bir yıldaki zorunlu sigorta gününe göre toplam süre", "Zorunlu sigortalılığı son bir yılda 89 gün olan çalışanın sağlık hakkı 10 gün, 90 gün olanınki 100 gün sürüyor.", m.ornek.map(([a,b]) => [a+b,m.gun(a,b)]));
+    }
+  },
+  "hastalik-raporu-kac-gun-odenir": {
+    kicker: "Sosyal güvenlik · SGK",
+    baslik: "Hastalık raporunda ödenen gün",
+    alt: "Tek hastalık raporu · SGK ödeneği kapsamındaki günler",
+    cizim: function () {
+      const m = require("../makaleler/hastalik-raporu-kac-gun-odenir/hesap.js");
+      return sgkGunleri("Rapor uzadıkça kaç gün ödenir?", "Tek hastalık raporu · SGK ödeneği kapsamındaki günler", "Tek hastalık raporunda 2 gün için ödenek yok. 3 günlük raporda 1, 5 günlük raporda 3, 7 günlük raporda 5 gün ödenek var.", [2,3,5,7].map(n=>[n,m.gun(n)]));
+    }
   },
   "sgk-kapsami-agustos-2026": {
     kicker: "Sosyal güvenlik · SGK",
