@@ -1,0 +1,22 @@
+name: Laboratuvar ve Gezgin geçişleri
+on:
+  pull_request:
+    paths: &paths
+      - 'araclar/**'
+      - 'paneller.*'
+      - 'laboratuvar.js'
+      - 'scripts/lab*'
+      - 'scripts/panel*'
+      - 'scripts/build-labs.mjs'
+      - 'scripts/publish.mjs'
+      - '.github/workflows/gecis.yml'
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  secimler:
+    uses: onerkoray/veri-korayoner/.github/workflows/gecis.yml@61d1e8fb590ab80bbb8bece536eca25ae5eba1de
