@@ -87,7 +87,7 @@
   var nf = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
   function tl(v) { return nf.format(Math.round(v)); }
   var NS = "http://www.w3.org/2000/svg", cizim = $("na-cizim"), girdi = $("na-brut"), kay = $("na-kaydirac");
-  var W = 360, H = 132, SOL = 8, SAG = 352, UST = 22, ALT = 104, sonuc = null, etkin = -1;
+  var W = 360, H = 132, SOL = 8, SAG = 352, UST = 9, ALT = 104, sonuc = null, etkin = -1;
   var ornek = Number(kay.defaultValue);
   kay.min = String(Math.ceil(asgari / 500) * 500);
   cizim.parentElement.hidden = false;
@@ -114,11 +114,11 @@
   for (var i = 0; i < 12; i++) {
     noktalar.push(el("circle", { "class": "na-nokta-ay", r: 2.5, cx: x(i) }));
     var t = el("text", { x: x(i), y: H - 4, "text-anchor": "middle" });
-    t.textContent = B.AY_ADLARI[i].charAt(0);
+    t.textContent = B.AY_ADLARI[i].slice(0, 3);
     adlar.push(t);
   }
   var vurgu = el("circle", { "class": "na-vurgu", r: 5 });
-  var ilkYazi = el("text", { "class": "na-deger", x: SOL, y: 12 }), sonYazi = el("text", { "class": "na-deger", x: SAG, y: 12, "text-anchor": "end" });
+
   for (var j = 0; j < 12; j++) (function (ay) {
     var b = el("rect", { "class": "na-bolge", x: SOL + (SAG - SOL) * ay / 12, y: 0, width: (SAG - SOL) / 12, height: H, tabindex: "0", role: "img" });
     function ac() { etkin = ay; oku(); }
@@ -145,11 +145,11 @@
         (a.dilimGecisi ? ". Bu ay üst dilime geçiliyor." : ".");
       return;
     }
-    var fark = A[0].net - A[11].net, gecis = A.filter(function (m) { return m.dilimGecisi; });
-    okuma.innerHTML = fark > 1
-      ? "Aralık'ta <strong>" + tl(A[11].net) + " TL</strong>: Ocak'tan " + tl(fark) + " TL az. Brüt aynı kalsa da vergi dilimi yıl içinde yükselir" +
-        (gecis.length ? "; ilk geçiş " + gecis[0].ayAdi + "." : ".")
-      : "Bu ücrette net maaş yıl boyunca aynı kalıyor: asgari ücrete isabet eden kısım vergiden istisna.";
+    var fark = Math.round(A[0].net) - Math.round(A[11].net), gecis = A.filter(function (m) { return m.dilimGecisi; });
+    okuma.innerHTML = fark !== 0
+      ? "Aralık neti Ocak ayına göre <strong>" + tl(Math.abs(fark)) + " TL daha " + (fark > 0 ? "düşük" : "yüksek") + ".</strong>" +
+        (gecis.length ? " İlk vergi dilimi geçişi " + gecis[0].ayAdi + " ayında." : "")
+      : "Ocak ve Aralık aylarında net maaş aynı düzeyde.";
   }
 
   function hesapla(brut) {
@@ -168,8 +168,8 @@
     });
     alan.setAttribute("d", d + " V" + (ALT + 8) + " H" + SOL + " Z");
     cizgi.setAttribute("d", d);
-    ilkYazi.textContent = "Ocak " + tl(A[0].net);
-    sonYazi.textContent = "Aralık " + tl(A[11].net);
+    $("na-aralik").textContent = tl(A[11].net);
+    $("na-aralik").parentElement.hidden = false;
     $("na-net").textContent = tl(A[0].net);
     $("na-yillik").textContent = tl(T.net) + " TL";
     $("na-sgk").textContent = tl(T.sgk + T.issizlik) + " TL";

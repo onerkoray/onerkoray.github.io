@@ -349,12 +349,14 @@
 .na-kutu:focus-within { border-color: var(--brand); outline: 2px solid var(--focus); outline-offset: 1px; }
 .na-kutu input { width: 6.2em; border: 0; outline: 0; background: none; color: var(--text); font: 650 1.05rem/1.4 var(--font-body, inherit); font-variant-numeric: tabular-nums; text-align: right; }
 #na-kaydirac { display: block; width: 100%; margin: .9rem 0 0; accent-color: var(--brand); }
-.na-sonuc { margin-top: 1rem !important; font-size: 2.25rem; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--text); }
-.na-birim { font-size: .95rem; font-weight: 500; color: var(--text-muted); }
+.na-sonuc { display:flex; justify-content:space-between; margin:1rem 0 .2rem; font-size:clamp(1.15rem, 3.7vw, 1.85rem); letter-spacing:-.035em; font-weight:600; line-height: 1.05; font-variant-numeric: tabular-nums; color: var(--text); }
+.na-sonuc p + p { text-align:right; }
+.na-sonuc small { color:var(--text-muted); font-size:.55em; font-weight:500; letter-spacing:0; }
+.na-birim { display:block; margin-bottom:.4rem; letter-spacing:0; font-size:.86rem; font-weight: 500; color: var(--text-muted); }
 .na-grafik { margin-top: .6rem; }
 .na-grafik svg { display: block; width: 100%; height: auto; overflow: visible; }
 .na-grafik text { font: 500 10.5px/1 var(--font-mono); fill: var(--text-muted); }
-.na-grafik .na-deger { fill: var(--text); font-weight: 650; }
+.na-grafik text { letter-spacing:-.025em; }
 .na-cizgi { fill: none; stroke: var(--dv-1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .na-taban { stroke: var(--dv-grid); stroke-width: 1; }
 .na-nokta-ay { fill: var(--surface); stroke: var(--dv-1); stroke-width: 2; }
@@ -373,7 +375,7 @@
 .na-dokum div { display: flex; justify-content: space-between; gap: 1rem; font-size: .88rem; }
 .na-dokum dt { display: inline-flex; align-items: center; gap: .45rem; color: var(--text-muted); }
 .na-dokum dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--text); }
-.na-nokta { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; }
+.na-nokta { display:inline-block; width:.4rem; height:.4rem; border-radius:1px; }
 .na-alt { margin-top: .9rem !important; padding-top: .8rem; border-top: 1px solid var(--border); font-size: .88rem; }
 
 /* Son veri grafiği (tools/gundem.js) */
@@ -420,25 +422,25 @@
 .net-alet {
   --bg:#111c34; --surface:#172541; --text:#f8faff; --text-muted:#c1cde1; --border:#394667;
   --focus:#acc7ff; --brand:#a9c2ff; --brand-strong:#d7e4ff; color-scheme:dark;
-  padding:clamp(1.25rem,2vw,2rem); background:linear-gradient(125deg,#19294a,#101a32 75%);
-  color:var(--text); border:1px solid #344364; border-radius:18px; min-width:0;
+  padding:clamp(1.25rem,2vw,2rem); background:var(--bg);
+  color:var(--text); border:1px solid #344364; border-radius:12px; min-width:0;
 }
 .net-alet .na-etiket { color:var(--text-muted); gap:.45rem; }
-.net-alet .na-etiket::before { content:""; width:1.45rem; height:2px; background:var(--dv-2); }
+.net-alet .na-etiket { border-bottom:1px solid var(--border); padding-bottom:.75rem; }
 .net-alet .na-girdi label { color:var(--text); }
 .net-alet .na-kutu { background:#ffffff0a; border-color:#536486; }
 .net-alet .na-kutu input { color:var(--text); }
 .net-alet .na-alt a { color:var(--text); text-underline-offset:.25em; text-decoration-color:#62779a; }
 .net-alet .na-alt a:hover { color:var(--dv-1); }
-.net-alet .na-serit { height:5px; }
+.net-alet .na-serit { height:3px; }
 .net-alet .na-dokum { gap:.45rem; }
-.na-alan { fill:var(--dv-1); opacity:.12; }
+.na-alan { fill:var(--dv-1); opacity:.07; }
 .na-kilavuz { stroke:var(--dv-grid); stroke-width:.7; stroke-dasharray:2 4; }
 @media (min-width:961px) {
   .home-page .hero { padding-block:clamp(2.5rem,4vw,4rem) 2rem; }
-  .net-alet .na-dokum { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.65rem; }
+  .net-alet .na-dokum { grid-template-columns:1fr 1fr auto; }
   .net-alet .na-dokum div { flex-direction:column; gap:.3rem; }
-  .net-alet .na-dokum dt { font-size:.76rem; }
+  .net-alet .na-dokum dt { font-size:.8rem; }
   .net-alet .na-dokum dd { font-size:.98rem; }
   .na-grafik svg { max-height:175px; }
 }

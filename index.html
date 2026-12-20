@@ -61,7 +61,7 @@
   <link rel="stylesheet" href="style.css?v=4e64c1b3">
   <link rel="stylesheet" href="live.css?v=dfc18218">
   <link rel="stylesheet" href="makaleler/editoryal.css?v=d3451b9e">
-  <link rel="stylesheet" href="home.css?v=c3ad0ca0">
+  <link rel="stylesheet" href="home.css?v=24776b5d">
 
   <script type="application/ld+json">
 {
@@ -575,7 +575,10 @@
             <span class="na-kutu"><input id="na-brut" type="text" inputmode="numeric" data-tl-girdi autocomplete="off" value="60.000" disabled><span aria-hidden="true">TL</span></span>
           </div>
           <input id="na-kaydirac" type="range" min="33000" max="400000" step="500" value="60000" aria-label="Brüt maaşı kaydırarak değiştir" disabled>
-          <p class="na-sonuc"><span id="na-net">47.357</span> <span class="na-birim">TL net, Ocak</span></p>
+          <div class="na-sonuc">
+            <p><span class="na-birim">Ocak neti</span><span id="na-net">47.357</span> <small>TL</small></p>
+            <p hidden><span class="na-birim">Aralık neti</span><span id="na-aralik"></span> <small>TL</small></p>
+          </div>
           <div class="na-grafik" hidden>
             <svg id="na-cizim" viewBox="0 0 360 132" role="img" aria-labelledby="na-cizim-ad"><title id="na-cizim-ad">Net maaşın 12 ay boyunca seyri</title></svg>
           </div>
@@ -956,6 +959,6 @@
   <script src="bordro/parametreler.js?v=c65ed265" defer></script>
   <script src="bordro/motor.js?v=2de19617" defer></script>
   <script src="/offline.js?v=f19a7333" defer></script>
-  <script src="home.js?v=b05c2541" defer></script>
+  <script src="home.js?v=2c4ed4a5" defer></script>
 </body>
 </html>
