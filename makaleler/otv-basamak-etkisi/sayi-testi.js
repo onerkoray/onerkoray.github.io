@@ -10,7 +10,7 @@
  * görünmez — tablo yine hizalı durur, yalnızca yanlıştır.
  *
  * Bu test yazıdaki HİÇBİR SAYIYI KENDİ İÇİNDE TAŞIMAZ. Hepsini
- * otv-hesaplama/tarife.js'ten yeniden hesaplar ve sonucu HTML metninde
+ * finans/otv-tarife.js'ten yeniden hesaplar ve sonucu HTML metninde
  * ARAR. Tarife değişirse test kırılır ve yazının güncellenmesi gerektiğini
  * söyler; yazı yanlış düzeltilirse yine kırılır.
  *
@@ -21,7 +21,7 @@ var fs = require("fs");
 var path = require("path");
 
 var KOK = path.join(__dirname, "..", "..");
-var T = require(path.join(KOK, "otv-hesaplama", "tarife.js"));
+var T = require(path.join(KOK, "finans", "otv-tarife.js"));
 var HTML = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 
 var hata = 0, gecen = 0;
@@ -272,11 +272,9 @@ dogru("şarjlı hibrit satırlarının dayanağı yazıda", HTML.indexOf("7521")
 dogru("ÖTV Kanunu numarası yazıda", HTML.indexOf("4760") >= 0);
 dogru("MTV Kanunu numarası yazıda", HTML.indexOf("197 sayılı") >= 0);
 
-/* Ic baglantilar: yazi iki araca ve iki yaziya baglanmali. */
+/* Ic baglantilar: ÖTV ve MTV araçları Aralık 2026'da kaldırıldı; yazı iki yazıya bağlanmalı. */
 console.log("\nİç bağlantılar");
-[["ÖTV aracı", "../../otv-hesaplama/"],
- ["MTV aracı", "../../mtv-hesaplama/"],
- ["vergi kaması yazısı", "../vergi-kamasi-ucretin-gercek-yuku/"],
+[["vergi kaması yazısı", "../vergi-kamasi-ucretin-gercek-yuku/"],
  ["makale listesi", "../"]].forEach(function (x) {
   dogru(x[0] + " bağlantısı var", HTML.indexOf('href="' + x[1] + '"') >= 0, x[1]);
 });

@@ -182,7 +182,7 @@ function iyilestirmeGovde() {
     "<li><strong>Yasal artış.</strong> SSK ve Bağ-Kur aylıklarında altı aylık oran, TÜİK Aralık TÜFE'sini açıkladığında belli olacak. <a href=\"../ocak-2027-emekli-zammi/\">Emekli zammı hesabında</a> açıklanan ayları ve aralık senaryolarını ayrı görebilirsiniz.</li>" +
     "<li><strong>İlave artış.</strong> Kapsam, tutar ve başlangıç tarihi için teklif metni ile kabul edilen kanunu ayrı izlemek gerekiyor.</li>" +
     "<li><strong>Metin gelirse:</strong> Bu yazıdaki üç biçimden hangisi seçildiğine bakılır. Taban ek m.19'da, zam kuralı m.55'te yazılı; ikisi de kanunla değişir.</li></ul>\n" +
-    "<p>Kendi aylığınızın yasal zamla ne olacağını <a href=\"../../emekli-zammi-hesaplama/\">emekli zammı hesaplama</a> aracında görebilirsiniz. Araç yalnız yasal zamı hesaplar; açıklanmamış bir iyileştirmeyi eklemez.</p>");
+    "<p>Kendi aylığınızın yasal zamla ne olacağını <a href=\"../../ne-zaman-emekli-olurum/#mod-artis\">emekli zammı hesaplama</a> aracında görebilirsiniz. Araç yalnız yasal zamı hesaplar; açıklanmamış bir iyileştirmeyi eklemez.</p>");
 
   return out.join("\n\n");
 }
@@ -223,7 +223,7 @@ function birYilGovde() {
     tablo("Bir yılda eline geçen, TL", ["Yol", "Net ücret", "Aylık", "Toplam"], [
       ["Aylığı ertelemek", tl(iy.netNormal), "0", tl(iy.erteleme)],
       ["Bağlatıp çalışmak", tl(iy.netSgdp), tl(12 * iy.a0), tl(iy.baglatma)]]) + "\n" +
-    "<p>Bağlatan o yıl " + tl(iy.fark) + " TL önde başlıyor. Erteleyenin aylığı ayda " + tl(iy.artisAy) + " TL yüksek, yani bu farkı yaklaşık " + Math.round(iy.donus) + " yılda kapatıyor. Üstelik emeklilikte ödenen destek primi aylığı büyütmez; karşılaştırma kamu görevine dönenler ve 4/b için geçerli değil, onlarda kural başka. Kendi rakamınız için <a href=\"../../emekli-calisan-maas-hesaplama/\">emekli çalışan maaş hesaplama</a> aracına bakın.</p>\n" +
+    "<p>Bağlatan o yıl " + tl(iy.fark) + " TL önde başlıyor. Erteleyenin aylığı ayda " + tl(iy.artisAy) + " TL yüksek, yani bu farkı yaklaşık " + Math.round(iy.donus) + " yılda kapatıyor. Üstelik emeklilikte ödenen destek primi aylığı büyütmez; karşılaştırma kamu görevine dönenler ve 4/b için geçerli değil, onlarda kural başka. Kendi rakamınız için <a href=\"../../maas-hesaplama/#mod-sgdp\">emekli çalışan maaş hesaplama</a> aracına bakın.</p>\n" +
     "<p>Program'ın “daha çok istihdamda kalma” hedefinin ölçülebilir karşılığı burası. Bugünkü kuralla kişi aylığa hak kazandığında bağlatmaya itiliyor.</p>");
 
   out.push('<h2 id="diger">Haberdeki öteki başlıklar</h2>\n' +

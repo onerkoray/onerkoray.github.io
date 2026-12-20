@@ -11,7 +11,7 @@
  *
  * BU TEST HİÇBİR SAYIYI KENDİ İÇİNDE TAŞIMAZ
  * ------------------------------------------
- * Beklenen değerlerin tamamı mtv-hesaplama/tarife.js'ten yeniden hesaplanır.
+ * Beklenen değerlerin tamamı finans/tasit-tarife.js'ten yeniden hesaplanır.
  * Buraya beklenen tutarları elle yazmak, yazıdaki hatayı teste kopyalamaktan
  * başka işe yaramazdı.
  *
@@ -30,7 +30,7 @@ var fs = require("fs");
 var path = require("path");
 
 var KOK = path.dirname(path.dirname(__dirname));
-var T = require(path.join(KOK, "mtv-hesaplama", "tarife.js"));
+var T = require(path.join(KOK, "finans", "tasit-tarife.js"));
 var HTML = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 
 var gecen = 0, kalan = 0;

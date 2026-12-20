@@ -38,12 +38,11 @@
 
   var ARAC = {
     enflasyon: { ad: "Enflasyon hesaplama", yol: "enflasyon-hesaplama/" },
-    kira: { ad: "Kira artışı", yol: "kira-artisi-hesaplama/" },
-    emekli: { ad: "Emekli zammı", yol: "emekli-zammi-hesaplama/" },
+    kira: { ad: "Kira artışı", yol: "ev-almak-mi-kiralamak-mi/#mod-kira" },
+    emekli: { ad: "Emekli zammı", yol: "ne-zaman-emekli-olurum/#mod-artis" },
     memur: { ad: "Memur zammı", yol: "memur-zammi-hesaplama/" },
     ydo: { ad: "Yeniden değerleme oranı", yol: "makaleler/yeniden-degerleme-orani-2026/" },
-    maas: { ad: "2027'de maaşım", yol: "asgari-ucret-zam-senaryosu/" },
-    mtv: { ad: "MTV hesaplama", yol: "mtv-hesaplama/" },
+    maas: { ad: "2027'de maaşım", yol: "zam-hesaplama/#mod-asgari" },
     beyan: { ad: "Beyanname hesaplama", yol: "beyanname-hesaplama/" },
     kidem: { ad: "Kıdem ve ihbar", yol: "kidem-tazminati-hesaplama/" }
   };
@@ -68,8 +67,8 @@
     l.push({ tarih: "2027-01-01", tur: "yururluk", ad: "2027 asgari ücreti, vergi dilimleri ve SGK tavanı", etki: "Yeni yıl parametreleri bordroya girer; net maaşlar bu tarihten itibaren değişir.", araclar: [ARAC.maas], kim: ["calisan"] });
     l.push({ tarih: "2027-01-01", tur: "yururluk", ad: "Kıdem tazminatı tavanı (Ocak)", etki: "Tavan yılda iki kez yenilenir; çıkış tarihi hesabı değiştirebilir.", araclar: [ARAC.kidem], kim: ["calisan"] });
     l.push({ tarih: "2027-07-01", tur: "yururluk", ad: "Kıdem tazminatı tavanı (Temmuz)", etki: "Tavan memur katsayısıyla yenilenir.", araclar: [ARAC.kidem], kim: ["calisan"] });
-    l.push({ tarih: sonGun(2027, 1), tur: "vergi", ad: "MTV 1. taksit son günü", etki: "Motorlu taşıtlar vergisi Ocak ve Temmuz'da iki eşit taksitte ödenir (197 s.K. m.10).", araclar: [ARAC.mtv], kim: ["arac"] });
-    l.push({ tarih: sonGun(2027, 7), tur: "vergi", ad: "MTV 2. taksit son günü", etki: "Yılın ikinci taksiti (197 s.K. m.10).", araclar: [ARAC.mtv], kim: ["arac"] });
+    l.push({ tarih: sonGun(2027, 1), tur: "vergi", ad: "MTV 1. taksit son günü", etki: "Motorlu taşıtlar vergisi Ocak ve Temmuz'da iki eşit taksitte ödenir (197 s.K. m.10).", araclar: [], kim: ["arac"] });
+    l.push({ tarih: sonGun(2027, 7), tur: "vergi", ad: "MTV 2. taksit son günü", etki: "Yılın ikinci taksiti (197 s.K. m.10).", araclar: [], kim: ["arac"] });
     l.push({ tarih: sonGun(2026, 11), tur: "vergi", ad: "Emlak vergisi 2. taksit son günü", etki: "İkinci taksit Kasım içinde ödenir (1319 s.K. m.30).", araclar: [], kim: ["emlak"] });
     l.push({ tarih: sonGun(2027, 5), tur: "vergi", ad: "Emlak vergisi 1. taksit son günü", etki: "Birinci taksit Mart, Nisan ve Mayıs aylarında ödenir (1319 s.K. m.30).", araclar: [], kim: ["emlak"] });
     l.push({ tarih: sonGun(2027, 11), tur: "vergi", ad: "Emlak vergisi 2. taksit son günü", etki: "İkinci taksit Kasım içinde ödenir (1319 s.K. m.30).", araclar: [], kim: ["emlak"] });

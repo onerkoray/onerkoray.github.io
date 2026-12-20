@@ -236,7 +236,7 @@ jobs:
       # TUTARLARINDAN capraz dogruluyor: 145 hucrenin her biri icin
       # ham x K ile arasindaki fark yillik yuvarlama payi kadar olmali.
       - name: MTV tarife ve hesap kuralları
-        run: node mtv-hesaplama/tarife-test.js
+        run: node finans/tasit-tarife-test.js
 
       # OTV'de hata yanlis oran yazmakla degil, aracin YANLIS SATIRA
       # dusmesiyle olur -- ve sonuc yine makul bir sayi gibi gorunur.
@@ -246,7 +246,7 @@ jobs:
       # zorluyor: "gecen", "altinda" ve "ve uzerinde" kanunda farkli yazilmis
       # ve kodda da farkli olmak zorunda.
       - name: ÖTV tarife ve satır çözümü
-        run: node otv-hesaplama/tarife-test.js
+        run: node finans/otv-tarife-test.js
 
       # Yazi elle yazilmis onlarca tutar tasiyor ve hepsi OTV tarifesinden
       # turuyor. Tarife bir Cumhurbaskani Karariyla degistiginde arac
@@ -284,7 +284,7 @@ jobs:
       - name: Erken kapatma makalesi sayısal örneği
         run: node makaleler/krediyi-erken-kapatmak-mantikli-mi/sayi-testi.js
       - name: Peşin taksit karşılaştırması ve geçersiz girişler
-        run: node pesin-mi-taksit-mi/test.js && node pesin-mi-taksit-mi/ui-test.js
+        run: node modul/taksit/test.js && node modul/taksit/ui-test.js
 
       # Dilim kaymasi yazisi YEDI YILLIK parametreden turuyor. Gecmis bir yil
       # duzeltilir ya da 2027 eklenirse yazi sessizce eskir: tablolar hizali
@@ -484,9 +484,6 @@ jobs:
       # yanlis bir guvenlik duygusu tasir. Testler ozdeslikleri
       # (entropi duzeltmesi = log2(kabul olasiligi)), dagilimi ve
       # 'Password123! artik guclu sayilmaz' kuralini sabitliyor.
-      - name: Yatırım fizibilitesi regresyonları
-        run: node yatirim-fizibilite-hesaplama/test.js
-
       # Dagitim motoru bir ONERI uretiyor: yanlis oncelik sirasi, makul
       # gorunen ama para kaybettiren bir tavsiye demek. Oncelik kurallari
       # ve reel getiri aritmetigi burada sabitleniyor.
@@ -527,7 +524,7 @@ jobs:
         run: node bordro/sgdp-test.js
 
       - name: Emekli çalışan sayfasının sayıları
-        run: node emekli-calisan-maas-hesaplama/test.js
+        run: node modul/sgdp/test.js
 
       # Dilim kayması: bir araştırmanın yöntemini kişiye uyguluyor. Test
       # çalışmanın iki önermesini (nötrleştirme, kapalı form), eşik
@@ -556,16 +553,13 @@ jobs:
         run: node finans/reel-maas-test.js
 
       - name: Reel maaş sayfasının sayıları
-        run: node reel-maas-hesaplama/test.js
+        run: node modul/reel/test.js
 
       - name: Asgari ücret enflasyon yazısının sayıları
         run: node makaleler/asgari-ucret-enflasyona-yenildi-mi/sayi-testi.js
 
       - name: Veraset ve intikal vergisi motoru
         run: node finans/veraset-test.js
-
-      - name: Veraset sayfasının sayıları
-        run: node veraset-ve-intikal-vergisi-hesaplama/test.js
 
       - name: Miras ve bağış yazılarının sayıları
         run: node makaleler/miras-kalan-ev-icin-vergi/sayi-testi.js && node makaleler/bagis-mi-miras-mi-vergi/sayi-testi.js
@@ -574,7 +568,7 @@ jobs:
         run: node finans/doviz-basabas-test.js
 
       - name: TL mi döviz mi sayfasının ve yazısının sayıları
-        run: node tl-mi-doviz-mi-hesaplama/test.js && node makaleler/dolar-mi-tl-mevduat-mi/sayi-testi.js
+        run: node modul/kur/test.js && node makaleler/dolar-mi-tl-mevduat-mi/sayi-testi.js
 
       # Senaryo aracı baz yıla çivili: 2027 parametreleri girildiğinde sayfa
       # testi kırılır ve metnin 2028'e çevrilmesi gerektiğini söyler.
@@ -582,25 +576,25 @@ jobs:
         run: node bordro/asgari-senaryo-test.js
 
       - name: Asgari ücret zammı senaryosu sayfasının sayıları
-        run: node asgari-ucret-zam-senaryosu/test.js
+        run: node modul/asgari/test.js
 
       # Eylül 2026 ikinci araç paketi. Oranlar birincil kaynakla sabit:
       # SGK primleri genelge tutarlarına, gecikme zammı GİB oran tablosuna,
       # kredi ve mevduat hesabı mevcut araçlara bağlı.
       - name: Gecikme zammı motoru
-        run: node finans/gecikme-zammi-test.js && node gecikme-zammi-hesaplama/test.js
+        run: node finans/gecikme-zammi-test.js
 
       - name: Kira getirisi motoru
-        run: node finans/kira-getirisi-test.js && node kira-getirisi-hesaplama/test.js
+        run: node finans/kira-getirisi-test.js && node modul/yatirimci/test.js
 
       - name: Faiz dönüştürücü motoru
-        run: node finans/faiz-donustur-test.js && node faiz-donusturucu/test.js
+        run: node finans/faiz-donustur-test.js && node modul/oran/test.js
 
       - name: Kredi limiti motoru
-        run: node finans/kredi-limiti-test.js && node ne-kadar-kredi-cekebilirim/test.js
+        run: node finans/kredi-limiti-test.js && node modul/limit/test.js
 
       - name: SGK primleri ve borçlanma motoru
-        run: node bordro/sgk-prim-test.js && node bag-kur-ve-borclanma-hesaplama/test.js
+        run: node bordro/sgk-prim-test.js && node modul/primler/test.js
 
       # Eylül 2026 ikinci yazı paketi: her yazının sayıları kendi testinde.
       - name: vergi-borcunu-geciktirmek-karli-mi yazısının sayıları
@@ -693,11 +687,6 @@ jobs:
       # Dava harcı, icra masrafı ve vekâlet ücreti araçları tek çekirdekten:
       # tarifelerin iç tutarlılığı, mahkeme kararıyla sınama, masrafın iki
       # taraf arasında eksiksiz bölünmesi; sayfaların rakamı ve SSS verisi.
-      - name: Yargı gideri çekirdeği (harç, icra, AAÜT)
-        run: node finans/yargi-gideri-test.js
-      - name: Yargı gideri sayfaları çekirdekten üretilmiş mi
-        run: node tools/yargi-sayfa.js --check
-
       # SGK idari para cezası (5510 m.102): çekirdek, SGK 2020/8 Genelgesinin
       # on bir sayısal örneğini o yılların asgari ücretiyle yeniden hesaplar;
       # aracın tablosu, SSS yapısal verisi ve yazının rakamları çekirdekten.
@@ -708,7 +697,7 @@ jobs:
       # Statü sayfası: 4/a ve 4/b şartları emeklilik tarihi motorundan, 4/c
       # 5434 Geçici m.205 ve 4447 m.23 metninden; sayfa blokları motordan.
       - name: Sigortalılık statüleri motoru
-        run: node sigortalilik-statuleri/test.js
+        run: node modul/sigorta/test.js
       - name: Statü sayfası motordan üretilmiş mi
         run: node tools/statu-sayfa.js --check
       - name: İşe giriş cezası yazısının sayıları
@@ -826,7 +815,7 @@ jobs:
         run: node ev-almak-mi-kiralamak-mi/test.js
 
       - name: Dayanma süresi çekirdeği testleri
-        run: node finansal-emniyet-testi/test.js
+        run: node modul/dayanma/test.js
       - name: Çıkış aktarımı iki araçta aynı paketi veriyor mu
         run: node finans/cikis-aktarim-test.js
       - name: Veri durumu takvimi ve metni
@@ -864,13 +853,7 @@ jobs:
         # Sınır 200.000 TL'den (7061 s.K.) yıllık yeniden değerlemeyle bağımsız
         # kurulup tebliğdeki 2.873.900 TL ile karşılaştırılır; bentler, yerli katkı,
         # on yıl, uçurum ve MTV elle türetilmiş beklentilerle (4760 m.7/1-2, m.15/2-a).
-        run: node engelli-arac-otv-istisnasi-hesaplama/test.js
-
-      - name: Engelli araç sayfası hesaptan üretilmiş mi
-        # Karar diyagramı, uçurum ve sınıf grafikleri, örnek, takvim ve SSS yapısal
-        # verisi çekirdekten. Sınır, ÖTV oranı ya da MTV tarifesi değişip sayfa
-        # yeniden üretilmezse kırmızı.
-        run: node tools/engelli-arac-ornek.js --check
+        run: node finans/engelli-arac-otv-test.js
 
       - name: Rapor parası çekirdeği testleri
         # Oranlar ve gün sayıları 5510 m.17-18 metninden (1/2, 2/3, 90, 180,
@@ -898,11 +881,6 @@ jobs:
         # ikisi ayrışırsa hata sayfada değil burada görünmeli.
         run: node vergi-kamasi-hesaplama/test.js
 
-      - name: Ücret–kâr payı optimizasyonu testleri
-        # Bir varsayılan değerin çekirdektekinin tersine kurulması yıllık
-        # nette 14.467 TL sapma üretmişti; onu yakalayan test burada.
-        run: node ucret-kar-payi-optimizasyonu/test.js
-
       - name: Zam çekirdeği testleri
         run: node zam-hesaplama/test.js
 
@@ -912,7 +890,7 @@ jobs:
       - name: Fatura çekirdeği testleri
         # Fatura tutarı sessizce yanlış olabilen bir sayıdır: kuruş dağıtımında
         # bir hata olsa belge yine oluşur, yalnızca toplam tutmaz.
-        run: node fatura-olusturma/test.js
+        run: node finans/fatura-test.js
 
       - name: Çıkış paketi testleri
         run: node bordro/cikis-test.js
@@ -923,15 +901,10 @@ jobs:
       # olarak olcutu sabitliyor: naif olcutun her ay basinda urettigi sahte
       # esigin duzeltilmis olcutte CIKMADIGINI dogruluyor.
       - name: Çıkış takvimi tarama testleri
-        run: node cikis-takvimi/test.js
+        run: node modul/takvim/test.js
 
       - name: Çalışma biçimi testleri
         run: node bordro/calisma-bicimi-test.js
-
-      - name: Fatura arşiv (çalışma alanı) testleri
-        # Bir arşivin sessizce bozulması, yanlış tutardan daha kötüdür:
-        # yanlış tutar görülür, kaybolan belge görülmez.
-        run: node fatura-olusturma/arsiv-test.js
 
       - name: Makale listeleri güncel mi
         run: python tools/makale-listesi.py --check
@@ -1219,7 +1192,7 @@ jobs:
         # Oran serisi resmî açıklanan beş oranla (çapa) ve sitenin TÜFE
         # serisinden ikinci bir yoldan sınanır; %25 sınırının başladığı ve
         # bittiği gün, sözleşme oranı, 29 Şubat ve TÜİK'in hafta sonu kuralı.
-        run: node kira-artisi-hesaplama/test.js
+        run: node modul/kira/test.js
 
       - name: Kira artışı sayfası seriden üretilmiş mi
         # Başlık, manşet, tablo, grafik ve S.S.S. seriden yazılır. Seri,
@@ -1255,7 +1228,7 @@ jobs:
       - name: Altın mı dolar mı mevduat mı sayfası seriden üretilmiş mi
         # Manşet, açıklama, kartlar, grafik, harita ve S.S.S. seriden yazılır.
         # Ortak son veri ayı iki aydan fazla geride kalırsa da kırmızı.
-        run: node altin-mi-dolar-mi-mevduat-mi/test.js && node tools/varlik-sayfa.js --check
+        run: node modul/gecmis/test.js && node tools/varlik-sayfa.js --check
 
       - name: Site başlığı tek standartta
         # Ana sayfadaki hareketli marka adı makalelerde düz ve farklı boyutta
@@ -1364,14 +1337,8 @@ jobs:
         # eskirken sessiz kalır, üretilen şema burada patlar.
         run: node tools/diyagram.js --check
 
-      - name: Başabaş ve hedef kâr hesaplama
-        run: node basabas-hesaplama/test.js
-
-      - name: Nakit Köprüsü aylık akış ve sermaye hesabı
-        run: node nakit-koprusu/test.js
-
       - name: Kart Borcu Rotası ödeme ve limit regresyonları
-        run: node kredi-karti-borcu-hesaplama/test.js
+        run: node modul/kart/test.js
 
       - name: Bordro belgesi ve canlı örnek
         run: node tools/bordro-sayfa-test.js

@@ -178,7 +178,7 @@
     window.ProfilKopru.bagla({
       hedef: document.getElementById("pk-alan"),
       alanlar: ["gelir"],
-      yol: "../finansal-ikiz/",
+      yol: "../finansal-ozgurluk-hesaplama/#mod-ikiz",
       uygunMu: function (p) {
         return p.gelirler.some(function (g) {
           return g.tur === "ucret" && g.aylikBrut > 0;

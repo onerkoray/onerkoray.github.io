@@ -37,17 +37,16 @@ const BUTCE_KB = 60;
 /* Sıralama parametresi denemesi: --ranking '{"termSaturation":0.6}'. Yoksa arama.js'teki RANKING. */
 const RANKING = arg("--ranking") ? JSON.parse(arg("--ranking")) : null;
 
-/* Kabul sorguları: [sorgu, ilgili araç(lar), diakritiksiz eşi]. SGK tavanı
-   tek bir aracın konusu değil: maaş, işveren maliyeti ve prim-ikramiye
-   araçlarının üçü de tavanı hesaplıyor. */
+/* Kabul sorguları: [sorgu, ilgili sayfa(lar), diakritiksiz eşi]. Alt
+   hesaplar (modul/) dizinde yok; konusu ev aracında ya da yazıda aranır. */
 const SORGULAR = [
   ["kıdem", "/kidem-tazminati-hesaplama/", "kidem"],
-  ["SGK tavanı", ["/maas-hesaplama/", "/isveren-maliyeti-hesaplama/", "/prim-ikramiye-vergisi/"], "sgk tavani"],
-  ["ikramiye", "/prim-ikramiye-vergisi/", "ikramiye"],
-  ["MTV 2026", "/mtv-hesaplama/", "mtv 2026"],
-  ["emekli zammı", "/emekli-zammi-hesaplama/", "emekli zammi"],
-  ["işsizlik", "/issizlik-maasi-hesaplama/", "issizlik"],
-  ["ötv", "/otv-hesaplama/", "otv"]
+  ["SGK tavanı", ["/maas-hesaplama/", "/makaleler/sgk-prim-tavani-9-kat/"], "sgk tavani"],
+  ["ikramiye", "/makaleler/ikramiye-hangi-ay-odenmeli/", "ikramiye"],
+  ["MTV 2026", "/makaleler/mtv-2026-ne-kadar/", "mtv 2026"],
+  ["emekli zammı", "/makaleler/ocak-2027-emekli-zammi/", "emekli zammi"],
+  ["işsizlik", "/makaleler/issizlik-maasi-ne-kadar/", "issizlik"],
+  ["ötv", "/makaleler/otv-basamak-etkisi/", "otv"]
 ];
 
 const TUR = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".wasm": "application/wasm", ".svg": "image/svg+xml" };

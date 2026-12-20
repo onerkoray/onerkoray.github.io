@@ -44,7 +44,7 @@ async function offlinePage(url) {
     return new Response(html, { headers });
   }
   const links = [
-    ["/", "Ana sayfa"], ["/maas-hesaplama/", "Brüt–net maaş"], ["/kdv-hesaplama/", "KDV"],
+    ["/", "Ana sayfa"], ["/maas-hesaplama/", "Brüt–net maaş"], 
     ["/kidem-tazminati-hesaplama/", "Kıdem tazminatı"], ["/kredi-hesaplama/", "Kredi"]
   ];
   return new Response('<!doctype html><html lang="tr"><meta charset="utf-8">' +

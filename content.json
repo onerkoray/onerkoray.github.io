@@ -11,16 +11,15 @@
   "https://korayoner.dev/maas-hesaplama/",
   "https://korayoner.dev/isten-ayrilma-hesaplama/",
   "https://korayoner.dev/kidem-tazminati-hesaplama/",
-  "https://korayoner.dev/kredi-hesaplama/",
-  "https://korayoner.dev/kdv-hesaplama/"
+  "https://korayoner.dev/kredi-hesaplama/"
  ],
  "sayaclar": {
-  "arac": 67,
+  "arac": 20,
   "makale": 88,
-  "metodoloji": 10,
+  "metodoloji": 7,
   "grafik": 3,
-  "sayfa": 13,
-  "indekslenebilir": 182
+  "sayfa": 17,
+  "indekslenebilir": 136
  },
  "sayfalar": [
   {
@@ -37,29 +36,6 @@
    "image": "https://korayoner.dev/images/koray-oner-kapak.png",
    "imageTitle": "Koray Öner — Maaş, Vergi ve Finans Hesaplama Araçları",
    "related": [],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/",
-   "dosya": "altin-mi-dolar-mi-mevduat-mi/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Altın mı, Dolar mı, Mevduat mı? Getiri Hesabı",
-   "description": "Aralık 2005'te 100.000 TL: altında 28,23 milyon TL, dolarda 3,77 milyon TL, mevduatta 2,51 milyon TL. Kendi tarihlerinizle, enflasyondan sonra hesaplayın.",
-   "category": "kredi-finans",
-   "published": "2026-09-28T18:06:55+03:00",
-   "updated": "2026-12-04",
-   "updatedAt": "2026-12-04T06:47:32+00:00",
-   "image": "https://korayoner.dev/images/altin-mi-dolar-mi-mevduat-mi-koray-oner.png",
-   "imageTitle": "Altın mı, Dolar mı, Mevduat mı? Getiri Hesabı — Koray Öner",
-   "related": [
-    "https://korayoner.dev/tl-mi-doviz-mi-hesaplama/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/",
-    "https://korayoner.dev/enflasyon-hesaplama/",
-    "https://korayoner.dev/grafikler/",
-    "https://korayoner.dev/makaleler/dolar-mi-tl-mevduat-mi/",
-    "https://korayoner.dev/makaleler/mevduat-faizi-enflasyon-reel-getiri/"
-   ],
    "noindex": false
   },
   {
@@ -83,83 +59,102 @@
    "dosya": "araclar/index.html",
    "type": "sayfa",
    "parent": null,
-   "title": "Hesaplama Araçları: Maaş, Vergi, Kredi",
-   "description": "Maaş ve tazminat, vergi ve belge, kredi ve finans için hesaplama araçları; kategoriye göre, güncelleme tarihi ve metodolojisiyle.",
+   "title": "Ekonomik Analiz Laboratuvarı",
+   "description": "Dört panelde ücret, SGK, vergi ve birikim senaryolarını aylık verilerle karşılaştırın.",
    "category": null,
    "published": "2026-10-07T11:57:14+03:00",
    "updated": "2026-12-17",
    "updatedAt": "2026-12-17T18:24:18+00:00",
    "image": "https://korayoner.dev/images/araclar-koray-oner.png",
-   "imageTitle": "Hesaplama Araçları: Maaş, Vergi, Kredi — Koray Öner",
+   "imageTitle": "Ekonomik Analiz Laboratuvarı — Koray Öner",
    "related": [],
    "noindex": false
   },
   {
-   "url": "https://korayoner.dev/asgari-ucret-zam-senaryosu/",
-   "dosya": "asgari-ucret-zam-senaryosu/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "2027'de Maaşım Ne Olur? Asgari Ücret Senaryosu",
-   "description": "2027 asgari ücret zammı yüzde kaç olursa net ne olur? Zam ve dilim artışını girin: net asgari ücret, SGK tavanı, maaşınızın neti ve dilimler geride kalırsa kaybınız.",
-   "category": "maas-tazminat",
-   "published": "2026-09-25T18:52:41+03:00",
-   "updated": "2026-11-06",
-   "updatedAt": "2026-11-06T05:59:45+03:00",
-   "image": "https://korayoner.dev/images/asgari-ucret-zam-senaryosu-koray-oner.png",
-   "imageTitle": "2027'de Maaşım Ne Olur? Asgari Ücret Senaryosu — Koray Öner",
+   "url": "https://korayoner.dev/araclar/birikim/",
+   "dosya": "araclar/birikim/index.html",
+   "type": "sayfa",
+   "parent": "https://korayoner.dev/araclar/",
+   "title": "Alım gücü ve birikim",
+   "description": "Aynı tutarı faizsiz TL, dolar ve aylık bileşik getiriyle izleyin. Alım gücünü korumak için gereken getiriyi hesaplayın.",
+   "category": null,
+   "published": "2026-12-19T17:09:54+03:00",
+   "updated": "2026-12-19",
+   "updatedAt": "2026-12-19T17:09:54+03:00",
+   "image": "https://korayoner.dev/images/araclar-koray-oner.png",
+   "imageTitle": "Alım gücü ve birikim — Koray Öner",
    "related": [
-    "https://korayoner.dev/makaleler/vergi-dilimleri-2027-asgari-ucret/",
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/maas-hesaplama/brut-net-tablosu/",
-    "https://korayoner.dev/dilim-kaymasi-hesaplama/",
-    "https://korayoner.dev/reel-maas-hesaplama/",
-    "https://korayoner.dev/makaleler/asgari-ucret-nasil-belirlenir/",
-    "https://korayoner.dev/makaleler/asgari-ucret-enflasyona-yenildi-mi/"
+    "https://korayoner.dev/enflasyon-hesaplama/",
+    "https://korayoner.dev/birikim-hesaplama/",
+    "https://korayoner.dev/kredi-hesaplama/",
+    "https://korayoner.dev/ev-almak-mi-kiralamak-mi/",
+    "https://korayoner.dev/finansal-ozgurluk-hesaplama/"
    ],
    "noindex": false
   },
   {
-   "url": "https://korayoner.dev/bag-kur-ve-borclanma-hesaplama/",
-   "dosya": "bag-kur-ve-borclanma-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Bağ-Kur ve Borçlanma Hesaplama 2026",
-   "description": "2026 Bağ-Kur primi, isteğe bağlı sigorta primi, GSS primi ve askerlik ya da doğum borçlanması ne kadar? SGK 2026/2 Genelgesi oranlarıyla hesaplayın.",
-   "category": "maas-tazminat",
-   "published": "2026-09-25T23:49:14+03:00",
-   "updated": "2026-09-25",
-   "updatedAt": "2026-09-25T23:49:14+03:00",
-   "image": "https://korayoner.dev/images/bag-kur-ve-borclanma-hesaplama-koray-oner.png",
-   "imageTitle": "Bağ-Kur ve Borçlanma Hesaplama 2026 — Koray Öner",
+   "url": "https://korayoner.dev/araclar/sgk/",
+   "dosya": "araclar/sgk/index.html",
+   "type": "sayfa",
+   "parent": "https://korayoner.dev/araclar/",
+   "title": "SGK ve işten ayrılma",
+   "description": "SGK prim tavanı ile kıdem tavanını ayrı izleyin. Aynı ücret ve hizmet süresi için iki farklı ayrılış tarihini kıyaslayın.",
+   "category": null,
+   "published": "2026-12-19T17:09:54+03:00",
+   "updated": "2026-12-19",
+   "updatedAt": "2026-12-19T17:09:54+03:00",
+   "image": "https://korayoner.dev/images/araclar-koray-oner.png",
+   "imageTitle": "SGK ve işten ayrılma — Koray Öner",
    "related": [
-    "https://korayoner.dev/makaleler/askerlik-borclanmasi-2026/",
-    "https://korayoner.dev/makaleler/bagkur-primi-dusuk-gelirde-ne-kadar-agir/",
-    "https://korayoner.dev/makaleler/sgk-primleri-2026-ne-degisti/",
-    "https://korayoner.dev/calisma-bicimi-karsilastirma/",
+    "https://korayoner.dev/isten-ayrilma-hesaplama/",
+    "https://korayoner.dev/kidem-tazminati-hesaplama/",
+    "https://korayoner.dev/iskur-genclik-programi-hesaplama/",
     "https://korayoner.dev/ne-zaman-emekli-olurum/",
-    "https://korayoner.dev/emekli-ayligi-hesaplama/",
-    "https://korayoner.dev/isveren-maliyeti-hesaplama/",
-    "https://korayoner.dev/bordro/"
+    "https://korayoner.dev/sgk-idari-para-cezasi-hesaplama/"
    ],
    "noindex": false
   },
   {
-   "url": "https://korayoner.dev/basabas-hesaplama/",
-   "dosya": "basabas-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Başabaş ve Hedef Kâr Hesaplama",
-   "description": "Kaç satışla giderlerinizi karşılıyorsunuz? Komisyon dahil başabaş adedi, hedef kâr, kapasite kontrolü ve gerekli satış fiyatını hesaplayın.",
-   "category": "kredi-finans",
-   "published": "2026-09-22T18:15:53+03:00",
-   "updated": "2026-12-16",
-   "updatedAt": "2026-12-16T16:58:34+03:00",
-   "image": "https://korayoner.dev/images/basabas-hesaplama-koray-oner.png",
-   "imageTitle": "Başabaş ve Hedef Kâr Hesaplama — Koray Öner",
+   "url": "https://korayoner.dev/araclar/ucret/",
+   "dosya": "araclar/ucret/index.html",
+   "type": "sayfa",
+   "parent": "https://korayoner.dev/araclar/",
+   "title": "Ücret ve bordro",
+   "description": "Net asgari ücretin seyrini fiyatlarla karşılaştırın. Kendi ücretiniz için aynı alım gücünü sağlayacak zammı bulun.",
+   "category": null,
+   "published": "2026-12-19T17:09:54+03:00",
+   "updated": "2026-12-19",
+   "updatedAt": "2026-12-19T17:09:54+03:00",
+   "image": "https://korayoner.dev/images/araclar-koray-oner.png",
+   "imageTitle": "Ücret ve bordro — Koray Öner",
    "related": [
-    "https://korayoner.dev/yatirim-fizibilite-hesaplama/",
-    "https://korayoner.dev/kdv-hesaplama/",
-    "https://korayoner.dev/fatura-olusturma/"
+    "https://korayoner.dev/maas-hesaplama/",
+    "https://korayoner.dev/zam-hesaplama/",
+    "https://korayoner.dev/teklif-karsilastirma/",
+    "https://korayoner.dev/bordro-denetim/",
+    "https://korayoner.dev/memur-zammi-hesaplama/"
+   ],
+   "noindex": false
+  },
+  {
+   "url": "https://korayoner.dev/araclar/vergi/",
+   "dosya": "araclar/vergi/index.html",
+   "type": "sayfa",
+   "parent": "https://korayoner.dev/araclar/",
+   "title": "Vergi ve beyan",
+   "description": "İlk dilimin üst sınırını, fiyatlarla birlikte artsaydı ulaşacağı düzey ve biriken matrahınızla karşılaştırın.",
+   "category": null,
+   "published": "2026-12-19T17:09:54+03:00",
+   "updated": "2026-12-19",
+   "updatedAt": "2026-12-19T17:09:54+03:00",
+   "image": "https://korayoner.dev/images/araclar-koray-oner.png",
+   "imageTitle": "Vergi ve beyan — Koray Öner",
+   "related": [
+    "https://korayoner.dev/beyanname-hesaplama/",
+    "https://korayoner.dev/kira-geliri-vergisi-hesaplama/",
+    "https://korayoner.dev/dilim-kaymasi-hesaplama/",
+    "https://korayoner.dev/vergi-kamasi-hesaplama/",
+    "https://korayoner.dev/mali-takvim/"
    ],
    "noindex": false
   },
@@ -179,7 +174,6 @@
    "related": [
     "https://korayoner.dev/kira-geliri-vergisi-hesaplama/",
     "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
     "https://korayoner.dev/makaleler/iki-isten-maas-beyanname-siniri/"
    ],
    "noindex": false
@@ -200,7 +194,6 @@
    "related": [
     "https://korayoner.dev/birikim-hesaplama/metodoloji/",
     "https://korayoner.dev/kredi-hesaplama/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/",
     "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/makaleler/kredi-yillik-maliyet-orani/"
    ],
@@ -223,56 +216,7 @@
     "https://korayoner.dev/birikim-hesaplama/",
     "https://korayoner.dev/kredi-hesaplama/",
     "https://korayoner.dev/kredi-hesaplama/metodoloji/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/",
     "https://korayoner.dev/bordro/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/borc-kapatma-plani/",
-   "dosya": "borc-kapatma-plani/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Borç Kapatma Planı ve Strateji Karşılaştırma",
-   "description": "Birden çok borcu ay ay simüle eder; çığ, kartopu ve asgari ödeme stratejilerini yarıştırır. Hangi borca önce saldıracağınızı ve kurtulan faizi gösterir.",
-   "category": "kredi-finans",
-   "published": "2026-09-12T15:40:02+03:00",
-   "updated": "2026-09-14",
-   "updatedAt": "2026-09-14T08:49:31+03:00",
-   "image": "https://korayoner.dev/images/borc-kapatma-plani-koray-oner.png",
-   "imageTitle": "Borç Kapatma Planı ve Strateji Karşılaştırma — Koray Öner",
-   "related": [
-    "https://korayoner.dev/erken-kapatma-analizi/",
-    "https://korayoner.dev/borc-mu-birikim-mi/",
-    "https://korayoner.dev/kredi-hesaplama/",
-    "https://korayoner.dev/makaleler/kredi-yillik-maliyet-orani/",
-    "https://korayoner.dev/finansal-emniyet-testi/",
-    "https://korayoner.dev/birikim-hesaplama/",
-    "https://korayoner.dev/maas-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/borc-mu-birikim-mi/",
-   "dosya": "borc-mu-birikim-mi/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Borç mu Kapatmalı, Birikim mi Yapmalı?",
-   "description": "Fazladan paranız nereye gitmeli? Her hedefin vergi ve enflasyon sonrası gerçek getirisini hesaplar, acil durum fonu kısıtı altında aylık dağılımı çıkarır.",
-   "category": "kredi-finans",
-   "published": "2026-09-12T17:53:11+03:00",
-   "updated": "2026-09-14",
-   "updatedAt": "2026-09-14T08:49:31+03:00",
-   "image": "https://korayoner.dev/images/borc-mu-birikim-mi-koray-oner.png",
-   "imageTitle": "Borç mu Kapatmalı, Birikim mi Yapmalı? — Koray Öner",
-   "related": [
-    "https://korayoner.dev/nakit-akisi-analizi/",
-    "https://korayoner.dev/erken-kapatma-analizi/",
-    "https://korayoner.dev/borc-kapatma-plani/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/",
-    "https://korayoner.dev/makaleler/mevduat-faizi-enflasyon-reel-getiri/",
-    "https://korayoner.dev/finansal-emniyet-testi/",
-    "https://korayoner.dev/birikim-hesaplama/"
    ],
    "noindex": false
   },
@@ -291,10 +235,7 @@
    "imageTitle": "Bordro Denetimi 2026 — Maaş Bordronuz Doğru mu? — Koray Öner",
    "related": [
     "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/isveren-maliyeti-hesaplama/",
-    "https://korayoner.dev/prim-ikramiye-vergisi/",
-    "https://korayoner.dev/rapor-parasi-hesaplama/",
-    "https://korayoner.dev/fazla-mesai-hesaplama/"
+    "https://korayoner.dev/isten-ayrilma-hesaplama/"
    ],
    "noindex": false
   },
@@ -317,72 +258,7 @@
     "https://korayoner.dev/maas-hesaplama/brut-net-tablosu/",
     "https://korayoner.dev/makaleler/maasim-neden-dustu/",
     "https://korayoner.dev/kidem-tazminati-hesaplama/",
-    "https://korayoner.dev/issizlik-maasi-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/calisma-bicimi-karsilastirma/",
-   "dosya": "calisma-bicimi-karsilastirma/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Şahıs mı Limited mi Maaşlı mı? 2026",
-   "description": "Aynı parayı maaşlı, şahıs işletmesi veya limited şirket olarak kazansanız elinizde ne kalır? Vergi, prim ve gider dahil dört senaryoyu yan yana karşılaştırın.",
-   "category": "maas-tazminat",
-   "published": "2026-09-05T09:45:30+03:00",
-   "updated": "2026-09-25",
-   "updatedAt": "2026-09-25T20:50:06+03:00",
-   "image": "https://korayoner.dev/images/calisma-bicimi-karsilastirma-koray-oner.png",
-   "imageTitle": "Şahıs mı Limited mi Maaşlı mı? 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/bag-kur-ve-borclanma-hesaplama/",
-    "https://korayoner.dev/makaleler/sahis-mi-limited-mi/",
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
-    "https://korayoner.dev/isten-ayrilma-hesaplama/",
-    "https://korayoner.dev/bordro/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/cikis-takvimi/",
-   "dosya": "cikis-takvimi/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Çıkış Takvimi — İşten Ayrılma Tarihinin Bedeli",
-   "description": "İşten ne zaman ayrılmalı? Kıdem tavanı, ihbar kademesi ve ödenek süresi eşiklerini kendi tarihlerinize göre tarar; hangi günün kaç lira değiştirdiğini söyler.",
-   "category": "maas-tazminat",
-   "published": "2026-09-14T17:53:37+03:00",
-   "updated": "2026-09-23",
-   "updatedAt": "2026-09-23T17:26:12+03:00",
-   "image": "https://korayoner.dev/images/cikis-takvimi-koray-oner.png",
-   "imageTitle": "Çıkış Takvimi — İşten Ayrılma Tarihinin Bedeli — Koray Öner",
-   "related": [
-    "https://korayoner.dev/isten-ayrilma-hesaplama/",
-    "https://korayoner.dev/kidem-tazminati-hesaplama/",
-    "https://korayoner.dev/issizlik-maasi-hesaplama/",
-    "https://korayoner.dev/makaleler/kidem-tazminati-tavani/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/dava-harci-hesaplama/",
-   "dosya": "dava-harci-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Dava Harcı Hesaplama 2026",
-   "description": "Dava açarken yatırılacak harç ve gider avansı, dava sonunda iki tarafın ödeyeceği masraf ve karşı vekâlet ücreti: 2026 tarifesi, kabul oranına göre.",
-   "category": "kredi-finans",
-   "published": "2026-12-15T16:09:28+03:00",
-   "updated": "2026-12-15",
-   "updatedAt": "2026-12-15T16:40:42+03:00",
-   "image": "https://korayoner.dev/images/dava-harci-hesaplama-koray-oner.png",
-   "imageTitle": "Dava Harcı Hesaplama 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/icra-masrafi-hesaplama/",
-    "https://korayoner.dev/vekalet-ucreti-hesaplama/",
-    "https://korayoner.dev/kidem-tazminati-hesaplama/",
-    "https://korayoner.dev/kira-artisi-hesaplama/"
+    "https://korayoner.dev/isten-ayrilma-hesaplama/"
    ],
    "noindex": false
   },
@@ -402,7 +278,7 @@
    "related": [
     "https://korayoner.dev/makaleler/dilim-kaymasi-2022-2026/",
     "https://korayoner.dev/makaleler/yeniden-degerleme-orani-nedir/",
-    "https://korayoner.dev/asgari-ucret-zam-senaryosu/",
+    "https://korayoner.dev/zam-hesaplama/",
     "https://korayoner.dev/vergi-kamasi-hesaplama/",
     "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/yayinlar/"
@@ -426,106 +302,12 @@
    "noindex": false
   },
   {
-   "url": "https://korayoner.dev/doviz-kurlari/",
-   "dosya": "doviz-kurlari/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "TCMB Döviz Kurları — 17 Aralık 2026",
-   "description": "17 Aralık 2026 tarihli TCMB resmî döviz kurları: dolar 51,31 TL, euro 54,86 TL. Merkez Bankası efektif alış ve satış kurları, her iş günü güncellenir.",
-   "category": "kredi-finans",
-   "published": "2026-09-04T22:11:41+03:00",
-   "updated": "2026-12-17",
-   "updatedAt": "2026-12-17T18:23:24+00:00",
-   "image": "https://korayoner.dev/images/doviz-kurlari-koray-oner.png",
-   "imageTitle": "TCMB Döviz Kurları — 17 Aralık 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/gumruk-vergisi-hesaplama/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/",
-    "https://korayoner.dev/kredi-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/emekli-ayligi-hesaplama/",
-   "dosya": "emekli-ayligi-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Emekli Aylığı Hesaplama 2026",
-   "description": "Emekli aylığı hesaplama: prim gününüze ve kazancınıza göre aylık bağlama oranını (ABO), üç dönemin kısmi aylıklarını ve alt sınır aylığı hesaplayın.",
-   "category": "maas-tazminat",
-   "published": "2026-09-12T15:18:26+03:00",
-   "updated": "2026-09-14",
-   "updatedAt": "2026-09-14T08:49:31+03:00",
-   "image": "https://korayoner.dev/images/emekli-ayligi-hesaplama-koray-oner.png",
-   "imageTitle": "Emekli Aylığı Hesaplama 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/emekli-calisan-maas-hesaplama/",
-    "https://korayoner.dev/ne-zaman-emekli-olurum/",
-    "https://korayoner.dev/bag-kur-ve-borclanma-hesaplama/",
-    "https://korayoner.dev/emekli-zammi-hesaplama/",
-    "https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/",
-    "https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/",
-    "https://korayoner.dev/makaleler/emekli-maasi-nasil-hesaplanir/",
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/issizlik-maasi-hesaplama/",
-    "https://korayoner.dev/kidem-tazminati-hesaplama/",
-    "https://korayoner.dev/birikim-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/emekli-calisan-maas-hesaplama/",
-   "dosya": "emekli-calisan-maas-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Emekli Çalışan Maaş Hesaplama 2026 (SGDP)",
-   "description": "Emekli olup çalışanın net maaşı ve işverene maliyeti: SGDP %7,5 işçi, %22,5 işveren, işsizlik primi yok. Emekli olmayan çalışanla karşılaştırma, 2026.",
-   "category": "maas-tazminat",
-   "published": "2026-10-02T04:28:22+03:00",
-   "updated": "2026-12-16",
-   "updatedAt": "2026-12-16T16:58:34+03:00",
-   "image": "https://korayoner.dev/images/emekli-calisan-maas-hesaplama-koray-oner.png",
-   "imageTitle": "Emekli Çalışan Maaş Hesaplama 2026 (SGDP) — Koray Öner",
-   "related": [
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/isveren-maliyeti-hesaplama/",
-    "https://korayoner.dev/emekli-ayligi-hesaplama/",
-    "https://korayoner.dev/emekli-zammi-hesaplama/",
-    "https://korayoner.dev/bordro/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/emekli-zammi-hesaplama/",
-   "dosya": "emekli-zammi-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Ocak 2027 Emekli Zammı Hesaplama",
-   "description": "Ocak 2027 SSK ve Bağ-Kur zammı için Temmuz–Kasım 2026 enflasyonu açıklandı: birikim %9,49. Kalan 1 ay için senaryolar ve aylığınızın yeni tutarı.",
-   "category": "maas-tazminat",
-   "published": "2026-09-23T18:34:10+03:00",
-   "updated": "2026-12-04",
-   "updatedAt": "2026-12-04T06:47:32+00:00",
-   "image": "https://korayoner.dev/images/emekli-zammi-hesaplama-koray-oner.png",
-   "imageTitle": "Ocak 2027 Emekli Zammı Hesaplama — Koray Öner",
-   "related": [
-    "https://korayoner.dev/memur-zammi-hesaplama/",
-    "https://korayoner.dev/emekli-ayligi-hesaplama/",
-    "https://korayoner.dev/kisisel-enflasyon/",
-    "https://korayoner.dev/makaleler/emekli-maasi-nasil-hesaplanir/",
-    "https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/",
-    "https://korayoner.dev/makaleler/emekli-promosyonunun-ekonomisi/",
-    "https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/"
-   ],
-   "noindex": false
-  },
-  {
    "url": "https://korayoner.dev/en/",
    "dosya": "en/index.html",
    "type": "sayfa",
    "parent": null,
    "title": "Koray Öner — Turkish Payroll, Open Source and Research",
-   "description": "Koray Öner (Koray Oner) builds 67 Turkish payroll, tax and pension calculators, open-source database tools and research projects in Türkiye.",
+   "description": "Koray Öner (Koray Oner) builds 20 Turkish payroll, tax and pension calculators, open-source database tools and research projects in Türkiye.",
    "category": null,
    "published": "2026-10-20T07:35:08+03:00",
    "updated": "2026-12-19",
@@ -549,56 +331,10 @@
    "image": "https://korayoner.dev/images/enflasyon-hesaplama-koray-oner.png",
    "imageTitle": "Enflasyon Hesaplama — Paranın Bugünkü Değeri — Koray Öner",
    "related": [
-    "https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/",
-    "https://korayoner.dev/reel-maas-hesaplama/",
-    "https://korayoner.dev/kisisel-enflasyon/",
     "https://korayoner.dev/birikim-hesaplama/",
+    "https://korayoner.dev/zam-hesaplama/",
     "https://korayoner.dev/makaleler/fiyatlar-kac-ayda-ikiye-katlaniyor/",
     "https://korayoner.dev/makaleler/enflasyon-duserken-fiyatlar-neden-dusmuyor/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/engelli-arac-otv-istisnasi-hesaplama/",
-   "dosya": "engelli-arac-otv-istisnasi-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Engelli Araç ÖTV İstisnası Hesaplama 2026",
-   "description": "Engelli raporuyla ÖTV'siz araç: 2.873.900 TL sınırı, %40 yerli katkı, 10 yıl kuralı. Uygun musunuz, ne kadar ödersiniz, MTV ve 5 yıl içinde satış.",
-   "category": "vergi-belge",
-   "published": "2026-10-04T13:54:52+03:00",
-   "updated": "2026-10-04",
-   "updatedAt": "2026-10-04T13:54:52+03:00",
-   "image": "https://korayoner.dev/images/engelli-arac-otv-istisnasi-hesaplama-koray-oner.png",
-   "imageTitle": "Engelli Araç ÖTV İstisnası Hesaplama 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/otv-hesaplama/",
-    "https://korayoner.dev/mtv-hesaplama/",
-    "https://korayoner.dev/makaleler/otv-basamak-etkisi/",
-    "https://korayoner.dev/kredi-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/erken-kapatma-analizi/",
-   "dosya": "erken-kapatma-analizi/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Krediyi Erken Kapatmak mı, Yatırım mı?",
-   "description": "Elinizdeki parayla krediyi kapatmak mı, yatırım yapmak mı? Kararın tersine döndüğü getiri eşiğini ve erken ödeme tazminatının yasal sınırını hesaplar.",
-   "category": "kredi-finans",
-   "published": "2026-09-13T09:55:39+03:00",
-   "updated": "2026-09-22",
-   "updatedAt": "2026-09-22T11:01:19+03:00",
-   "image": "https://korayoner.dev/images/erken-kapatma-analizi-koray-oner.png",
-   "imageTitle": "Krediyi Erken Kapatmak mı, Yatırım mı? — Koray Öner",
-   "related": [
-    "https://korayoner.dev/finansal-ikiz/",
-    "https://korayoner.dev/kredi-hesaplama/",
-    "https://korayoner.dev/borc-mu-birikim-mi/",
-    "https://korayoner.dev/borc-kapatma-plani/",
-    "https://korayoner.dev/ev-almak-mi-kiralamak-mi/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/"
    ],
    "noindex": false
   },
@@ -619,7 +355,6 @@
     "https://korayoner.dev/ev-almak-mi-kiralamak-mi/metodoloji/",
     "https://korayoner.dev/kredi-hesaplama/",
     "https://korayoner.dev/birikim-hesaplama/",
-    "https://korayoner.dev/kira-artisi-hesaplama/",
     "https://korayoner.dev/makaleler/kredi-yillik-maliyet-orani/"
    ],
    "noindex": false
@@ -641,161 +376,8 @@
     "https://korayoner.dev/ev-almak-mi-kiralamak-mi/",
     "https://korayoner.dev/kredi-hesaplama/",
     "https://korayoner.dev/birikim-hesaplama/",
-    "https://korayoner.dev/kira-artisi-hesaplama/",
     "https://korayoner.dev/bordro/"
    ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/faiz-donusturucu/",
-   "dosya": "faiz-donusturucu/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Faiz Dönüştürücü: Aylık, Yıllık, Bileşik Faiz",
-   "description": "Aylık faiz yıllık kaç eder? Aylık, yıllık, bileşik ve günlük faizi çevirin; kredi faizine vergiyi, mevduata stopajı ekleyip reel karşılığı görün.",
-   "category": "kredi-finans",
-   "published": "2026-09-25T23:49:14+03:00",
-   "updated": "2026-09-25",
-   "updatedAt": "2026-09-25T23:49:14+03:00",
-   "image": "https://korayoner.dev/images/faiz-donusturucu-koray-oner.png",
-   "imageTitle": "Faiz Dönüştürücü: Aylık, Yıllık, Bileşik Faiz — Koray Öner",
-   "related": [
-    "https://korayoner.dev/makaleler/mevduat-vade-secimi-32-gun-mu-1-yil-mi/",
-    "https://korayoner.dev/kredi-hesaplama/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/",
-    "https://korayoner.dev/ne-kadar-kredi-cekebilirim/",
-    "https://korayoner.dev/pesin-mi-taksit-mi/",
-    "https://korayoner.dev/makaleler/mevduat-faizi-enflasyon-reel-getiri/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/fatura-olusturma/",
-   "dosya": "fatura-olusturma/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Fatura ve Teklif Oluşturma Merkezi",
-   "description": "Teklif hazırlayın, tek tuşla faturaya çevirin. KDV, iskonto, tevkifat, müşteri defteri, belge arşivi ve tahsilat özeti.",
-   "category": "vergi-belge",
-   "published": "2026-09-07T06:55:03+03:00",
-   "updated": "2026-10-06",
-   "updatedAt": "2026-10-06T06:36:34+03:00",
-   "image": "https://korayoner.dev/images/fatura-olusturma-koray-oner.png",
-   "imageTitle": "Fatura ve Teklif Oluşturma Merkezi — Koray Öner",
-   "related": [
-    "https://korayoner.dev/makaleler/proforma-fatura-nedir/",
-    "https://korayoner.dev/makaleler/kdv-tevkifati-nedir/",
-    "https://korayoner.dev/kdv-hesaplama/",
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
-    "https://korayoner.dev/calisma-bicimi-karsilastirma/",
-    "https://korayoner.dev/doviz-kurlari/",
-    "https://korayoner.dev/isveren-maliyeti-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/fatura-olusturma/metodoloji/",
-   "dosya": "fatura-olusturma/metodoloji/index.html",
-   "type": "metodoloji",
-   "parent": "https://korayoner.dev/fatura-olusturma/",
-   "title": "Fatura Merkezi Metodolojisi",
-   "description": "Fatura Merkezi nasıl hesaplıyor, veri nerede duruyor? Kuruş aritmetiği, iskonto dağıtımı, tevkifat, VKN ve IBAN doğrulaması, 159 test.",
-   "category": "vergi-belge",
-   "published": "2026-09-07T11:41:54+03:00",
-   "updated": "2026-09-07",
-   "updatedAt": "2026-09-07T13:43:29+03:00",
-   "image": "https://korayoner.dev/images/fatura-metodoloji-koray-oner.png",
-   "imageTitle": "Fatura Merkezi Metodolojisi — Koray Öner",
-   "related": [
-    "https://korayoner.dev/fatura-olusturma/",
-    "https://korayoner.dev/makaleler/proforma-fatura-nedir/",
-    "https://korayoner.dev/makaleler/kdv-tevkifati-nedir/",
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
-    "https://korayoner.dev/bordro/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/fazla-mesai-hesaplama/",
-   "dosya": "fazla-mesai-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Fazla Mesai Ücreti Hesaplama 2026",
-   "description": "Fazla mesai ücreti: %50 ve %25 zamlı saatlerin brüt karşılığı ve — asıl önemlisi — elinize geçen net. Aynı mesai ocakta ve aralıkta farklı para bırakır.",
-   "category": "maas-tazminat",
-   "published": "2026-09-07T00:00:00+03:00",
-   "updated": "2026-12-16",
-   "updatedAt": "2026-12-16T16:58:34+03:00",
-   "image": "https://korayoner.dev/images/fazla-mesai-hesaplama-koray-oner.png",
-   "imageTitle": "Fazla Mesai Ücreti Hesaplama 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/isveren-maliyeti-hesaplama/",
-    "https://korayoner.dev/isten-ayrilma-hesaplama/",
-    "https://korayoner.dev/makaleler/maasim-neden-dustu/",
-    "https://korayoner.dev/bordro/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/finansal-emniyet-testi/",
-   "dosya": "finansal-emniyet-testi/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Acil Durum Fonu Hesaplama: Kaç Ay Dayanırım?",
-   "description": "İşsiz kalırsanız birikim, kıdem, ihbar ve işsizlik ödeneğiyle kaç ay dayanırsınız? Enflasyonla artan giderleri ay ay yürütür, eksik acil durum fonunu hesaplar.",
-   "category": "kredi-finans",
-   "published": "2026-09-08T20:34:34+03:00",
-   "updated": "2026-11-06",
-   "updatedAt": "2026-11-06T05:29:18+03:00",
-   "image": "https://korayoner.dev/images/finansal-emniyet-testi-koray-oner.png",
-   "imageTitle": "Acil Durum Fonu Hesaplama: Kaç Ay Dayanırım? — Koray Öner",
-   "related": [
-    "https://korayoner.dev/isten-ayrilma-hesaplama/",
-    "https://korayoner.dev/issizlik-maasi-hesaplama/",
-    "https://korayoner.dev/kidem-tazminati-hesaplama/",
-    "https://korayoner.dev/cikis-takvimi/",
-    "https://korayoner.dev/borc-mu-birikim-mi/",
-    "https://korayoner.dev/kredi-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/finansal-emniyet-testi/metodoloji/",
-   "dosya": "finansal-emniyet-testi/metodoloji/index.html",
-   "type": "metodoloji",
-   "parent": "https://korayoner.dev/finansal-emniyet-testi/",
-   "title": "Dayanma Süresi Hesabı: Yöntem ve Dayanaklar",
-   "description": "İşsiz kalınca dayanma süresi nasıl hesaplanıyor? Kıdem, ihbar, işsizlik ödeneği ve GSS kuralları, fiyat artışı, eksik fon formülleri ve sınırlar.",
-   "category": "kredi-finans",
-   "published": "2026-09-08T20:34:34+03:00",
-   "updated": "2026-09-29",
-   "updatedAt": "2026-09-29T21:49:39+03:00",
-   "image": "https://korayoner.dev/images/emniyet-metodoloji-koray-oner.png",
-   "imageTitle": "Dayanma Süresi Hesabı: Yöntem ve Dayanaklar — Koray Öner",
-   "related": [
-    "https://korayoner.dev/finansal-emniyet-testi/",
-    "https://korayoner.dev/isten-ayrilma-hesaplama/",
-    "https://korayoner.dev/issizlik-maasi-hesaplama/",
-    "https://korayoner.dev/kidem-tazminati-hesaplama/",
-    "https://korayoner.dev/kredi-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/finansal-ikiz/",
-   "dosya": "finansal-ikiz/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Finansal İkiz",
-   "description": "Finansal hayatınızın dijital ikizi: gelir, gider, varlık ve borçlarınızdan 20 yıllık servet projeksiyonu. Üç senaryo ve en etkili değişken.",
-   "category": "kredi-finans",
-   "published": "2026-09-13T15:30:16+03:00",
-   "updated": "2026-09-21",
-   "updatedAt": "2026-09-21T07:45:28+03:00",
-   "image": "https://korayoner.dev/images/finansal-ikiz-koray-oner.png",
-   "imageTitle": "Finansal İkiz — Koray Öner",
-   "related": [],
    "noindex": false
   },
   {
@@ -812,8 +394,7 @@
    "image": "https://korayoner.dev/images/finansal-ozgurluk-hesaplama-koray-oner.png",
    "imageTitle": "Finansal Özgürlük (FIRE) Hesaplama — Koray Öner",
    "related": [
-    "https://korayoner.dev/finansal-ikiz/",
-    "https://korayoner.dev/nakit-akisi-analizi/",
+    "https://korayoner.dev/vergi-kamasi-hesaplama/",
     "https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/",
     "https://korayoner.dev/birikim-hesaplama/",
     "https://korayoner.dev/zam-hesaplama/",
@@ -841,29 +422,6 @@
     "https://korayoner.dev/zam-hesaplama/",
     "https://korayoner.dev/ev-almak-mi-kiralamak-mi/",
     "https://korayoner.dev/bordro/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/gecikme-zammi-hesaplama/",
-   "dosya": "gecikme-zammi-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Gecikme Zammı Hesaplama 2026",
-   "description": "Vadesinde ödenmeyen vergi borcu bugün ne kadar oldu? GİB oran tablosuyla gecikme zammı: her oran dönemi ayrı, tam ay ve gün hesabıyla, 2010'dan bugüne.",
-   "category": "vergi-belge",
-   "published": "2026-09-25T23:49:14+03:00",
-   "updated": "2026-09-25",
-   "updatedAt": "2026-09-25T23:49:14+03:00",
-   "image": "https://korayoner.dev/images/gecikme-zammi-hesaplama-koray-oner.png",
-   "imageTitle": "Gecikme Zammı Hesaplama 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/makaleler/vergi-borcunu-geciktirmek-karli-mi/",
-    "https://korayoner.dev/icra-masrafi-hesaplama/",
-    "https://korayoner.dev/mtv-hesaplama/",
-    "https://korayoner.dev/beyanname-hesaplama/",
-    "https://korayoner.dev/faiz-donusturucu/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/"
    ],
    "noindex": false
   },
@@ -920,26 +478,6 @@
    "noindex": false
   },
   {
-   "url": "https://korayoner.dev/gumruk-vergisi-hesaplama/",
-   "dosya": "gumruk-vergisi-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Gümrük Vergisi Hesaplama 2026 — Yurt Dışı",
-   "description": "2026 yurt dışı alışverişte ithalat maliyetini planlayın. Teklifteki vergi, kargo ve hizmet bedellerini ekleyin; telefon IMEI harcını hesaplayın.",
-   "category": "vergi-belge",
-   "published": "2026-07-18T09:34:44+03:00",
-   "updated": "2026-10-26",
-   "updatedAt": "2026-10-26T08:07:04+03:00",
-   "image": "https://korayoner.dev/images/gumruk-vergisi-hesaplama-koray-oner.png",
-   "imageTitle": "Gümrük Vergisi Hesaplama 2026 — Yurt Dışı — Koray Öner",
-   "related": [
-    "https://korayoner.dev/otv-hesaplama/",
-    "https://korayoner.dev/mtv-hesaplama/",
-    "https://korayoner.dev/kdv-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
    "url": "https://korayoner.dev/hakkimda/",
    "dosya": "hakkimda/index.html",
    "type": "sayfa",
@@ -953,27 +491,6 @@
    "image": "https://korayoner.dev/images/hakkimda-koray-oner.png",
    "imageTitle": "Koray Öner Kimdir? — Yazılım Geliştirici | Hakkımda",
    "related": [],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/icra-masrafi-hesaplama/",
-   "dosya": "icra-masrafi-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "İcra Masrafı Hesaplama 2026",
-   "description": "İcra takibi açma masrafı ve borcu kapatma tutarı: tahsil harcı, vekâlet ücreti, kanuni faiz ve cezaevi harcı, ödemenin yapıldığı aşamaya göre. 2026 tarifesi.",
-   "category": "kredi-finans",
-   "published": "2026-12-15T16:09:28+03:00",
-   "updated": "2026-12-16",
-   "updatedAt": "2026-12-16T16:58:34+03:00",
-   "image": "https://korayoner.dev/images/icra-masrafi-hesaplama-koray-oner.png",
-   "imageTitle": "İcra Masrafı Hesaplama 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/dava-harci-hesaplama/",
-    "https://korayoner.dev/vekalet-ucreti-hesaplama/",
-    "https://korayoner.dev/gecikme-zammi-hesaplama/",
-    "https://korayoner.dev/borc-kapatma-plani/"
-   ],
    "noindex": false
   },
   {
@@ -1012,37 +529,9 @@
    "imageTitle": "İŞKUR Gençlik Maaşı Ne Kadar? Günde 1.375 TL — Koray Öner",
    "related": [
     "https://korayoner.dev/makaleler/iskur-19-bin-tl-gercekte-ne/",
-    "https://korayoner.dev/issizlik-maasi-hesaplama/",
+    "https://korayoner.dev/isten-ayrilma-hesaplama/",
     "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/ne-zaman-emekli-olurum/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/issizlik-maasi-hesaplama/",
-   "dosya": "issizlik-maasi-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "İşsizlik Maaşı Hesaplama 2026",
-   "description": "İşsizlik maaşı hesaplama: son 4 aylık brüt kazanca ve prim gün sayısına göre aylık ödeneği, tavanı ve kaç ay alacağınızı hesaplayın.",
-   "category": "maas-tazminat",
-   "published": "2026-07-17T23:08:46+03:00",
-   "updated": "2026-09-13",
-   "updatedAt": "2026-09-13T21:40:02+03:00",
-   "image": "https://korayoner.dev/images/issizlik-maasi-hesaplama-koray-oner.png",
-   "imageTitle": "İşsizlik Maaşı Hesaplama 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/emekli-ayligi-hesaplama/",
-    "https://korayoner.dev/makaleler/asgari-ucret-nasil-belirlenir/",
-    "https://korayoner.dev/makaleler/issizlik-maasi-ne-kadar/",
-    "https://korayoner.dev/makaleler/issizlik-sigortasi-primi-nereye-gidiyor/",
-    "https://korayoner.dev/isten-ayrilma-hesaplama/",
-    "https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/",
-    "https://korayoner.dev/rapor-parasi-hesaplama/",
-    "https://korayoner.dev/iskur-genclik-programi-hesaplama/",
-    "https://korayoner.dev/kidem-tazminati-hesaplama/",
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/kredi-hesaplama/"
    ],
    "noindex": false
   },
@@ -1060,65 +549,13 @@
    "image": "https://korayoner.dev/images/isten-ayrilma-hesaplama-koray-oner.png",
    "imageTitle": "İşten Ayrılma Hesaplama 2026 — Çıkış Paketi — Koray Öner",
    "related": [
-    "https://korayoner.dev/prim-ikramiye-vergisi/",
-    "https://korayoner.dev/emekli-ayligi-hesaplama/",
-    "https://korayoner.dev/calisma-bicimi-karsilastirma/",
-    "https://korayoner.dev/kidem-tazminati-hesaplama/",
-    "https://korayoner.dev/dava-harci-hesaplama/",
-    "https://korayoner.dev/issizlik-maasi-hesaplama/",
-    "https://korayoner.dev/rapor-parasi-hesaplama/",
     "https://korayoner.dev/maas-hesaplama/",
+    "https://korayoner.dev/ne-zaman-emekli-olurum/",
+    "https://korayoner.dev/teklif-karsilastirma/",
+    "https://korayoner.dev/kidem-tazminati-hesaplama/",
     "https://korayoner.dev/bordro/",
     "https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/",
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/isveren-maliyeti-hesaplama/",
-   "dosya": "isveren-maliyeti-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "İşveren Maliyeti Hesaplama 2026",
-   "description": "Çalışan işverene ne kadara mal oluyor? Brüt ya da net ücretten aylık ve yıllık maliyet, SGK işveren payı ve prim indirimi (imalat dışı 2, imalat 5 puan), 2026.",
-   "category": "maas-tazminat",
-   "published": "2026-09-07T00:00:00+03:00",
-   "updated": "2026-12-16",
-   "updatedAt": "2026-12-16T16:58:34+03:00",
-   "image": "https://korayoner.dev/images/isveren-maliyeti-hesaplama-koray-oner.png",
-   "imageTitle": "İşveren Maliyeti Hesaplama 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/makaleler/sgk-prim-indirimi-2-puan/",
-    "https://korayoner.dev/makaleler/asgari-ucretin-isverene-maliyeti/",
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/maas-hesaplama/brut-net-tablosu/",
-    "https://korayoner.dev/isten-ayrilma-hesaplama/",
-    "https://korayoner.dev/calisma-bicimi-karsilastirma/",
-    "https://korayoner.dev/makaleler/net-maas-mi-brut-maas-mi/",
-    "https://korayoner.dev/bordro/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/kdv-hesaplama/",
-   "dosya": "kdv-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "KDV Hesaplama — Dahil ve Hariç Tutar",
-   "description": "KDV hesaplama aracı: KDV hariç tutara KDV ekleyin veya KDV dahil tutardan KDV'yi ayırın. %1, %10 ve %20 oranlarıyla anında KDV hesaplama.",
-   "category": "vergi-belge",
-   "published": "2026-07-14T23:15:36+03:00",
-   "updated": "2026-12-16",
-   "updatedAt": "2026-12-16T16:58:34+03:00",
-   "image": "https://korayoner.dev/images/kdv-hesaplama-koray-oner.png",
-   "imageTitle": "KDV Hesaplama — Dahil ve Hariç Tutar — Koray Öner",
-   "related": [
-    "https://korayoner.dev/kira-geliri-vergisi-hesaplama/",
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
-    "https://korayoner.dev/otv-hesaplama/",
-    "https://korayoner.dev/makaleler/kdv-tevkifati-nedir/",
-    "https://korayoner.dev/fatura-olusturma/"
+    "https://korayoner.dev/beyanname-hesaplama/"
    ],
    "noindex": false
   },
@@ -1136,32 +573,10 @@
    "image": "https://korayoner.dev/images/kidem-tazminati-hesaplama-koray-oner.png",
    "imageTitle": "Kıdem ve İhbar Tazminatı Hesaplama 2026 — Koray Öner",
    "related": [
-    "https://korayoner.dev/emekli-ayligi-hesaplama/",
+    "https://korayoner.dev/ne-zaman-emekli-olurum/",
     "https://korayoner.dev/isten-ayrilma-hesaplama/",
     "https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/",
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/kdv-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/kira-artisi-hesaplama/",
-   "dosya": "kira-artisi-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Kira Artışı Hesaplama — Aralık 2026: %31,13",
-   "description": "Aralık 2026'da yenilenen kiralarda yasal azami artış %31,13. Yeni kiranızı, sözleşmeden bugüne yasal kiranızı ve 2022'den beri her ayın oranını görün.",
-   "category": "kredi-finans",
-   "published": "2026-07-17T22:21:49+03:00",
-   "updated": "2026-12-13",
-   "updatedAt": "2026-12-13T20:07:44+03:00",
-   "image": "https://korayoner.dev/images/kira-artisi-hesaplama-koray-oner.png",
-   "imageTitle": "Kira Artışı Hesaplama — Aralık 2026: %31,13 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/kisisel-enflasyon/",
-    "https://korayoner.dev/kira-geliri-vergisi-hesaplama/",
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/kdv-hesaplama/"
+    "https://korayoner.dev/maas-hesaplama/"
    ],
    "noindex": false
   },
@@ -1180,64 +595,13 @@
    "imageTitle": "Kira Geliri Vergisi Hesaplama 2026 — Koray Öner",
    "related": [
     "https://korayoner.dev/makaleler/kira-geliri-istisnasi-siniri/",
-    "https://korayoner.dev/kira-getirisi-hesaplama/",
-    "https://korayoner.dev/borc-mu-birikim-mi/",
-    "https://korayoner.dev/borc-kapatma-plani/",
-    "https://korayoner.dev/kira-artisi-hesaplama/",
     "https://korayoner.dev/ev-almak-mi-kiralamak-mi/",
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
+    "https://korayoner.dev/birikim-hesaplama/",
+    "https://korayoner.dev/kredi-hesaplama/",
+    "https://korayoner.dev/beyanname-hesaplama/",
     "https://korayoner.dev/makaleler/stopaj-nasil-hesaplanir/",
     "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/beyanname-hesaplama/",
-    "https://korayoner.dev/emekli-ayligi-hesaplama/",
-    "https://korayoner.dev/kdv-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/kira-getirisi-hesaplama/",
-   "dosya": "kira-getirisi-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Kira Getirisi ve Amortisman Hesaplama",
-   "description": "Yatırımlık konut ne kazandırır? Brüt ve net kira getirisi, kira vergisi, amortisman süresi ve mevduatı yakalamak için gereken yıllık değer artışı.",
-   "category": "kredi-finans",
-   "published": "2026-09-25T23:49:14+03:00",
-   "updated": "2026-12-16",
-   "updatedAt": "2026-12-16T16:58:34+03:00",
-   "image": "https://korayoner.dev/images/kira-getirisi-hesaplama-koray-oner.png",
-   "imageTitle": "Kira Getirisi ve Amortisman Hesaplama — Koray Öner",
-   "related": [
-    "https://korayoner.dev/makaleler/kiraya-vermek-icin-ev-almak-mantikli-mi/",
-    "https://korayoner.dev/kira-geliri-vergisi-hesaplama/",
-    "https://korayoner.dev/ev-almak-mi-kiralamak-mi/",
-    "https://korayoner.dev/kira-artisi-hesaplama/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/kisisel-enflasyon/",
-   "dosya": "kisisel-enflasyon/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Kişisel Enflasyon Hesaplama",
-   "description": "Kendi harcamanızdan kişisel enflasyonunuzu hesaplayın: hangi kalem kaç puan ekledi, zammınız yetti mi? Resmî oran bir sepet ortalamasıdır, sizinki değil.",
-   "category": "kredi-finans",
-   "published": "2026-09-13T11:18:28+03:00",
-   "updated": "2026-09-14",
-   "updatedAt": "2026-09-14T08:49:31+03:00",
-   "image": "https://korayoner.dev/images/kisisel-enflasyon-koray-oner.png",
-   "imageTitle": "Kişisel Enflasyon Hesaplama — Koray Öner",
-   "related": [
-    "https://korayoner.dev/finansal-ikiz/",
-    "https://korayoner.dev/enflasyon-hesaplama/",
-    "https://korayoner.dev/reel-maas-hesaplama/",
-    "https://korayoner.dev/nakit-akisi-analizi/",
-    "https://korayoner.dev/zam-hesaplama/",
-    "https://korayoner.dev/kira-artisi-hesaplama/",
-    "https://korayoner.dev/makaleler/mevduat-faizi-enflasyon-reel-getiri/",
-    "https://korayoner.dev/finansal-ozgurluk-hesaplama/"
+    "https://korayoner.dev/ne-zaman-emekli-olurum/"
    ],
    "noindex": false
   },
@@ -1247,7 +611,7 @@
    "type": "sayfa",
    "parent": null,
    "title": "Çalışma Dizini: Araçlar, Yazılar ve Yayınlar",
-   "description": "Koray Öner'in çalışmaları tek yerde: 67 hesaplama aracı, 88 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
+   "description": "Koray Öner'in çalışmaları tek yerde: 20 hesaplama aracı, 88 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
    "category": null,
    "published": "2026-09-29T17:59:13+03:00",
    "updated": "2026-12-19",
@@ -1271,20 +635,13 @@
    "image": "https://korayoner.dev/images/kredi-hesaplama-koray-oner.png",
    "imageTitle": "Kredi Hesaplama ve Gerçek Maliyet — Koray Öner",
    "related": [
-    "https://korayoner.dev/ne-kadar-kredi-cekebilirim/",
-    "https://korayoner.dev/faiz-donusturucu/",
-    "https://korayoner.dev/erken-kapatma-analizi/",
-    "https://korayoner.dev/borc-mu-birikim-mi/",
-    "https://korayoner.dev/borc-kapatma-plani/",
+    "https://korayoner.dev/birikim-hesaplama/",
     "https://korayoner.dev/kredi-hesaplama/metodoloji/",
     "https://korayoner.dev/makaleler/kredi-yillik-maliyet-orani/",
-    "https://korayoner.dev/pesin-mi-taksit-mi/",
     "https://korayoner.dev/makaleler/kredi-tavani-ve-banka-karliligi/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/",
-    "https://korayoner.dev/kira-artisi-hesaplama/",
-    "https://korayoner.dev/fatura-olusturma/",
+    "https://korayoner.dev/ev-almak-mi-kiralamak-mi/",
     "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/calisma-bicimi-karsilastirma/"
+    "https://korayoner.dev/teklif-karsilastirma/"
    ],
    "noindex": false
   },
@@ -1304,30 +661,8 @@
    "related": [
     "https://korayoner.dev/kredi-hesaplama/",
     "https://korayoner.dev/makaleler/kredi-yillik-maliyet-orani/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/",
-    "https://korayoner.dev/fatura-olusturma/metodoloji/",
+    "https://korayoner.dev/birikim-hesaplama/",
     "https://korayoner.dev/bordro/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/kredi-karti-borcu-hesaplama/",
-   "dosya": "kredi-karti-borcu-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Kredi Kartı Borcu Kaç Ayda Biter? | Kart Borcu Rotası",
-   "description": "Kredi kartı borcunuzu asgari ödeme, aylık bütçe ve hedef tarihle karşılaştırın. Ay ay kalan borcu, faiz ve vergiyi, gereken aylık ödemeyi görün.",
-   "category": "kredi-finans",
-   "published": "2026-09-24T16:16:24+03:00",
-   "updated": "2026-12-01",
-   "updatedAt": "2026-12-01T05:12:33+03:00",
-   "image": "https://korayoner.dev/images/kart-borcu-rotasi.png",
-   "imageTitle": "Kredi Kartı Borcu Kaç Ayda Biter? | Kart Borcu Rotası — Koray Öner",
-   "related": [
-    "https://korayoner.dev/borc-kapatma-plani/",
-    "https://korayoner.dev/kredi-hesaplama/",
-    "https://korayoner.dev/erken-kapatma-analizi/",
-    "https://korayoner.dev/pesin-mi-taksit-mi/"
    ],
    "noindex": false
   },
@@ -1847,7 +1182,7 @@
    "related": [
     "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/kidem-tazminati-hesaplama/",
-    "https://korayoner.dev/issizlik-maasi-hesaplama/",
+    "https://korayoner.dev/isten-ayrilma-hesaplama/",
     "https://korayoner.dev/araclar/"
    ],
    "noindex": false
@@ -1883,10 +1218,10 @@
    "imageTitle": "Asgari Ücret Nasıl Belirlenir? 2027 Takvimi — Koray Öner",
    "related": [
     "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/asgari-ucret-zam-senaryosu/",
+    "https://korayoner.dev/zam-hesaplama/",
     "https://korayoner.dev/makaleler/asgari-ucret-enflasyona-yenildi-mi/",
     "https://korayoner.dev/bordro/",
-    "https://korayoner.dev/issizlik-maasi-hesaplama/",
+    "https://korayoner.dev/isten-ayrilma-hesaplama/",
     "https://korayoner.dev/makaleler/maasim-neden-dustu/",
     "https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/",
     "https://korayoner.dev/makaleler/"
@@ -2089,9 +1424,9 @@
    "image": "https://korayoner.dev/images/makale/emekli-maasi-nasil-hesaplanir.png",
    "imageTitle": "Emekliye Yeni Maaş Sistemi mi Geldi? — Koray Öner",
    "related": [
-    "https://korayoner.dev/emekli-ayligi-hesaplama/",
+    "https://korayoner.dev/ne-zaman-emekli-olurum/",
     "https://korayoner.dev/kidem-tazminati-hesaplama/",
-    "https://korayoner.dev/issizlik-maasi-hesaplama/",
+    "https://korayoner.dev/isten-ayrilma-hesaplama/",
     "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/",
     "https://korayoner.dev/makaleler/"
@@ -2144,9 +1479,8 @@
    "image": "https://korayoner.dev/images/makale/emekliligin-finansal-matematigi.png",
    "imageTitle": "Emekliliğin Finansal Matematiği — Koray Öner",
    "related": [
-    "https://korayoner.dev/emekli-ayligi-hesaplama/",
+    "https://korayoner.dev/ne-zaman-emekli-olurum/",
     "https://korayoner.dev/finansal-ozgurluk-hesaplama/",
-    "https://korayoner.dev/finansal-ikiz/",
     "https://korayoner.dev/makaleler/emekli-maasi-nasil-hesaplanir/",
     "https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/",
     "https://korayoner.dev/makaleler/uzun-vadeli-yatirim-nasil-yapilir/",
@@ -2264,10 +1598,8 @@
    "image": "https://korayoner.dev/images/makale/fazla-mesai-zammi-yuzde-kac.png",
    "imageTitle": "Fazla Mesai Zammı Yüzde Kaç? — Koray Öner",
    "related": [
-    "https://korayoner.dev/fazla-mesai-hesaplama/",
-    "https://korayoner.dev/makaleler/maasim-neden-dustu/",
     "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/isveren-maliyeti-hesaplama/",
+    "https://korayoner.dev/makaleler/maasim-neden-dustu/",
     "https://korayoner.dev/makaleler/"
    ],
    "noindex": false
@@ -2382,7 +1714,6 @@
    "image": "https://korayoner.dev/images/makale/issizlik-maasi-ne-kadar.png",
    "imageTitle": "İşsizlik Maaşı Ne Kadar? 2026 Tavan ve Süre — Koray Öner",
    "related": [
-    "https://korayoner.dev/issizlik-maasi-hesaplama/",
     "https://korayoner.dev/isten-ayrilma-hesaplama/",
     "https://korayoner.dev/makaleler/istifa-edince-kidem-tazminati/",
     "https://korayoner.dev/makaleler/asgari-ucret-nasil-belirlenir/",
@@ -2424,7 +1755,6 @@
     "https://korayoner.dev/isten-ayrilma-hesaplama/",
     "https://korayoner.dev/kidem-tazminati-hesaplama/",
     "https://korayoner.dev/makaleler/kidem-tazminati-tavani/",
-    "https://korayoner.dev/issizlik-maasi-hesaplama/",
     "https://korayoner.dev/bordro/",
     "https://korayoner.dev/makaleler/"
    ],
@@ -2444,9 +1774,9 @@
    "image": "https://korayoner.dev/images/makale/kademeli-emeklilik-son-durum.png",
    "imageTitle": "Kademeli Emeklilik Son Durum 2026 — Koray Öner",
    "related": [
-    "https://korayoner.dev/emekli-ayligi-hesaplama/",
+    "https://korayoner.dev/ne-zaman-emekli-olurum/",
     "https://korayoner.dev/kidem-tazminati-hesaplama/",
-    "https://korayoner.dev/issizlik-maasi-hesaplama/",
+    "https://korayoner.dev/isten-ayrilma-hesaplama/",
     "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/",
     "https://korayoner.dev/makaleler/"
@@ -2499,11 +1829,8 @@
    "image": "https://korayoner.dev/images/makale/kdv-tevkifati-nedir.png",
    "imageTitle": "KDV Tevkifatı Nedir? Faturaya Nasıl Yazılır — Koray Öner",
    "related": [
-    "https://korayoner.dev/fatura-olusturma/",
     "https://korayoner.dev/makaleler/proforma-fatura-nedir/",
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
-    "https://korayoner.dev/kdv-hesaplama/",
-    "https://korayoner.dev/fatura-olusturma/metodoloji/",
+    "https://korayoner.dev/beyanname-hesaplama/",
     "https://korayoner.dev/makaleler/"
    ],
    "noindex": false
@@ -2659,8 +1986,8 @@
    "related": [
     "https://korayoner.dev/kredi-hesaplama/",
     "https://korayoner.dev/kredi-hesaplama/metodoloji/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/",
-    "https://korayoner.dev/kira-artisi-hesaplama/",
+    "https://korayoner.dev/birikim-hesaplama/",
+    "https://korayoner.dev/ev-almak-mi-kiralamak-mi/",
     "https://korayoner.dev/makaleler/maasim-neden-dustu/",
     "https://korayoner.dev/makaleler/"
    ],
@@ -2699,7 +2026,7 @@
     "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/bordro/",
     "https://korayoner.dev/isten-ayrilma-hesaplama/",
-    "https://korayoner.dev/calisma-bicimi-karsilastirma/",
+    "https://korayoner.dev/teklif-karsilastirma/",
     "https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/",
     "https://korayoner.dev/makaleler/"
    ],
@@ -2719,11 +2046,9 @@
    "image": "https://korayoner.dev/images/makale/mevduat-faizi-enflasyon-reel-getiri.png",
    "imageTitle": "Mevduat Faizi ve Enflasyon: Reel Getiri — Koray Öner",
    "related": [
-    "https://korayoner.dev/kisisel-enflasyon/",
-    "https://korayoner.dev/borc-mu-birikim-mi/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/",
-    "https://korayoner.dev/makaleler/dolar-mi-tl-mevduat-mi/",
     "https://korayoner.dev/enflasyon-hesaplama/",
+    "https://korayoner.dev/birikim-hesaplama/",
+    "https://korayoner.dev/makaleler/dolar-mi-tl-mevduat-mi/",
     "https://korayoner.dev/makaleler/stopaj-nasil-hesaplanir/",
     "https://korayoner.dev/makaleler/uzun-vadeli-yatirim-nasil-yapilir/",
     "https://korayoner.dev/makaleler/"
@@ -2792,10 +2117,7 @@
    "image": "https://korayoner.dev/images/makale/mtv-2026-ne-kadar.png",
    "imageTitle": "2026 MTV Ne Kadar? Tam Tarife Tablosu — Koray Öner",
    "related": [
-    "https://korayoner.dev/mtv-hesaplama/",
-    "https://korayoner.dev/otv-hesaplama/",
-    "https://korayoner.dev/makaleler/otv-basamak-etkisi/",
-    "https://korayoner.dev/gumruk-vergisi-hesaplama/"
+    "https://korayoner.dev/makaleler/otv-basamak-etkisi/"
    ],
    "noindex": false
   },
@@ -2816,7 +2138,7 @@
     "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/makaleler/maasim-neden-dustu/",
     "https://korayoner.dev/makaleler/kidem-tazminati-tavani/",
-    "https://korayoner.dev/calisma-bicimi-karsilastirma/",
+    "https://korayoner.dev/teklif-karsilastirma/",
     "https://korayoner.dev/bordro/",
     "https://korayoner.dev/makaleler/"
    ],
@@ -2900,11 +2222,7 @@
    "image": "https://korayoner.dev/images/makale/otv-basamak-etkisi.png",
    "imageTitle": "ÖTV'nin Basamak Etkisi — Koray Öner",
    "related": [
-    "https://korayoner.dev/engelli-arac-otv-istisnasi-hesaplama/",
-    "https://korayoner.dev/otv-hesaplama/",
-    "https://korayoner.dev/mtv-hesaplama/",
     "https://korayoner.dev/makaleler/vergi-kamasi-ucretin-gercek-yuku/",
-    "https://korayoner.dev/kdv-hesaplama/",
     "https://korayoner.dev/makaleler/"
    ],
    "noindex": false
@@ -2955,11 +2273,8 @@
    "image": "https://korayoner.dev/images/makale/proforma-fatura-nedir.png",
    "imageTitle": "Proforma Fatura Nedir? Faturadan Farkı — Koray Öner",
    "related": [
-    "https://korayoner.dev/fatura-olusturma/",
     "https://korayoner.dev/makaleler/kdv-tevkifati-nedir/",
-    "https://korayoner.dev/kdv-hesaplama/",
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
-    "https://korayoner.dev/fatura-olusturma/metodoloji/",
+    "https://korayoner.dev/beyanname-hesaplama/",
     "https://korayoner.dev/makaleler/"
    ],
    "noindex": false
@@ -2978,8 +2293,8 @@
    "image": "https://korayoner.dev/images/makale/sahis-mi-limited-mi.png",
    "imageTitle": "Şahıs mı, Limited mi? Gerçek Karşılaştırma — Koray Öner",
    "related": [
-    "https://korayoner.dev/calisma-bicimi-karsilastirma/",
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
+    "https://korayoner.dev/teklif-karsilastirma/",
+    "https://korayoner.dev/beyanname-hesaplama/",
     "https://korayoner.dev/isten-ayrilma-hesaplama/",
     "https://korayoner.dev/bordro/",
     "https://korayoner.dev/makaleler/maasim-neden-dustu/",
@@ -3001,10 +2316,9 @@
    "image": "https://korayoner.dev/images/makale/serbest-meslek-makbuzu-stopaj-kdv.png",
    "imageTitle": "Serbest Meslek Makbuzunda Stopaj ve KDV — Koray Öner",
    "related": [
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
+    "https://korayoner.dev/beyanname-hesaplama/",
     "https://korayoner.dev/makaleler/stopaj-nasil-hesaplanir/",
-    "https://korayoner.dev/makaleler/sahis-mi-limited-mi/",
-    "https://korayoner.dev/ucret-kar-payi-optimizasyonu/"
+    "https://korayoner.dev/makaleler/sahis-mi-limited-mi/"
    ],
    "noindex": false
   },
@@ -3118,11 +2432,10 @@
    "image": "https://korayoner.dev/images/makale/stopaj-nasil-hesaplanir.png",
    "imageTitle": "Stopaj Nasıl Hesaplanır? Brütleştirme ve Mahsup — Koray Öner",
    "related": [
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
+    "https://korayoner.dev/beyanname-hesaplama/",
     "https://korayoner.dev/birikim-hesaplama/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/",
     "https://korayoner.dev/makaleler/kdv-tevkifati-nedir/",
-    "https://korayoner.dev/calisma-bicimi-karsilastirma/",
+    "https://korayoner.dev/teklif-karsilastirma/",
     "https://korayoner.dev/makaleler/uzun-vadeli-yatirim-nasil-yapilir/",
     "https://korayoner.dev/makaleler/"
    ],
@@ -3210,7 +2523,7 @@
     "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/kidem-tazminati-hesaplama/",
     "https://korayoner.dev/zam-hesaplama/",
-    "https://korayoner.dev/emekli-ayligi-hesaplama/",
+    "https://korayoner.dev/ne-zaman-emekli-olurum/",
     "https://korayoner.dev/makaleler/asgari-ucret-nasil-belirlenir/",
     "https://korayoner.dev/makaleler/"
    ],
@@ -3248,8 +2561,7 @@
    "related": [
     "https://korayoner.dev/finansal-ozgurluk-hesaplama/",
     "https://korayoner.dev/birikim-hesaplama/",
-    "https://korayoner.dev/finansal-emniyet-testi/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/",
+    "https://korayoner.dev/isten-ayrilma-hesaplama/",
     "https://korayoner.dev/ev-almak-mi-kiralamak-mi/",
     "https://korayoner.dev/makaleler/stopaj-nasil-hesaplanir/",
     "https://korayoner.dev/makaleler/"
@@ -3323,11 +2635,10 @@
    "image": "https://korayoner.dev/images/makale/vergi-kamasi-ucretin-gercek-yuku.png",
    "imageTitle": "Vergi Kaması: Ücretin Gerçek Yükü 2026 — Koray Öner",
    "related": [
-    "https://korayoner.dev/isveren-maliyeti-hesaplama/",
     "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/makaleler/zam-net-maasa-ne-kadar-yansir/",
     "https://korayoner.dev/makaleler/maasim-neden-dustu/",
-    "https://korayoner.dev/calisma-bicimi-karsilastirma/",
+    "https://korayoner.dev/teklif-karsilastirma/",
     "https://korayoner.dev/bordro/",
     "https://korayoner.dev/makaleler/"
    ],
@@ -3431,7 +2742,6 @@
     "https://korayoner.dev/makaleler/maasim-neden-dustu/",
     "https://korayoner.dev/makaleler/net-maas-mi-brut-maas-mi/",
     "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/isveren-maliyeti-hesaplama/",
     "https://korayoner.dev/bordro/",
     "https://korayoner.dev/makaleler/"
    ],
@@ -3451,9 +2761,9 @@
    "image": "https://korayoner.dev/images/mali-takvim-koray-oner.png",
    "imageTitle": "Mali Takvim 2027: Zam, Vergi ve Veri Tarihleri — Koray Öner",
    "related": [
-    "https://korayoner.dev/asgari-ucret-zam-senaryosu/",
-    "https://korayoner.dev/emekli-zammi-hesaplama/",
-    "https://korayoner.dev/kira-artisi-hesaplama/"
+    "https://korayoner.dev/zam-hesaplama/",
+    "https://korayoner.dev/ne-zaman-emekli-olurum/",
+    "https://korayoner.dev/ev-almak-mi-kiralamak-mi/"
    ],
    "noindex": false
   },
@@ -3471,101 +2781,11 @@
    "image": "https://korayoner.dev/images/memur-zammi-hesaplama-koray-oner.png",
    "imageTitle": "Ocak 2027 Memur Zammı Hesaplama — Koray Öner",
    "related": [
-    "https://korayoner.dev/emekli-zammi-hesaplama/",
+    "https://korayoner.dev/ne-zaman-emekli-olurum/",
     "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/kisisel-enflasyon/",
+    "https://korayoner.dev/enflasyon-hesaplama/",
     "https://korayoner.dev/zam-hesaplama/",
     "https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/mtv-hesaplama/",
-   "dosya": "mtv-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "MTV Hesaplama 2026 — Motorlu Taşıtlar Vergisi",
-   "description": "2026 MTV hesaplama: motor hacmi, yaş ve değere göre taşıt vergisi. Elektrikli araçta kW bantları, 2018 öncesi tescilde (I/A) tarifesi, taksitler ve projeksiyon.",
-   "category": "vergi-belge",
-   "published": "2026-07-18T09:34:44+03:00",
-   "updated": "2026-10-26",
-   "updatedAt": "2026-10-26T08:07:04+03:00",
-   "image": "https://korayoner.dev/images/mtv-hesaplama-koray-oner.png",
-   "imageTitle": "MTV Hesaplama 2026 — Motorlu Taşıtlar Vergisi — Koray Öner",
-   "related": [
-    "https://korayoner.dev/gecikme-zammi-hesaplama/",
-    "https://korayoner.dev/engelli-arac-otv-istisnasi-hesaplama/",
-    "https://korayoner.dev/otv-hesaplama/",
-    "https://korayoner.dev/makaleler/otv-basamak-etkisi/",
-    "https://korayoner.dev/gumruk-vergisi-hesaplama/",
-    "https://korayoner.dev/kredi-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/nakit-akisi-analizi/",
-   "dosya": "nakit-akisi-analizi/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Nakit Akışı Analizi: Paranız Nereye Gidiyor?",
-   "description": "İşveren maliyetinden her gider kalemine kadar paranızın tüm akışı tek diyagramda. Her giderin ömür bedeli, tasarruf oranınız ve vergi kaması.",
-   "category": "kredi-finans",
-   "published": "2026-09-13T11:08:01+03:00",
-   "updated": "2026-09-21",
-   "updatedAt": "2026-09-21T07:45:28+03:00",
-   "image": "https://korayoner.dev/images/nakit-akisi-analizi-koray-oner.png",
-   "imageTitle": "Nakit Akışı Analizi: Paranız Nereye Gidiyor? — Koray Öner",
-   "related": [
-    "https://korayoner.dev/finansal-ikiz/",
-    "https://korayoner.dev/kisisel-enflasyon/",
-    "https://korayoner.dev/finansal-emniyet-testi/",
-    "https://korayoner.dev/finansal-ozgurluk-hesaplama/",
-    "https://korayoner.dev/borc-mu-birikim-mi/",
-    "https://korayoner.dev/vergi-kamasi-hesaplama/",
-    "https://korayoner.dev/maas-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/nakit-koprusu/",
-   "dosya": "nakit-koprusu/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Nakit Köprüsü: İşletme Sermayesi Hesabı",
-   "description": "Kârlı işletme ne zaman nakitsiz kalır? 12 aylık satış, stok, tahsilat ve tedarikçi vadelerini birleştirin; gereken işletme sermayesini ve senaryoları hesaplayın.",
-   "category": "kredi-finans",
-   "published": "2026-09-24T08:21:30+03:00",
-   "updated": "2026-09-24",
-   "updatedAt": "2026-09-24T08:55:46+03:00",
-   "image": "https://korayoner.dev/images/nakit-koprusu-koray-oner.png",
-   "imageTitle": "Nakit Köprüsü: İşletme Sermayesi Hesabı — Koray Öner",
-   "related": [
-    "https://korayoner.dev/makaleler/ciro-artarken-nakit-neden-azalir/",
-    "https://korayoner.dev/basabas-hesaplama/",
-    "https://korayoner.dev/yatirim-fizibilite-hesaplama/",
-    "https://korayoner.dev/fatura-olusturma/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/ne-kadar-kredi-cekebilirim/",
-   "dosya": "ne-kadar-kredi-cekebilirim/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Ne Kadar Kredi Çekebilirim?",
-   "description": "Maaşımla ne kadar kredi çekebilirim? Gelirinizden ayırabileceğiniz taksitten KKDF ve BSMV dahil çekilebilecek ihtiyaç, taşıt ya da konut kredisi tutarı.",
-   "category": "kredi-finans",
-   "published": "2026-09-25T23:49:14+03:00",
-   "updated": "2026-12-16",
-   "updatedAt": "2026-12-16T16:58:34+03:00",
-   "image": "https://korayoner.dev/images/ne-kadar-kredi-cekebilirim-koray-oner.png",
-   "imageTitle": "Ne Kadar Kredi Çekebilirim? — Koray Öner",
-   "related": [
-    "https://korayoner.dev/makaleler/kredi-vadesini-uzatmanin-bedeli/",
-    "https://korayoner.dev/kredi-hesaplama/",
-    "https://korayoner.dev/faiz-donusturucu/",
-    "https://korayoner.dev/erken-kapatma-analizi/",
-    "https://korayoner.dev/maas-hesaplama/"
    ],
    "noindex": false
   },
@@ -3583,9 +2803,6 @@
    "image": "https://korayoner.dev/images/ne-zaman-emekli-olurum-koray-oner.png",
    "imageTitle": "Ne Zaman Emekli Olurum? Emeklilik Hesaplama — Koray Öner",
    "related": [
-    "https://korayoner.dev/emekli-ayligi-hesaplama/",
-    "https://korayoner.dev/bag-kur-ve-borclanma-hesaplama/",
-    "https://korayoner.dev/emekli-zammi-hesaplama/",
     "https://korayoner.dev/kidem-tazminati-hesaplama/",
     "https://korayoner.dev/makaleler/kademeli-emeklilik-son-durum/",
     "https://korayoner.dev/makaleler/turkiyede-sosyal-guvenligin-donusumu/"
@@ -3609,117 +2826,6 @@
    "noindex": false
   },
   {
-   "url": "https://korayoner.dev/otv-hesaplama/",
-   "dosya": "otv-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Araç ÖTV Hesaplama 2026 — Anahtar Teslim Fiyat",
-   "description": "Araç ÖTV hesaplama: matraha göre ÖTV, KDV ve anahtar teslim fiyat. Hibritte elektrik motor gücü, şarjlıda menzil ve emisyon koşullarıyla.",
-   "category": "vergi-belge",
-   "published": "2026-07-18T09:34:44+03:00",
-   "updated": "2026-09-14",
-   "updatedAt": "2026-09-14T08:24:02+03:00",
-   "image": "https://korayoner.dev/images/otv-hesaplama-koray-oner.png",
-   "imageTitle": "Araç ÖTV Hesaplama 2026 — Anahtar Teslim Fiyat — Koray Öner",
-   "related": [
-    "https://korayoner.dev/makaleler/otv-basamak-etkisi/",
-    "https://korayoner.dev/engelli-arac-otv-istisnasi-hesaplama/",
-    "https://korayoner.dev/mtv-hesaplama/",
-    "https://korayoner.dev/gumruk-vergisi-hesaplama/",
-    "https://korayoner.dev/kdv-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/pesin-mi-taksit-mi/",
-   "dosya": "pesin-mi-taksit-mi/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Peşin mi Taksit mi Hesaplama",
-   "description": "Peşin fiyatı üç taksit teklifiyle karşılaştırın. Peşinat, ücret, net getiri, enflasyon ve bütçeyle bugünkü maliyeti ve başa baş getiri oranını hesaplayın.",
-   "category": "kredi-finans",
-   "published": "2026-09-15T11:19:03+03:00",
-   "updated": "2026-09-27",
-   "updatedAt": "2026-09-27T12:09:32+03:00",
-   "image": "https://korayoner.dev/images/pesin-mi-taksit-mi-koray-oner.png",
-   "imageTitle": "Peşin mi Taksit mi Hesaplama — Koray Öner",
-   "related": [
-    "https://korayoner.dev/kredi-karti-borcu-hesaplama/",
-    "https://korayoner.dev/faiz-donusturucu/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/",
-    "https://korayoner.dev/kredi-hesaplama/",
-    "https://korayoner.dev/makaleler/mevduat-faizi-enflasyon-reel-getiri/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/prim-ikramiye-vergisi/",
-   "dosya": "prim-ikramiye-vergisi/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Prim ve İkramiye Vergisi: Ne Kadarı Kalır?",
-   "description": "Prim, ikramiye ve bonusun net ne kadarı elinize geçer? Marjinal kesinti oranı, SGK tavanı etkisi ve hangi ayda almanın gerçekten fark ettiği — 2026 parametreleriyle.",
-   "category": "maas-tazminat",
-   "published": "2026-09-13T10:25:55+03:00",
-   "updated": "2026-09-21",
-   "updatedAt": "2026-09-21T07:45:28+03:00",
-   "image": "https://korayoner.dev/images/prim-ikramiye-vergisi-koray-oner.png",
-   "imageTitle": "Prim ve İkramiye Vergisi: Ne Kadarı Kalır? — Koray Öner",
-   "related": [
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/zam-hesaplama/",
-    "https://korayoner.dev/vergi-kamasi-hesaplama/",
-    "https://korayoner.dev/isten-ayrilma-hesaplama/",
-    "https://korayoner.dev/emekli-ayligi-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/rapor-parasi-hesaplama/",
-   "dosya": "rapor-parasi-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Rapor Parası Hesaplama 2026",
-   "description": "SGK rapor parası (geçici iş göremezlik ödeneği) ne kadar? Hastalık, iş kazası ve doğum raporu; son 12 ayın kazancından günlük ödenek ve raporlu ayda elinize geçen.",
-   "category": "maas-tazminat",
-   "published": "2026-10-03T18:45:39+03:00",
-   "updated": "2026-10-03",
-   "updatedAt": "2026-10-03T20:34:52+03:00",
-   "image": "https://korayoner.dev/images/rapor-parasi-hesaplama-koray-oner.png",
-   "imageTitle": "Rapor Parası Hesaplama 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/makaleler/dogum-parasi-ne-kadar/",
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/issizlik-maasi-hesaplama/",
-    "https://korayoner.dev/isten-ayrilma-hesaplama/",
-    "https://korayoner.dev/bordro-denetim/",
-    "https://korayoner.dev/ne-zaman-emekli-olurum/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/reel-maas-hesaplama/",
-   "dosya": "reel-maas-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Reel Maaş Hesaplama — Enflasyona Yenildi mi?",
-   "description": "Maaşınız enflasyona yenildi mi? İki tarihteki netinizi TÜFE ile karşılaştırın: alım gücü değişimi, olması gereken maaş ve asgari ücretin kaç katı.",
-   "category": "maas-tazminat",
-   "published": "2026-09-25T18:52:41+03:00",
-   "updated": "2026-11-06",
-   "updatedAt": "2026-11-06T05:29:18+03:00",
-   "image": "https://korayoner.dev/images/reel-maas-hesaplama-koray-oner.png",
-   "imageTitle": "Reel Maaş Hesaplama — Enflasyona Yenildi mi? — Koray Öner",
-   "related": [
-    "https://korayoner.dev/enflasyon-hesaplama/",
-    "https://korayoner.dev/zam-hesaplama/",
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/maas-hesaplama/brut-net-tablosu/",
-    "https://korayoner.dev/makaleler/asgari-ucret-enflasyona-yenildi-mi/"
-   ],
-   "noindex": false
-  },
-  {
    "url": "https://korayoner.dev/rehber/",
    "dosya": "rehber/index.html",
    "type": "sayfa",
@@ -3733,30 +2839,6 @@
    "image": "https://korayoner.dev/images/araclar-koray-oner.png",
    "imageTitle": "Bordro, SGK, Vergi ve Finans Rehberi — Koray Öner",
    "related": [],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
-   "dosya": "serbest-meslek-makbuzu-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Serbest Meslek Makbuzu Hesaplama 2026",
-   "description": "Serbest meslek makbuzu hesaplama: brütten nete, netten brüte; %20 stopaj, KDV ve KDV tevkifatı dahil, 2026 oranlarıyla. Ücretsiz.",
-   "category": "vergi-belge",
-   "published": "2026-07-18T09:08:00+03:00",
-   "updated": "2026-10-26",
-   "updatedAt": "2026-10-26T08:07:04+03:00",
-   "image": "https://korayoner.dev/images/serbest-meslek-makbuzu-hesaplama-koray-oner.png",
-   "imageTitle": "Serbest Meslek Makbuzu Hesaplama 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/vekalet-ucreti-hesaplama/",
-    "https://korayoner.dev/kira-geliri-vergisi-hesaplama/",
-    "https://korayoner.dev/makaleler/sahis-mi-limited-mi/",
-    "https://korayoner.dev/calisma-bicimi-karsilastirma/",
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/makaleler/stopaj-nasil-hesaplanir/",
-    "https://korayoner.dev/kdv-hesaplama/"
-   ],
    "noindex": false
   },
   {
@@ -3774,30 +2856,9 @@
    "imageTitle": "SGK İdari Para Cezası Hesaplama 2026 — Koray Öner",
    "related": [
     "https://korayoner.dev/makaleler/ise-giris-bildirgesi-gecikirse-ceza/",
-    "https://korayoner.dev/isveren-maliyeti-hesaplama/",
+    "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/bordro-denetim/",
-    "https://korayoner.dev/bag-kur-ve-borclanma-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/sigortalilik-statuleri/",
-   "dosya": "sigortalilik-statuleri/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "4/a, 4/b, 4/c Emeklilik Şartları 2026",
-   "description": "4/a, 4/b, 4/c ve isteğe bağlı sigorta: kim hangi statüde, giriş tarihine göre emeklilik yaşı, prim günü ve 2026 primi. Kanun metninden, testli.",
-   "category": "maas-tazminat",
-   "published": "2026-10-27T19:15:22+03:00",
-   "updated": "2026-10-27",
-   "updatedAt": "2026-10-27T19:15:22+03:00",
-   "image": "https://korayoner.dev/images/sigortalilik-statuleri-koray-oner.png",
-   "imageTitle": "4/a, 4/b, 4/c Emeklilik Şartları 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/ne-zaman-emekli-olurum/",
-    "https://korayoner.dev/emekli-ayligi-hesaplama/",
-    "https://korayoner.dev/bag-kur-ve-borclanma-hesaplama/",
-    "https://korayoner.dev/makaleler/turkiyede-sosyal-guvenligin-donusumu/"
+    "https://korayoner.dev/ne-zaman-emekli-olurum/"
    ],
    "noindex": false
   },
@@ -3817,142 +2878,7 @@
    "related": [
     "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/bordro-denetim/",
-    "https://korayoner.dev/isveren-maliyeti-hesaplama/",
     "https://korayoner.dev/zam-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/tl-mi-doviz-mi-hesaplama/",
-   "dosya": "tl-mi-doviz-mi-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "TL mi Döviz mi? Başabaş Kur Hesaplama",
-   "description": "Parayı TL mevduatta mı döviz mevduatında mı tutmalı? Faiz, stopaj ve kur makasıyla başabaş kuru hesaplayın: dolar vade sonunda ne kadar artarsa döviz kazanır.",
-   "category": "kredi-finans",
-   "published": "2026-09-25T18:52:41+03:00",
-   "updated": "2026-09-25",
-   "updatedAt": "2026-09-25T20:18:44+03:00",
-   "image": "https://korayoner.dev/images/tl-mi-doviz-mi-hesaplama-koray-oner.png",
-   "imageTitle": "TL mi Döviz mi? Başabaş Kur Hesaplama — Koray Öner",
-   "related": [
-    "https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/",
-    "https://korayoner.dev/vadeli-mevduat-hesaplama/",
-    "https://korayoner.dev/doviz-kurlari/",
-    "https://korayoner.dev/enflasyon-hesaplama/",
-    "https://korayoner.dev/makaleler/dolar-mi-tl-mevduat-mi/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/ucret-kar-payi-optimizasyonu/",
-   "dosya": "ucret-kar-payi-optimizasyonu/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Ücret mi Kâr Payı mı? Optimum Dağılım",
-   "description": "Şirket ortağı gelirini ücret ve kâr payı arasında nasıl paylaştırmalı? Optimum ücreti hesaplar ve beyan eşiğindeki net kaybı uçurumunu gösterir.",
-   "category": "maas-tazminat",
-   "published": "2026-09-09T18:39:58+03:00",
-   "updated": "2026-09-14",
-   "updatedAt": "2026-09-14T08:49:31+03:00",
-   "image": "https://korayoner.dev/images/ucret-kar-payi-optimizasyonu-koray-oner.png",
-   "imageTitle": "Ücret mi Kâr Payı mı? Optimum Dağılım — Koray Öner",
-   "related": [
-    "https://korayoner.dev/ucret-kar-payi-optimizasyonu/metodoloji/",
-    "https://korayoner.dev/calisma-bicimi-karsilastirma/",
-    "https://korayoner.dev/vergi-kamasi-hesaplama/",
-    "https://korayoner.dev/makaleler/sahis-mi-limited-mi/",
-    "https://korayoner.dev/makaleler/stopaj-nasil-hesaplanir/",
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
-    "https://korayoner.dev/bordro/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/ucret-kar-payi-optimizasyonu/metodoloji/",
-   "dosya": "ucret-kar-payi-optimizasyonu/metodoloji/index.html",
-   "type": "metodoloji",
-   "parent": "https://korayoner.dev/ucret-kar-payi-optimizasyonu/",
-   "title": "Ücret–Kâr Payı Metodolojisi",
-   "description": "Şirket ortağı için optimum ücret nasıl bulunur? Beyan eşiği uçurumu, ikiye bölmeyle çözüm, çekirdek tutarlılığı ve 34 test.",
-   "category": "maas-tazminat",
-   "published": "2026-09-09T18:39:58+03:00",
-   "updated": "2026-09-09",
-   "updatedAt": "2026-09-09T18:39:58+03:00",
-   "image": "https://korayoner.dev/images/ucret-kar-payi-metodoloji-koray-oner.png",
-   "imageTitle": "Ücret–Kâr Payı Metodolojisi — Koray Öner",
-   "related": [
-    "https://korayoner.dev/ucret-kar-payi-optimizasyonu/",
-    "https://korayoner.dev/calisma-bicimi-karsilastirma/",
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
-    "https://korayoner.dev/vergi-kamasi-hesaplama/",
-    "https://korayoner.dev/finansal-emniyet-testi/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/vadeli-mevduat-hesaplama/",
-   "dosya": "vadeli-mevduat-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Vadeli Mevduat Faizi Hesaplama 2026",
-   "description": "Vadeli mevduat faizi hesaplama: anapara, faiz oranı ve vadeye göre brüt faiz, stopaj kesintisi ve net getiri. Güncel stopaj oranlarıyla.",
-   "category": "kredi-finans",
-   "published": "2026-07-17T23:08:46+03:00",
-   "updated": "2026-12-16",
-   "updatedAt": "2026-12-16T16:58:34+03:00",
-   "image": "https://korayoner.dev/images/vadeli-mevduat-hesaplama-koray-oner.png",
-   "imageTitle": "Vadeli Mevduat Faizi Hesaplama 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/altin-mi-dolar-mi-mevduat-mi/",
-    "https://korayoner.dev/faiz-donusturucu/",
-    "https://korayoner.dev/borc-mu-birikim-mi/",
-    "https://korayoner.dev/tl-mi-doviz-mi-hesaplama/",
-    "https://korayoner.dev/kredi-hesaplama/",
-    "https://korayoner.dev/maas-hesaplama/",
-    "https://korayoner.dev/kira-artisi-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/vekalet-ucreti-hesaplama/",
-   "dosya": "vekalet-ucreti-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Vekâlet Ücreti Hesaplama 2026-2027 (AAÜT)",
-   "description": "Karşı vekâlet ücreti, icra ve arabuluculuk ücreti: 2026-2027 AAÜT'ye göre nispi ve maktu tutar, kısmi kabul, tazminat ve usulden ret kuralları.",
-   "category": "kredi-finans",
-   "published": "2026-12-15T16:09:28+03:00",
-   "updated": "2026-12-15",
-   "updatedAt": "2026-12-15T16:40:42+03:00",
-   "image": "https://korayoner.dev/images/vekalet-ucreti-hesaplama-koray-oner.png",
-   "imageTitle": "Vekâlet Ücreti Hesaplama 2026-2027 (AAÜT) — Koray Öner",
-   "related": [
-    "https://korayoner.dev/dava-harci-hesaplama/",
-    "https://korayoner.dev/icra-masrafi-hesaplama/",
-    "https://korayoner.dev/serbest-meslek-makbuzu-hesaplama/",
-    "https://korayoner.dev/isten-ayrilma-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/veraset-ve-intikal-vergisi-hesaplama/",
-   "dosya": "veraset-ve-intikal-vergisi-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Veraset ve İntikal Vergisi Hesaplama 2026",
-   "description": "Miras ve bağışta 2026 veraset ve intikal vergisi: mirasçı başına pay, istisna, matrah ve vergi. Eş, çocuk ve ana-baba için yasal paylarla, 6 taksit planıyla.",
-   "category": "vergi-belge",
-   "published": "2026-09-25T18:52:41+03:00",
-   "updated": "2026-09-25",
-   "updatedAt": "2026-09-25T20:18:44+03:00",
-   "image": "https://korayoner.dev/images/veraset-ve-intikal-vergisi-hesaplama-koray-oner.png",
-   "imageTitle": "Veraset ve İntikal Vergisi Hesaplama 2026 — Koray Öner",
-   "related": [
-    "https://korayoner.dev/makaleler/miras-kalan-ev-icin-vergi/",
-    "https://korayoner.dev/makaleler/bagis-mi-miras-mi-vergi/",
-    "https://korayoner.dev/kira-geliri-vergisi-hesaplama/",
-    "https://korayoner.dev/beyanname-hesaplama/"
    ],
    "noindex": false
   },
@@ -3971,15 +2897,11 @@
    "imageTitle": "Vergi Kaması Hesaplama 2026 — Koray Öner",
    "related": [
     "https://korayoner.dev/dilim-kaymasi-hesaplama/",
-    "https://korayoner.dev/nakit-akisi-analizi/",
-    "https://korayoner.dev/prim-ikramiye-vergisi/",
+    "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/vergi-kamasi-hesaplama/metodoloji/",
     "https://korayoner.dev/makaleler/vergi-kamasi-ucretin-gercek-yuku/",
-    "https://korayoner.dev/isveren-maliyeti-hesaplama/",
-    "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/maas-hesaplama/brut-net-tablosu/",
     "https://korayoner.dev/makaleler/zam-net-maasa-ne-kadar-yansir/",
-    "https://korayoner.dev/ucret-kar-payi-optimizasyonu/",
     "https://korayoner.dev/bordro/"
    ],
    "noindex": false
@@ -4000,30 +2922,8 @@
    "related": [
     "https://korayoner.dev/vergi-kamasi-hesaplama/",
     "https://korayoner.dev/makaleler/vergi-kamasi-ucretin-gercek-yuku/",
-    "https://korayoner.dev/isveren-maliyeti-hesaplama/",
     "https://korayoner.dev/maas-hesaplama/",
     "https://korayoner.dev/zam-hesaplama/"
-   ],
-   "noindex": false
-  },
-  {
-   "url": "https://korayoner.dev/yatirim-fizibilite-hesaplama/",
-   "dosya": "yatirim-fizibilite-hesaplama/index.html",
-   "type": "arac",
-   "parent": null,
-   "title": "Yatırım Fizibilitesi: NBD ve İç Verim Oranı",
-   "description": "Yatırımın net bugünkü değerini, iç verim oranını ve geri ödeme süresini hesaplayın. Yıllık nakit akışları, üç senaryo, grafik ve CSV raporuyla analiz edin.",
-   "category": "kredi-finans",
-   "published": "2026-09-13T21:02:55+03:00",
-   "updated": "2026-09-23",
-   "updatedAt": "2026-09-23T17:32:11+03:00",
-   "image": "https://korayoner.dev/images/koray-oner-kapak.png",
-   "imageTitle": "Yatırım Fizibilitesi: NBD ve İç Verim Oranı — Koray Öner",
-   "related": [
-    "https://korayoner.dev/basabas-hesaplama/",
-    "https://korayoner.dev/kredi-hesaplama/",
-    "https://korayoner.dev/birikim-hesaplama/",
-    "https://korayoner.dev/finansal-ikiz/"
    ],
    "noindex": false
   },
@@ -4077,12 +2977,9 @@
    "image": "https://korayoner.dev/images/zam-hesaplama-koray-oner.png",
    "imageTitle": "Zam Hesaplama ve Maaş Pazarlığı — Koray Öner",
    "related": [
-    "https://korayoner.dev/kisisel-enflasyon/",
-    "https://korayoner.dev/reel-maas-hesaplama/",
-    "https://korayoner.dev/asgari-ucret-zam-senaryosu/",
-    "https://korayoner.dev/prim-ikramiye-vergisi/",
-    "https://korayoner.dev/zam-hesaplama/metodoloji/",
+    "https://korayoner.dev/enflasyon-hesaplama/",
     "https://korayoner.dev/maas-hesaplama/",
+    "https://korayoner.dev/zam-hesaplama/metodoloji/",
     "https://korayoner.dev/maas-hesaplama/brut-net-tablosu/",
     "https://korayoner.dev/bordro/",
     "https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/",

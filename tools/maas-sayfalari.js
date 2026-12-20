@@ -492,7 +492,7 @@ function blok(a) {
     " TL.</strong> İşveren SGK payı ve işsizlik primi dahildir. Prim indiriminden " +
     "yararlanan işverende maliyet imalat dışında " + a.indirimGenelPuan + " puanla <strong>" + fm(a.isverenIndirimli) +
     " TL</strong>'ye, imalatta " + a.indirimImalatPuan + " puanla <strong>" + fm(a.isverenImalat) +
-    " TL</strong>'ye iner. Ayrıntı için <a href=\"../../isveren-maliyeti-hesaplama/\">" +
+    " TL</strong>'ye iner. Ayrıntı için <a href=\"../../maas-hesaplama/#mod-maliyet\">" +
     "işveren maliyeti hesaplama</a> aracına bakabilirsiniz.</li>");
 
   s.push("<li><strong>1.000 TL brüt zam, elinize " +

@@ -25,10 +25,9 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAYFA = os.path.join(KOK, "index.html")
 
 # Sayının geçtiği yerler. Her biri "N araç" ile başlayan farklı bir cümle.
-KALIPLAR = [
-    re.compile(r'(data-arac-sayisi>)(\d+)( aracı incele</a>)'),
-    re.compile(r'(aria-atomic="true">)(\d+)( araç · kategori seçin veya arayın</p>)'),
-]
+# 19 Aralık 2026'dan beri ana sayfa sayı yazmıyor ("Panelleri incele").
+# Kalıp eklenirse burada güncel tutulur.
+KALIPLAR = []
 
 
 def kart_sayisi(s):
@@ -45,10 +44,10 @@ def main():
     # yalnız tutarlılık bekçisi: ikisi ayrışırsa ya kart ya manifest eksik.
     import json
     n = json.load(io.open(os.path.join(KOK, "content.json"), encoding="utf-8"))["sayaclar"]["arac"]
-    ek = io.open(os.path.join(KOK, "tools", "diger-arac-kartlari.txt"), encoding="utf-8").read()
+    ek = io.open(os.path.join(KOK, "tools", "arac-kartlari.txt"), encoding="utf-8").read()
     kart = kart_sayisi(s + ek)
     if kart != n:
-        print("Manifestte %d araç, ana sayfada %d kart: biri eksik." % (n, kart), file=sys.stderr)
+        print("Manifestte %d araç, kart deposunda %d kart: biri eksik." % (n, kart), file=sys.stderr)
         return 1
 
     ham = s

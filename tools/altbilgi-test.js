@@ -43,8 +43,10 @@ var ZORUNLU = {
 /* Altbilgisi olmaması BEKLENEN dosyalar. */
 var MUAF = ["google96cf4fdc28fcda5f.html"];
 
+// modul/: alt hesap sayfaları ev aracındaki çerçevede açılır; altbilgi
+// ev aracınındır.
 var ATLA = { ".git": 1, "node_modules": 1, "_cekirdek": 1, ".github": 1,
-             images: 1, docs: 1 };
+             images: 1, docs: 1, modul: 1 };
 
 function sayfalar(dizin, out) {
   out = out || [];

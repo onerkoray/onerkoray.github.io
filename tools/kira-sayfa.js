@@ -17,12 +17,12 @@
 var fs = require("fs");
 var path = require("path");
 var KOK = path.join(__dirname, "..");
-var SAYFA = path.join(KOK, "kira-artisi-hesaplama", "index.html");
+var SAYFA = path.join(KOK, "modul", "kira", "index.html");
 var M = require(path.join(KOK, "finans", "kira-motoru.js"));
 var K = require(path.join(KOK, "finans", "kira-tufe.js"));
 var Ortak = require(path.join(__dirname, "zam-sayfa-ortak.js"));
 
-var G = require(path.join(KOK, "kira-artisi-hesaplama", "gorunum.js"));
+var G = require(path.join(KOK, "modul", "kira", "gorunum.js"));
 
 var ADRES = "https://korayoner.dev/kira-artisi-hesaplama/";
 var BAYATLIK_GUN = 10;

@@ -3,7 +3,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const R=require('../sonuc-yuzeyi.js');
-const B=require('../bordro/motor.js'),O=require('../otv-hesaplama/tarife.js'),M=require('../mtv-hesaplama/tarife.js');
+const B=require('../bordro/motor.js');
 const root=path.join(__dirname,'..');let checks=0;
 function ok(value){assert.ok(value);checks++;}
 function setup(slug,engine){
@@ -44,13 +44,9 @@ for(const year of B.yillar()){
 ui.nodes['rs-month'].value='11';ui.nodes['rs-month'].events.change.call(ui.nodes['rs-month']);ok(ui.nodes.summary.innerHTML.includes('Aralık'));
 ui.input('in-gross','');ok(ui.nodes.results.hidden&&ui.nodes.summary.innerHTML==='');
 ui.input('in-gross','50000');ui.click('tab-2');ok(ui.nodes.results.hidden);ui.input('in-net','60000');ok(!ui.nodes.results.hidden);ui.input('in-net','abc');ok(ui.nodes.results.hidden);
-ui=setup('otv-hesaplama',{OtvTarife:O});
-ui.input('otv-matrah','800000.5');let r=O.hesapla({tur:'icten',hacim:1400,matrah:800000.5});ok(ui.nodes['otv-out'].innerHTML.includes(R.fmt(r.toplam)));
-ui.input('otv-matrah',O.ICTEN_1400.esik[0]+1);ok(ui.nodes['otv-out'].innerHTML.includes('rs-threshold'));ui.input('otv-matrah','');ok(!ui.nodes['otv-out'].innerHTML.includes('rs-number'));
-ui=setup('mtv-hesaplama',{MtvTarife:M});ui.input('oto-model','2023');r=M.hesapla({tur:'otomobil',tescil:'yeni',yakit:'icten',bant:1,modelYili:2023,deger:900000,kasko:NaN});ok(ui.nodes['oto-out'].innerHTML.includes(R.fmt(r.vergi)));ok((ui.nodes['oto-out'].innerHTML.match(/rs-time-year/g)||[]).length===8);
-ui.input('oto-model','');ok(!ui.nodes['oto-out'].innerHTML.includes('rs-number'));ui.input('oto-model','2023');ok(ui.nodes['oto-out'].innerHTML.includes('rs-time'));ui.input('moto-model','2050');ok(!ui.nodes['moto-out'].innerHTML.includes('rs-number'));
+/* ÖTV ve MTV araçları Aralık 2026'da kaldırıldı; tarifeleri finans/ altında, testleri finans/*-tarife-test.js'te. */
 // Ownership guard: no pilot may quietly acquire another tool's stylesheet.
-for(const slug of ['maas-hesaplama','otv-hesaplama','mtv-hesaplama']){
+for(const slug of ['maas-hesaplama']){
   const html=fs.readFileSync(path.join(root,slug,'index.html'),'utf8');
   const styles=[...html.matchAll(/rel="stylesheet" href="([^"]+)"/g)].map(m=>m[1].split('?')[0]);
   const expected=['../style.css','../arac-bilesenleri.css'];

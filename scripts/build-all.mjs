@@ -5,7 +5,7 @@
  * Yeni ya da değişen bir sayfadan sonra elle hiçbir yer düzenlenmez: içerik
  * commit'inden sonra bu komut koşar ve manifest, sayfa tarihleri, sitemap,
  * akışlar, kabuk blokları, /araclar/, konum izleri, ilgili bağlantılar,
- * llms.txt, ana sayfa kartları, makale listeleri, sayaçlar, /koray-oner/,
+ * llms.txt, laboratuvar ve ana sayfa panelleri, makale listeleri, sayaçlar, /koray-oner/,
  * menü ve stil damgası tazelenir. Bazı çıktılar birbirini okur (manifest
  * /koray-oner/ açıklamasını okur, o da manifestin sayaçlarını), bu yüzden
  * zincir hiçbir dosya değişmeyene kadar (en çok 4 tur) tekrarlanır.
@@ -24,6 +24,7 @@ const ZINCIR = [
   ["node", "scripts/build-feeds.mjs"],
   ["node", "scripts/apply-shell.mjs"],
   ["node", "scripts/build-pages.mjs"],
+  ["node", "scripts/build-labs.mjs"],
   ["node", "scripts/build-llms.mjs"],
   ["python", "tools/arac-guncelleme.py"],
   ["python", "tools/makale-listesi.py"],

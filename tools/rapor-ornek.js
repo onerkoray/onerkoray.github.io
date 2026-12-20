@@ -17,7 +17,7 @@
 var fs = require("fs");
 var path = require("path");
 var KOK = path.join(__dirname, "..");
-var SAYFA = path.join(KOK, "rapor-parasi-hesaplama", "index.html");
+var SAYFA = path.join(KOK, "modul", "rapor", "index.html");
 var R = require(path.join(KOK, "bordro", "rapor.js"));
 var B = require(path.join(KOK, "bordro", "motor.js"));
 

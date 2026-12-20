@@ -105,9 +105,13 @@ function olculecek() {
     .filter(function (v, i, a) { return a.indexOf(v) === i; });
 }
 
+/* Her kayma: değer, zaman, o andaki yazı tipi durumu ve en çok üç kaynak
+   (öğe, önceki → sonraki dikey konum ve yükseklik). GitHub'daki makine
+   yereldekinden yavaş; kırmızıda ne kaydığını loga yazmak için. */
 var GOZLEM = "window.__cls=[];new PerformanceObserver(function(l){l.getEntries().forEach(function(e){if(e.hadRecentInput)return;" +
-  "var n=e.sources[0]&&e.sources[0].node;if(n&&n.nodeType!==1)n=n.parentElement;" +
-  "window.__cls.push([e.value,n?(n.tagName.toLowerCase()+(n.id?'#'+n.id:'')+(typeof n.className==='string'&&n.className?'.'+n.className.split(' ')[0]:'')):'?']);});})" +
+  "var ad=function(n){if(n&&n.nodeType!==1)n=n.parentElement;return n?(n.tagName.toLowerCase()+(n.id?'#'+n.id:'')+(typeof n.className==='string'&&n.className?'.'+n.className.split(' ')[0]:'')):'?'};" +
+  "var k=(e.sources||[]).slice(0,3).map(function(x){var p=x.previousRect,c=x.currentRect;return ad(x.node)+' y'+Math.round(p.y)+'>'+Math.round(c.y)+' h'+Math.round(p.height)+'>'+Math.round(c.height)}).join(', ');" +
+  "window.__cls.push([e.value,k+' @'+Math.round(e.startTime)+'ms yazı:'+(document.fonts?document.fonts.status:'?')]);});})" +
   ".observe({type:'layout-shift',buffered:true});";
 var KUCUK = "(function(){return [].slice.call(document.querySelectorAll('summary,select,button,[role=tab],.mod-sekme')).filter(function(n){" +
   "var s=getComputedStyle(n);return s.display!=='none'&&s.visibility!=='hidden'&&n.getClientRects().length&&!n.closest('[hidden],template,.site-nav');})" +

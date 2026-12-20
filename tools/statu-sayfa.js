@@ -19,9 +19,9 @@
 var fs = require("fs");
 var path = require("path");
 var KOK = path.dirname(__dirname);
-var T = require(path.join(KOK, "sigortalilik-statuleri", "statu.js"));
+var T = require(path.join(KOK, "modul", "sigorta", "statu.js"));
 var B = require(path.join(KOK, "bordro", "motor.js"));
-var SAYFA = path.join(KOK, "sigortalilik-statuleri", "index.html");
+var SAYFA = path.join(KOK, "modul", "sigorta", "index.html");
 
 var YIL = B.sonYil();
 var nf = new Intl.NumberFormat("tr-TR");
@@ -213,7 +213,7 @@ function detay() {
           d.yollar.map(function (y) { return yolHtml(y, true); }).join("") + "</div>";
       }).join("") + "</div>" +
       "<p>" + esc(TALEP[s]) + ' <span class="st-dayanak">5510 s.K. m.28</span></p>' + primHtml(s) +
-      (s !== "4c" ? '<p class="sd-git"><a href="../ne-zaman-emekli-olurum/">Kendi emeklilik tarihinizi hesaplayın <span aria-hidden="true">→</span></a></p>' : "") +
+      (s !== "4c" ? '<p class="sd-git"><a href="../../ne-zaman-emekli-olurum/" target="_top">Kendi emeklilik tarihinizi hesaplayın <span aria-hidden="true">→</span></a></p>' : "") +
       "</section>";
   }).join("");
 }
@@ -303,7 +303,7 @@ function main() {
     console.log("Statü sayfası güncel.");
     return 0;
   }
-  if (yeni !== eski) { fs.writeFileSync(SAYFA, yeni, "utf8"); console.log("sigortalilik-statuleri/index.html güncellendi."); }
+  if (yeni !== eski) { fs.writeFileSync(SAYFA, yeni, "utf8"); console.log("modul/sigorta/index.html güncellendi."); }
   else console.log("Değişiklik yok.");
   return 0;
 }

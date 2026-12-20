@@ -45,7 +45,9 @@ os.chdir(KOK)
 #   - Google Search Console doğrulama dosyası: içeriği değiştirilemez
 def denetim_disi(p):
     ad = p.split("/")[-1]
-    return ad == "404.html" or ad.startswith("google") and ad.endswith(".html")
+    # modul/: alt hesap sayfaları ev aracındaki çerçevede açılır; ölçüm ve
+    # kabuk ev aracınındır.
+    return ad == "404.html" or ad.startswith("google") and ad.endswith(".html") or p.startswith("modul/")
 
 TITLE_SINIR = 60
 DESC_ALT, DESC_UST = 70, 165
@@ -120,7 +122,8 @@ def main():
             if href.startswith(("http://", "https://", "mailto:", "tel:", "#", "data:", "//")):
                 continue
             yol = href.split("#")[0].split("?")[0]
-            if not yol:
+            # Panel API'si yayında veriden derlenir (scripts/publish.mjs).
+            if not yol or yol.startswith("/api/paneller/"):
                 continue
             taban = "" if yol.startswith("/") else dizin
             hedef = os.path.normpath(os.path.join(taban, yol.lstrip("/")))
@@ -469,30 +472,8 @@ def main():
                 bulgu("ONAY KAPISI GEC", p2,
                       bagimli + " onay.js'ten once yukleniyor")
 
-    # 11) ana sayfa kategori filtresi
-    #
-    # İlk kartlar HTML'de, kalanlar ana-araclar.json içinde.
-    # Filtreler konu anahtarını kullanır. data-cat yalnızca kart rengini belirler.
-    kok_html = os.path.join(KOK, "index.html")
-    if os.path.exists(kok_html):
-        h = io.open(kok_html, encoding="utf-8").read()
-        with io.open(os.path.join(KOK, "ana-araclar.json"), encoding="utf-8") as kaynak:
-            kartlar = h + "\n".join(json.load(kaynak))
-        araclar = re.findall(r'<li class="project-card[^>]* data-tags="[^>]*>', kartlar)
-        konular = []
-        for kart in araclar:
-            konu = re.findall(r'data-konu="([a-z0-9-]+)"', kart)
-            if len(konu) != 1:
-                bulgu("KONU EKSIK", "index.html", "Her araç kartının bir konusu olmalı")
-            konular.extend(konu)
-        kategoriler = set(konular)
-        filtreler = set(re.findall(r'data-filter="([a-z0-9-]+)"', h)) - {"hepsi"}
-        for c in sorted(kategoriler - filtreler):
-            bulgu("KATEGORI FILTRESIZ", "index.html",
-                  '"%s" kategorisinde kart var ama o filtre yok' % c)
-        for f in sorted(filtreler - kategoriler):
-            bulgu("FILTRE BOS", "index.html",
-                  '"%s" filtresi hicbir karti gostermiyor' % f)
+    # 11) ana sayfa kategori filtresi: 19 Aralık 2026'da kart kataloğu
+    # yerine analiz panelleri geldi; denetlenecek filtre kalmadı.
 
     # 12) sitenin KENDINI ilan ettigi adresler https ve dogru alan adi mi
     #

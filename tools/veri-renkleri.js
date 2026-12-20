@@ -50,7 +50,7 @@ var MUAF = {
     "token tanımlarının kendisi ve .diyagram dekoratif düğümleri",
   "finansal-ozgurluk-hesaplama/style.css":
     "tek serili ortanca çizgisi — bant zaten nötr tonda",
-  "borc-mu-birikim-mi/style.css":
+  "modul/oncelik/style.css":
     "vurgu deseni: bir hue + gri (mevduat çubuğu --text-muted ile ayrışıyor)"
 };
 

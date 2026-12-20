@@ -166,7 +166,7 @@ function govde() {
       ["İşsizlik ödeneği ve benzeri"].concat(isf.sigortaGideri.map(mly)),
       ["Toplam gider"].concat(isf.giderler.map(mly)),
       ["Fon varlığı"].concat(isf.fonVarligi.map(mly))
-    ]) + "\n<p>Kaynak: Tablo I:47 (s." + isf.sayfa + "). İşsizlik ödeneğinin kendisi giderlerin küçük bir kısmı; kimin ne kadar alacağını <a href=\"../../issizlik-maasi-hesaplama/\">işsizlik maaşı aracı</a> hesaplar.</p>");
+    ]) + "\n<p>Kaynak: Tablo I:47 (s." + isf.sayfa + "). İşsizlik ödeneğinin kendisi giderlerin küçük bir kısmı; kimin ne kadar alacağını <a href=\"../../isten-ayrilma-hesaplama/#mod-odenek\">işsizlik maaşı aracı</a> hesaplar.</p>");
 
   out.push('<h2 id="tedbirler">Programda ne var, ne yok?</h2>\n<p>Sosyal güvenlik ve vergi bölümlerinde ücretliyi ve emekliyi ilgilendiren tedbirler (tedbir numarası ve sayfasıyla):</p>\n<ul>' +
     P.tedbirler.map(function (t) { return "<li><strong>Tedbir " + t.no + "</strong> (s." + t.sayfa + "): " + t.metin + "</li>"; }).join("") + "</ul>\n" +

@@ -33,7 +33,7 @@ var Z = O.Z;
 var yuzde = O.yuzde, yuzdeKisa = O.yuzdeKisa, tl = O.tl, kacis = O.kacis, KACI = O.KACI;
 var uzunTarih = O.uzunTarih, aralik = O.aralik;
 
-var SAYFA = path.join(O.KOK, "emekli-zammi-hesaplama", "index.html");
+var SAYFA = path.join(O.KOK, "modul", "artis", "index.html");
 var ADRES = "https://korayoner.dev/emekli-zammi-hesaplama/";
 
 var ORNEK_AYLIK = 25000;          // formun açılış örneğiyle aynı

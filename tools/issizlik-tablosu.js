@@ -36,7 +36,7 @@ var fs = require("fs");
 var path = require("path");
 
 var KOK = path.join(__dirname, "..");
-var SAYFA = path.join(KOK, "issizlik-maasi-hesaplama", "index.html");
+var SAYFA = path.join(KOK, "modul", "odenek", "index.html");
 var BAS = "<!-- ISSIZLIK-TABLOSU:BASLANGIC -->";
 var BIT = "<!-- ISSIZLIK-TABLOSU:BITIS -->";
 

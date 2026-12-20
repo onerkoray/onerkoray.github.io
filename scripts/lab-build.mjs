@@ -31,8 +31,6 @@ export const labs = [
    method:'Her ay tutar (1 + aylık net getiri) ile çarpılır. Eşik getiri, fiyat katsayısının ay farkı derecesinden kökünden 1 çıkarılarak bulunur. Dolar karşılığı, ay sonlarındaki son iş günü TCMB satış kurlarının oranıyla hesaplanır. Kur yoksa çizgi kesilir. Sonuç geçmiş dönem karşılaştırmasıdır, yatırım tavsiyesi içermez.',
    sources:[]}
 ];
-const title = 'Ekonomik Analiz Laboratuvarı';
-const home = 'https://korayoner.dev';
 const path = slug=>'/araclar/'+slug+'/';
 const escape = s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 export function labNav(panels,index=-1){
@@ -40,42 +38,15 @@ export function labNav(panels,index=-1){
     '<a href="'+path(slug)+'"'+(index===i?' aria-current="page"':'')+'>'+panels[i][0]+'</a>').join('')+'</nav>';
 }
 
-export function buildLabs({feed,panels,manifest,put,read,stamp,options,links}) {
+/* Bir laboratuvar sayfasının <main> öğesi. scripts/build-labs.mjs kullanır. */
+export function labMain({lab,i,ad:name,kind,panels,options,feed,sources:legislation,tufe,graphics,sourceNames,links,stamp}) {
   checkLab(feed);
-  const hub=read('araclar/index.html');
-  const parent=manifest.sayfalar.find(p=>p.dosya==='araclar/index.html');
-  parent.title=title;
-  parent.description='Dört panelde ücret, SGK, vergi ve birikim senaryolarını aylık verilerle karşılaştırın.';
-  let sitemap=read('sitemap.xml');
-  const data=JSON.parse(read('api/paneller/v1/seri.json'));
-  const sourceNames={wage:'ÇSGB · Asgari ücret',cap:'SGK · Prim tavanı',severance:'ÇSGB · Kıdem tavanı',tax:'GİB · Gelir vergisi tarifesi'};
-  const latest=Object.entries(data.sources.legislation).filter(([k])=>k.slice(0,7)<=feed.through).sort(([a],[b])=>b.localeCompare(a))[0][1];
-  const head=(s,name,desc,url,sub)=>{
-    const graph=JSON.parse(s.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-    const page=graph['@graph'].find(x=>x['@type']==='CollectionPage');
-    Object.assign(page,{name,description:desc,url,'@id':url+'#sayfa'});
-    if(sub){
-      page['@type']='WebPage';
-      delete page.mainEntity;
-      const crumb=graph['@graph'].find(x=>x['@type']==='BreadcrumbList');
-      crumb['@id']=url+'#breadcrumb';
-      crumb.itemListElement.push({'@type':'ListItem',position:3,name,item:url});
-    }
-    return s.replace(/<title>.*?<\/title>/,'<title>'+name+' | Koray Öner</title>')
-      .replace(/(<meta (?:property|name)="(?:og:title|twitter:title)" content=")[^"]+/g,'$1'+name+' — Koray Öner')
-      .replace(/(<meta (?:property|name)="(?:description|og:description|twitter:description)" content=")[^"]+/g,'$1'+escape(desc))
-      .replace(/(<(?:link rel="canonical" href|meta property="og:url" content)=")[^"]+/g,'$1'+url)
-      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/,'<script type="application/ld+json">'+JSON.stringify(graph)+'</script>');
-  };
-  put(parent.dosya,head(hub,title,parent.description,parent.url,false));
-  for(const [i,lab] of labs.entries()){
-    const [name,,kind]=panels[i];
-    const url=home+path(lab.slug), file=path(lab.slug).slice(1)+'index.html';
-    const [amount,rate,initial,min,max,step]=lab.fields;
-    const sources=lab.sources.map(k=>[latest[k],sourceNames[k]]);
-    sources.push([data.sources.cpi,'TCMB · TÜFE']);
-    if(i===3)sources.push([data.sources.usd,'TCMB · Döviz kurları']);
-    const content=`<main id="main" class="wrap lab">
+  const latest=Object.entries(legislation).filter(([k])=>k.slice(0,7)<=feed.through).sort(([a],[b])=>b.localeCompare(a))[0][1];
+  const [amount,rate,initial,min,max,step]=lab.fields;
+  const sources=lab.sources.map(k=>[latest[k],sourceNames[k]]);
+  sources.push([tufe.kaynakUrl,'TCMB · TÜFE']);
+  if(i===3)sources.push([graphics.kaynaklar.kurUrl,'TCMB · Döviz kurları']);
+  return `<main id="main" class="wrap lab">
       <nav class="breadcrumb" aria-label="Konum"><a href="/">Ana Sayfa</a> › <a href="/araclar/">Araçlar</a> › ${name}</nav>
       ${labNav(panels,i)}
       <h1>${name}</h1><p class="lab-lead">${lab.intro}</p>
@@ -145,16 +116,4 @@ export function buildLabs({feed,panels,manifest,put,read,stamp,options,links}) {
       <noscript>Senaryo hesabı ve grafik için JavaScript’i etkinleştirin.</noscript>
       <script type="application/json" id="lab-data">${JSON.stringify({kind,feed})}</script>
       <script src="/laboratuvar.js?v=${stamp}" defer></script></main>`;
-    const shell=hub.replace(/<main id="main">[\s\S]*?<\/main>/,()=>content).replace(/(src|href)="\.\.\//g,'$1="/');
-    const html=head(shell,name,lab.intro,url,true);
-    assert(html.includes('id="lab-data"') && html.includes('rel="canonical" href="'+url+'"'));
-    assert(!html.includes('src="../') && !html.includes('href="../'));
-    put(file,html);
-    manifest.sayfalar.push({...parent,title:name,imageTitle:name+' — Koray Öner',url,dosya:file,parent:parent.url,
-      description:lab.intro,published:null,updated:null,updatedAt:null});
-    sitemap=sitemap.replace('</urlset>','<url><loc>'+url+'</loc></url>\n</urlset>');
-    assert(sitemap.includes('<loc>'+url+'</loc>'));
-  }
-  manifest.sayaclar.indekslenebilir=manifest.sayfalar.filter(p=>!p.noindex).length;
-  put('sitemap.xml',sitemap);
 }

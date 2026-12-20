@@ -46,12 +46,8 @@ CIKTI = "_cekirdek"
 # gorsel ve icerik girmez.
 DOSYALAR = [
     ("makaleler/kredi-karti-asgari-odeme/kart.js", "kart-borcu/kart.js"),
-    ("kredi-karti-borcu-hesaplama/hesap.js", "kart-borcu/hesap.js"),
-    ("kredi-karti-borcu-hesaplama/test.js", "kart-borcu/test.js"),
-    ("nakit-koprusu/hesap.js", "nakit-koprusu/hesap.js"),
-    ("nakit-koprusu/test.js", "nakit-koprusu/test.js"),
-    ("basabas-hesaplama/hesap.js", "basabas-hesaplama/hesap.js"),
-    ("basabas-hesaplama/test.js", "basabas-hesaplama/test.js"),
+    ("modul/kart/hesap.js", "kart-borcu/hesap.js"),
+    ("modul/kart/test.js", "kart-borcu/test.js"),
     ("bordro/parametreler.js",            "bordro/parametreler.js"),
     ("bordro/motor.js",                   "bordro/motor.js"),
     ("bordro/cikis.js",                   "bordro/cikis.js"),
@@ -63,22 +59,18 @@ DOSYALAR = [
     ("kredi-hesaplama/test.js",           "kredi/test.js"),
     ("ev-almak-mi-kiralamak-mi/hesap.js", "ev-kira/hesap.js"),
     ("ev-almak-mi-kiralamak-mi/test.js",  "ev-kira/test.js"),
-    ("finansal-emniyet-testi/hesap.js",     "emniyet/hesap.js"),
-    ("finansal-emniyet-testi/test.js",      "emniyet/test.js"),
+    ("modul/dayanma/hesap.js",     "emniyet/hesap.js"),
+    ("modul/dayanma/test.js",      "emniyet/test.js"),
     ("finansal-ozgurluk-hesaplama/hesap.js",  "fire/hesap.js"),
     ("finansal-ozgurluk-hesaplama/test.js",   "fire/test.js"),
     ("vergi-kamasi-hesaplama/hesap.js",   "kama/hesap.js"),
     ("vergi-kamasi-hesaplama/test.js",    "kama/test.js"),
-    ("ucret-kar-payi-optimizasyonu/hesap.js", "ucret-kar-payi/hesap.js"),
-    ("ucret-kar-payi-optimizasyonu/test.js",  "ucret-kar-payi/test.js"),
     ("zam-hesaplama/hesap.js",            "zam/hesap.js"),
     ("zam-hesaplama/test.js",             "zam/test.js"),
     ("birikim-hesaplama/hesap.js",        "birikim/hesap.js"),
     ("birikim-hesaplama/test.js",         "birikim/test.js"),
-    ("fatura-olusturma/fatura.js",        "fatura/fatura.js"),
-    ("fatura-olusturma/arsiv.js",         "fatura/arsiv.js"),
-    ("fatura-olusturma/test.js",          "fatura/test.js"),
-    ("fatura-olusturma/arsiv-test.js",    "fatura/arsiv-test.js"),
+    ("finans/fatura.js",        "fatura/fatura.js"),
+    ("finans/fatura-test.js",          "fatura/test.js"),
 
     # Faz 1 ortak finans motorlari. Ayri araclarin ustune bindikleri icin
     # bunlarin acik olmasi, uzerlerindeki her aracin acik olmasi demek.
@@ -124,13 +116,13 @@ DOSYALAR = [
     ("bordro/sgdp-test.js",               "bordro/sgdp-test.js"),
     ("ne-zaman-emekli-olurum/hesap.js",   "emeklilik-tarihi/hesap.js"),
     ("ne-zaman-emekli-olurum/test.js",    "emeklilik-tarihi/test.js"),
-    ("engelli-arac-otv-istisnasi-hesaplama/hesap.js", "engelli-arac/hesap.js"),
-    ("engelli-arac-otv-istisnasi-hesaplama/test.js",  "engelli-arac/test.js"),
+    ("finans/engelli-arac-otv.js", "finans/engelli-arac-otv.js"),
+    ("finans/engelli-arac-otv-test.js",  "finans/engelli-arac-otv-test.js"),
     # Engelli araç çekirdeği ÖTV ve MTV tarifelerini ve endeksleme
     # serilerini çağırıyor; 4 Ekim'de bunlar pakete alınmadan eklendi ve
     # paket 20 Ekim'e kadar bozuk üretiliyordu (--check görmüyordu).
-    ("otv-hesaplama/tarife.js",           "otv/tarife.js"),
-    ("mtv-hesaplama/tarife.js",           "mtv/tarife.js"),
+    ("finans/otv-tarife.js",           "finans/otv-tarife.js"),
+    ("finans/tasit-tarife.js",         "finans/tasit-tarife.js"),
     ("finans/endeksleme-serileri.js",     "finans/endeksleme-serileri.js"),
     ("iskur-genclik-programi-hesaplama/hesap.js", "iskur-guc/hesap.js"),
     ("iskur-genclik-programi-hesaplama/test.js",  "iskur-guc/test.js"),
@@ -151,14 +143,16 @@ YOL_DUZELTME = [
     # Node 12 destekleniyor. Strict denetimleri eski modul adiyla da calistir.
     ('require("node:assert/strict")', 'require("assert").strict'),
     ("require('node:assert/strict')", "require('assert').strict"),
+    # modul/ altindaki alt hesaplar iki klasor derinde; pakette bir.
+    ("../../makaleler/kredi-karti-asgari-odeme/kart.js", "./kart.js"),
+    ('require("../../bordro/', 'require("../bordro/'),
+    ('require("../../kredi-hesaplama/hesap.js")', 'require("../kredi/hesap.js")'),
     ("../makaleler/kredi-karti-asgari-odeme/kart.js", "./kart.js"),
     ('require("./fatura.js")', 'require("./fatura.js")'),   # ayni klasorde kaliyor
     # Ev/kira cekirdegi kredi cekirdegini cagiriyor. Sitede klasor adi
     # "kredi-hesaplama", pakette "kredi" -- yol duzeltilmezse paketlenmis
     # test dosya bulamiyor. (Ilk pakette tam bunu yakaladi.)
     ('require("../kredi-hesaplama/hesap.js")', 'require("../kredi/hesap.js")'),
-    ('require("../otv-hesaplama/tarife.js")', 'require("../otv/tarife.js")'),
-    ('require("../mtv-hesaplama/tarife.js")', 'require("../mtv/tarife.js")'),
     # Zam cekirdegi bordro motorunu cagiriyor; pakette klasor adi ayni
     # ('bordro') oldugu icin yol degismiyor ama kural burada dursun.
     # Ayni gerekce vergi kamasi (../bordro/motor.js) ve ucret-kar payi
@@ -205,14 +199,12 @@ def test_sayilari():
                     ("cikis", "bordro/cikis-test.js"),
                     ("calisma", "bordro/calisma-bicimi-test.js"),
                     ("ev-kira", "ev-almak-mi-kiralamak-mi/test.js"),
-                    ("emniyet", "finansal-emniyet-testi/test.js"),
+                    ("emniyet", "modul/dayanma/test.js"),
                     ("fire", "finansal-ozgurluk-hesaplama/test.js"),
                     ("kama", "vergi-kamasi-hesaplama/test.js"),
-                    ("ucret-kar-payi", "ucret-kar-payi-optimizasyonu/test.js"),
                     ("zam", "zam-hesaplama/test.js"),
                     ("birikim", "birikim-hesaplama/test.js"),
-                    ("fatura", "fatura-olusturma/test.js"),
-                    ("arsiv", "fatura-olusturma/arsiv-test.js"),
+                    ("fatura", "finans/fatura-test.js"),
                     ("finans", "finans/test.js"),
                     ("zaman", "finans/zaman-test.js"),
                     ("enflasyon", "finans/enflasyon-test.js"),
@@ -220,7 +212,7 @@ def test_sayilari():
                     ("erken-kapatma", "finans/erken-kapatma-test.js"),
                     ("emeklilik", "bordro/emeklilik-test.js"),
                     ("emeklilik-tarihi", "ne-zaman-emekli-olurum/test.js"),
-                    ("engelli-arac", "engelli-arac-otv-istisnasi-hesaplama/test.js"),
+                    ("engelli-arac", "finans/engelli-arac-otv-test.js"),
                     ("sgdp", "bordro/sgdp-test.js"),
                     ("iskur-guc", "iskur-genclik-programi-hesaplama/test.js"),
                     ("rapor", "bordro/rapor-test.js"),
@@ -355,8 +347,7 @@ acikca yazili.
 
 ### `fatura/` — fatura ve teklif
 Tam sayı kuruş aritmetiği, satır ve genel iskonto (en büyük artık yöntemiyle
-dağıtım), KDV tevkifatı, tutar yazıyla, VKN/TCKN ve IBAN sağlaması, belge
-arşivi ve teklif→fatura dönüşümü.
+dağıtım), KDV tevkifatı, tutar yazıyla, VKN/TCKN ve IBAN sağlaması.
 
 ## Testler
 
@@ -366,7 +357,6 @@ node bordro/cikis-test.js           # %(cikis)d test
 node bordro/calisma-bicimi-test.js  # %(calisma)d test
 node kredi/test.js                  # %(kredi)d test
 node fatura/test.js                 # %(fatura)d test
-node fatura/arsiv-test.js           # %(arsiv)d test
 node finans/test.js                 # %(finans)d test
 node finans/zaman-test.js           # %(zaman)d test
 node finans/enflasyon-test.js       # %(enflasyon)d test
@@ -396,7 +386,6 @@ yıl için bağımsız bir kontrol noktasıdır.
 Hesapların adım adım açıklaması, kullanılan yasal parametreler ve dayanaklar:
 
 - [Bordro Motoru metodolojisi](https://korayoner.dev/bordro/)
-- [Fatura Merkezi metodolojisi](https://korayoner.dev/fatura-olusturma/metodoloji/)
 
 ## Sürüm
 
@@ -412,7 +401,7 @@ kurum görüşü yerine geçmez.
         "bordro": sayilar["bordro"], "cikis": sayilar["cikis"],
         "calisma": sayilar["calisma"], "fatura": sayilar["fatura"],
         "kredi": sayilar["kredi"],
-        "arsiv": sayilar["arsiv"], "toplam": toplam, "surum": surum(),
+        "toplam": toplam, "surum": surum(),
         "finans": sayilar["finans"], "zaman": sayilar["zaman"],
         "enflasyon": sayilar["enflasyon"], "dagitim": sayilar["dagitim"],
         "erken_kapatma": sayilar["erken-kapatma"],

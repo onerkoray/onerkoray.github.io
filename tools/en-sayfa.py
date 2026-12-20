@@ -45,11 +45,11 @@ ARACLAR = [
     ("maas-hesaplama", "Gross-to-net salary", "Monthly payroll for every month of the year, with income tax brackets, the SGK ceiling and the minimum-wage exemption; payroll years 2020–2026."),
     ("bordro-denetim", "Payslip audit", "Enter your payslip lines and see which deduction differs from the expected amount, and why."),
     ("kidem-tazminati-hesaplama", "Severance and notice pay", "Severance (kıdem) and notice (ihbar) pay with the current statutory ceiling."),
-    ("emekli-ayligi-hesaplama", "Retirement pension", "How contribution days and earnings turn into a monthly pension under the SSK and Bağ-Kur rules."),
+    ("ne-zaman-emekli-olurum/#mod-aylik", "Retirement pension", "How contribution days and earnings turn into a monthly pension under the SSK and Bağ-Kur rules."),
     ("ne-zaman-emekli-olurum", "Retirement date", "Earliest retirement date from your first insurance date, age and contribution days."),
     ("dilim-kaymasi-hesaplama", "Tax bracket creep", "How much extra income tax your wage pays because the brackets rose less than wages."),
     ("beyanname-hesaplama", "Annual income tax return", "Income tax on rent, freelance and multiple-employer income, with the declaration thresholds."),
-    ("isveren-maliyeti-hesaplama", "Employer cost", "What a gross or net salary costs the employer, including SGK and unemployment insurance shares."),
+    ("maas-hesaplama/#mod-maliyet", "Employer cost", "What a gross or net salary costs the employer, including SGK and unemployment insurance shares."),
 ]
 
 
@@ -94,8 +94,9 @@ def manifest():
 def govde():
     M = manifest()
     adresler = {s["url"] for s in M["sayfalar"] if not s.get("noindex")}
+    # "ev/#mod-x": araç bir ev aracının sekmesidir (modul/x/).
     for slug, _, _ in ARACLAR:
-        if SITE + "/" + slug + "/" not in adresler:
+        if SITE + "/" + slug.split("/")[0] + "/" not in adresler:
             raise SystemExit("/en/ listesindeki araç sitede yok ya da dizine kapalı: " + slug)
     n_arac, n_yazi, n_ci = H.arac_sayisi(), H.makale_sayisi(), H.ci_komut_sayisi()
     # "Papers" listesi yalnız çalışma metinleri; yazılım kaydı çekirdek
@@ -311,7 +312,7 @@ def govde():
         <ul class="hk-yontem">%s
         </ul>
       </div>
-    </section>''' % "".join('\n          <li><h3><a href="../%s/" hreflang="tr">%s</a></h3><p>%s</p></li>' % (s, kacis(a), kacis(d)) for s, a, d in ARACLAR))
+    </section>''' % "".join('\n          <li><h3><a href="../%s" hreflang="tr">%s</a></h3><p>%s</p></li>' % (s if "#" in s else s + "/", kacis(a), kacis(d)) for s, a, d in ARACLAR))
 
     p.append('''
     <section id="research" class="hk-bolum hk-bolum--zemin" aria-labelledby="research-title">
