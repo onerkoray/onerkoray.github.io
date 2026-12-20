@@ -43,7 +43,7 @@
   <meta name="twitter:description" content="Finansal özgürlük hedefi, reel getiri ve birikim süresi: hesap yöntemi ve varsayımlar.">
   <meta name="twitter:image" content="https://korayoner.dev/images/fire-metodoloji-koray-oner.png">
 
-  <link rel="stylesheet" href="../../style.css?v=4e64c1b3">
+  <link rel="stylesheet" href="../../style.css?v=51937f01">
   <link rel="stylesheet" href="../style.css?v=4b4f4305">
 
   <script type="application/ld+json">
@@ -247,13 +247,13 @@
         <p>
           Worker "mimari olsun diye" değil, ölçüm gerektirdiği için var:
         </p>
-        <table class="veri-tablo">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Hesaplama tablosu"><table class="veri-tablo">
           <thead><tr><th scope="col">İşlem</th><th scope="col">Süre</th><th scope="col">Nerede</th></tr></thead>
           <tbody>
             <tr><th scope="row">Tek simülasyon (2.000 yol)</th><td>66 ms</td><td>ana iş parçacığı</td></tr>
             <tr><th scope="row">Güvenli çekim (~40 simülasyon)</th><td>1.476 ms</td><td>Web Worker</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <p>
           66 ms'lik iş için worker kurmak gereksiz karmaşıklık olurdu; 1,5 saniyelik iş
           ise arayüzü gözle görülür biçimde dondurur. Worker kurulamazsa (eski tarayıcı,

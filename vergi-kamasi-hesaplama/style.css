@@ -32,7 +32,8 @@
   outline: 2px solid var(--focus); outline-offset: 2px;
 }
 .alan-grid small { font-weight: 400; font-size: .8rem; color: var(--text-muted); line-height: 1.4; }
-.kutu-grid { display: grid; gap: .55rem; margin-block-start: .8rem; }
+.kutu-grid select { min-width:0; max-width:100%; }
+.kutu-grid { grid-template-columns:minmax(0,1fr); display: grid; gap: .55rem; margin-block-start: .8rem; }
 .kutu-grid label {
   display: flex; align-items: flex-start; gap: .55rem;
   font-size: var(--step--1); font-weight: 500; line-height: 1.45;

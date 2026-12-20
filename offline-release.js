@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "9f720ae2d917bb32",
+  "version": "b7b787f626c67fd5",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -19,7 +19,7 @@ self.offlineRelease = {
     "/favicon.svg?v=a93f7b1e",
     "/apple-touch-icon.png?v=f37ad915",
     "/manifest.webmanifest",
-    "/style.css?v=4e64c1b3",
+    "/style.css?v=51937f01",
     "/yazi/inter-latin-wght-normal.woff2",
     "/yazi/inter-latin-ext-wght-normal.woff2",
     "/yazi/jetbrains-mono-latin-wght-normal.woff2",
@@ -68,7 +68,7 @@ self.offlineRelease = {
     "/kredi-hesaplama/script.js?v=64c47d61",
     "/isten-ayrilma-hesaplama/",
     "/isten-ayrilma-hesaplama/favicon.svg?v=9a51d320",
-    "/maas-hesaplama/style.css?v=10ce4693",
+    "/maas-hesaplama/style.css?v=4f7b1c90",
     "/isten-ayrilma-hesaplama/style.css?v=45fc0fc0",
     "/finans/cikis-aktarim.js?v=8c49c0fd",
     "/isten-ayrilma-hesaplama/script.js?v=16999366",
