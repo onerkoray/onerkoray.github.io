@@ -308,10 +308,11 @@
 #eko-real .power input[type=text] { width:6.5rem; }
 .power-body { margin-top:1rem; font-size:.875rem; }
 .power-body svg { display:block; height:auto; margin:0; width:100%; }
-.power-body .alt { stroke-dasharray:6 4; color:var(--text); }
-.power-body line { stroke:var(--text-muted); stroke-width:1; }
+.power-body .base { color:var(--dv-1-ink); }
+.power-body .alt { stroke-dasharray:6 4; color:var(--dv-2-ink); }
+.power-body line { stroke:var(--dv-axis); stroke-width:1; }
 .power-body svg text { font:13px var(--font-body); fill:var(--text-muted); }
-.power-body svg .selected { stroke:var(--brand-strong); }
+.power-body svg .selected { stroke:var(--dv-axis); stroke-dasharray:2 2; }
 .power-body table { width:100%; font:inherit; border-collapse:collapse; margin:.6rem 0; }
 .power-body :is(th,td) { padding:.45rem 0; text-align:right; border:0; border-bottom:1px solid var(--rule); overflow-wrap:anywhere; }
 .power-body th:first-child { text-align:left; }

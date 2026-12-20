@@ -462,8 +462,8 @@
       h1,h2{letter-spacing:-.03em}h2{border-top:2px solid #2543a4;padding-top:12px}
       table{border-collapse:collapse;width:100%;font-size:clamp(11px,3vw,14px);overflow-wrap:anywhere}
       th,td{text-align:right;border-bottom:1px solid #ccd4de;padding:4px}th:first-child,caption{text-align:left}
-      caption{font-weight:bold;margin:8px 0}svg{width:100%;max-width:500px;color:#2445ad;display:block;margin:auto}
-      svg text{font-size:12px}.alt{color:#182036;stroke-dasharray:6 4}line{stroke:#8493a7}
+      caption{font-weight:bold;margin:8px 0}svg{width:100%;max-width:500px;color:#38589c;display:block;margin:auto}
+      svg text{font-size:12px}.alt{color:#984423;stroke-dasharray:6 4}.selected{stroke-dasharray:2 2}line{stroke:#8493a7}
       @media print{body{font-size:10pt;margin:0}section+section{break-before:page}svg{height:125px}table{font-size:9pt}td,th{padding:2px}p{margin:5px 0}}</style>
       <header>Koray Öner · korayoner.dev<h1>${title}</h1>
       <p>${date(t-12)} – ${date(t)} · Yıllık TÜFE %${num.format(annual(t))}</p>
