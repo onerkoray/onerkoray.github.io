@@ -35,6 +35,7 @@ const ZINCIR = [
   ["python", "tools/metodoloji-blogu.py"],
   ["python", "tools/menu.py"],
   ["python", "tools/stil-damgasi.py"],
+  ["python", "tools/hizli-panel.py"],
   ["node", "scripts/build-offline.mjs"]
 ];
 const env = { ...process.env, PYTHONIOENCODING: "utf-8" };
