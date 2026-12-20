@@ -2,11 +2,11 @@
 const assert = require('node:assert/strict');
 const track = require('./panel-issue.cjs');
 
-async function test() {
+async function test(live) {
   const context = {ref:'refs/heads/main', eventName:'schedule', repo:{owner:'test',repo:'test'},
     serverUrl:'https://github.com', runId:1};
   const user = {login:'github-actions[bot]'};
-  const records = [{number:1,user,body:'<!-- panel-watch-v1 -->',state:'open'}];
+  const records = [{number:1,user,body:live ? '<!-- panel-freshness-v1 -->' : '<!-- weekly-live-quality-v1 -->',state:'open'}];
   let writes = 0;
   const github = {
     paginate: async () => records,
@@ -19,16 +19,23 @@ async function test() {
       }
     }}
   };
-  const run = result => track({github,context,result});
+  const run = result => track({github,context,result,live});
   await run('success');
   context.ref='refs/heads/test';
   await run('failure');
   assert.equal(writes,0);
   context.ref='refs/heads/main';
+  if (live) {
+    context.eventName='push';
+    await run('failure');
+    assert.equal(writes,0);
+    context.eventName='schedule';
+  }
   await run('failure');
   await run('failure');
   assert.equal(writes,1);
   const item=records[1];
+  assert.equal(item.body.startsWith(live ? '<!-- weekly-live-quality-v1 -->' : '<!-- panel-freshness-v1 -->'),true);
   records.push({...item,number:3,user:{login:'other'}},{...item,number:4,pull_request:{}});
   context.runId++;
   await run('failure');
@@ -50,4 +57,4 @@ async function test() {
   assert.equal(records.length,4);
   console.log('Tek takip kaydı, tekrar, tam denetimle kapanış ve yeniden açılış geçti');
 }
-test().catch(error=>{console.error(error);process.exitCode=1;});
+test(false).then(()=>test(true)).catch(error=>{console.error(error);process.exitCode=1;});

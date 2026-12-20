@@ -8,6 +8,8 @@ const { once } = require("node:events");
 const { chromium } = require("playwright-core");
 const { server, measure, within } = require("./yayin-olcum.cjs");
 const axe = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
+// --live yalnızca sabit üretim adresine gider. site-dist sayfa listesini sağlar.
+const live = process.argv.includes("--live");
 const root = path.resolve(__dirname, "../site-dist");
 const routes = fs.readdirSync(root, { recursive: true })
   .map(name => name.split(path.sep).join("/"))
@@ -30,10 +32,15 @@ async function inspect(browser, origin, { url, viewport, colorScheme }) {
       return req.url().startsWith(origin + "/") && req.method() === "GET" ? route.continue() : route.abort();
     });
     page.on("pageerror", error => errors.add(error.message));
+    if (live) page.on("requestfailed", req => {
+      if (req.url().startsWith(origin + "/")) errors.add("Ağ hatası " + new URL(req.url()).pathname);
+    });
     page.on("response", res => {
       if (res.status() >= 400) errors.add(res.status() + " " + new URL(res.url()).pathname);
     });
-    await page.goto(origin + url);
+    const response = await page.goto(origin + url, { timeout: live ? 30000 : 15000 });
+    assert.equal(response?.status(), 200, "HTTP " + response?.status());
+    assert.equal(new URL(page.url()).pathname, url, "Beklenmeyen yönlendirme");
     if (url === "/bordro/") {
       await page.waitForSelector("#mevzuat-vergi-kaynak a");
       assert.ok(await page.locator("#mevzuat-tutarlar a").count() >= 5, "Bordro kaynakları eksik");
@@ -41,7 +48,7 @@ async function inspect(browser, origin, { url, viewport, colorScheme }) {
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(350);
     const budget = await page.evaluate(measure);
-    results.push(budget);
+
     if (!within(budget)) errors.add(budget[0] + " istek, " + budget[1] + " bayt");
     const theme = await page.evaluate(() => {
       const pref = document.documentElement.dataset.theme;
@@ -59,6 +66,7 @@ async function inspect(browser, origin, { url, viewport, colorScheme }) {
     });
     for (const finding of findings) errors.add(finding);
     if (errors.size) throw Error([...errors].join(" | "));
+    results.push(budget);
   } finally {
     await page.context().close();
   }
@@ -70,29 +78,41 @@ async function main() {
   const executablePath = [process.env.CHROME, "/usr/bin/google-chrome", "/usr/bin/chromium",
     "C:/Program Files/Google/Chrome/Application/chrome.exe"].find(p => p && fs.existsSync(p));
   assert.ok(executablePath, "CHROME ile tarayıcı yolunu belirtin");
-  const host = server(root);
-  host.listen(0, "127.0.0.1");
-  await once(host, "listening");
-  const origin = "http://127.0.0.1:" + host.address().port;
+  const host = live ? null : server(root);
+  let origin = "https://korayoner.dev";
+  if (host) {
+    host.listen(0, "127.0.0.1");
+    await once(host, "listening");
+    origin = "http://127.0.0.1:" + host.address().port;
+  }
+  console.log(live ? origin : "Yerel yayın", routes.length, "sayfa");
   let browser;
   try {
     browser = await chromium.launch({ executablePath });
     const queue = tasks.values();
     async function worker() {
       for (const task of queue) {
-        try { await inspect(browser, origin, task); }
+        try {
+          await inspect(browser, origin, task);
+        }
         catch (error) {
+          // Geçici ağ sorununu yalnız bir kez, yeni ve boş bir oturumda doğrula.
+          if (live && /Ağ hatası|net::ERR_|Timeout|(?:HTTP |^)(?:429|5\d\d)\b/.test(error.message)) {
+            await new Promise(resolve => setTimeout(resolve, 3000));
+            try { await inspect(browser, origin, task); continue; }
+            catch (retryError) { error = retryError; }
+          }
           failed++;
           if (failed <= 30) console.error(task.url, task.viewport.width, task.colorScheme, error.message.slice(0, 400));
         }
       }
     }
-    await Promise.all(Array.from({ length: 4 }, worker));
+    await Promise.all(Array.from({ length: live ? 2 : 4 }, worker));
     console.log(routes.length, "sayfa,", tasks.length, "tarama,", failed, "hata");
     console.log("En yüksek", Math.max(...results.map(r => r[0])), "istek,", Math.max(...results.map(r => r[1])), "bayt");
     if (failed || results.length !== tasks.length) process.exitCode = 1;
   } finally {
-    host.close();
+    host?.close();
     await browser?.close();
   }
 }

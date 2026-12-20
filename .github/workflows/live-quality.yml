@@ -1,0 +1,54 @@
+name: Canlı site performansı ve erişilebilirliği
+
+on:
+  schedule:
+    - cron: '17 3 * * 0' # Pazar 06.17 TSİ
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: weekly-live-quality
+  cancel-in-progress: false
+
+jobs:
+  kontrol:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "22"
+      - name: Yayındaki sayfaların listesini hazırla
+        run: |
+          npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+          node scripts/publish.mjs --quick
+      - name: korayoner.dev üzerinde iki temayı ve ilk yükleme bütçesini doğrula
+        run: node scripts/erisilebilirlik.cjs --live
+
+  takip:
+    needs: kontrol
+    if: >-
+      always() && github.ref == 'refs/heads/main' &&
+      (needs.kontrol.result == 'failure' || needs.kontrol.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/panel-issue.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        env:
+          RESULT: ${{ needs.kontrol.result }}
+        with:
+          script: |
+            await require('./scripts/panel-issue.cjs')({github,context,result:process.env.RESULT,live:true});
