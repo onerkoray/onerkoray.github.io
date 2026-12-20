@@ -274,3 +274,29 @@
   .eko-controls { grid-template-columns:minmax(0,1fr); }
   .eko-read { display:grid; font-size:.9rem; gap:.25rem; }
 }
+
+#eko-real { padding:clamp(.8rem,2vw,1.6rem); margin:1rem 0 1.5rem; background:var(--surface); border-block:1px solid var(--rule); font-variant-numeric:tabular-nums; }
+.real-head,.real-head label { display:flex; align-items:center; flex-wrap:wrap; gap:.6rem 1rem; font-size:.91rem; font-weight:550; }
+.real-head strong { margin-left:.3rem; font-size:1.25rem; color:var(--brand-strong); }
+.real-head button { background:none; border:0; padding:.5rem 0; margin-left:auto; cursor:pointer; }
+.real-head button,.real-grid a { color:var(--brand-strong); font:600 .9rem/1.5 var(--font-body); text-decoration:underline; text-underline-offset:.23em; }
+.real-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin:1rem 0; padding:1.25rem 0; border-block:1px solid var(--rule); }
+.real-grid section { min-width:0; margin:0; padding:0 2rem 0 0; }
+.real-grid section + section { padding:0 0 0 2rem; border-left:1px solid var(--border-2); }
+.real-grid h3 { margin:0 0 .85rem; font-size:1.14rem; letter-spacing:-.02em; }
+.real-fields { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:.8rem; }
+.real-fields label { display:grid; align-content:end; gap:.35rem; font-size:.86rem; font-weight:550; }
+#eko-real :is(input,select) { box-sizing:border-box; min-width:0; max-width:100%; min-height:44px; font:500 1rem/1.4 var(--font-body); font-variant-numeric:tabular-nums; color:var(--text); background:var(--bg); padding:.45rem .6rem; border:1px solid var(--border-2); border-radius:var(--radius-sm); }
+#eko-real input { width:100%; }
+#eko-real input[aria-invalid="true"] { border:2px dashed currentColor; }
+.real-result { font-size:.9rem; margin:.9rem 0; }
+.real-result div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem .65rem; padding:.35rem 0; align-items:baseline; }
+.real-result div:first-child { border-bottom:1px solid var(--rule); font-weight:600; margin-bottom:.45rem; }
+.real-result span:last-child { font-weight:600; }
+.real-number { font-size:1.5rem; color:var(--brand-strong); letter-spacing:-.03em; }
+@media(max-width:800px){
+  .real-grid { grid-template-columns:100%; gap:1.25rem; }
+  .real-grid section { padding:0; }
+  #eko-real input { scroll-margin-block:6rem; }
+  .real-grid section + section { padding:1.25rem 0 0; border:0; border-top:1px solid var(--rule); }
+}

@@ -61,7 +61,36 @@ const update=process.argv.includes('--update');
 const data=update?Object.fromEntries(await Promise.all(list.map(row=>get(row,old[row[0]])))):old;
 const html=`<!-- EKONOMI -->
         <section class="eko" aria-labelledby="eko-title">
-          <div class="eko-head"><h2 id="eko-title">Türkiye ekonomisi</h2><div class="eko-actions"><button type="button" hidden aria-expanded="false" aria-controls="eko-view">Dönemleri incele</button><a href="${host}/gezgin#g=${list.slice(0,3).map(r=>r[0]).join(',')}&amp;s=aylik">Veri Gezgini →</a></div></div>
+          <div class="eko-head"><h2 id="eko-title">Türkiye ekonomisi</h2><div class="eko-actions"><button type="button" hidden aria-expanded="false" aria-controls="eko-real">Alım gücünü hesapla</button><button type="button" hidden aria-expanded="false" aria-controls="eko-view">Dönemleri incele</button><a href="${host}/gezgin#g=${list.slice(0,3).map(r=>r[0]).join(',')}&amp;s=aylik">Veri Gezgini →</a></div></div>
+          <section hidden id="eko-real" aria-label="Alım gücü senaryosu">
+            <div class="real-head">
+              <label>12 aylık dönem<select id="real-period"></select></label>
+              <div>Yıllık TÜFE <strong id="real-rate"></strong></div>
+              <button type="button">Örneğe dön</button>
+            </div>
+            <p>Başlangıç tutarlarını ve yıllık oranları değiştirin. Tutarlar yalnızca bu sayfada hesaplanır.</p>
+            <div class="real-grid">
+              <section aria-label="Net ücret">
+                <h3>Aylık net ücret</h3>
+                <div class="real-fields">
+                  <label>İlk ay (TL)<input type="text" inputmode="decimal" autocomplete="off" maxlength="18" value="40.000"></label>
+                  <label>Yıllık zam (%)<input type="text" inputmode="decimal" autocomplete="off" maxlength="10" value="25"></label>
+                </div>
+                <div class="real-result" aria-live="polite" aria-atomic="true"></div>
+                <a href="/araclar/ucret/">Ücret paneli →</a>
+              </section>
+              <section aria-label="Birikim">
+                <h3>Birikim</h3>
+                <div class="real-fields">
+                  <label>İlk tutar (TL)<input type="text" inputmode="decimal" autocomplete="off" maxlength="18" value="100.000"></label>
+                  <label>Net getiri (% / yıl)<input type="text" inputmode="decimal" autocomplete="off" maxlength="10" value="35"></label>
+                </div>
+                <div class="real-result" aria-live="polite" aria-atomic="true"></div>
+                <a href="/araclar/birikim/">Birikim paneli →</a>
+              </section>
+            </div>
+            <p>Reel tutar, dönem sonundaki tutarın enflasyon katsayısına (1 + TÜFE / 100) bölünmesiyle bulunur. İki ondalığa yuvarlanan BIS yıllık TÜFE oranı kullanılır. Birikime para eklenmediği veya çekilmediği varsayılır. Net getiriyi vergi ve masraflar sonrası girin.</p>
+          </section>
           <section hidden id="eko-view" aria-label="Dönem karşılaştırması">
             <div class="eko-controls">
               <label>Gösterge<select id="eko-a">${list.map(([id,name,unit,n=12])=>`<option value="${id}" data-unit="${unit}" data-step="${12/n}" data-end="${data[id].period}" data-values="${data[id].values.join(',')}">${name}</option>`).join('')}</select></label>

@@ -367,10 +367,80 @@
   plot.addEventListener('pointerdown',point);
   plot.addEventListener('pointermove',e=>{if(e.buttons===1)point(e);});
   toggle.addEventListener('click',()=>{
+    if(!real.hidden) showReal(false);
     view.hidden=!view.hidden;
     if(!lines) choose();
     toggle.setAttribute('aria-expanded',String(!view.hidden));
     toggle.textContent=view.hidden?'Dönemleri incele':'İncelemeyi kapat';
   });
+  const real = document.getElementById('eko-real');
+  const openReal = document.querySelector('[aria-controls="eko-real"]');
+  const period = real.querySelector('select');
+  const cpi = series.find(s=>s.id==='bis-tufe-yillik-tr');
+  const date = t=>month.format(Date.UTC(Math.floor(t/12),t%12));
+  for(const t of [...cpi.data.keys()].reverse()){
+    period.add(new Option(date(t-12)+' – '+date(t),String(t)));
+  }
+  const cash = n=>num.format(n)+' TL';
+  const sign = n=>Math.abs(n)<.005 ? '' : n<0 ? '−' : '+';
+  function parse(field,amount) {
+    const raw=field.value.trim();
+    const grouped=amount && /^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(raw);
+    const simple=/^-?\d+([.,]\d{1,2})?$/.test(raw);
+    const n=Number((grouped?raw.replaceAll('.',''):raw).replace(',','.'));
+    const ok=(simple||grouped) && (amount ? n>0 && n<=1e9 : n>=-100 && n<=1000);
+    field.setAttribute('aria-invalid',String(!ok));
+    return ok?n:null;
+  }
+  function calculate(){
+    const inflation=Number(cpi.data.get(Number(period.value)).toFixed(2));
+    real.querySelector('#real-rate').textContent='%'+num.format(inflation);
+    for(const box of real.querySelectorAll('.real-grid section')){
+      const [amount,rate]=box.querySelectorAll('input');
+      const start=parse(amount,true), gain=parse(rate,false);
+      const result=box.querySelector('.real-result');
+      result.replaceChildren();
+      if(start===null || gain===null || inflation<=-100){
+        text(result,start===null?'0 ile 1 milyar TL arasında pozitif bir tutar girin.':gain===null?'−100 ile 1.000 arasında bir oran girin.':'Bu dönem hesaplanamıyor.');
+        continue;
+      }
+      const factor=1+inflation/100;
+      const end=start*(1+gain/100);
+      const adjusted=end/factor;
+      const change=(gain-inflation)/factor;
+      const diff=adjusted-start;
+      function row(name,value,cls){
+        const line=document.createElement('div');
+        text(line,name);
+        text(line,value,cls);
+        result.append(line);
+      }
+      row('Reel değişim',sign(change)+'%'+num.format(Math.abs(change)),'real-number');
+      row('Dönem sonu',cash(end));
+      row('İlk ayın fiyatlarıyla',cash(adjusted));
+      row('Alım gücü farkı',sign(diff)+cash(Math.abs(diff)));
+      row('Alım gücünü koruyan tutar',cash(start*factor));
+    }
+  }
+  function showReal(show){
+    real.hidden=!show;
+    openReal.setAttribute('aria-expanded',String(show));
+    openReal.textContent=show?'Senaryoyu kapat':'Alım gücünü hesapla';
+    if(show) calculate();
+  }
+  openReal.addEventListener('click',()=>{
+    if(!view.hidden){
+      if(lines.some(s=>s.id===cpi.id)) period.value=String(periods[slider.valueAsNumber]);
+      toggle.click();
+    }
+    showReal(real.hidden);
+  });
+  real.addEventListener('input',calculate);
+  real.querySelector('button').addEventListener('click',()=>{
+    real.querySelectorAll('input').forEach(field=>{field.value=field.defaultValue;});
+    period.selectedIndex=0;
+    calculate();
+  });
+  openReal.hidden=false;
   toggle.hidden=false;
 })();
