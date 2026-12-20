@@ -2,8 +2,10 @@
 
 .sum-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background:var(--border);
+  border-block:1px solid var(--border);
   margin: 20px 0 8px;
 }
 .sum-card {
@@ -11,13 +13,15 @@
   flex-direction: column;
   gap: 4px;
   padding: 14px 16px;
-  border: 1px solid var(--border, rgba(127,127,127,.25));
-  border-radius: 12px;
-  background: var(--surface, rgba(127,127,127,.06));
+  background: var(--bg);
+  font-variant-numeric:tabular-nums;
 }
-.sum-label { font-size: .8rem; opacity: .75; }
+.calc .sum-grid .sum-card { border:0; border-radius:0; box-shadow:none; }
+@media (max-width:760px) { .sum-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:480px) { .sum-grid { grid-template-columns:1fr; } .calc .sum-grid .sum-card { min-height:0; display:grid; grid-template-columns:1fr auto; gap:.2rem; padding:.75rem 0; align-items:baseline; } .sum-note { grid-column:1/-1; } }
+.sum-label { font-size:var(--type-label); color:var(--text-muted); }
 .sum-value { font-size: 1.25rem; letter-spacing: -0.01em; }
-.sum-note { font-size: .8rem; opacity: .72; }
+.sum-note { font-size:var(--type-label); color:var(--text-muted); }
 
 .table-scroll { overflow-x: auto; margin-top: 20px; }
 table.payroll {

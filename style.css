@@ -777,21 +777,6 @@ summary { min-height: 24px; }
 /* Metin ağırlıklı tablolarda sağa yaslama okunmuyor: sola çek */
 .data-table--text th, .data-table--text td { text-align: left; white-space: normal; vertical-align: top; }
 
-/* ---------- Paylasilabilir ozet karti ----------
-   Kapaklar yalnizca og:image icinde yasarken hicbir sayfada render edilmiyor,
-   dolayisiyla Google Gorseller tarafindan indekslenemiyordu. Hesap sayfalari
-   artik kendi kartlarini gorunur bicimde tasiyor. */
-.share-card { margin: 1.5rem 0 0; max-inline-size: 620px; }
-.share-card img {
-  display: block; inline-size: 100%; block-size: auto;
-  aspect-ratio: 1200 / 630;
-  border: 1px solid var(--border); border-radius: var(--radius-sm);
-  box-shadow: var(--shadow);
-}
-.share-card figcaption {
-  margin-top: .5rem; font-size: var(--step--1); color: var(--text-muted);
-}
-
 /* ---- Bordro motoru: parametre tablosu, günlük, kod blokları ---- */
 .table-scroll { overflow-x: auto; margin-top: 20px; }
 table.payroll {
@@ -1278,7 +1263,7 @@ section { padding: var(--bolum) 0; }
 .method-portrait { border-radius: var(--radius); }
 
 /* ---- 9. Köşe sıfırlama (token kullanmayan yerler) ---- */
-.tool-logo, .share-card img, pre.code-block,
+.tool-logo, pre.code-block,
 .method-card { border-radius: var(--radius); }
 
 /* ---- 10. Hareket: hızlı, sessiz, geri bildirim odaklı ---- */
@@ -1567,17 +1552,15 @@ section { padding: var(--bolum) 0; }
 .home-page .project-links a:hover::after, .home-page .project-links a:focus-visible::after { transform: translate(2px, -2px); }
 .calc .panel, .calc .year-row { transition: border-color .2s ease, box-shadow .2s ease; }
 .calc .panel:focus-within { border-color: color-mix(in srgb, var(--brand) 48%, var(--border)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 10%, transparent); }
-.sum-grid .sum-card { min-height: 6.5rem; justify-content: center; transition: transform .18s ease, border-color .18s ease; }
-.sum-grid .sum-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--brand) 38%, var(--border)); }
+.sum-grid .sum-card { min-height: 6.5rem; justify-content: center; }
 .sum-value { font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
     .home-page .project-grid { gap: var(--space-grid-compact); }
   .home-page .project-card:hover { transform: none; }
   .home-page .directory-status { margin-top: .1rem; }
-  .sum-grid .sum-card:hover { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .home-page .project-links a::after, .sum-grid .sum-card { transition: none; }
+  .home-page .project-links a::after { transition: none; }
 }
 
 /* Tool heading emblems share the card symbols, independently of favicons. */
@@ -2259,8 +2242,8 @@ html { scroll-padding-top: calc(var(--ust-boy) + 16px); }
    1 px çizgi, 10 px köşe, gölge yok; başlıklar küçük ve sıkı. */
 h1, h2, h3, h4 { text-wrap: balance; font-weight: 600; }
 .btn { padding: .5rem .95rem; min-height: 36px; font-size: 13.5px; font-weight: 500; border-radius: 8px; }
-:root .btn-primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-:root .btn-primary:hover { background: color-mix(in srgb, var(--text) 86%, var(--bg)); color: var(--bg); }
+:root .btn-primary { background: var(--brand); color: var(--brand-contrast); border-color: var(--brand); }
+:root .btn-primary:hover { background: var(--brand-strong); border-color: var(--brand-strong); color: var(--brand-contrast); }
 :root .eyebrow { margin-bottom: .5rem; text-transform: none; letter-spacing: 0; font: 500 13px/1.4 var(--font-body); color: var(--text-muted); }
 .lede { font-size: 1.0625rem; }
 .hero h1 { max-width: 20em; }
@@ -2408,7 +2391,42 @@ html:root body { font-family: var(--font-body); }
   .ed-article-hero .prose .ed-standfirst { font-size:clamp(1.08rem,1.35vw,1.23rem); line-height:1.6; }
   .ed-article-hero .ed-kicker,.calculator-page .hero .eyebrow { color:var(--brand-strong); font-weight:600; }
   .ed-article-hero .ed-meta { border-top:1px solid var(--rule); padding-top:1rem; }
-  .calculator-page .hero-inner,.lab,.katalog-bas { --kd-page:clamp(1.8rem,3.1vw,2.65rem); }
+  main:not(:has(.hero-copy)) { --kd-page:clamp(1.9rem,3.2vw,2.8rem); }
+  :root body main :is(.hero:not(:has(.hero-copy)),.ed-hero,.gr-giris,.rehber-hero,.lab,.katalog-bas) h1 {
+    font-size:var(--kd-page); letter-spacing:-.045em; line-height:1.1; font-weight:680; text-wrap:balance;
+  }
+  main .hero:not(:has(.hero-copy)) .eyebrow,main .ed-hero .kicker,main .ed-article-hero .ed-kicker {
+    color:var(--brand-strong); font-weight:650; letter-spacing:.045em; margin-bottom:.7rem;
+  }
+  .hero-inner .lede,.hk-hero .lede,.ed-intro-copy .ed-standfirst { line-height:1.6; text-wrap:pretty; }
+  .hero-inner:has(.lede) h1 { margin-bottom:.8rem; }
+  main:has(> .content > .prose):not(:has(.calc)) > .hero .hero-inner { max-width:42.5rem; }
+  main:has(> .content > .prose):not(:has(.calc)) > .breadcrumb { max-width:42.5rem; }
+  .prose :is(h2,h3),.lab h2,.rehber-konu h2,.hk-bolum h2 { letter-spacing:-.03em; text-wrap:balance; }
+  .prose > p { text-wrap:pretty; }
+  .prose a { overflow-wrap:anywhere; }
+  .prose .table-scroll:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
+  .hero-inner .mod-sekmeler { margin-top:1.15rem; }
+  .mod-sekmeler .mod-sekme[aria-current="true"] { color:var(--brand-strong); }
+  .mod-sekmeler .mod-sekme:hover { border-color:var(--brand); }
+  .content .prose :is(.veri-tablo,table.payroll),.calc .payroll { font-variant-numeric:tabular-nums; }
+  .table-scroll :is(.veri-tablo,.payroll) thead th { background:var(--surface); color:var(--text); }
+  .table-scroll :is(.veri-tablo,.payroll) tbody tr:not([class]):hover { background:color-mix(in srgb,var(--brand) 6%,var(--bg)); }
+  .ed-article-hero .ed-meta { padding-bottom:1rem; border-bottom:1px solid var(--rule); }
+  .ed-article-hero .ed-meta .ed-author a { color:var(--brand-strong); }
+  .ed-article-hero .prose .ed-figure { margin-top:1.25rem; }
+  .ed-article-hero + .content .prose > p:first-child { margin-top:0; }
+  .lab .lab-nav a[aria-current],.yerel-menu a:hover { color:var(--brand-strong); }
+  .lab .lab-kpis { border-bottom:1px solid var(--rule); padding-bottom:1rem; }
+  .hk-hero .hk-portre { justify-self:end; max-width:15rem; }
+  .hk-hero .hk-hero__izgara { align-items:center; }
+  .hero .hk-hero__metin h1,.ed-intro-copy h1 { margin-bottom:1rem; }
+  .hero .hk-hero__metin .lede { max-width:39em; }
+  @media (min-width:961px) {
+    main > .hero:not(:has(.hero-copy)),main > .ed-hero,main > .ed-article-hero { padding-top:clamp(2rem,3vw,3rem); }
+    .ed-hero .ed-intro-grid { align-items:start; }
+    main .hero-inner:has(.lede):not(:has(.mod-sekmeler)) { padding-bottom:.75rem; }
+  }
   .calculator-page .hero .hero-inner h1 { max-width:32ch; letter-spacing:-.045em; }
   .calc .panel input:not([type=radio],[type=checkbox],[type=range],[type=button],[type=submit]),
   .calc .panel select { background-color:var(--bg); }

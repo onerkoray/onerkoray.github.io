@@ -31,7 +31,7 @@
 }
 .na-ekle:hover { background: var(--surface-note); }
 
-.na-tablo-sarmal { overflow-x: auto; }
+.na-tablo-sarmal { position: relative; overflow-x: auto; }
 .na-girdi { width: 100%; border-collapse: collapse; }
 .na-girdi thead th {
   text-align: left; padding: .4rem .5rem; font-size: .8rem; font-weight: 600;

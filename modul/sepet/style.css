@@ -27,7 +27,7 @@
 }
 .ke-ekle:hover { background: var(--surface-note); }
 
-.ke-tablo-sarmal { overflow-x: auto; }
+.ke-tablo-sarmal { position: relative; overflow-x: auto; }
 .ke-girdi { width: 100%; border-collapse: collapse; }
 .ke-girdi thead th {
   text-align: left; padding: .4rem .5rem; font-size: .8rem; font-weight: 600;
@@ -82,7 +82,7 @@
 .ke-kutu-alt { margin: .4rem 0 0; font-size: .8rem; color: var(--text-muted); line-height: 1.55; }
 
 /* ------------------------------ katkı tablosu ---------------------------- */
-.ke-katki { margin: 1.75rem 0 0; overflow-x: auto; }
+.ke-katki { margin: 1.75rem 0 0; position: relative; overflow-x: auto; }
 .ke-katki table { width: 100%; border-collapse: collapse; font-size: .85rem; }
 .ke-katki caption {
   text-align: left; font-size: .88rem; font-weight: 650;

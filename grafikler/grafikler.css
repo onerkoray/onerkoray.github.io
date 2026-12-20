@@ -21,7 +21,7 @@
 }
 .gr-giris h1 {
   font-size: var(--type-page-title); line-height: 1.15; letter-spacing: -.035em;
-  max-width: 16ch; margin: 0 0 1.1rem; text-wrap: balance;
+  max-width: 24ch; margin: 0 0 1.1rem; text-wrap: balance;
 }
 .gr-dev {
   display: inline-flex; align-items: baseline; gap: .02em; white-space: nowrap;
@@ -87,6 +87,7 @@
   margin: 0; font: 600 .8rem/1.4 var(--font-body); color: var(--text-muted);
 }
 .gr-sekil figcaption {
+  overflow-wrap: anywhere;
   margin-top: .75rem; padding-top: .7rem; border-top: 1px dashed var(--border);
   font-size: .8rem; line-height: 1.55; color: var(--text-muted);
 }

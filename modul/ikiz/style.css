@@ -54,7 +54,7 @@
   background: var(--surface); color: var(--text);
 }
 
-.fi-tablo-sarmal { overflow-x: auto; }
+.fi-tablo-sarmal { position: relative; overflow-x: auto; }
 .fi-girdi { width: 100%; border-collapse: collapse; }
 .fi-girdi thead th {
   text-align: left; padding: .4rem .5rem; font-size: .8rem; font-weight: 600;
@@ -191,7 +191,7 @@
 }
 #kl-form input:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-.kl-tablo { margin: 1.5rem 0 0; overflow-x: auto; }
+.kl-tablo { margin: 1.5rem 0 0; position: relative; overflow-x: auto; }
 .kl-tablo table { width: 100%; border-collapse: collapse; font-size: .85rem; }
 .kl-tablo caption {
   text-align: left; font-size: .88rem; font-weight: 650;
@@ -231,7 +231,7 @@
 }
 
 /* ----------------------------- duyarlılık -------------------------------- */
-.fi-duyarlilik { margin: 1.75rem 0 0; overflow-x: auto; }
+.fi-duyarlilik { margin: 1.75rem 0 0; position: relative; overflow-x: auto; }
 .fi-duyarlilik table { width: 100%; border-collapse: collapse; font-size: .85rem; }
 .fi-duyarlilik caption {
   text-align: left; font-size: .88rem; font-weight: 650;

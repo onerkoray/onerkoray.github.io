@@ -6,24 +6,60 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 88 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 19 Dec 2026 15:29:42 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 06:57:00 GMT</lastBuildDate>
     <item>
       <title>Finansal Özgürlük (FIRE) Hesaplama</title>
       <link>https://korayoner.dev/finansal-ozgurluk-hesaplama/</link>
       <guid>https://korayoner.dev/finansal-ozgurluk-hesaplama/</guid>
       <pubDate>Tue, 08 Sep 2026 16:26:45 GMT</pubDate>
-      <dcterms:modified>2026-12-19T15:29:42+00:00</dcterms:modified>
+      <dcterms:modified>2026-12-20T09:57:00+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Planınız hangi olasılıkla tutar? Monte Carlo ile getiri ve enflasyonu birlikte rastgeleleştirir, başarı oranını ve sürdürülebilir çekimi hesaplar.</description>
+    </item>
+    <item>
+      <title>FIRE Simülasyonu Metodolojisi</title>
+      <link>https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/</link>
+      <guid>https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/</guid>
+      <pubDate>Tue, 08 Sep 2026 16:26:45 GMT</pubDate>
+      <dcterms:modified>2026-12-20T09:57:00+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Monte Carlo nasıl kuruldu? Getiri ve enflasyonun korelasyonlu üretimi, Student-t birim varyans tuzağı, sequence-of-returns ve 40 test.</description>
     </item>
     <item>
       <title>Brüt Net Maaş Hesaplama 2026 — 12 Aylık Bordro</title>
       <link>https://korayoner.dev/maas-hesaplama/</link>
       <guid>https://korayoner.dev/maas-hesaplama/</guid>
       <pubDate>Thu, 16 Jul 2026 10:16:17 GMT</pubDate>
-      <dcterms:modified>2026-12-19T15:29:42+00:00</dcterms:modified>
+      <dcterms:modified>2026-12-20T09:57:00+03:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>2026 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2026 geçmiş yıllar ve netten brüte dahil.</description>
+    </item>
+    <item>
+      <title>2026 Brüt–Net Maaş Tablosu</title>
+      <link>https://korayoner.dev/maas-hesaplama/brut-net-tablosu/</link>
+      <guid>https://korayoner.dev/maas-hesaplama/brut-net-tablosu/</guid>
+      <pubDate>Thu, 16 Jul 2026 10:48:18 GMT</pubDate>
+      <dcterms:modified>2026-12-20T09:57:00+03:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>2026 brüt net maaş tablosu: 35.000 TL'den 500.000 TL'ye kadar brüt maaşların net karşılıkları ve her tutar için ay ay bordro dökümü.</description>
+    </item>
+    <item>
+      <title>Zam Hesaplama ve Maaş Pazarlığı</title>
+      <link>https://korayoner.dev/zam-hesaplama/</link>
+      <guid>https://korayoner.dev/zam-hesaplama/</guid>
+      <pubDate>Tue, 08 Sep 2026 07:48:06 GMT</pubDate>
+      <dcterms:modified>2026-12-20T09:57:00+03:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>Brüt zam oranı net zam oranı değildir. Zammın elinize ne geçeceğini, hedeflediğiniz net için brütte ne istemeniz gerektiğini hesaplayın.</description>
+    </item>
+    <item>
+      <title>Zam Hesabı Metodolojisi</title>
+      <link>https://korayoner.dev/zam-hesaplama/metodoloji/</link>
+      <guid>https://korayoner.dev/zam-hesaplama/metodoloji/</guid>
+      <pubDate>Tue, 08 Sep 2026 07:48:06 GMT</pubDate>
+      <dcterms:modified>2026-12-20T09:57:00+03:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>Brüt zam oranı neden nete aynen yansımaz? Kümülatif matrah, SGK tavanı ve üç bölge. Pazarlık için geriye çözüm ve 40 test.</description>
     </item>
     <item>
       <title>SGK İdari Para Cezası Hesaplama 2026</title>
@@ -1007,24 +1043,6 @@
       <description>Vergi kaması nasıl ölçüldü? OECD tanımı, marjinal oranın kapalı formdan türetilmesi, SGK tavanı zirvesi ve 39 test.</description>
     </item>
     <item>
-      <title>Zam Hesaplama ve Maaş Pazarlığı</title>
-      <link>https://korayoner.dev/zam-hesaplama/</link>
-      <guid>https://korayoner.dev/zam-hesaplama/</guid>
-      <pubDate>Tue, 08 Sep 2026 07:48:06 GMT</pubDate>
-      <dcterms:modified>2026-09-21T07:45:28+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Brüt zam oranı net zam oranı değildir. Zammın elinize ne geçeceğini, hedeflediğiniz net için brütte ne istemeniz gerektiğini hesaplayın.</description>
-    </item>
-    <item>
-      <title>Zam Hesabı Metodolojisi</title>
-      <link>https://korayoner.dev/zam-hesaplama/metodoloji/</link>
-      <guid>https://korayoner.dev/zam-hesaplama/metodoloji/</guid>
-      <pubDate>Tue, 08 Sep 2026 07:48:06 GMT</pubDate>
-      <dcterms:modified>2026-09-21T07:45:28+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Brüt zam oranı neden nete aynen yansımaz? Kümülatif matrah, SGK tavanı ve üç bölge. Pazarlık için geriye çözüm ve 40 test.</description>
-    </item>
-    <item>
       <title>Kira Geliri Vergisi Hesaplama 2026</title>
       <link>https://korayoner.dev/kira-geliri-vergisi-hesaplama/</link>
       <guid>https://korayoner.dev/kira-geliri-vergisi-hesaplama/</guid>
@@ -1052,15 +1070,6 @@
       <description>Ev almakla kiralamayı dürüst karşılaştırmanın tek kuralı: fark yatırılır. Peşinatın fırsat maliyeti, geri dönmeyen masraflar, başabaş yılı ve 31 test.</description>
     </item>
     <item>
-      <title>FIRE Simülasyonu Metodolojisi</title>
-      <link>https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/</link>
-      <guid>https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/</guid>
-      <pubDate>Tue, 08 Sep 2026 16:26:45 GMT</pubDate>
-      <dcterms:modified>2026-09-08T19:26:45+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Monte Carlo nasıl kuruldu? Getiri ve enflasyonun korelasyonlu üretimi, Student-t birim varyans tuzağı, sequence-of-returns ve 40 test.</description>
-    </item>
-    <item>
       <title>Kredi Hesabı Metodolojisi</title>
       <link>https://korayoner.dev/kredi-hesaplama/metodoloji/</link>
       <guid>https://korayoner.dev/kredi-hesaplama/metodoloji/</guid>
@@ -1068,15 +1077,6 @@
       <dcterms:modified>2026-09-07T20:13:38+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Kredi taksiti, KKDF ve BSMV, yıllık maliyet oranı ve erken kapama nasıl hesaplanıyor? Formüller, kuruş aritmetiği, 64 test ve oranların neden koda gömülmediği.</description>
-    </item>
-    <item>
-      <title>2026 Brüt–Net Maaş Tablosu</title>
-      <link>https://korayoner.dev/maas-hesaplama/brut-net-tablosu/</link>
-      <guid>https://korayoner.dev/maas-hesaplama/brut-net-tablosu/</guid>
-      <pubDate>Thu, 16 Jul 2026 10:48:18 GMT</pubDate>
-      <dcterms:modified>2026-09-07T07:52:57+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>2026 brüt net maaş tablosu: 35.000 TL'den 500.000 TL'ye kadar brüt maaşların net karşılıkları ve her tutar için ay ay bordro dökümü.</description>
     </item>
   </channel>
 </rss>

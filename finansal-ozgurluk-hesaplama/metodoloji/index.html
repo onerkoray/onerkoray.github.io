@@ -43,7 +43,7 @@
   <meta name="twitter:description" content="Finansal özgürlük hedefi, reel getiri ve birikim süresi: hesap yöntemi ve varsayımlar.">
   <meta name="twitter:image" content="https://korayoner.dev/images/fire-metodoloji-koray-oner.png">
 
-  <link rel="stylesheet" href="../../style.css?v=4e64c1b3">
+  <link rel="stylesheet" href="../../style.css?v=51937f01">
   <link rel="stylesheet" href="../style.css?v=4b4f4305">
 
   <script type="application/ld+json">
@@ -57,7 +57,7 @@
         "url": "https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/",
         "inLanguage": "tr",
         "datePublished": "2026-09-07",
-        "dateModified": "2026-09-08",
+        "dateModified": "2026-12-20",
         "author": { "@id": "https://korayoner.dev/#oner-koray" },
         "publisher": { "@id": "https://korayoner.dev/#oner-koray" },
         "about": { "@id": "https://korayoner.dev/finansal-ozgurluk-hesaplama/#app" },
@@ -144,7 +144,7 @@
 
     <article class="content">
       <div class="wrap prose">
-        <p class="byline muted">Hazırlayan <a href="../../hakkimda/" rel="author">Koray Öner</a> · Güncelleme: <time datetime="2026-09-08">8 Eylül 2026</time> · <a href="../">Aracı aç</a></p>
+        <p class="byline muted">Hazırlayan <a href="../../hakkimda/" rel="author">Koray Öner</a> · Güncelleme: <time datetime="2026-12-20">20 Aralık 2026</time> · <a href="../">Aracı aç</a></p>
 
         <h2 id="kaynak">1. Mimari nereden geldi, ne alınmadı</h2>
         <p>
@@ -247,13 +247,13 @@
         <p>
           Worker "mimari olsun diye" değil, ölçüm gerektirdiği için var:
         </p>
-        <table class="veri-tablo">
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Hesaplama tablosu"><table class="veri-tablo">
           <thead><tr><th scope="col">İşlem</th><th scope="col">Süre</th><th scope="col">Nerede</th></tr></thead>
           <tbody>
             <tr><th scope="row">Tek simülasyon (2.000 yol)</th><td>66 ms</td><td>ana iş parçacığı</td></tr>
             <tr><th scope="row">Güvenli çekim (~40 simülasyon)</th><td>1.476 ms</td><td>Web Worker</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <p>
           66 ms'lik iş için worker kurmak gereksiz karmaşıklık olurdu; 1,5 saniyelik iş
           ise arayüzü gözle görülür biçimde dondurur. Worker kurulamazsa (eski tarayıcı,

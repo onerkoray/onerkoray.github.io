@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/araclar/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/araclar/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/araclar/atom.xml</id>
-  <updated>2026-12-19T15:29:42+00:00</updated>
+  <updated>2026-12-20T09:57:00+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -134,7 +134,7 @@
     <link href="https://korayoner.dev/finansal-ozgurluk-hesaplama/"/>
     <id>https://korayoner.dev/finansal-ozgurluk-hesaplama/</id>
     <published>2026-09-08T19:26:45+03:00</published>
-    <updated>2026-12-19T15:29:42+00:00</updated>
+    <updated>2026-12-20T09:57:00+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>Planınız hangi olasılıkla tutar? Monte Carlo ile getiri ve enflasyonu birlikte rastgeleleştirir, başarı oranını ve sürdürülebilir çekimi hesaplar.</summary>
   </entry>
@@ -144,7 +144,7 @@
     <link href="https://korayoner.dev/zam-hesaplama/"/>
     <id>https://korayoner.dev/zam-hesaplama/</id>
     <published>2026-09-08T10:48:06+03:00</published>
-    <updated>2026-09-21T07:45:28+03:00</updated>
+    <updated>2026-12-20T09:57:00+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>Brüt zam oranı net zam oranı değildir. Zammın elinize ne geçeceğini, hedeflediğiniz net için brütte ne istemeniz gerektiğini hesaplayın.</summary>
   </entry>
@@ -204,7 +204,7 @@
     <link href="https://korayoner.dev/maas-hesaplama/brut-net-tablosu/"/>
     <id>https://korayoner.dev/maas-hesaplama/brut-net-tablosu/</id>
     <published>2026-07-16T13:48:18+03:00</published>
-    <updated>2026-09-07T07:52:57+03:00</updated>
+    <updated>2026-12-20T09:57:00+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>2026 brüt net maaş tablosu: 35.000 TL'den 500.000 TL'ye kadar brüt maaşların net karşılıkları ve her tutar için ay ay bordro dökümü.</summary>
   </entry>
@@ -214,7 +214,7 @@
     <link href="https://korayoner.dev/maas-hesaplama/"/>
     <id>https://korayoner.dev/maas-hesaplama/</id>
     <published>2026-07-16T13:16:17+03:00</published>
-    <updated>2026-12-19T15:29:42+00:00</updated>
+    <updated>2026-12-20T09:57:00+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>2026 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2026 geçmiş yıllar ve netten brüte dahil.</summary>
   </entry>
