@@ -158,3 +158,20 @@
 @media(prefers-reduced-motion:no-preference){
  .lab [data-picks] button{transition:background-color .15s,border-color .15s}
 }
+
+/* Göstergeler ve dönem seçimi */
+.lab-kpis { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.25rem; gap:.5rem; }
+.lab-kpis strong { font-variant-numeric:tabular-nums; font-size:clamp(1.1rem,1.8vw,1.55rem); }
+.lab-kpis div:first-child strong,.panel-grid section .lab-open { color:var(--brand-strong); }
+.lab .lab-case { border-top:3px solid var(--brand); }
+.lab .lab-case input { background:var(--bg); }
+.lab-nav a { transition:color .15s; }
+.lab .lab-period button[aria-pressed=true] { background:var(--brand); color:var(--brand-contrast); }
+[data-paneller] .donem { padding:1.2rem; border-radius:12px; background:var(--surface); border:1px solid var(--border); }
+[data-paneller] .donem select { background-color:var(--bg); }
+[data-paneller] .donem button { border:1px solid var(--border-2); padding:0 .85rem; background:var(--bg); color:var(--text); border-radius:8px; }
+[data-paneller] .donem button:hover { border-color:var(--brand); color:var(--brand-strong); }
+@media (max-width:700px) {
+  .lab-kpis { padding:1rem; gap:.9rem .5rem; }
+  [data-paneller] .donem { padding:.9rem; }
+}

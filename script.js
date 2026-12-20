@@ -8,6 +8,37 @@
   var en = document.documentElement.lang === "en";
   var ETIKET = en ? { auto: "System", light: "Light", dark: "Dark" }
     : { auto: "Sistem", light: "Açık", dark: "Koyu" };
+  // Üst çubukta konu ve hesap bağlantıları için tek düğme.
+  var nav = document.querySelector(".site-nav");
+  if (nav && nav.querySelector(".yan-ek")) {
+    var toggle = document.createElement("button");
+    var menu = document.createElement("div");
+    toggle.type = "button";
+    toggle.className = "theme-toggle dizin-ac";
+    toggle.title = en ? "Explore topics and tools" : "Konular ve sık kullanılanlar";
+    toggle.setAttribute("aria-label", toggle.title);
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", "dizin-menu");
+    toggle.innerHTML = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg>';
+    menu.id = menu.className = "dizin-menu";
+    menu.hidden = true;
+    nav.querySelectorAll(".yan-ek,.yan-imza").forEach(function (el) { menu.appendChild(el); });
+    nav.append(toggle, menu);
+    function showMenu(open) {
+      menu.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+    toggle.addEventListener("click", function () { showMenu(menu.hidden); });
+    document.addEventListener("click", function (e) {
+      if (!menu.hidden && !toggle.contains(e.target)) showMenu(false);
+    });
+    document.addEventListener("focusin", function (e) {
+      if (!menu.hidden && e.target !== toggle && !menu.contains(e.target)) showMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!menu.hidden && e.key === "Escape") { showMenu(false); toggle.focus(); }
+    });
+  }
   var btn = document.getElementById("themeToggle");
 
   function apply(mode) {

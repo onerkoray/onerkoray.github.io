@@ -105,10 +105,14 @@
 
   /* İskelet bir kez kurulur; sonraki hesaplarda yalnız konumlar değişir. */
   el("path", { "class": "na-taban", d: "M" + SOL + " " + (ALT + 8) + " H" + SAG });
+  var alan = el("path", { "class": "na-alan" });
+  [0, 1, 2].forEach(function (i) {
+    el("path", { "class": "na-kilavuz", d: "M" + SOL + " " + (UST + i * (ALT - UST) / 3) + " H" + SAG });
+  });
   var cizgi = el("path", { "class": "na-cizgi" }), imlec = el("path", { "class": "na-imlec" });
   var noktalar = [], adlar = [];
   for (var i = 0; i < 12; i++) {
-    noktalar.push(el("circle", { "class": "na-nokta-ay", r: 3.2, cx: x(i) }));
+    noktalar.push(el("circle", { "class": "na-nokta-ay", r: 2.5, cx: x(i) }));
     var t = el("text", { x: x(i), y: H - 4, "text-anchor": "middle" });
     t.textContent = B.AY_ADLARI[i].charAt(0);
     adlar.push(t);
@@ -149,6 +153,7 @@
   }
 
   function hesapla(brut) {
+    kay.style.setProperty("--pos", 100 * (kay.value - kay.min) / (kay.max - kay.min) + "%");
     var b = Math.max(asgari, Math.min(2000000, brut));
     sonuc = B.hesaplaYil(b, yil);
     var A = sonuc.aylar, T = sonuc.toplam, net = A.map(function (a) { return a.net; });
@@ -161,6 +166,7 @@
       noktalar[i].setAttribute("cy", yy);
       noktalar[i].setAttribute("class", "na-nokta-ay" + (a.dilimGecisi ? " na-gecis" : ""));
     });
+    alan.setAttribute("d", d + " V" + (ALT + 8) + " H" + SOL + " Z");
     cizgi.setAttribute("d", d);
     ilkYazi.textContent = "Ocak " + tl(A[0].net);
     sonYazi.textContent = "Aralık " + tl(A[11].net);
