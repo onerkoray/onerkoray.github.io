@@ -1,5 +1,10 @@
 [data-paneller] .donem{display:flex;flex-wrap:wrap;align-items:end;gap:1rem}
-[data-paneller] select{display:block;margin-top:.35rem;min-height:42px}
+[data-paneller] select{display:block;margin-top:.35rem;min-height:44px;border:1px solid var(--border-2);border-radius:var(--radius-sm);padding:.5rem .8rem;background-color:var(--bg);color:var(--text);font:inherit;cursor:pointer}
+[data-paneller] .donem label{font-size:.94rem;font-weight:550}
+@media not (forced-colors:active){
+ [data-paneller] .donem select,.lab .lab-controls select{appearance:none;padding-right:2.3rem;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 1.14rem center,right .84rem center;background-size:.32rem .32rem;background-repeat:no-repeat}
+}
+[data-paneller] .donem select:is(:hover,:focus-visible),.lab .lab-controls select:is(:hover,:focus-visible){border-color:var(--brand-strong)}
 [data-paneller] button{min-height:42px;cursor:pointer}
 [data-paneller] [role=status]{font-size:.86rem;color:var(--text-muted);margin:1rem 0}
 .panel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--text-muted)}

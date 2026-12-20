@@ -92,7 +92,18 @@ function panelRows(series, range) {
   });
 }
 
-if (typeof module !== 'undefined') module.exports = {panelMonths, panelRows};
+function reelOzet(row) {
+  const keys=['wageIndex','capIndex','taxIndex','cashIndex'];
+  const names=['Net asgari ücret','SGK tavanı','İlk dilim sınırı','Faizsiz TL'];
+  const gains=keys.filter(k=>row[k]>=100.005);
+  const loss=keys.filter(k=>row[k]<=99.995);
+  if(!gains.length && !loss.length)return 'Dört göstergede de reel değişim sıfıra yakın.';
+  const k=gains.length===1?gains[0]:keys.reduce((a,b)=>Math.abs(row[a]-100)>=Math.abs(row[b]-100)?a:b);
+  const amount=Math.abs(row[k]-100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  return names[keys.indexOf(k)]+' reel olarak %'+amount+(row[k]>100?' arttı.':' azaldı.')+
+    (gains.length===1&&loss.length===3?' Diğer üç gösterge enflasyonun gerisinde kaldı.':'');
+}
+if (typeof module !== 'undefined') module.exports = {panelMonths, panelRows, reelOzet};
 
 const box = document.querySelector('[data-paneller]');
 const [start,end,plot] = box.querySelectorAll('select');
@@ -152,6 +163,7 @@ function render(){
     const section=compare.parentElement;
     section.querySelector('p').textContent=label(a)+' – '+label(b)+' · '+n+' ay. '+(previous?
       'Önceki dönem '+label(months[prior])+' – '+label(a)+'.':'Önceki '+n+' ay için yeterli veri yok.');
+    section.querySelector('.reel-ozet').textContent=reelOzet(y);
     const keys=['wageIndex','capIndex','taxIndex','cashIndex'];
     const limit=Math.max(1,...keys.map(k=>Math.abs(y[k]-100)));
     keys.forEach((key,i)=>{

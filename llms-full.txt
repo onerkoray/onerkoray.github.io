@@ -157,7 +157,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Optional
 
-- [Koray Öner — Maaş, Vergi ve Finans Hesaplama Araçları](https://korayoner.dev/): Koray Öner'in sitesi: maaş, vergi, SGK, kira ve kredi için testli hesaplama araçları; mevzuat yazıları, yayımlanmış çalışmalar ve sosyal hesaplar.
+- [Koray Öner — Bordro, Sosyal Güvenlik ve Ekonomik Analiz](https://korayoner.dev/): Net maaş, SGK ve vergi hesaplarını inceleyin. Türkiye ekonomisinin altı göstergesini izleyin, ücret ve birikiminizi enflasyonla karşılaştırın.
 - [Araçlar](https://korayoner.dev/araclar/): Dört panelde ücret, SGK, vergi ve birikim senaryolarını aylık verilerle karşılaştırın.
 - [Alım gücü ve birikim](https://korayoner.dev/araclar/birikim/): Aynı tutarı faizsiz TL, dolar ve aylık bileşik getiriyle izleyin. Alım gücünü korumak için gereken getiriyi hesaplayın.
 - [SGK ve işten ayrılma](https://korayoner.dev/araclar/sgk/): SGK prim tavanı ile kıdem tavanını ayrı izleyin. Aynı ücret ve hizmet süresi için iki farklı ayrılış tarihini kıyaslayın.

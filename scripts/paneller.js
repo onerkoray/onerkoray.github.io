@@ -56,6 +56,7 @@ function render(){
     const section=compare.parentElement;
     section.querySelector('p').textContent=label(a)+' – '+label(b)+' · '+n+' ay. '+(previous?
       'Önceki dönem '+label(months[prior])+' – '+label(a)+'.':'Önceki '+n+' ay için yeterli veri yok.');
+    section.querySelector('.reel-ozet').textContent=reelOzet(y);
     const keys=['wageIndex','capIndex','taxIndex','cashIndex'];
     const limit=Math.max(1,...keys.map(k=>Math.abs(y[k]-100)));
     keys.forEach((key,i)=>{

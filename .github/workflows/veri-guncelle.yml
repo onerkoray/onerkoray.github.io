@@ -94,6 +94,12 @@ jobs:
       # manifestteki boy ve SHA-256 ile, Türkiye satırı sitenin kendi TÜFE ve
       # faiz serisiyle tutmazsa veri yazılmaz. veri.korayoner.dev erişilemezse
       # sayfa dünkü veriyle kalır; günlük güncellemenin geri kalanı durmaz.
+      - name: Ana sayfa ekonomik görünümü
+        if: steps.yokla.outputs.yeni == '1'
+        run: |
+          node scripts/ekonomi.mjs --update || echo "::warning::Ekonomik görünüm yenilenemedi. Son doğrulanmış seri seti korunuyor."
+          node scripts/ekonomi.mjs
+
       - name: Emsaller verisi ve sayfası
         if: steps.yokla.outputs.yeni == '1'
         continue-on-error: true

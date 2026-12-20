@@ -411,28 +411,6 @@
     });
   }
 
-  /* ---- sayaç (giriş başlığı) ----------------------------------------------------- */
-  function sayac(el) {
-    var metin = el.textContent, hedef = parseFloat(metin.replace(/\./g, "").replace(",", "."));
-    var ondalik = (metin.split(",")[1] || "").length;
-    if (!isFinite(hedef)) return;
-    /* Ekran okuyucu ara değerleri değil son değeri duysun: sayan rakam
-       gizlenir, yanına aynı metni taşıyan görünmez bir eş konur. */
-    var es = document.createElement("span");
-    es.className = "visually-hidden";
-    es.textContent = metin;
-    el.setAttribute("aria-hidden", "true");
-    el.parentNode.insertBefore(es, el.nextSibling);
-    var bas = null, sure = 1800;
-    function kare(z) {
-      if (bas === null) bas = z;
-      var t = Math.min(1, (z - bas) / sure), e = 1 - Math.pow(1 - t, 4);
-      el.textContent = sayi(1 + (hedef - 1) * e, ondalik);
-      if (t < 1) window.requestAnimationFrame(kare); else el.textContent = metin;
-    }
-    window.requestAnimationFrame(kare);
-  }
-
   /* ---- adres durumu: #donem=5&ulke=BR,US ---------------------------------------- */
   var ULKE_SINIR = Tn.YUVA.length;
   var ULKE_VARSAYILAN = r.dunyaAy ? r.dunyaAy.seriler.slice(1).map(function (s) { return s.kod; }) : [];
@@ -621,8 +599,6 @@
       hazirla(k);
       gozcu.observe(k);
     });
-    var sayacEl = document.querySelector("[data-sayac]");
-    if (sayacEl) sayac(sayacEl);
   }
 
   /* seçenek düğmeleri */

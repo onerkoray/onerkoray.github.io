@@ -1,0 +1,80 @@
+// Günlük iş tüm serileri doğrulamadan yayındaki özeti değiştirmez.
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {setTimeout as wait} from 'node:timers/promises';
+const host='https://veri.korayoner.dev';
+const file='scripts/ekonomi.json';
+const list=[
+ ['bis-tufe-yillik-tr','Yıllık TÜFE','yuzde'],
+ ['bis-politika-faizi-tr','Politika faizi','yuzde'],
+ ['eurostat-issizlik-aylik-tr','İşsizlik oranı','yuzde'],
+ ['bis-reel-efektif-kur-tr','Reel efektif kur','endeks'],
+ ['eurostat-sanayi-uretimi-tr','Sanayi üretimi','endeks'],
+ ['bis-reel-konut-fiyat-tr','Reel konut fiyatı','endeks',4]
+];
+function validate({period,values},unit,n){
+  assert.match(period,n===4?/^\d{4}-Q[1-4]$/:/^\d{4}-(0[1-9]|1[0-2])$/);
+  assert.equal(values.length,n+1);
+  assert(values.every(v=>Number.isFinite(v)&&(unit!=='endeks'||v>0)));
+}
+async function get([id,,unit,n=12],old){
+  let response;
+  for(let i=0;i<3;i++){
+    try{
+      response=await fetch(host+'/api/v1/seri/'+id+'.json',{signal:AbortSignal.timeout(10000),redirect:'error'});
+      assert(response.ok,String(response.status));
+      break;
+    }catch(e){if(i===2)throw e;await wait(1000*(i+1))}
+  }
+  const s=await response.json();
+  assert(s.id===id && s.surum===1 && s.kaynak.id===id.split('-')[0] && s.ulke==='TUR' && s.izin.gosterim && s.izin.api);
+  assert(s.birim===unit && s.carpan===1 && s.siklik===(n===4?'ceyreklik':'aylik') && s.deger_turu==='gozlem');
+  const rows=s.gozlemler.slice(-n-1);
+  const period=rows.at(-1).donem;
+  const end=Number(period.slice(0,4))*n+Number(period.slice(-2).replace('Q',''))-1;
+  const values=rows.map(({donem,deger},i)=>{
+    const k=end-n+i;
+    assert.equal(donem,Math.floor(k/n)+'-'+(n===4?'Q'+(k%n+1):String(k%n+1).padStart(2,'0')));
+    assert.match(String(deger),/^-?\d+(\.\d+)?$/);
+    return Number(deger);
+  });
+  validate({period,values},unit,n);
+  assert(!old||period>=old.period,id+' dönemi geriledi');
+  return [id,{period,values}];
+}
+const fmt=x=>x.toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function item([id,name,unit,n=12],data){
+  const {period,values}=data[id];
+  validate(data[id],unit,n);
+  const last=values.at(-1),rate=unit==='yuzde';
+  const change=rate?last-values[0]:100*(last/values[0]-1);
+  const low=Math.min(...values),high=Math.max(...values);
+  const points=values.map((v,i)=>[2+144*i/n,high===low?17:31-28*(v-low)/(high-low)].map(x=>x.toFixed(1)).join(','));
+  const date=n===4?period.slice(0,4)+' Ç'+period.at(-1):new Intl.DateTimeFormat('tr-TR',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(period+'-01'));
+  const delta=(Math.abs(change)<.005?'':change<0?'−':'+')+(rate?'':'%')+fmt(Math.abs(change))+(rate?' puan':'');
+  return `<li><a href="${host}/gosterge/${id}"><span>${name}</span><strong>${rate?'%':''}${fmt(last)}</strong>
+    <svg viewBox="0 0 150 34" aria-hidden="true"><polyline points="${points.join(' ')}"/><circle cx="146" cy="${points.at(-1).split(',')[1]}" r="3"/></svg>
+    <span class="eko-fark">${delta}</span><small>${date} · ${id.startsWith('bis-')?'BIS':'Eurostat'}</small></a></li>`;
+}
+const old=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):{};
+const update=process.argv.includes('--update');
+const data=update?Object.fromEntries(await Promise.all(list.map(row=>get(row,old[row[0]])))):old;
+const html=`<!-- EKONOMI -->
+        <section class="eko" aria-labelledby="eko-title">
+          <div class="eko-head"><h2 id="eko-title">Türkiye ekonomisi</h2><a href="${host}/gezgin#g=${list.slice(0,3).map(r=>r[0]).join(',')}&amp;s=aylik">Oranları karşılaştır →</a></div>
+          <p>Son açıklanan değerler ve bir yıl öncesine göre değişim</p>
+          <ul>${list.map(row=>item(row,data)).join('\n          ')}</ul>
+          <details><summary>Grafikler nasıl okunur? · Yöntem ve kaynaklar</summary>
+          <p>Her çizgi kendi ölçeğinde bir yılı gösterir. Oran farkları yüzde puan, endeks değişimleri yüzde olarak hesaplanır. Politika faizi ay sonuna aittir. İşsizlik mevsim, sanayi üretimi takvim ve mevsim etkilerinden arındırılmıştır. Reel konut fiyatları üç aylık, diğer seriler aylıktır. Göstergeler farklı tarihlerde açıklanır.</p>
+          <p>Kaynaklar: BIS (Uluslararası Ödemeler Bankası) ve Eurostat. Seri adlarının Türkçe çevirisi resmî değildir. Değerler gösterim için yuvarlandı. Yıllık farkları ham verilerden hesapladım. Bu site BIS ile bağlantılı değildir ve BIS onayı taşımaz. BIS doğruluğu garanti etmez. Eurostat bu kullanımdan sorumlu değildir. Veriler yatırım tavsiyesi içermez. <a href="${host}/">Türkiye Verisi</a></p></details>
+        </section>
+        <!-- /EKONOMI -->`;
+const page=readFileSync('index.html','utf8');
+const region=/<!-- EKONOMI -->[\s\S]*?<!-- \/EKONOMI -->/g;
+assert.equal(page.match(region)?.length,1);
+const next=page.replace(region,()=>html);
+if(update){
+  writeFileSync(file,JSON.stringify(data,null,2)+'\n');
+  writeFileSync('index.html',next);
+}else assert(next===page,'Ekonomik görünüm güncel değil');
+console.log(list.map(([id])=>id+' '+data[id].period).join(', '));
