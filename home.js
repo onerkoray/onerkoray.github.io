@@ -240,3 +240,137 @@
     b.addEventListener("pointerenter", ac); b.addEventListener("pointerleave", kapat);
   });
 })();
+
+// Ayrıntılı görünüm kartları üreten aynı gözlemlerle çalışır.
+(function () {
+  'use strict';
+  const view = document.getElementById('eko-view');
+  if (!view) return;
+  const toggle = document.querySelector('[aria-controls="eko-view"]');
+  const [first, second] = view.querySelectorAll('select');
+  const slider = view.querySelector('input');
+  const plot = view.querySelector('svg');
+  const readout = view.querySelector('.eko-read');
+  const dates = view.querySelector('.eko-dates');
+  const num = new Intl.NumberFormat('tr-TR', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const month = new Intl.DateTimeFormat('tr-TR', {month:'short', year:'numeric', timeZone:'UTC'});
+  const series = Array.from(first.options, opt => {
+    const {unit, step, end, values} = opt.dataset;
+    const [year, part] = end.split('-');
+    const last = 12 * Number(year) + (Number(part.replace('Q','')) - 1) * step;
+    const rows = values.split(',').map(Number);
+    const data = new Map(rows.map((v,i) => [last - (rows.length - 1 - i) * step, v]));
+    return {id:opt.value, name:opt.text, unit, step:Number(step), data};
+  });
+  let periods, lines, cursor, rate, normalized;
+  const label = t => lines[0].step === 3 ? Math.floor(t/12)+' Ç'+(1+t%12/3) : month.format(Date.UTC(Math.floor(t/12),t%12));
+  const value = v => (rate ? '%' : '') + num.format(v);
+  function text(parent, content, cls) {
+    const span = document.createElement('span');
+    span.textContent = content;
+    if (cls) span.className = cls;
+    parent.append(span);
+  }
+  function svg(tag, props) {
+    const node = document.createElementNS(plot.namespaceURI,tag);
+    for (const [key,val] of Object.entries(props)) node.setAttribute(key,val);
+    plot.append(node);
+    return node;
+  }
+  const x = i => 600*i/(periods.length-1);
+  function sizeDots() {
+    if(!cursor || !plot.clientWidth) return;
+    for(const dot of cursor.querySelectorAll('ellipse')){
+      dot.setAttribute('rx',4*600/plot.clientWidth);
+      dot.setAttribute('ry',4*160/plot.clientHeight);
+    }
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(sizeDots).observe(plot);
+  function inspect() {
+    const i = slider.valueAsNumber;
+    const date = label(periods[i]);
+    cursor.setAttribute('transform','translate('+x(i)+' 0)');
+    readout.replaceChildren();
+    text(readout,date);
+    const parts = lines.map((line,k) => {
+      cursor.children[k+1].setAttribute('cy',line.y[i]);
+      const result = line.name+' '+value(line.values[i]);
+      text(readout,result,'eko-key'+k);
+      return result;
+    });
+    slider.setAttribute('aria-valuetext',[date,...parts].join(', '));
+  }
+  function render() {
+    const a = series[first.selectedIndex];
+    const b = series.find(s=>s.id===second.value);
+    periods = [...a.data.keys()].filter(t=>!b || b.data.has(t));
+    const note = view.querySelector('#eko-note');
+    if (periods.length<2) {
+      note.textContent='Karşılaştırma için en az iki ortak dönem gerekiyor.';
+      view.querySelector('.eko-plot').hidden=true;
+      readout.replaceChildren();
+      view.querySelector('.eko-change').textContent='';
+      return;
+    }
+    view.querySelector('.eko-plot').hidden=false;
+    rate = a.unit==='yuzde';
+    normalized = !rate && !!b;
+    note.textContent = normalized ? 'Ortak aylarda her iki endeksin ilk değeri 100 kabul edilir.' :
+      b ? 'Yalnızca iki seride de açıklanmış aylar gösterilir. Değerler yüzde cinsindendir.' :
+      a.step===3 ? 'Çeyreklik endeks. Aylık serilerle karşılaştırılamaz.' :
+      rate ? 'Aylık gözlemler · Yüzde' : 'Aylık gözlemler · Endeks';
+    lines = [a,b].filter(Boolean).map(s=>({...s,values:periods.map(t=>normalized ? 100*s.data.get(t)/s.data.get(periods[0]) : s.data.get(t))}));
+    const all = lines.flatMap(l=>l.values);
+    const min = Math.min(...all), max = Math.max(...all);
+    const y = v => max===min ? 80 : 148-136*(v-min)/(max-min);
+    const scale = view.querySelector('.eko-scale');
+    scale.replaceChildren();
+    if (min!==max) text(scale,value(max));
+    text(scale,value(min));
+    plot.replaceChildren();
+    for(const yy of [12,80,148]) svg('line',{x1:0,x2:600,y1:yy,y2:yy});
+    lines.forEach((l,k)=>{
+      l.y = l.values.map(y);
+      svg('polyline',{points:l.y.map((v,i)=>x(i)+','+v).join(' '),class:'eko-key'+k,'vector-effect':'non-scaling-stroke'});
+    });
+    cursor=svg('g',{});
+    cursor.append(svg('line',{x1:0,x2:0,y1:0,y2:160}));
+    lines.forEach((l,k)=>cursor.append(svg('ellipse',{cx:0,rx:4,ry:4,class:'eko-key'+k})));
+    sizeDots();
+    dates.replaceChildren();
+    text(dates,label(periods[0]));
+    text(dates,label(periods.at(-1)));
+    slider.max = periods.length-1;
+    slider.value = slider.max;
+    const changes = lines.map(l=>{
+      const d = rate ? l.values.at(-1)-l.values[0] : 100*(l.values.at(-1)/l.values[0]-1);
+      return l.name+' '+(Math.abs(d)<.005?'':d<0?'−':'+')+(rate?'':'%')+num.format(Math.abs(d))+(rate?' puan':'');
+    });
+    view.querySelector('.eko-change').textContent='İlk dönemden son döneme değişim · '+changes.join(' · ');
+    inspect();
+  }
+  function choose() {
+    const a=series[first.selectedIndex];
+    second.replaceChildren(new Option('Tek gösterge',''));
+    series.filter(s=>s!==a && s.unit===a.unit && s.step===a.step).forEach(s=>second.add(new Option(s.name,s.id)));
+    second.disabled = second.options.length===1;
+    render();
+  }
+  first.addEventListener('change',choose);
+  second.addEventListener('change',render);
+  slider.addEventListener('input',inspect);
+  function point(e) {
+    const r=plot.getBoundingClientRect();
+    const i=Math.round((e.clientX-r.left)/r.width*slider.max);
+    if(i!==slider.valueAsNumber){slider.value=i;inspect();}
+  }
+  plot.addEventListener('pointerdown',point);
+  plot.addEventListener('pointermove',e=>{if(e.buttons===1)point(e);});
+  toggle.addEventListener('click',()=>{
+    view.hidden=!view.hidden;
+    if(!lines) choose();
+    toggle.setAttribute('aria-expanded',String(!view.hidden));
+    toggle.textContent=view.hidden?'Dönemleri incele':'İncelemeyi kapat';
+  });
+  toggle.hidden=false;
+})();

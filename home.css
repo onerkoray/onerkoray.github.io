@@ -242,3 +242,35 @@
   .home-page .hero-copy #hero-title,.home-page .hero-copy .lede,.home-page .hero-copy .eyebrow,.home-page .hero-actions{margin:0}
   :root .home-page .hero-inner{gap:1.1rem}
 }
+
+.eko-actions,.eko-read,.eko-dates { display:flex; align-items:center; flex-wrap:wrap; gap:.5rem 1.1rem; }
+.eko-actions button,#eko-view select { background:var(--bg); border:1px solid var(--border-2); color:var(--text); font:600 .9rem/1.4 var(--font-body); border-radius:var(--radius-sm); min-height:42px; padding:.5rem .8rem; cursor:pointer; }
+.eko-actions button { color:var(--brand-strong); }
+.eko-actions button:is(:hover,[aria-expanded="true"]),#eko-view select:focus-visible { border-color:var(--brand-strong); }
+.eko-actions button::after { content:"+"; margin-left:.75rem; }
+.eko-actions button[aria-expanded="true"]::after { content:"−"; }
+#eko-view { margin:1rem 0 1.5rem; padding:clamp(.85rem,2vw,1.6rem); border-block:1px solid var(--rule); background:var(--surface); font-variant-numeric:tabular-nums; }
+.eko-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+.eko-controls label { font:550 .84rem/1.5 var(--font-body); }
+#eko-view select { display:block; width:100%; margin-top:.25rem; }
+#eko-view select:disabled { color:var(--text-muted); cursor:default; }
+.eko-read { margin:1rem 0; font-weight:600; min-height:1.7rem; }
+.eko-key0 { color:var(--brand-strong); }
+.eko-key1 { color:var(--text); }
+.eko-read span:not(:first-child)::before { content:""; display:inline-block; width:1.4rem; margin-right:.45rem; vertical-align:middle; border-top:2px solid; }
+.eko-read span.eko-key1:not(:first-child)::before { border-top-style:dashed; }
+.eko-plot { position:relative; padding:0 .6rem 0 4.25rem; --plot-height:clamp(115px,16vw,183px); }
+.eko-scale { position:absolute; inset:0 auto auto 0; height:var(--plot-height); display:flex; flex-direction:column; justify-content:space-between; color:var(--text-muted); font-size:.78rem; line-height:1.4; }
+.eko-scale span:only-child { margin-block:auto; }
+.eko-plot svg { display:block; overflow:visible; height:var(--plot-height); cursor:crosshair; touch-action:pan-y; }
+.eko-plot line { stroke:var(--border-2); vector-effect:non-scaling-stroke; }
+.eko-plot g line { stroke:var(--text-muted); }
+.eko-plot ellipse { fill:currentColor; }
+.eko-plot .eko-key1 { stroke-dasharray:6 4; }
+.eko-plot input { display:block; margin:0 -8px; width:calc(100% + 16px); height:32px; cursor:pointer; accent-color:var(--brand-strong); }
+.eko-dates { justify-content:space-between; color:var(--text-muted); font-size:.83rem; }
+#eko-view .eko-change { border-top:1px solid var(--rule); padding-top:.75rem; margin-top:1rem; color:var(--text); }
+@media(max-width:620px){
+  .eko-controls { grid-template-columns:minmax(0,1fr); }
+  .eko-read { display:grid; font-size:.9rem; gap:.25rem; }
+}

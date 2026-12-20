@@ -67,6 +67,26 @@ async function inspect(browser, origin, { url, viewport, colorScheme }) {
     for (const finding of findings) errors.add(finding);
     if (errors.size) throw Error([...errors].join(" | "));
     if (url === "/") {
+      const open = page.locator('[aria-controls="eko-view"]');
+      await open.click();
+      const view = page.locator("#eko-view");
+      const first = view.locator("#eko-a"), second = view.locator("#eko-b");
+      const range = view.locator("input");
+      await second.selectOption("bis-politika-faizi-tr");
+      assert.equal(await view.locator("polyline").count(), 2);
+      const last = await range.getAttribute("aria-valuetext");
+      await range.press("Home");
+      assert.notEqual(await range.getAttribute("aria-valuetext"), last);
+      await first.selectOption("bis-reel-efektif-kur-tr");
+      await second.selectOption("eurostat-sanayi-uretimi-tr");
+      await range.press("Home");
+      assert.equal((await range.getAttribute("aria-valuetext")).match(/100,00/g)?.length, 2);
+      await first.selectOption("bis-reel-konut-fiyat-tr");
+      assert.ok(await second.isDisabled());
+      assert.equal(await range.getAttribute("max"), "4");
+      assert.ok(await view.evaluate(el => el.scrollWidth <= el.clientWidth));
+      await open.click();
+      assert.ok(await view.isHidden());
       const link = page.locator('.home-kimlik a[href$="yayin-ilkeleri/#kaynaklar"]');
       const header = page.locator(".site-header");
       const height = await header.evaluate(el => el.offsetHeight);

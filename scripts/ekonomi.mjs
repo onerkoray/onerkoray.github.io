@@ -61,7 +61,22 @@ const update=process.argv.includes('--update');
 const data=update?Object.fromEntries(await Promise.all(list.map(row=>get(row,old[row[0]])))):old;
 const html=`<!-- EKONOMI -->
         <section class="eko" aria-labelledby="eko-title">
-          <div class="eko-head"><h2 id="eko-title">Türkiye ekonomisi</h2><a href="${host}/gezgin#g=${list.slice(0,3).map(r=>r[0]).join(',')}&amp;s=aylik">Oranları karşılaştır →</a></div>
+          <div class="eko-head"><h2 id="eko-title">Türkiye ekonomisi</h2><div class="eko-actions"><button type="button" hidden aria-expanded="false" aria-controls="eko-view">Dönemleri incele</button><a href="${host}/gezgin#g=${list.slice(0,3).map(r=>r[0]).join(',')}&amp;s=aylik">Veri Gezgini →</a></div></div>
+          <section hidden id="eko-view" aria-label="Dönem karşılaştırması">
+            <div class="eko-controls">
+              <label>Gösterge<select id="eko-a">${list.map(([id,name,unit,n=12])=>`<option value="${id}" data-unit="${unit}" data-step="${12/n}" data-end="${data[id].period}" data-values="${data[id].values.join(',')}">${name}</option>`).join('')}</select></label>
+              <label>Karşılaştır<select id="eko-b"></select></label>
+            </div>
+            <p id="eko-note"></p>
+            <div class="eko-read" aria-live="polite" aria-atomic="true"></div>
+            <div class="eko-plot">
+              <div class="eko-scale" aria-hidden="true"></div>
+              <svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 600 160"></svg>
+              <input type="range" min="0" step="1" aria-label="Grafikteki dönem">
+              <div class="eko-dates"></div>
+            </div>
+            <p class="eko-change"></p>
+          </section>
           <p>Son açıklanan değerler ve bir yıl öncesine göre değişim</p>
           <ul>${list.map(row=>item(row,data)).join('\n          ')}</ul>
           <details><summary>Grafikler nasıl okunur? · Yöntem ve kaynaklar</summary>
