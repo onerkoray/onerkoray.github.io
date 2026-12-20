@@ -7,7 +7,7 @@
 .reel-satir>*:nth-last-child(-n+2){text-align:right}
 .reel-eksen{position:relative;height:1.25rem}
 .reel-eksen::before{content:"";position:absolute;inset:0 auto 0 50%;border-left:1px solid currentColor}
-.reel-eksen i{position:absolute;top:25%;height:50%;left:50%;background:var(--text)}
+.reel-eksen i{width:0;position:absolute;top:25%;height:50%;left:50%;background:var(--text)}
 .reel-eksen .eksi{left:auto;right:50%;background:var(--text-muted)}
 [data-paneller] .reel-kiyas small a,[data-paneller] .reel-kiyas .reel-satir a{color:var(--text);text-decoration:underline;text-underline-offset:.2em}
 .reel-kiyas small{display:block}
