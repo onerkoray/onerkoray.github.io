@@ -258,9 +258,13 @@ function baslat() {
      açılışta /ara/ sayfasına gider, burada komut paletine bağlanır. Kutu
      varken menüdeki "Ara" gizlenir (style.css bölüm 17). */
   document.querySelectorAll(".site-header .ara-dugme").forEach((b) => {
-    if (/Mac|iPhone|iPad/.test(navigator.platform)) {
-      const k = b.querySelector("kbd");
-      if (k) k.textContent = "⌘ K";
+    const label = b.querySelector(".theme-toggle-label");
+    const key = b.querySelector("kbd");
+    if (key && /Mac|iPhone|iPad/.test(navigator.platform)) key.textContent = "⌘ K";
+    if (label) {
+      label.textContent = document.documentElement.lang === "en" ? "Search" : "Ara";
+      if (key) key.before(" ");
+      b.setAttribute("aria-label",label.textContent + (key ? " " + key.textContent : ""));
     }
     b.addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;

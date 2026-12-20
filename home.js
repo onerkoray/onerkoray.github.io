@@ -195,6 +195,7 @@
     $("na-aralik").textContent = tl(A[11].net);
     $("na-aralik").parentElement.hidden = false;
     $("na-net").textContent = tl(A[0].net);
+    $("na-pay").textContent = "Yıllık net / brüt  %" + (100 * T.net / (12 * b)).toLocaleString("tr-TR", {minimumFractionDigits:1, maximumFractionDigits:1});
     $("na-yillik").textContent = tl(T.net) + " TL";
     $("na-sgk").textContent = tl(T.sgk + T.issizlik) + " TL";
     $("na-vergi").textContent = tl(T.gelirVergisi + T.damga) + " TL";
