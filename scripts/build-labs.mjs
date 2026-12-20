@@ -60,7 +60,7 @@ function panelHTML(full){
  return '<div data-paneller><div class="donem"><label>Başlangıç <select>'+options+'</select></label><label>Bitiş <select>'+options+'</select></label>'+
  '<button type="button" class="chip" data-year>Bir yıl önceyle kıyasla</button>'+
  '<label>Grafik <select data-plot><option value="real">Reel endeks</option><option value="level">Gösterge değeri</option></select></label></div>'+
- '<p role="status"></p><small data-legend></small><div class="panel-grid">'+cards+'</div>'+
+ '<p role="status"></p><small data-legend></small>'+(full?'<section class="reel-kiyas" hidden><h2>Enflasyondan sonra ne değişti?</h2><p></p><div class="reel-satir"><span>Gösterge</span><span>Önceki</span><span>Seçilen</span></div><div data-reel></div><small>Çizginin solu reel kaybı, sağı artışı gösterir. <a data-baglam href="https://veri.korayoner.dev/gezgin">TÜFE ile politika faizini karşılaştır →</a></small></section>':'')+'<div class="panel-grid">'+cards+'</div>'+
  '<details class="yontem"><summary>Hesap yöntemi, veri kaynakları ve sınırlar</summary>'+
  '<p>Ücret, SGK tavanı ve vergi eşiği her ayın ilk günündeki özel sektör parametreleridir. Vergi eşiği yıllık kümülatif matrahı ifade eder. Hesaplarınızın kendi tarih ayarları korunur.</p>'+
  '<p>Reel değişim = (bitiş tutarı ÷ başlangıç tutarı ÷ fiyat katsayısı − 1) × 100. Fiyat katsayısı, başlangıç ayından sonraki aydan bitiş ayına kadar aylık TÜFE çarpanlarının çarpımıdır. Yayımlanan yuvarlak oranlar endeksle küçük farklar yaratabilir.</p>'+

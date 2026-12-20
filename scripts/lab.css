@@ -1,4 +1,22 @@
 
+.reel-kiyas{margin:1.4rem 0;border-block:1px solid var(--rule);padding:1rem 0}
+.reel-kiyas h2{font-size:1.15rem;margin:0}
+.reel-kiyas p,.reel-kiyas small{font-size:.88rem;color:var(--text-muted);margin:.4rem 0}
+.reel-satir{display:grid;grid-template-columns:11rem 1fr 6rem 6rem;align-items:center;gap:.75rem;padding:.45rem 0;font-size:.92rem;font-variant-numeric:tabular-nums}
+.reel-satir>*:nth-last-child(2){grid-column:3;color:var(--text-muted)}
+.reel-satir>*:nth-last-child(-n+2){text-align:right}
+.reel-eksen{position:relative;height:1.25rem}
+.reel-eksen::before{content:"";position:absolute;inset:0 auto 0 50%;border-left:1px solid currentColor}
+.reel-eksen i{position:absolute;top:25%;height:50%;left:50%;background:var(--text)}
+.reel-eksen .eksi{left:auto;right:50%;background:var(--text-muted)}
+[data-paneller] .reel-kiyas small a,[data-paneller] .reel-kiyas .reel-satir a{color:var(--text);text-decoration:underline;text-underline-offset:.2em}
+.reel-kiyas small{display:block}
+@media(max-width:650px){
+ .reel-satir{grid-template-columns:1fr 5rem 5rem;gap:.25rem;font-size:.83rem}
+ .reel-satir>*:nth-last-child(2){grid-column:2}
+ .reel-eksen{grid-row:2;grid-column:1/-1;height:.8rem}
+}
+
 /* Laboratuvar, sitenin tema, ölçü ve tipografi değişkenlerini izler. */
 .lab-nav,.lab-controls,.lab-period,.lab-legend,.lab-read,.lab-kpis{display:flex;align-items:center;flex-wrap:wrap}
 .lab-nav{gap:0 1.7rem;border-block:1px solid var(--rule)}
