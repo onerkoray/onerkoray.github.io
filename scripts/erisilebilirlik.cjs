@@ -98,7 +98,23 @@ async function inspect(browser, origin, { url, viewport, colorScheme }) {
       assert.ok((await real.locator('.real-result').last().innerText()).includes('−12.345,67 TL'));
       await fields.nth(0).fill('');
       assert.equal(await fields.nth(0).getAttribute('aria-invalid'), 'true');
-      await real.locator('button').click();
+      const save = real.locator('.power-export button');
+      assert.ok(await save.isDisabled());
+      await real.locator('.real-head button').click();
+      const seek = real.locator('.power-period input');
+      await seek.press('Home');
+      assert.equal(await real.locator('#real-period').evaluate(el=>el.selectedIndex),12);
+      await fields.nth(4).fill('25');
+      assert.equal(await real.locator('.power-body b').first().innerText(),'0,00 TL');
+      assert.equal(await real.locator('.power-body polyline').count(),4);
+      assert.ok(await save.isEnabled());
+      const [file] = await Promise.all([page.waitForEvent("download"),save.click()]);
+      try {
+        const html = fs.readFileSync(await file.path(),"utf8");
+        assert.equal((html.match(/<svg /g)||[]).length,2);
+        assert.ok(html.includes('Alım gücü analizi') && !html.includes('<script'));
+        assert.ok(html.includes(await real.locator('.power-body b').last().innerText()));
+      } finally { await file.delete(); }
       assert.equal(await fields.nth(0).inputValue(), '40.000');
       assert.ok(await real.evaluate(el=>el.scrollWidth <= el.clientWidth));
       await scenario.click();

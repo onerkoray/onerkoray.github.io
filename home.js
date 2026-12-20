@@ -392,10 +392,105 @@
     field.setAttribute('aria-invalid',String(!ok));
     return ok?n:null;
   }
+  const power=real.querySelector('.power');
+  const seek=power.querySelector('input[type=range]');
+  const download=power.querySelector('button');
+  const months=[...cpi.data.keys()];
+  seek.max=months.length-1;
+  const annual=t=>Number(cpi.data.get(t).toFixed(2));
+  const signed=(x,percent=false)=>sign(x)+(percent?'%':'')+num.format(Math.abs(x))+(percent?'':' TL');
+  function scenario(start,gain,inflation){
+    const factor=1+inflation/100;
+    const end=start*(1+gain/100);
+    const adjusted=end/factor;
+    return {end,adjusted,change:(gain-inflation)/factor,diff:adjusted-start,goal:start*factor};
+  }
+  // Bu şablonlara yalnızca doğrulanmış sayılar ve sabit etiketler girer.
+  function trend(rows,index){
+    const values=rows.flatMap(r=>[r.base.change,r.alt.change]);
+    const lo=Math.min(0,...values), hi=Math.max(0,...values);
+    const x=i=>76+310*i/(rows.length-1);
+    const y=v=>hi===lo?71:125-108*(v-lo)/(hi-lo);
+    const ticks=hi===lo?[0]:[hi,lo];
+    if(lo<0 && hi>0 && Math.min(y(0)-17,125-y(0))>18) ticks.push(0);
+    const paths=['base','alt'].map(key=>{
+      const points=rows.map((r,i)=>x(i)+','+y(r[key].change)).join(' ');
+      return `<polyline class="${key}" points="${points}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+        <circle class="${key}" cx="${x(index)}" cy="${y(rows[index][key].change)}" r="4" fill="currentColor"/>`;
+    });
+    return `<svg viewBox="0 0 400 155" aria-hidden="true">
+      <line x1="76" x2="386" y1="${y(0)}" y2="${y(0)}"/>
+      <line class="selected" x1="${x(index)}" x2="${x(index)}" y1="6" y2="134"/>
+      ${ticks.map(v=>`<text x="0" y="${y(v)+4}">${signed(v,true)}</text>`).join('')}
+      ${paths.join('')}
+      <text x="76" y="151">${date(months[0])}</text>
+      <text x="386" y="151" text-anchor="end">${date(months.at(-1))}</text>
+    </svg>`;
+  }
+  function comparison(start,gain,alternative,index){
+    const rows=months.map(t=>({t,base:scenario(start,gain,annual(t)),alt:scenario(start,alternative,annual(t))}));
+    const {base,alt,t}=rows[index];
+    const line=(name,a,b)=>`<tr><th scope="row">${name}</th><td>${a}</td><td>${b}</td></tr>`;
+    const html=trend(rows,index)+`<table><caption>${date(t-12)} – ${date(t)}</caption>
+      <thead><tr><th scope="col">Senaryo</th><th scope="col">Mevcut</th><th scope="col">Alternatif</th></tr></thead>
+      <tbody>
+        ${line('Yıllık oran',signed(gain,true),signed(alternative,true))}
+        ${line('Reel değişim',signed(base.change,true),signed(alt.change,true))}
+        ${line('Reel tutar',cash(base.adjusted),cash(alt.adjusted))}
+      </tbody></table>
+      <p>Alternatifin alım gücü farkı: <b>${signed(alt.adjusted-base.adjusted)}</b></p>`;
+    return {html,rows,start,gain,alternative};
+  }
+  function report(items,index){
+    const t=months[index], title='Alım gücü analizi';
+    const sections=items.map((item,i)=>{
+      const r=item.rows[index];
+      return `<section><h2>${i?'Birikim':'Aylık net ücret'}</h2>
+        <p>Başlangıç ${cash(item.start)} · Alım gücünü koruyan tutar ${cash(r.base.goal)}</p>
+        ${item.html}
+        <p>Dönem sonu tutarları · Mevcut ${cash(r.base.end)} · Alternatif ${cash(r.alt.end)}</p>
+        <table><caption>Dönem sonuna göre reel değişim</caption>
+          <thead><tr><th>Ay</th><th>Yıllık TÜFE</th><th>Mevcut</th><th>Alternatif</th></tr></thead>
+          <tbody>${item.rows.map(row=>`<tr><th>${date(row.t)}</th><td>%${num.format(annual(row.t))}</td><td>${signed(row.base.change,true)}</td><td>${signed(row.alt.change,true)}</td></tr>`).join('')}</tbody>
+        </table></section>`;
+    });
+    const html=`<!doctype html><html lang="tr"><meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+      <title>${title} · ${date(t)}</title>
+      <style>body{font:15px/1.45 system-ui;color:#17233b;max-width:760px;margin:2em auto;padding:0 4%;font-variant-numeric:tabular-nums}
+      h1,h2{letter-spacing:-.03em}h2{border-top:2px solid #2543a4;padding-top:12px}
+      table{border-collapse:collapse;width:100%;font-size:clamp(11px,3vw,14px);overflow-wrap:anywhere}
+      th,td{text-align:right;border-bottom:1px solid #ccd4de;padding:4px}th:first-child,caption{text-align:left}
+      caption{font-weight:bold;margin:8px 0}svg{width:100%;max-width:500px;color:#2445ad;display:block;margin:auto}
+      svg text{font-size:12px}.alt{color:#182036;stroke-dasharray:6 4}line{stroke:#8493a7}
+      @media print{body{font-size:10pt;margin:0}section+section{break-before:page}svg{height:125px}table{font-size:9pt}td,th{padding:2px}p{margin:5px 0}}</style>
+      <header>Koray Öner · korayoner.dev<h1>${title}</h1>
+      <p>${date(t-12)} – ${date(t)} · Yıllık TÜFE %${num.format(annual(t))}</p>
+      <p>${power.querySelector('#power-note').textContent}</p></header>
+      ${sections.join('')}
+      <footer><p>${real.lastElementChild.textContent}</p>
+      <p>Kaynak: BIS · veri.korayoner.dev/gosterge/bis-tufe-yillik-tr · Girdiler senaryo varsayımlarıdır.</p></footer></html>`;
+    const a=document.createElement('a');
+    a.download='alim-gucu-'+Math.floor(t/12)+'-'+String(t%12+1).padStart(2,'0')+'.html';
+    a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
+  seek.addEventListener('input',()=>{period.value=String(months[seek.valueAsNumber]);});
   function calculate(){
-    const inflation=Number(cpi.data.get(Number(period.value)).toFixed(2));
+    const index=months.indexOf(Number(period.value));
+    const inflation=annual(months[index]);
+    seek.value=index;
+    seek.setAttribute('aria-valuetext',date(months[index]));
+    seek.nextElementSibling.textContent=date(months[index]);
+    const items=[];
     real.querySelector('#real-rate').textContent='%'+num.format(inflation);
-    for(const box of real.querySelectorAll('.real-grid section')){
+    const alternatives=power.querySelectorAll('section');
+    for(const [i,box] of real.querySelectorAll(':scope > .real-grid section').entries()){
+      const output=alternatives[i].querySelector('.power-body');
+      const other=parse(alternatives[i].querySelector('input'),false);
+      output.textContent='Önce başlangıç tutarını ve yıllık oranı kontrol edin.';
       const [amount,rate]=box.querySelectorAll('input');
       const start=parse(amount,true), gain=parse(rate,false);
       const result=box.querySelector('.real-result');
@@ -404,11 +499,7 @@
         text(result,start===null?'0 ile 1 milyar TL arasında pozitif bir tutar girin.':gain===null?'−100 ile 1.000 arasında bir oran girin.':'Bu dönem hesaplanamıyor.');
         continue;
       }
-      const factor=1+inflation/100;
-      const end=start*(1+gain/100);
-      const adjusted=end/factor;
-      const change=(gain-inflation)/factor;
-      const diff=adjusted-start;
+      const {end,adjusted,change,diff,goal}=scenario(start,gain,inflation);
       function row(name,value,cls){
         const line=document.createElement('div');
         text(line,name);
@@ -419,8 +510,17 @@
       row('Dönem sonu',cash(end));
       row('İlk ayın fiyatlarıyla',cash(adjusted));
       row('Alım gücü farkı',sign(diff)+cash(Math.abs(diff)));
-      row('Alım gücünü koruyan tutar',cash(start*factor));
+      row('Alım gücünü koruyan tutar',cash(goal));
+      if(other===null){
+        output.textContent='−100 ile 1.000 arasında bir oran girin.';
+        continue;
+      }
+      const item=comparison(start,gain,other,index);
+      output.innerHTML=item.html;
+      items.push(item);
     }
+    download.disabled=items.length!==2;
+    download.onclick=download.disabled?null:()=>report(items,index);
   }
   function showReal(show){
     real.hidden=!show;

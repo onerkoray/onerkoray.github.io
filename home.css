@@ -300,3 +300,35 @@
   #eko-real input { scroll-margin-block:6rem; }
   .real-grid section + section { padding:1.25rem 0 0; border:0; border-top:1px solid var(--rule); }
 }
+
+.power h3 { margin:0; font-size:1.2rem; letter-spacing:-.02em; }
+.power .real-grid { margin-bottom:0; }
+.power label,.power-export { display:flex; gap:.7rem; align-items:center; flex-wrap:wrap; font-size:.9rem; font-weight:550; }
+.power section label { justify-content:space-between; }
+#eko-real .power input[type=text] { width:6.5rem; }
+.power-body { margin-top:1rem; font-size:.875rem; }
+.power-body svg { display:block; height:auto; margin:0; width:100%; }
+.power-body .alt { stroke-dasharray:6 4; color:var(--text); }
+.power-body line { stroke:var(--text-muted); stroke-width:1; }
+.power-body svg text { font:13px var(--font-body); fill:var(--text-muted); }
+.power-body svg .selected { stroke:var(--brand-strong); }
+.power-body table { width:100%; font:inherit; border-collapse:collapse; margin:.6rem 0; }
+.power-body :is(th,td) { padding:.45rem 0; text-align:right; border:0; border-bottom:1px solid var(--rule); overflow-wrap:anywhere; }
+.power-body th:first-child { text-align:left; }
+.power-body th { font-weight:550; }
+.power-body td { font-variant-numeric:tabular-nums; }
+.power-body caption { text-align:left; font-weight:600; padding:.4rem 0; }
+.power-body p { color:var(--text); }
+.power-period { padding:1rem 0; }
+#eko-real .power-period input { flex:1; background:transparent; padding:0; accent-color:var(--brand-strong); cursor:pointer; }
+.power-period span { min-width:5rem; text-align:right; }
+.power-export button { font:600 .92rem var(--font-body); color:var(--brand-contrast); background:var(--brand); border:1px solid transparent; border-radius:var(--radius-sm); cursor:pointer; padding:.75rem 1rem; min-height:44px; }
+.power-export button:disabled { opacity:.65; cursor:not-allowed; }
+.power-export button:hover { text-decoration:underline; }
+.power-export { margin-bottom:1rem; }
+@media(max-width:480px){
+  .power-body svg text { font-size:17px; }
+  .power-body table { table-layout:fixed; font-size:.8rem; }
+  .power .power-period { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.25rem; }
+  #eko-real .power-period input { grid-area:2/1/3/3; width:100%; box-sizing:border-box; }
+}
