@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "abb7008526a35f7e",
+  "version": "fea6ca1d581119aa",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -26,7 +26,7 @@ self.offlineRelease = {
     "/yazi/jetbrains-mono-ext-tr.woff2",
     "/live.css?v=883e721b",
     "/makaleler/editoryal.css?v=d3451b9e",
-    "/home.css?v=c285ce57",
+    "/home.css?v=5663e951",
     "/paneller.css?v=4f24abbd",
     "/logo.svg?v=434f8565",
     "/images/koray-oner-portre-360.webp",
@@ -42,7 +42,7 @@ self.offlineRelease = {
     "/bordro/parametreler.js?v=c65ed265",
     "/bordro/motor.js?v=2de19617",
     "/offline.js?v=f19a7333",
-    "/home.js?v=cc1e4226",
+    "/home.js?v=c1209bfa",
     "/maas-hesaplama/",
     "/maas-hesaplama/favicon.svg?v=3a70d32f",
     "/arac-bilesenleri.css?v=77c62c38",
