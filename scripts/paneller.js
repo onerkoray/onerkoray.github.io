@@ -53,6 +53,25 @@ function render(){
   const x=rows[0], y=rows.at(-1), n=rows.length-1;
   const prior=months.indexOf(a)-n;
   const previous=prior<0 ? null : panelRows(feed.series,months.slice(prior,prior+n+1)).at(-1);
+  const compare=box.querySelector('[data-reel]');
+  if(compare){
+    const section=compare.parentElement;
+    section.querySelector('p').textContent=label(a)+' – '+label(b)+' · '+n+' ay. '+(previous?
+      'Önceki dönem '+label(months[prior])+' – '+label(a)+'.':'Önceki '+n+' ay için yeterli veri yok.');
+    const begin=a.split('-'), finish=b.split('-');
+    section.querySelector('[data-baglam]').hash='g=bis-tufe-yillik-tr,bis-politika-faizi-tr&s=aylik&b='+begin[0]+'&p='+Number(begin[1])+'&e='+finish[0]+'&q='+Number(finish[1]);
+    const keys=['wageIndex','capIndex','taxIndex','cashIndex'];
+    const limit=Math.max(1,...keys.map(k=>Math.abs(y[k]-100)));
+    keys.forEach((key,i)=>{
+      const row=compare.children[i], delta=y[key]-100;
+      const bar=row.querySelector('i');
+      bar.style.width=(Math.abs(delta)<.005?0:50*Math.abs(delta)/limit)+'%';
+      bar.className=delta<0?'eksi':'arti';
+      row.querySelector('a').hash='donem='+a+'_'+b;
+      row.children[2].textContent=previous?pct(previous[key]-100):'—';
+      row.lastElementChild.textContent=pct(delta);
+    });
+  }
   const low=rows.reduce((u,v)=>v.wageIndex<u.wageIndex?v:u);
   const real=plot.value==='real';
   box.querySelector('[role=status]').textContent=rows.length+' gözlem · '+n+' aylık değişim · '+source+' · Son ortak dönem '+label(feed.through);

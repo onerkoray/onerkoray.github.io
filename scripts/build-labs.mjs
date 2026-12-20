@@ -24,6 +24,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {labs,labNav,labMain} from './lab-build.mjs';
 import {series,sources,feed,graphics,tufe} from './panel-feed.mjs';
+import model from './panel-model.js';
 import verifyPanels from './panel-test.mjs';
 
 const KOK=join(fileURLToPath(new URL('.',import.meta.url)),'..');
@@ -48,6 +49,19 @@ function toolLinks(i){
      return '<li><a href="/'+slug+'/">'+title+'</a>'+(!items.length?'':'<details><summary>'+items.length+' alt hesap</summary>'+items.map(([,id,t])=>'<a href="/'+slug+'/#mod-'+id+'">'+t+'</a>').join('')+'</details>')+'</li>';
    }).join('');
 }
+// İlk çizimde de aynı satırları sun. API yanıtı kartları aşağı itmesin.
+function initialComparison(){
+ const ms=model.panelMonths(feed);
+ const current=model.panelRows(feed.series,ms.slice(-13)).at(-1);
+ const prev=ms.length>=25?model.panelRows(feed.series,ms.slice(-25,-12)).at(-1):null;
+ const date=m=>new Intl.DateTimeFormat('tr-TR',{month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(m+'-01'));
+ const fmt=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:2});
+ const pct=v=>(v>=.005?'+':v<=-.005?'−':'')+'%'+fmt.format(Math.abs(v)<.005?0:Math.abs(v));
+ const caption=date(ms.at(-13))+' – '+date(ms.at(-1))+' · 12 ay. '+(prev?'Önceki dönem '+date(ms.at(-25))+' – '+date(ms.at(-13))+'.':'Önceki 12 ay için yeterli veri yok.');
+ const rows=['wageIndex','capIndex','taxIndex','cashIndex'].map((key,i)=>
+  '<div class="reel-satir"><a href="/araclar/'+labs[i].slug+'/">'+['Net asgari ücret','SGK tavanı','İlk dilim sınırı','Faizsiz TL'][i]+'</a><span class="reel-eksen" aria-hidden="true"><i></i></span><span>'+(prev?pct(prev[key]-100):'—')+'</span><strong>'+pct(current[key]-100)+'</strong></div>').join('');
+ return '<section class="reel-kiyas"><h2>Enflasyondan sonra ne değişti?</h2><p>'+caption+'</p><div class="reel-satir"><span>Gösterge</span><span>Önceki</span><span>Seçilen</span></div><div data-reel>'+rows+'</div><small>Çizginin solu reel kaybı, sağı artışı gösterir. <a data-baglam href="https://veri.korayoner.dev/gezgin#g=bis-tufe-yillik-tr,bis-politika-faizi-tr">TÜFE ile politika faizini karşılaştır →</a></small></section>';
+}
 function panelHTML(full){
  const cards=panels.map(([name,label,field],i)=>{
    const href="/araclar/"+labs[i].slug+"/";
@@ -60,7 +74,7 @@ function panelHTML(full){
  return '<div data-paneller><div class="donem"><label>Başlangıç <select>'+options+'</select></label><label>Bitiş <select>'+options+'</select></label>'+
  '<button type="button" class="chip" data-year>Bir yıl önceyle kıyasla</button>'+
  '<label>Grafik <select data-plot><option value="real">Reel endeks</option><option value="level">Gösterge değeri</option></select></label></div>'+
- '<p role="status"></p><small data-legend></small><div class="panel-grid">'+cards+'</div>'+
+ '<p role="status"></p><small data-legend></small>'+(full?initialComparison():'')+'<div class="panel-grid">'+cards+'</div>'+
  '<details class="yontem"><summary>Hesap yöntemi, veri kaynakları ve sınırlar</summary>'+
  '<p>Ücret, SGK tavanı ve vergi eşiği her ayın ilk günündeki özel sektör parametreleridir. Vergi eşiği yıllık kümülatif matrahı ifade eder. Hesaplarınızın kendi tarih ayarları korunur.</p>'+
  '<p>Reel değişim = (bitiş tutarı ÷ başlangıç tutarı ÷ fiyat katsayısı − 1) × 100. Fiyat katsayısı, başlangıç ayından sonraki aydan bitiş ayına kadar aylık TÜFE çarpanlarının çarpımıdır. Yayımlanan yuvarlak oranlar endeksle küçük farklar yaratabilir.</p>'+
