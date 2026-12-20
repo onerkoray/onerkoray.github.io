@@ -1,13 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="tr">
   <title>Koray Öner — Araçlar ve Yazılar</title>
-  <subtitle>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 88 yazı.</subtitle>
+  <subtitle>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 90 yazı.</subtitle>
   <link href="https://korayoner.dev/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/atom.xml</id>
-  <updated>2026-12-20T10:40:49+03:00</updated>
+  <updated>2026-12-20T15:47:13+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
+
+  <entry>
+    <title>5 günlük raporun kaç gününü SGK öder?</title>
+    <link href="https://korayoner.dev/makaleler/hastalik-raporu-kac-gun-odenir/"/>
+    <id>https://korayoner.dev/makaleler/hastalik-raporu-kac-gun-odenir/</id>
+    <published>2026-12-20T15:47:13+03:00</published>
+    <updated>2026-12-20T15:47:13+03:00</updated>
+    <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
+    <summary>30 Aralık’ta başlayan 5 günlük hastalık raporunda SGK hangi günleri öder? 4/a çalışanı için 90 gün şartı, yılbaşı örneği ve ödeme sorgulama adımları.</summary>
+  </entry>
+
+  <entry>
+    <title>İşten ayrılınca sağlık sigortası kaç gün sürer?</title>
+    <link href="https://korayoner.dev/makaleler/isten-ayrilinca-sgk-saglik-hakki/"/>
+    <id>https://korayoner.dev/makaleler/isten-ayrilinca-sgk-saglik-hakki/</id>
+    <published>2026-12-20T15:47:13+03:00</published>
+    <updated>2026-12-20T15:47:13+03:00</updated>
+    <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
+    <summary>İşten çıkışta SGK sağlık hakkı 10 gün mü, 100 gün mü? Son bir yılda 89 ve 90 günü olan iki çalışanı karşılaştırın, SPAS kaydınızı kontrol edin.</summary>
+  </entry>
 
   <entry>
     <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>

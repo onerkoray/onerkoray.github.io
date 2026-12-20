@@ -3,10 +3,28 @@
   <channel>
     <title>Koray Öner — Araçlar ve Yazılar</title>
     <link>https://korayoner.dev/</link>
-    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 88 yazı.</description>
+    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 90 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 20 Dec 2026 07:40:49 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 20 Dec 2026 12:47:13 GMT</lastBuildDate>
+    <item>
+      <title>5 günlük raporun kaç gününü SGK öder?</title>
+      <link>https://korayoner.dev/makaleler/hastalik-raporu-kac-gun-odenir/</link>
+      <guid>https://korayoner.dev/makaleler/hastalik-raporu-kac-gun-odenir/</guid>
+      <pubDate>Sun, 20 Dec 2026 12:47:13 GMT</pubDate>
+      <dcterms:modified>2026-12-20T15:47:13+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>30 Aralık’ta başlayan 5 günlük hastalık raporunda SGK hangi günleri öder? 4/a çalışanı için 90 gün şartı, yılbaşı örneği ve ödeme sorgulama adımları.</description>
+    </item>
+    <item>
+      <title>İşten ayrılınca sağlık sigortası kaç gün sürer?</title>
+      <link>https://korayoner.dev/makaleler/isten-ayrilinca-sgk-saglik-hakki/</link>
+      <guid>https://korayoner.dev/makaleler/isten-ayrilinca-sgk-saglik-hakki/</guid>
+      <pubDate>Sun, 20 Dec 2026 12:47:13 GMT</pubDate>
+      <dcterms:modified>2026-12-20T15:47:13+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>İşten çıkışta SGK sağlık hakkı 10 gün mü, 100 gün mü? Son bir yılda 89 ve 90 günü olan iki çalışanı karşılaştırın, SPAS kaydınızı kontrol edin.</description>
+    </item>
     <item>
       <title>Mali Takvim 2027: Zam, Vergi ve Veri Tarihleri</title>
       <link>https://korayoner.dev/mali-takvim/</link>
