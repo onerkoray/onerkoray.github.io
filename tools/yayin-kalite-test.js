@@ -131,7 +131,12 @@ async function tarayici() {
     if (yol.endsWith("/")) p = path.join(p, "index.html");
     fs.readFile(p, function (h, d) {
       if (h) { s.writeHead(404); return s.end(); }
-      s.writeHead(200, { "Content-Type": TUR[path.extname(p)] || "application/octet-stream" });
+      var headers = { "Content-Type": TUR[path.extname(p)] || "application/octet-stream" };
+      if (/\.(html|css|js|svg|json)$/.test(p)) {
+        headers["Content-Encoding"] = "gzip";
+        d = require("node:zlib").gzipSync(d);
+      }
+      s.writeHead(200, headers);
       s.end(d);
     });
   });
@@ -193,6 +198,15 @@ async function tarayici() {
         if (top < CLS_SINIRI) break;
       }
       ok("/" + liste[s] + " CLS " + en.top.toFixed(3), en.top < CLS_SINIRI, en.kaynak);
+      // Önbelleksiz ilk görünüm, etkileşim öncesi aynı kökenden gelen sıkıştırılmış gövdeler.
+      var butce = await js(`(function () {
+        var dosyalar = performance.getEntriesByType("navigation").concat(performance.getEntriesByType("resource"))
+          .filter(function (e) { return e.name.startsWith(location.origin + "/"); });
+        return [dosyalar.length, dosyalar.reduce(function (n, e) { return n + e.encodedBodySize; }, 0)];
+      })()`);
+      ok("/" + liste[s] + " ilk yükleme " + JSON.stringify(butce),
+        butce && butce[0] > 1 && butce[0] < 15 && butce[1] > 0 && butce[1] < 200000,
+        "15 istek ve 200.000 bayt altında kalmalı");
       if (liste[s] === "") {
         var dizin = await js(`(function () {
           var btn = document.querySelector(".dizin-ac");

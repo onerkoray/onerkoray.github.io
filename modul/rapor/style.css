@@ -78,7 +78,7 @@
 
 .rp-fark-rozet {
   display: inline-block; margin-left: .35rem; padding: .08rem .45rem; border-radius: 999px;
-  font: 700 .8rem/1.4 var(--font-mono); color: var(--text-muted); background: color-mix(in srgb, var(--dv-mute) 18%, transparent);
+  font: 700 .8rem/1.4 var(--font-mono); color: var(--text); background: color-mix(in srgb, var(--dv-mute) 18%, transparent);
 }
 .rp-fark-rozet.rp-eksi { color: var(--dv-loss-ink); background: color-mix(in srgb, var(--dv-loss) 14%, transparent); }
 

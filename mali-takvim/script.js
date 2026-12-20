@@ -98,7 +98,7 @@
       });
       var ay = M.ayAdi(b.getAttribute("data-ay"));
       b.disabled = n === 0 || b.classList.contains("mt-serit-gecti");
-      b.setAttribute("aria-label", ay + ": " + n + " tarih");
+      b.setAttribute("aria-label", b.textContent + ", " + ay + ": " + n + " tarih");
     });
 
     if (ilk) {

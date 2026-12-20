@@ -22,8 +22,7 @@
  *      sınıfı ve card-icons.json. Üçü ayrışabilir ve ayrıştığında
  *      hiçbir şey bozulmaz -- yalnızca filtre ile karo birbirini
  *      tutmaz. Kapı üçünü bağlıyor.
- *   2. Kullanılan her kategorinin CSS'i ve filtre düğmesi olmalı.
- *      Tanımsız kategori sessizdir: kart görünür, karo renksiz kalır.
+ *   2. Dört panelin sekmeleri, seçili panel ve hesaplar kaynakla eşleşmeli.
  *   3. Hiçbir makale kategorisi tek üyeli olmamalı.
  *   4. İki kategori yalnızca büyük/küçük harfle ayrılmamalı.
  *
@@ -37,7 +36,7 @@ var path = require("path");
 var KOK = path.join(__dirname, "..");
 // Kartlar tools/arac-kartlari.txt'te; ana sayfa JSON-LD'si ve rehber bağlantıları index.html'de.
 var ana = fs.readFileSync(path.join(KOK, "index.html"), "utf8") + fs.readFileSync(path.join(KOK, "tools", "arac-kartlari.txt"), "utf8");
-var css = fs.readFileSync(path.join(KOK, "style.css"), "utf8");
+var css = fs.readFileSync(path.join(KOK, "paneller.css"), "utf8");
 var ikonlar = JSON.parse(fs.readFileSync(path.join(KOK, "tools", "card-icons.json"), "utf8"));
 var makaleler = JSON.parse(fs.readFileSync(path.join(KOK, "tools", "makaleler.json"), "utf8"));
 
@@ -84,28 +83,24 @@ var adlar = Object.keys(katlar).sort();
 console.log("  araç kategorileri: " +
   adlar.map(function (a) { return a + "=" + katlar[a]; }).join(", ") + "\n");
 
-/* Gradyan ve iz AYRI AYRI aranıyor. İlk sürüm ikisini tek koşulda
-   arıyordu ve gradyanı silen mutasyon kaçtı: ::before kuralı ayakta
-   kaldığı için koşul yine sağlanıyordu. Kategori ikisine de muhtaç --
-   gradyansız karo renksiz, izsiz karo diğerlerinden ayrışmaz. */
-var gradyansiz = adlar.filter(function (a) {
-  return !(new RegExp("\\.karo--" + a + "\\s*\\{").test(css));
+/* Yayındaki laboratuvar: aynı dört sekme ve yalnızca o panele ait hesaplar. */
+var paneller = ["ucret", "sgk", "vergi", "birikim"];
+var hesaplar = JSON.parse(fs.readFileSync(path.join(KOK, "scripts/lab-araclar.json"), "utf8"));
+dogru("dört panelin de hesap listesi var", hesaplar.length === paneller.length && hesaplar.every(g => g.length > 0));
+dogru("seçili sekme renk ve alt çizgiyle ayırt ediliyor",
+  /\.lab-nav a\[aria-current\]\s*\{[^}]*color:[^}]*box-shadow:inset/.test(css));
+paneller.forEach(function (id, i) {
+  var html = fs.readFileSync(path.join(KOK, "araclar", id, "index.html"), "utf8");
+  var nav = (html.match(/<nav class="lab-nav"[^>]*>([\s\S]*?)<\/nav>/) || [])[1] || "";
+  var links = Array.from(nav.matchAll(/<a href="\/araclar\/([^/]+)\/"([^>]*)>([^<]+)<\/a>/g));
+  dogru(id + " sekmeleri tam ve doğru sırada", links.length === 4 &&
+    links.every((m,j) => m[1] === paneller[j] && m[3].trim()));
+  dogru(id + " tek etkin sekme", links.filter(m=>m[2].includes('aria-current="page"')).map(m=>m[1]).join() === id);
+  var list = (html.match(/<ul class="lab-tools">([\s\S]*?)<\/ul>/) || [])[1] || "";
+  var tools = Array.from(list.matchAll(/<li><a href="\/([^/]+)\/">([^<]+)<\/a>/g));
+  dogru(id + " hesap adları ve yolları kayıtla aynı", tools.length === hesaplar[i]?.length &&
+    tools.every((m,j)=>m[1] === hesaplar[i][j].slug && m[2] === hesaplar[i][j].ad));
 });
-dogru("her kategorinin karo gradyanı var", gradyansiz.length === 0,
-  gradyansiz.join(", "));
-/* İz: "maas" temel .karo::before kuralını kullanıyor, diğerleri onu
-   eziyor. Yani her kategoriden kendi kuralını istemek yanlış olurdu --
-   ilk sürüm tam bunu yapıp haksız kırmızı verdi. Gerçek değişmez: iki
-   kategori aynı izi paylaşmamalı, yani kategoriye özel iz sayısı
-   kategori sayısının bir eksiğinden az olamaz. */
-var ozelIz = adlar.filter(function (a) {
-  return css.indexOf(".karo--" + a + "::before") >= 0;
-});
-dogru("temel iz kuralı duruyor", /\.karo::before\s*\{/.test(css));
-dogru("iki kategori aynı izi paylaşmıyor",
-  ozelIz.length >= adlar.length - 1,
-  "kategori " + adlar.length + ", özel iz " + ozelIz.length +
-  " (" + ozelIz.join(", ") + ")");
 
 var konular = JSON.parse(fs.readFileSync(path.join(KOK, "tools", "arac-konulari.json"), "utf8"));
 var rehber = fs.readFileSync(path.join(KOK, "rehber/index.html"), "utf8");

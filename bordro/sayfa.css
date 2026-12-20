@@ -238,7 +238,7 @@ section[aria-labelledby="deney"] { padding-block: 2.5rem 3rem; }
   color: var(--text-muted); border-bottom-color: var(--text);
 }
 .bi-tablo .bi-toplam :is(th, td) { font-weight: 700; border-bottom: 2px solid var(--text); }
-.bi-tablo .bi-toplam .sayi { color: var(--dv-1-ink); }
+.bi-tablo .bi-toplam .sayi { color: var(--text); }
 .bi-adim-bas, .bi-adim { width: 3rem; text-align: center !important; padding-right: 0 !important; }
 .bi-adim a {
   display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%;

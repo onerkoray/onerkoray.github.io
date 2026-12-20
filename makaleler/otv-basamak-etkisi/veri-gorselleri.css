@@ -62,7 +62,7 @@
 }
 
 .otv-fiyat--alt { color: var(--dv-1); }
-.otv-fiyat--ust { color: var(--dv-2); }
+.otv-fiyat--ust { color: var(--dv-2-ink); }
 
 .otv-not {
   font-size: var(--step--1);
@@ -89,7 +89,7 @@
   font-size: var(--step-0);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--dv-2);
+  color: var(--dv-2-ink);
 }
 
 .otv-bosluk-not {
@@ -124,8 +124,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-.otv-ters-oran--yuksek { color: var(--dv-2); }
-.otv-ters-oran--dusuk { color: var(--dv-1); }
+.otv-ters-oran--yuksek { color: var(--dv-2-ink); }
+.otv-ters-oran--dusuk { color: var(--dv-1-ink); }
 
 .otv-ters-fiyat {
   font-size: var(--step-1);

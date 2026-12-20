@@ -161,6 +161,7 @@
     function y(v) { return ALT - (v - enAz) / aralik * (ALT - UST); }
     var d = "";
     A.forEach(function (a, i) {
+      cizim.querySelectorAll(".na-bolge")[i].setAttribute("aria-label", a.ayAdi + " net maaş " + tl(a.net) + " TL");
       var yy = y(a.net).toFixed(1), x0 = (SOL + (SAG - SOL) * i / 12).toFixed(1), x1 = (SOL + (SAG - SOL) * (i + 1) / 12).toFixed(1);
       d += (i ? " L" : "M") + x0 + " " + yy + " L" + x1 + " " + yy;
       noktalar[i].setAttribute("cy", yy);

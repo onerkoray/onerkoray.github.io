@@ -15,6 +15,7 @@
  *
  * Kullanım: node scripts/publish.mjs [--quick]   (--quick: arama dizini yok)
  */
+import {paketle} from "./paketle.mjs";
 import {rmSync,readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync,copyFileSync,statSync} from 'node:fs';
 import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -52,6 +53,7 @@ function kopyala(dir=''){
  }
 }
 kopyala();
+paketle(out);
 
 verifyPanels(feed);
 writePanelFiles(put);

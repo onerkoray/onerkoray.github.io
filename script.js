@@ -437,3 +437,54 @@
     });
   });
 })();
+
+/* Yalnızca taşan tablo, grafik ve kod alanlarını sekme sırasına ekle. */
+(function () {
+  var selector = ".table-scroll, .table-wrap, .tablo-genis, .kira-tablo-kap, pre, " +
+    ".grafik-kap, .ed-grafik-kap, .sk-sarmal, .ih-sarmal, .bt-sarmal, .ss-kaydir, " +
+    ".kl-tablo, .fi-duyarlilik, .na-omur, .ke-katki";
+  var managed = new WeakSet();
+  function update(box) {
+    if (box.hasAttribute("tabindex") && !managed.has(box)) return;
+    var style = getComputedStyle(box);
+    var x = box.scrollWidth > box.clientWidth && /auto|scroll/.test(style.overflowX);
+    var y = box.scrollHeight > box.clientHeight && /auto|scroll/.test(style.overflowY);
+    if ((x || y) && box.clientWidth) {
+      managed.add(box);
+      box.tabIndex = 0;
+    } else if (managed.has(box)) {
+      box.removeAttribute("tabindex");
+      managed.delete(box);
+    }
+  }
+  var observer = window.ResizeObserver && new ResizeObserver(function (entries) {
+    entries.forEach(function (entry) { update(entry.target); });
+  });
+  function scan() {
+    document.querySelectorAll(selector).forEach(function (box) {
+      update(box);
+      if (observer) observer.observe(box);
+    });
+  }
+  scan();
+  window.addEventListener("load", scan, { once: true });
+})();
+
+// Dizin kapakları yalnızca görünür alana yaklaşınca indirilir.
+(function () {
+  var covers = document.querySelectorAll("img[data-cover]");
+  function load(image) {
+    image.src = image.dataset.cover;
+    image.removeAttribute("data-cover");
+  }
+  if (!covers.length) return;
+  if (!window.IntersectionObserver) return covers.forEach(load);
+  var observer = new IntersectionObserver(function (items) {
+    items.forEach(function (item) {
+      if (!item.isIntersecting) return;
+      observer.unobserve(item.target);
+      load(item.target);
+    });
+  }, {rootMargin: "160px"});
+  covers.forEach(function (image) { observer.observe(image); });
+})();

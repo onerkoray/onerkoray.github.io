@@ -1,20 +1,10 @@
 /* =========================================================================
    Koray Öner — kişisel sayfa · style.css
    ========================================================================= */
-/* font-display: optional. Yazı tipi ilk boyamaya (yaklaşık 100 ms) yetişirse
-   baştan kullanılır, yetişmezse o sayfada ölçüye ayarlı yedek kalır ve
-   sonradan değişmez. swap ile yazı tipi geç gelince satır sonları değişip
-   başlıktaki künye satırı 24 px kayıyordu (GitHub'daki yavaş makinede CLS
-   0,10-0,28, 19 Aralık 2026). Dosya önbelleğe girdiği için sonraki sayfalar
-   Inter ile açılır. */
-@font-face { font-family: Inter; font-weight: 100 900; font-display: optional; src: url(/yazi/inter-latin-wght-normal.woff2) format("woff2");
+@font-face { font-family: Inter; font-weight: 100 900; font-display: optional; src: url(/yazi/inter-tr.woff2) format("woff2");
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: Inter; font-weight: 100 900; font-display: optional; src: url(/yazi/inter-latin-ext-wght-normal.woff2) format("woff2");
+@font-face { font-family: Inter; font-weight: 100 900; font-display: optional; src: url(/yazi/inter-ext-tr.woff2) format("woff2");
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
-/* Inter gelene kadar onun ölçülerine ayarlı yedek (Arial/Liberation Sans).
-   Yedekle Inter'in satır boyu ve harf genişliği aynı kalır; yazı tipi
-   değişince satırlar kırılmaz, içerik yerinden oynamaz (CLS). Değerler Inter'in
-   kendi ölçülerinden: ascent 0,969, descent 0,242 → %107,4 ile ölçeklenmiş. */
 @font-face { font-family: "Inter Yedek"; font-weight: 100 549; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans");
   size-adjust: 104.23%; ascent-override: 92.94%; descent-override: 23.24%; line-gap-override: 0%; }
 @font-face { font-family: "Inter Yedek"; font-weight: 550 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
@@ -25,19 +15,15 @@
   size-adjust: 93.57%; ascent-override: 103.53%; descent-override: 25.88%; line-gap-override: 0%; }
 @font-face { font-family: "Inter Yedek 2"; font-weight: 550 900; src: local("DejaVu Sans Bold"), local("DejaVuSans-Bold");
   size-adjust: 85.88%; ascent-override: 112.8%; descent-override: 28.2%; line-gap-override: 0%; }
-/* JetBrains Mono gelene kadar aynı karakter genişliğinde (0,6 em) yedek.
-   Çipler, iz ve tarihler bu yazı tipinde; yedek daha genişse satır kırılıp
-   yazı tipi gelince geri toplanıyor, sayfa kayıyordu (19 Aralık 2026).
-   Her yerel yazı tipi kendi genişliğine göre ölçeklenir. */
 @font-face { font-family: "JetBrains Mono Yedek"; src: local("DejaVu Sans Mono"), local("DejaVuSansMono"), local("Menlo"), local("Menlo-Regular");
   size-adjust: 99.66%; ascent-override: 102.35%; descent-override: 30.1%; line-gap-override: 0%; }
 @font-face { font-family: "JetBrains Mono Yedek 2"; src: local("Consolas");
   size-adjust: 109.13%; ascent-override: 93.5%; descent-override: 27.5%; line-gap-override: 0%; }
 @font-face { font-family: "JetBrains Mono Yedek 3"; src: local("Liberation Mono"), local("LiberationMono"), local("Courier New"), local("CourierNewPSMT");
   size-adjust: 100%; ascent-override: 102%; descent-override: 30%; line-gap-override: 0%; }
-@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: optional; src: url(/yazi/jetbrains-mono-latin-wght-normal.woff2) format("woff2");
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: optional; src: url(/yazi/jetbrains-mono-tr.woff2) format("woff2");
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
-@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: optional; src: url(/yazi/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2");
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: optional; src: url(/yazi/jetbrains-mono-ext-tr.woff2) format("woff2");
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
 
 :root {
@@ -153,8 +139,8 @@
      sıfır çizgisi --dv-axis ile çiziliyor. */
   --dv-gain: #44a386;  --dv-loss: #ec6100;
   /* Mürekkep adımları — metin 4,5:1 ister, işaret 3:1. Ayrı tutuldu. */
-  --dv-gain-ink: #157056;  --dv-loss-ink: #b34806;
-  --dv-1-ink: #5171bb;     --dv-2-ink: #b55934;  --dv-3-ink: #19846b;
+  --dv-gain-ink: #157056;  --dv-loss-ink: #953905;
+  --dv-1-ink: #38589c;     --dv-2-ink: #984423;  --dv-3-ink: #116951;
   /* Bağlam ve çerçeve */
   --dv-mute: color-mix(in srgb, var(--text) 26%, transparent);
   --dv-grid: var(--border);
@@ -169,7 +155,7 @@
     /* Koyu zeminde yalnizca MUREKKEP adimlari degisir; isaretler
        (--dv-1..3, gain/loss) iki zeminde de dogrulandi. */
     --dv-gain-ink: #5cbb9d;  --dv-loss-ink: #f5843c;
-    --dv-1-ink: #6284ce;     --dv-2-ink: #c66843;  --dv-3-ink: #379a7f;
+    --dv-1-ink: #91b3ff;     --dv-2-ink: #ffa980;  --dv-3-ink: #63c8a9;
   }
 }
 :root[data-theme="dark"] {
@@ -180,7 +166,7 @@
   /* Koyu zeminde yalnizca MUREKKEP adimlari degisir; isaretler
      (--dv-1..3, gain/loss) iki zeminde de dogrulandi. */
   --dv-gain-ink: #5cbb9d;  --dv-loss-ink: #f5843c;
-  --dv-1-ink: #6284ce;     --dv-2-ink: #c66843;  --dv-3-ink: #379a7f;
+  --dv-1-ink: #91b3ff;     --dv-2-ink: #ffa980;  --dv-3-ink: #63c8a9;
 }
 
 /* Kapaktaki maaş grafiği açık temada da sabit koyu zemin kullanır. */
@@ -220,72 +206,31 @@ a:hover { color: var(--brand); }
 .skip-link:focus { top: .75rem; }
 
 .btn {
-  display: inline-flex; align-items: center; gap: .5rem; font: inherit; font-weight: 600;
-  cursor: pointer; padding: .7rem 1.2rem; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; gap: .5rem; font: inherit;
+  cursor: pointer;
   border: 1px solid transparent; text-decoration: none; transition: background .15s, border-color .15s, transform .12s;
 }
 .btn:active { transform: translateY(1px); }
 .btn-primary { background: var(--brand); color: var(--brand-contrast); }
 .btn-primary:hover { background: var(--brand-strong); color: var(--brand-contrast); }
-.btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+.btn-ghost { color: var(--text); border-color: var(--border); }
 .btn-ghost:hover { border-color: var(--brand); color: var(--brand-strong); }
-
-section { padding: clamp(1.75rem,1.2rem + 1.6vw,2.5rem) 0; }
-.hero { position: relative; overflow: hidden; padding: clamp(1.25rem,1rem + 1vw,2rem) 0 1.25rem; }
+.hero { position: relative; overflow: hidden; }
 .hero-inner { position: relative; z-index: 1; }
 /* Hero başlığındaki vurgulu isim */
 /* Düz marka rengi: 100 pikselde akan gradyan gösteriş olurdu, yeşil burada sinyal. */
 .hero h1 .accent { color: var(--brand-strong); }
-.eyebrow { font-size: var(--step--1); font-weight: 700; color: var(--brand-strong); margin-bottom: 1rem; }
+.eyebrow { font-size: var(--step--1); font-weight: 700; }
 .tool-logo { display: block; width: clamp(52px, 8vw, 64px); height: auto; border-radius: 14px; box-shadow: var(--shadow); margin-bottom: 1rem; }
-.hero h1 { max-width: 11.25em; }
-.lede { font-size: var(--step-1); color: var(--text-muted); max-width: 37.5em; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.lede { color: var(--text-muted); max-width: 37.5em; }
+.hero-actions { display: flex; flex-wrap: wrap; }
 
 .about { background: var(--surface-2); border-block: 1px solid var(--border); }
 /* Okuma ölçüsü rem ile: 68ch Inter'de 680 px, ama ch yazı tipine bağlı ve
    yedek yazı tipinden Inter'e geçerken sütun genişliği değişiyordu (CLS). */
 .prose { max-width: 42.5rem; margin-inline: auto; }
-
-.section-head { max-width: 37.5em; margin-bottom: 2rem; }
 .section-head p { color: var(--text-muted); margin: 0; }
-.project-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.project-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform .3s cubic-bezier(.22,.61,.36,1), box-shadow .3s ease, border-color .3s ease; }
-.project-card:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--brand) 45%, var(--border)); box-shadow: 0 2px 6px rgba(16,24,20,.08), 0 20px 40px rgba(16,24,20,.14); }
-/* Kart kapagi kurallari KALDIRILDI. Kartlar bir donem 1200x630 paylasim
-   kapaklarini, sonra 600x200 .webp karolari <img> olarak gosteriyordu;
-   gerekce "Google Gorseller sayfada gercekten yer alan gorselleri
-   indeksler" idi. Karolar artik goruntu degil, sayfanin kendi ogesi
-   (live.css icindeki .karo). Sembolun hareket edebilmesinin ve her
-   yogunlukta net kalmasinin bedeli bu: o 27 karo artik Gorseller'e
-   girmiyor. og:image kapaklari degismedi, paylasim onizlemeleri ayni. */
-.project-body h3 a { position: relative; transition: color .2s ease; }
-.project-card:hover .project-body h3 a { color: var(--brand-strong); }
-.project-body { padding: 1.25rem; }
-.project-body h3 { margin-bottom: .5rem; }
-.logo-badge { display: inline-flex; align-items: center; justify-content: center; width: 1.9em; height: 1.9em; margin-right: .1em; border-radius: 9px; background: var(--surface-2, #eef2f1); font-size: .85em; line-height: 1; vertical-align: -.35em; box-shadow: var(--shadow); color: var(--brand); }
-.logo-badge svg { display: block; width: 1.1em; height: 1.1em; }
-.project-body h3 a { text-decoration: none; }
-.project-links { color: var(--text-muted); font-size: var(--step--1); margin-bottom: 0; }
-.project-card--soon { border-style: dashed; box-shadow: none; background: var(--surface-2); }
-
-/* ------------------------------------------------------------------ portre
-   Hakkımda ve künye portresi: paspartulu bir sergi montajı.
-
-   İLK DENEMEDE YANLIŞ DİLİ KONUŞTU. 18 piksellik yuvarlak köşe, yumuşak
-   gölge ve hover'da yaylanma yazılmıştı; yani aşağıdaki editoryal katmanın
-   sitenin geri kalanından bilerek söktüğü "arkadaş canlısı SaaS kartı"
-   görünümü. Çerçeve yuvarlak, içindeki fotoğraf 2 piksel köşeliydi --
-   katman img'yi eziyor, çerçeveyi ezmiyordu. Çözüm, katmanla dövüşmek
-   değil aynı dili konuşmak: keskin köşe, gölge yok, kılcal çizgi.
-
-   ETKİLEŞİM BİR ÖDÜL DEĞİL, BİR KATMAN. Duruşta siyah-beyaz ve sessiz;
-   imleç üzerine gelince fotoğraf renklenir, kılcal çizgi markaya döner ve
-   köşelerde tescil işaretleri belirir. Yaylanma ya da gölge yok -- hareket
-   yerine DEĞER değişiyor.
-
-   DOKUNMATİKTE İYİ HÂL VARSAYILAN. Telefonda hover diye bir şey yok;
-   etkileşimi süs sanıp iyi hâli çoğunluktan saklamak olurdu. */
+.project-card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
 .portre {
   float: right; margin: .25rem 0 1.25rem 1.75rem;
   inline-size: 300px; max-inline-size: 100%;
@@ -361,17 +306,6 @@ section { padding: clamp(1.75rem,1.2rem + 1.6vw,2.5rem) 0; }
   .portre-cerceve, .portre-cerceve img,
   .portre-cerceve::before, .portre-cerceve::after { transition: none; }
 }
-
-
-/* ------------------------------------------------------------------ künye
-   Hakkımda sayfası ve ana sayfa künyesi.
-
-   ROZET BULUTU KALDIRILDI (13 Kasım 2026). "Frontend Geliştirme",
-   "Teknik SEO" gibi hap rozetleri ve 16 bağlantılık hap listesi bir
-   özgeçmiş şablonu gibi okunuyordu: her öğe aynı ağırlıkta, hiçbiri neyle
-   kanıtlandığını söylemiyordu. Yerine tanım listeleri geldi: solda mono
-   etiket, sağda ne olduğu ve nerede görüldüğü. Kart yok; ayrım kılcal
-   çizgiyle, portredeki sergi montajıyla aynı dil. */
 .kunye {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
   column-gap: 1.5rem; margin: 1.75rem 0 0; padding: 0;
@@ -479,8 +413,6 @@ section { padding: clamp(1.75rem,1.2rem + 1.6vw,2.5rem) 0; }
 /* Scroll ile ortaya çıkma animasyonu */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.22,1,.36,1); transition-delay: var(--reveal-delay, 0ms); }
 .reveal.is-visible { opacity: 1; transform: none; }
-.project-grid .project-card:nth-child(3n+2) { --reveal-delay: 90ms; }
-.project-grid .project-card:nth-child(3n+3) { --reveal-delay: 180ms; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -490,11 +422,8 @@ section { padding: clamp(1.75rem,1.2rem + 1.6vw,2.5rem) 0; }
 /* =========================================================================
    Renk paleti seçici (header)
    ========================================================================= */
-.palette { position: relative; }
 /* Düğme seçili rengi gösterir; gökkuşağı çarkı yerine tek, düz nokta. */
-.palette-dot {
-  width: 13px; height: 13px; border-radius: 50%; flex: none;
-  background: var(--accent);
+.palette-dot { flex: none;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent);
 }
 /* display:flex, UA'nin [hidden] kuralini eziyordu: acilir kutu her sayfada
@@ -519,48 +448,30 @@ section { padding: clamp(1.75rem,1.2rem + 1.6vw,2.5rem) 0; }
    Rozetler: Ücretsiz · Üyeliksiz · Reklamsız
    ========================================================================= */
 .badges { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 1rem 0 0; padding: 0; }
-.badges li, .card-badges span {
+.badges li {
   display: inline-flex; align-items: center; gap: .3rem;
   background: color-mix(in srgb, var(--brand) 10%, var(--surface));
   border: 1px solid color-mix(in srgb, var(--brand) 30%, var(--border));
   color: var(--brand-strong); border-radius: 999px;
   padding: .3rem .8rem; font-size: var(--step--1); font-weight: 700;
 }
-.badges li::before, .card-badges span::before { content: "✓"; font-weight: 800; }
-.card-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 .75rem; }
+.badges li::before { content: "✓"; font-weight: 800; }
 /* Arac kartinin alt satiri: aracin en son ne zaman ozlu bicimde
    guncellendigi. tools/arac-guncelleme.py yaziyor; elle duzenlenmez. */
 .card-updated { margin: .7rem 0 0; font-size: .8rem; color: var(--text-muted); }
 .card-updated time { font-variant-numeric: tabular-nums; }
-.card-badges span { padding: .15rem .6rem; font-size: .8rem; }
 
 /* =========================================================================
    Araç dizini: arama + kategori filtreleri
    ========================================================================= */
-.tool-search {
-  display: flex; align-items: center; gap: .6rem; margin: 1.25rem 0 1rem;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
-  padding: .35rem .5rem .35rem 1.1rem; max-width: 480px;
-  transition: border-color .15s ease, box-shadow .15s ease;
-}
-.tool-search:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 20%, transparent); }
-.tool-search svg { flex: none; width: 18px; height: 18px; color: var(--text-muted); }
-.tool-search input {
-  flex: 1; font: inherit; border: 0; background: transparent; color: var(--text);
-  padding: .45rem 0; min-width: 0;
-}
-.tool-search input:focus { outline: none; }
-.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.5rem; }
+.chips { display: flex; flex-wrap: wrap; margin: 0 0 1.5rem; }
 .chip {
-  font: inherit; font-size: var(--step--1); font-weight: 600; cursor: pointer;
-  padding: .45rem 1rem; border-radius: 999px;
-  border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+  font: inherit; font-size: var(--step--1); cursor: pointer;
   transition: border-color .15s, color .15s, background .15s;
 }
-.chip:hover { color: var(--text); border-color: var(--brand); }
-.chip[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--brand-contrast); }
+.chip:hover { border-color: var(--brand); }
+.chip[aria-pressed="true"] { border-color: var(--brand); }
 .project-card.is-hidden { display: none; }
-.no-results { color: var(--text-muted); padding: 1rem 0; }
 
 /* =========================================================================
    Yazdırma / PDF raporu — yüksek kaliteli rapor çıktısı
@@ -603,11 +514,6 @@ section { padding: clamp(1.75rem,1.2rem + 1.6vw,2.5rem) 0; }
 /* ================= Araç sayfaları: net alanlar, divider'lar, accent ================= */
 /* Bölümler net bantlara ayrılır (düz sayfa yerine belirgin alanlar) */
 .calc { border-top: 1px solid var(--border); }
-/* Araçlar ilk sonucu sayfa açılır açılmaz hesaplar; ilk boyamada ise sonuç
-   alanı henüz boştur. Hesap bölümü ekranın büyük kısmını baştan ayırır,
-   altındaki yazı ilk boyamada görünmez ve sonuç gelince yerinden oynamaz
-   (CLS). Başlıksız gömülü mod çerçeveleri hariç: orada yükseklik içerikten
-   gelir, ekran boyuna bağlanırsa çerçeve kendini büyütür. */
 body:has(> .site-header) #hesapla.calc { min-height: calc(100svh - 12rem); }
 .content { border-top: 1px solid var(--border); }
 .faq { background: var(--surface); border-block: 1px solid var(--border); }
@@ -621,8 +527,6 @@ body:has(> .site-header) #hesapla.calc { min-height: calc(100svh - 12rem); }
 }
 
 /* İçerik başlıklarına accent'e bağlı ince üst çizgi (palet değişince renk değişir) */
-.content .prose h2, .faq .prose > h2 {
-}
 
 /* Birincil sonuç kartı accent ile vurgulanır → renk paleti gözle görülür çalışır */
 .sum-grid .sum-card:first-child {
@@ -632,12 +536,6 @@ body:has(> .site-header) #hesapla.calc { min-height: calc(100svh - 12rem); }
 .sum-grid .sum-card:first-child .sum-value { color: var(--brand-strong); }
 
 /* Formül kutusuna accent kenar */
-.formula { border-left: 3px solid var(--brand); }
-
-/* Araç ipucu ve durum notu. 7 araç kullanıyor ama kural yalnızca
-   beyanname'nin kendi dosyasındaydı: diğer 6 sayfada not gövde metni
-   boyutunda çıkıyordu. Yerel kural (beyanname) sonra yüklendiği için
-   onu ezmez. */
 .muted-note { font-size: var(--step--1); line-height: 1.5; color: var(--text-muted); }
 
 /* Görsel gizli (erişilebilirlik) — TANIMSIZDI: gizli başlıklar/altyazılar büyük görünüyordu */
@@ -669,24 +567,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline-offset: 1px;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 14%, transparent);
 }
-
-
-/* Paragraflar sola yaslı, sağı serbest.
-   Önceden iki yana yaslıydı (justify). Tarayıcıların satır içi boşluk dağıtımı
-   Türkçe'de nehir boşlukları üretiyordu; ekranda kelime araları gözle görülür
-   biçimde açılıyordu. text-wrap: pretty son satırın tek kelime kalmasını
-   engeller, heceleme uzun kelimeleri böler. */
-.prose p, .project-body > p:not(.card-badges):not(.project-links), .lede {
+.prose p, .lede {
   text-align: left;
   hyphens: auto; -webkit-hyphens: auto;
   text-wrap: pretty;
 }
 
 /* ---------- Breadcrumb (site geneli; araç sayfaları kendi CSS'inde de tanımlar) ---------- */
-/* Tek satır: iz JetBrains Mono ile yazılır ve yedek eş aralıklı yazı tipi
-   daha geniştir. Telefonda iz yazı tipi gelmeden iki satıra kırılıp
-   gelince tek satıra iniyor, altındaki her şeyi 21 px kaydırıyordu
-   (CLS 0,25, 19 Aralık 2026). Sığmayan son öğe üç noktayla kısalır. */
 .breadcrumb { padding-top: 1.25rem; font-size: var(--step--1); color: var(--text-muted);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .breadcrumb a { color: var(--text-muted); }
@@ -755,24 +642,6 @@ summary { min-height: 24px; }
 
 /* ---------- Makaleler ---------- */
 .articles { border-top: 1px solid var(--border); }
-.article-grid {
-  list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-}
-.article-card {
-  background: var(--surface); border: 1px solid var(--border);
-  border-left: 4px solid var(--brand); border-radius: var(--radius-sm);
-  padding: 1.25rem 1.5rem;
-}
-.article-card h3 { margin: 0 0 .6rem; font-size: var(--step-1); line-height: 1.3; }
-.article-card p { margin: 0 0 .75rem; color: var(--text-muted); }
-.article-card > :last-child { margin-bottom: 0; }
-.article-card--soon { border-left-style: dashed; background: var(--surface-2); }
-.article-meta {
-  display: flex; flex-wrap: wrap; gap: .5rem;
-  font-size: var(--step--1); color: var(--text-muted);
-}
-.hero-inner .article-meta { margin-top: 1rem; }
 
 /* Metin ağırlıklı tablolarda sağa yaslama okunmuyor: sola çek */
 .data-table--text th, .data-table--text td { text-align: left; white-space: normal; vertical-align: top; }
@@ -843,13 +712,11 @@ pre.code-block code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas
   padding: 22px 24px;
   border: 1px solid var(--border, rgba(127,127,127,.2));
   border-radius: 14px;
-  background: var(--surface, rgba(127,127,127,.04));
 }
 .method-portrait {
   flex: 0 0 auto;
   width: 84px;
   height: 84px;
-  border-radius: 50%;
   object-fit: cover;
   filter: grayscale(1);
 }
@@ -884,50 +751,26 @@ pre.code-block code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas
 .about > .wrap > h2:first-child::before,
 .contact > .wrap > h2:first-child::before {
   content: "";
-  display: block;
   width: 34px; height: 3px;
   margin-bottom: .9rem;
   border-radius: 99px;
   background: var(--brand);
   opacity: .85;
 }
-
-/* ---- Kart etkileşimi: daha kısıtlı kalkış, daha net kenar ----
-   Önceki hâli 6px yaylanmalı bir sıçramaydı; modern arayüzlerde hareket
-   daha küçük, geçiş daha yumuşak olur. */
-.project-card {
-  transition: transform .28s cubic-bezier(.22,.61,.36,1),
-              box-shadow .28s ease, border-color .28s ease;
-}
-.project-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 1px 2px rgba(16,24,20,.06), 0 12px 28px rgba(16,24,20,.10);
-}
 /* Kartın üst kenarında marka rengi bir çizgi, üzerine gelince soldan büyür */
 .project-card::after {
   content: "";
-  position: absolute; left: 0; top: 0; height: 2px; width: 100%;
+  position: absolute; left: 0; top: 0; width: 100%;
   background: var(--brand);
   transform: scaleX(0); transform-origin: left;
   transition: transform .32s cubic-bezier(.22,.61,.36,1);
   z-index: 2;
 }
 .project-card:hover::after, .project-card:focus-within::after { transform: scaleX(1); }
-.project-card--soon::after { display: none; }
 
 /* ---- Bağlantı okları: yerinde duran ok, üzerine gelince ilerler ----
    Yalnızca kartın birincil bağlantısına uygulanır; ikincil bağlantılara da
    eklenince satır ok kalabalığına dönüşüyordu. */
-.project-links a:first-child::after,
-.article-meta > a:first-child::after {
-  content: "→";
-  display: inline-block;
-  margin-left: .32em;
-  transition: transform .22s cubic-bezier(.22,.61,.36,1);
-}
-.project-card:hover .project-links a:first-child::after,
-.project-links a:first-child:hover::after,
-.article-card:hover .article-meta > a:first-child::after { transform: translateX(4px); }
 
 /* ---- Rakamlar: hesaplama sitesinde sayılar hizalı okunmalı ---- */
 .sum-value, .right-amount, .tl-amount, table.payroll td, table.payroll th {
@@ -936,27 +779,10 @@ pre.code-block code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas
 
 /* ---- Hareket tercihi: azaltılmış hareket isteyene sadece renk kalır ---- */
 @media (prefers-reduced-motion: reduce) {
-  .project-card, .project-card::after,
-  .project-links a:first-child::after, .article-meta > a:first-child::after { transition: none; }
+  .project-card, .project-card::after { transition: none; }
   .project-card:hover { transform: none; }
   .project-card::after { transform: scaleX(1); opacity: .35; }
 }
-
-/* =========================================================================
-   Hareket katmanı
-   -------------------------------------------------------------------------
-   Sorun: kaydırmada belirme yalnızca ana sayfada vardı (38 öğe). Diğer 71
-   sayfada tek bir hareket yoktu; ana sayfa yaşarken araç ve yazı sayfaları
-   taş gibi duruyordu. Bu tutarsızlık "yarım kalmış" izlenimi veriyordu.
-
-   .hrk sınıfını CSS değil JS atar. Script çalışmazsa hiçbir şey gizlenmez —
-   sayfa hareketsiz ama eksiksiz görünür. (Ana sayfadaki eski .reveal sınıfı
-   markup'ta yazılı olduğu için bu güvenceye sahip değildi; oraya <noscript>
-   geçersiz kılması eklendi.)
-
-   Ölçü: yalnızca YAPISAL bloklar ve görsel öğeler belirir. Yazı gövdesindeki
-   paragraflar belirmez — okumayı böler ve ucuz durur.
-   ========================================================================= */
 .hrk {
   opacity: 0;
   transform: translateY(18px);
@@ -988,12 +814,6 @@ pre.code-block code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas
   .js-hrk .ed-rule::after { transform: scaleX(1) !important; }
   .okuma-cubugu { transition: none; }
 }
-
-/* Sonuç güncellendiğinde nabız — hesap makinesi sitesinde en anlamlı hareket
-   bu: kullanıcı girdiyi değiştirdiğinde çıktının YENİLENDİĞİNİ görüyor.
-   Halka kullanılıyor (arka plan değil): .result kendi zeminini taşıyabiliyor
-   ve arka planı canlandırmak onunla çakışırdı. live.css'teki livePulse ile
-   aynı dil. */
 @keyframes sonucNabiz {
   0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 42%, transparent); }
   70%  { box-shadow: 0 0 0 9px color-mix(in srgb, var(--brand) 0%, transparent); }
@@ -1009,36 +829,10 @@ button:active:not(:disabled),
   .sonuc-nabiz { animation: none; }
   button:active:not(:disabled), .btn:active:not(:disabled) { transform: none; }
 }
-
-/* Seçim kutusu, en uzun seçeneğinin genişliğine göre boyutlanır. Kıdem
-   tazminatı sayfasındaki "Otomatik — çıkış ayının kümülatif matrahına göre"
-   seçeneği kutuyu 470 pikselde tutuyor ve 375 piksellik ekranda sayfayı
-   132 piksel yatay kaydırılabilir hâle getiriyordu. Ölçüm: 390px genişlikte
-   iframe içinde documentElement.scrollWidth = 507, clientWidth = 375. */
 select { max-width: 100%; }
-
-/* =========================================================================
-   Diyagram katmanı — tools/diyagram.js tarafından üretilen SVG şemalar
-   -------------------------------------------------------------------------
-   Renkler CSS değişkenlerinden okunur, böylece açık/koyu temaya kendiliğinden
-   uyar; SVG'nin içine sabit renk yazılmaz.
-
-   Dar ekran: şema küçültülmez, KAYDIRILIR. viewBox ile ölçeklemek 375 pikselde
-   yazıyı 5 piksele indiriyordu. Sitenin geniş tablolarında zaten kullanılan
-   kalıp burada da uygulanıyor (kaydırma kabı + min-width).
-   ========================================================================= */
-.diyagram-kap {
-  overflow-x: auto;
-  margin: 1.75rem 0 .5rem;
-  padding-bottom: .35rem;
-}
 /* Şema, okuma ölçüsünden (68ch) geniştir; tablolarda olduğu gibi ölçüyü
    aşıp sayfa genişliğini kullanır. Aksi halde prose sütununa sıkışıp
    sağdan kırpılıyordu. */
-.prose > .diyagram-kap {
-  --en: min(100vw - var(--sol, 0px) - 3.5rem, 1120px);
-  width: var(--en); margin-inline: calc(50% - var(--en) / 2);
-}
 .diyagram {
   display: block;
   height: auto;
@@ -1052,82 +846,19 @@ select { max-width: 100%; }
   stroke-linecap: round;
 }
 .diyagram .dg-nokta { fill: var(--brand); }
-.diyagram .dg-ikon,
-.diyagram .dg-marka {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
 
 /* Merkez madalyon: kesikli dış halka + dolu çekirdek + marka işareti */
-.diyagram .dg-halka {
-  fill: none;
-  stroke: color-mix(in srgb, var(--brand) 32%, transparent);
-  stroke-width: 1.4;
-  stroke-dasharray: 3 7;
-}
-.diyagram .dg-cekirdek { fill: var(--brand); }
-.diyagram .dg-marka { color: var(--brand-contrast, #fff); stroke-width: 2.1; }
 /* Ad ve sürüm dairenin ALTINDA, sayfa zemininde duruyor; bu yüzden marka
    kontrastı değil normal mürekkep rengi kullanılıyor. */
-.diyagram .dg-hub-yazi { fill: var(--text); font: 700 16px/1 inherit; }
-.diyagram .dg-hub-alt { fill: var(--text-muted); font: 500 12px/1 inherit; }
 
 /* Dal pili + sayaç rozeti */
-.diyagram .dg-dal rect {
-  fill: color-mix(in srgb, var(--brand) 14%, var(--surface));
-  stroke: color-mix(in srgb, var(--brand) 40%, transparent);
-  stroke-width: 1.2;
-}
-.diyagram .dg-dal { color: var(--brand-strong); }
-.diyagram .dg-dal-yazi { fill: var(--brand-strong); font: 700 14px/1 inherit; }
-.diyagram .dg-sayac { fill: var(--brand); }
-.diyagram .dg-sayac-yazi { fill: var(--brand-contrast, #fff); font: 700 12px/1 inherit; }
 
 /* Yaprak kartları */
-.diyagram .dg-kart rect {
-  fill: var(--surface);
-  stroke: var(--border);
-  stroke-width: 1.1;
-}
-.diyagram .dg-kart { color: var(--brand); }
-.diyagram .dg-kart-yazi { fill: var(--text); font: 650 13px/1 inherit; }
-.diyagram .dg-kart-alt { fill: var(--text-muted); font: 400 11.5px/1 inherit; }
 
 /* Koyu temada marka rengi açıldığından üstündeki yazı koyu mürekkebe döner. */
-:root[data-theme="dark"] .diyagram .dg-sayac-yazi { fill: #0b0d10; }
-:root[data-theme="dark"] .diyagram .dg-marka { color: #0b0d10; }
-@media (prefers-color-scheme: dark) {
-  :root[data-theme="auto"] .diyagram .dg-sayac-yazi { fill: #0b0d10; }
-  :root[data-theme="auto"] .diyagram .dg-marka { color: #0b0d10; }
-}
-
-/* =========================================================================
-   EDİTORYAL KATMAN
-   -------------------------------------------------------------------------
-   Sitenin İÇERİĞİ zaten editoryal ve teknik (açık çekirdekler, 782 test,
-   metodoloji yazıları). GÖRSEL DİLİ ise "arkadaş canlısı SaaS" idi: yuvarlak
-   kart, yumuşak gölge, yaylanan hover, blurlu gradient bloblar, her yerde
-   pill. Sorun tasarımın kötü olması değil, içerik hakkında YANLIŞ ŞEY
-   SÖYLEMESİYDİ. Bu katman o farkı kapatıyor.
-
-   NEDEN TEK BLOK: aynı işi yapmanın iki yolu vardı — yukarıdaki 40 küsur
-   kuralı tek tek düzenlemek ya da hepsini sonda ezmek. İkincisi seçildi;
-   diff küçük, geri alması tek parça ve mevcut kuralların gerekçe yorumları
-   yerinde kalıyor.
-
-   KORUNANLAR: sıcak kâğıt zemin, yeşil marka, logo işareti, tema anahtarı,
-   4 aksan paleti, dark mode, erişilebilirlik katmanı, araç sayfası düzeni.
-   ========================================================================= */
 
 /* ---- 1. Tipografi: başlık bir arayüz etiketi değil, bir ifade ---- */
 h1, h2, h3 { font-family: var(--font-display); font-weight: 600; }
-/* Optik boyutlandırma: harf büyüdükçe aralık ve satır arası SIKILAŞIR.
-   Eskiden her boyutta sabit -.02em vardı; 64 piksellik başlık 16 piksellik
-   gövdeyle aynı aralığı kullanıyordu ve büyütülmüş arayüz yazısı gibi
-   duruyordu. */
 h1 { letter-spacing: var(--tracking-title); line-height: var(--leading-title); text-wrap: balance; }
 h2 { letter-spacing: -.015em; line-height: 1.3; text-wrap: balance; }
 h3 { letter-spacing: -.015em; line-height: 1.25; }
@@ -1135,18 +866,12 @@ h3 { letter-spacing: -.015em; line-height: 1.25; }
   font-size: var(--step-5); max-width: 15em;
   letter-spacing: -.025em; line-height: 1.12; margin-bottom: .5em;
 }
-
-/* ---- 2. Mono metadata katmanı ----
-   Sitenin GERÇEK verileri artık tasarımın parçası. Uydurma etiket yok:
-   araç sayısı, test sayısı, lisans, kategori — hepsi zaten vardı, sadece
-   düz cümlenin içinde saklıydı. */
-.eyebrow, .sec-no, .hero-spec, .card-badges span, .project-links, .breadcrumb, .method-meta dt, .ed-kicker, .chip, .mono-link {
+.eyebrow, .breadcrumb, .method-meta dt, .ed-kicker, .chip {
   font-family: var(--font-body);
   font-size: var(--type-label);
   font-weight: 500;
 }
 .eyebrow { color: var(--text-muted); margin-bottom: 1.4rem; }
-.sec-no { color: var(--text-muted); margin: 0 0 1rem; }
 
 /* ---- 3. Bölüm ritmi: ayırıcı artık zemin değil, boşluk ve hairline ---- */
 section { padding: var(--bolum) 0; }
@@ -1169,8 +894,6 @@ section { padding: var(--bolum) 0; }
   border-color: var(--rule); box-shadow: none;
   transition: background .16s ease-out, border-color .16s ease-out;
 }
-/* Yaylanan kalkış oyuncu okunur, premium değil. Yerine sakin bir zemin
-   kayması ve kenarın koyulaşması. */
 .project-card:hover {
   transform: none; box-shadow: none;
   background: var(--surface-2);
@@ -1179,34 +902,16 @@ section { padding: var(--bolum) 0; }
 .project-card::after { height: 1px; }
 .project-card, .panel { box-shadow: none; }
 .panel:focus-within { box-shadow: none; }
-/* Koyu temadaki yeşil neon hale kaldırıldı: yapay zekâ girişimi dili,
-   editoryal dille doğrudan çelişiyordu. */
 :root[data-theme="dark"] { --shadow: none; }
 :root[data-theme="dark"] .project-card,
 :root[data-theme="dark"] .panel,
 :root[data-theme="dark"] .project-card:hover { box-shadow: none; }
 @media (prefers-color-scheme: dark) {
   :root[data-theme="auto"] { --shadow: none; }
-  :root[data-theme="auto"] .project-card,
-  :root[data-theme="auto"] .panel,
 }
 .karo { border-radius: 0; }
-/* Rozetler pill olmaktan çıkıp künye satırına döndü. */
-.card-badges { gap: 0; margin-bottom: 1rem; }
-.card-badges span {
-  background: none; border: 0; border-radius: 0; color: var(--text-muted);
-  border-inline-end: 1px solid var(--rule);
-  padding: 0 .7rem 0 0; margin-inline-end: .7rem;
-}
-.card-badges span::before { content: none; }
-.card-badges span:last-child { border-inline-end: 0; }
-
-/* ---- 5. Pill sıfırlama ---- */
-.badges li, .social-list a, .theme-toggle,
-.tool-search, .palette-pop, .tech-tags li { border-radius: var(--radius); }
+.badges li, .social-list a, .theme-toggle, .palette-pop, .tech-tags li { border-radius: var(--radius); }
 .site-header.is-scrolled { box-shadow: none; }
-/* Filtreler: dolu yeşil pill sayfanın en yüksek kontrastlı öğesiydi —
-   bir filtrenin araçlardan baskın olması hiyerarşiyi ters çeviriyordu. */
 .chips { gap: .3rem 1.5rem; margin-bottom: 2rem; }
 .chip {
   background: none; border: 0; border-radius: 0;
@@ -1221,48 +926,18 @@ section { padding: var(--bolum) 0; }
 
 /* ---- 6. Butonlar (ölçü bölüm 18'de) ---- */
 .btn-ghost { background: none; }
-.mono-link {
-  color: var(--text); text-decoration: none;
-  border-bottom: 1px solid var(--rule); padding-bottom: .25rem;
-  transition: border-color .16s ease-out, color .16s ease-out;
-}
-.mono-link:hover { color: var(--brand-strong); border-bottom-color: var(--brand); }
 
 /* ---- 7. Hero: karakter artık arka plandan değil, tipografiden ---- */
 .hero { padding: clamp(1.25rem,1rem + 1vw,2rem) 0 1.25rem; }
 .hero-actions { margin-top: 1.25rem; gap: .6rem; align-items: center; }
-/* Künye şeridi: sitenin gerçek sayıları. Hiçbiri süs değil — araç sayısı
-   karttan, test sayısı paketlenen çekirdekten geliyor. "Takip yok" gibi bir
-   iddia BİLEREK yazılmadı: sayfada Google Analytics var, o cümle yanlış
-   olurdu. Yazılanların hepsi doğrulanabilir. */
-.hero-spec {
-  display: flex; flex-wrap: wrap; gap: .45rem 0;
-  margin: 2.4rem 0 0; padding-top: 1rem;
-  border-top: 1px solid var(--rule); color: var(--text-muted);
-}
-.hero-spec span {
-  padding-inline-end: 1.1rem; margin-inline-end: 1.1rem;
-  border-inline-end: 1px solid var(--rule);
-}
-.hero-spec span:last-child { padding-inline-end: 0; margin-inline-end: 0; border-inline-end: 0; }
-/* Dar ekranda şerit iki satıra sarıyor ve satır sonunda boşta bir ayraç
-   kalıyordu (360px'te ölçüldü: "…Üyeliksiz |" / "Reklamsız | MIT lisansı").
-   Sarma noktası önceden bilinemeyeceği için ayraç değil boşluk kullanılıyor;
-   masaüstünde şerit tek satıra sığdığı için orada ayraçlar kalıyor. */
-@media (max-width: 620px) {
-  .hero-spec { gap: .5rem 1.3rem; }
-  .hero-spec span { border-inline-end: 0; padding-inline-end: 0; margin-inline-end: 0; }
-}
 
 /* ---- 8. Renk disiplini: yeşil dekorasyon değil, sinyal ---- */
-.article-card, .legal-note, .sources {
+.legal-note, .sources {
   border-left-width: 1px; border-left-color: var(--rule); background: none;
 }
 .formula { border-left: 1px solid var(--rule); }
 .method-card { background: none; border-color: var(--rule); }
 .method-portrait { border-radius: var(--radius); }
-
-/* ---- 9. Köşe sıfırlama (token kullanmayan yerler) ---- */
 .tool-logo, pre.code-block,
 .method-card { border-radius: var(--radius); }
 
@@ -1273,162 +948,13 @@ section { padding: var(--bolum) 0; }
 }
 /* Marka adındaki renk dalgası kontrastı ölçülmüş bir marka imzasıdır.
    Simgenin hafif hareketi kendi SVG dosyasındadır. */
-
-.project-links a:first-child::after,
-.article-meta > a:first-child::after { transition: transform .16s ease-out; }
-
-/* ---- 12. Cila: redesign sonrası kalan üç tutarsızlık ---- */
-
-/* 12.1 KARO BANDI SAKİNLEŞTİ.
-   Gradyanlar kötü değildi; BAĞLAMLARI kayboldu. Yuvarlak kartlar, gölgeler
-   ve renkli pill'ler arasında normal duruyorlardı — etraflarındaki her şey
-   susunca sayfanın en yüksek sesli öğesi oldular ve kartın başlığından daha
-   çok dikkat çekiyorlardı.
-
-   Kategori mantığına DOKUNULMADI: renkler live.css'te --k1/--k2 olarak
-   tanımlı ve öyle kalıyor, üç kategori hâlâ birbirinden ayrışıyor. Değişen
-   iki şey var, ikisi de ses düzeyi:
-     - doygunluk %62'ye iniyor (ton korunur, çığlık gider),
-     - bant inceliyor, yani renkli ALAN küçülüyor — görsel ağırlığın asıl
-       kaynağı doygunluk değil alandı.
-   İkon ve iç çubuk cqw ile GENİŞLİĞE göre boyutlandığı için bant incelince
-   küçülmüyorlar; taşma riski yok. */
-/* :root ÖNEKİ ZORUNLU. live.css bu dosyadan SONRA yükleniyor; eşit
-   özgüllükteki bir kural sessizce eziliyor. İlk denemede filter tuttu
-   (live.css'te yok, çakışma yok) ama aspect-ratio tutmadı — ekran
-   görüntüsünde yakalandı. */
 :root .karo { aspect-ratio: 4.2 / 1; filter: saturate(.62); }
 :root .karo::before { opacity: .16; }   /* nokta dokusu bir tık geri çekildi */
-
-/* 12.2 HERO-QUICK KUTUDAN ÇIKTI.
-   Site kutudan hairline'a geçmişti, bu panel geçmemişti: kendi zemini,
-   bulanıklığı ve kenarlığıyla geçmiş tasarımdan kalmış gibi duruyordu.
-   İçerik, sıralama ve bağlantılar aynı — değişen yalnızca kabuk. */
 /* Tek sütuna düşen dar ekranda dikey kural anlamsız olurdu; ayırıcı üste
    geçiyor. Kırılma noktası live.css'teki mevcut hero kırılmasıyla aynı. */
-/* =========================================================================
-   13. ARAÇ KARTI BANDI — "technical signature"
-   -------------------------------------------------------------------------
-   Yalnızca kart üstündeki renkli bant ve ikonu ilgilendirir; kart gövdesine,
-   tipografiye, metadata'ya, HTML'e ve live.css'e dokunulmadı. Bütün kurallar
-   :root önekli, çünkü live.css bu dosyadan SONRA yükleniyor.
-   ========================================================================= */
-
-/* 13.1 BANT ARTIK PALETİ TAKİP EDİYOR — asıl işlevsel düzeltme.
-   Kategori renkleri live.css'te SABİT yeşiller olarak yazılıydı (#053b33 vb.).
-   Kullanıcı başlıktan turuncuya ya da güle geçtiğinde site değişiyor, 31 kartın
-   bandı yeşil kalıyordu. Artık üç ton da accent token'larından TÜRETİLİYOR:
-   koyu / orta / açık. Kategori kodlaması korunuyor (üç ton hâlâ ayrışıyor),
-   ama hangi renk ailesinde olduğunu palet söylüyor. Sabit renk eklenmedi;
-   koyu uçlar siyahla karıştırılarak elde ediliyor, böylece her palette
-   çalışıyor ve koyu temada da koyu kalıyor. */
-:root .karo--maas  { --k1: color-mix(in srgb, var(--accent-strong) 70%, black);
-                     --k2: var(--accent); }
-:root .karo--vergi { --k1: color-mix(in srgb, var(--accent-strong) 86%, black);
-                     --k2: var(--accent-bright-2); }
-:root .karo--genel { --k1: color-mix(in srgb, var(--accent-strong) 55%, black);
-                     --k2: color-mix(in srgb, var(--accent) 78%, var(--accent-bright)); }
-:root .karo--finans { --k1: color-mix(in srgb, var(--accent-strong) 62%, black);
-                      --k2: var(--accent-bright); }
-
-/* 13.2 İKON: aynı aile, daha ince kalem.
-   İkonlar zaten tek kaynaktan (card-icons.json) geliyor ve aynı geometrik
-   dili konuşuyor; sorun ölçek ve ağırlıktı — bantta kaba duruyorlardı.
-   stroke-width SVG'de bir sunum niteliği olduğu için CSS onu ezebiliyor;
-   yani ne JSON'a ne HTML'e dokunmak gerekti. Faviconlar 2'de kalıyor, orada
-   16 pikselde ince çizgi kaybolurdu.
-   Boyut %16 küçüldü; dikey ortalama negatif margin ile yapıldığı için o da
-   yarısı kadar güncellendi, yoksa ikon merkezden kayardı. */
-:root .karo-ikon {
-  inline-size: 10.5cqw; block-size: 10.5cqw; margin-block-start: -5.25cqw;
-  opacity: .92;
-  animation: none;                    /* sürekli "nefes" hareketi kaldırıldı */
-  transition: transform .2s ease-out; /* yaylanma (overshoot) yok */
-}
-:root .karo-ikon svg { stroke-width: 1.4; }
-:root .karo::after {                  /* sağdaki sinyal çubuğu ikonla hizalı */
-  height: 10.5cqw;
-  transition: height .2s ease-out, opacity .2s ease-out;
-}
-
-/* 13.3 YÜZEY: "üste yapıştırılmış renkli kutu" değil, kartın içine
-   yerleştirilmiş bir görsel yüzey. Bant içeriden boşluk alıyor ve kendi
-   yarıçapını kazanıyor; kart kare kalıyor, içindeki yüzey yumuşak. Derinlik
-   gölgeyle değil, içeriden tek bir hairline ile veriliyor — editoryal dilde
-   gölge yok. Cam efekti, blur ve pencere denetimleri BİLEREK yok: istenen
-   şey yüzey hissi, pencere taklidi değil. */
-:root .karo {
-  margin: 10px 10px 0;
-  border-radius: 11px;
-  border-block-end: 0;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.11);
-}
-
-/* 13.4 TEKNİK İZ: kıvrımlı ve ton-sur-ton.
-   Çentik deseni cetvel gibiydi ama düzdü; yerini akışkan bir ölçüm izi aldı.
-   İz BEYAZ ve düşük alfa — yani rengini karonun kendisinden alıyor. İki
-   faydası var: beş paletin ve koyu temanın hepsinde tek kural çalışıyor, ve
-   iz hiçbir zaman bandın renginden kopuk olamıyor.
-
-   Eğriler bilerek düzgün sinüs DEĞİL: segment genişlikleri farklı (56/60/
-   60/64), böylece çizim "dalga deseni" değil "ölçülmüş bir iz" gibi okunuyor.
-   Her karo 240 piksellik bir parça döşüyor; parçanın başı ile sonu aynı
-   yükseklikte olduğu için kayma dikişsiz.
-
-   GÖRÜNÜRLÜK: alfa %17. Önceki %5'ti ve fark edilmiyordu — bu sefer
-   görünsün istendi. İkonun %92 opak beyazının yanında hâlâ açık ara geride;
-   hiyerarşi (ikon > ad > metadata > iz) korunuyor. */
-:root .karo::before {
-  inset: 0;
-  opacity: 1;
-  --karo-parca: 240px;
-  background-repeat: repeat-x;
-  background-position: 0 50%;
-  background-size: var(--karo-parca) 100%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60' viewBox='0 0 240 60'%3E%3Cpath d='M0 40 C24 40 30 22 56 22 C82 22 88 42 116 42 C144 42 148 26 176 26 C204 26 212 40 240 40' fill='none' stroke='rgba(255,255,255,0.17)' stroke-width='1.5'/%3E%3Cpath d='M0 50 C24 50 30 34 56 34 C82 34 88 51 116 51 C144 51 148 38 176 38 C204 38 212 50 240 50' fill='none' stroke='rgba(255,255,255,0.09)' stroke-width='1'/%3E%3C/svg%3E");
-  animation: karoSinyal 22s linear infinite;
-}
-/* Kategoriye göre dört iz ailesi — 49 kart tek şablon gibi durmasın diye.
-   Dördü de aynı çizim dilinde: ince, düşük kontrastlı, akışkan.
-   finans, "Vergi & Finans" cop kutusu ikiye ayrilinca eklendi. */
-:root .karo--vergi::before {
-  animation-duration: 26s;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60' viewBox='0 0 240 60'%3E%3Cpath d='M0 30 C34 30 40 46 76 46 C112 46 116 20 152 20 C188 20 196 34 214 34 C226 34 232 30 240 30' fill='none' stroke='rgba(255,255,255,0.17)' stroke-width='1.5'/%3E%3Ccircle cx='76' cy='46' r='2.2' fill='rgba(255,255,255,0.22)'/%3E%3Ccircle cx='152' cy='20' r='2.2' fill='rgba(255,255,255,0.22)'/%3E%3C/svg%3E");
-}
-:root .karo--finans::before {
-  animation-duration: 23s;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60' viewBox='0 0 240 60'%3E%3Cpath d='M0 46h40v-8h40v-9h40v-8h40v-7h40v-6h40' fill='none' stroke='rgba(255,255,255,0.16)' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M0 54h240' stroke='rgba(255,255,255,0.08)' stroke-width='1'/%3E%3C/svg%3E");
-}
-:root .karo--genel::before {
-  animation-duration: 19s;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='60' viewBox='0 0 240 60'%3E%3Cpath d='M0 30 C48 30 54 20 108 20 C162 20 168 30 240 30' fill='none' stroke='rgba(255,255,255,0.16)' stroke-width='1.5'/%3E%3Cpath d='M20 46v7M60 46v7M100 46v7M140 46v7M180 46v7M220 46v7' stroke='rgba(255,255,255,0.13)' stroke-width='1'/%3E%3C/svg%3E");
-}
-/* Aynı kategoriden iki komşu kart aynı karede yakalanmasın diye faz kayması.
-   background-position ile yapılsaydı döngünün dikişi bozulurdu; negatif
-   gecikme hem dikişsiz hem bedelsiz. */
-:root .project-grid .project-card:nth-child(3n+2) .karo::before { animation-delay: -7s; }
-:root .project-grid .project-card:nth-child(3n+3) .karo::before { animation-delay: -14s; }
-/* Kayma tam bir parça boyu: döngü dikişsiz, sıçrama olmuyor. */
-@keyframes karoSinyal { to { background-position-x: var(--karo-parca); } }
-
-/* 13.5 HOVER: zıplama değil, hafif canlanma. */
-:root .project-card:hover .karo-ikon { transform: translateX(2px); opacity: 1; }
-:root .project-card:hover .karo::before { animation-duration: 11s; }
-
-@media (prefers-reduced-motion: reduce) {
-  :root .karo::before { animation: none; }
-  :root .karo-ikon { transition: none; }
-  :root .project-card:hover .karo-ikon { transform: none; }
-}
-
 /* Directory and calculator refinements. Keep the existing palette and typography. */
 .home-page .hero { padding-block: clamp(1.25rem, 3vw, 2.25rem) 1.5rem; }
 .home-page .hero h1 { font-size: var(--step-5); line-height: 1.12; }
-/* Kahraman alanı GÖRÜNÜR DOĞAR. .reveal onu opaklık 0'da tutup ertelenmiş
-   script.js'in gözlemcisini bekliyordu: başlık, sayfanın en büyük içerik
-   öğesi (LCP), betik gelene kadar ekranda yoktu. 30 Eylül 2026 ölçümü:
-   canlıda ilk boyama 2,8 sn, belge yüklenmesinden sonra. Hareket kalıyor ama
-   yalnız konum: opaklık hiç sıfıra inmiyor, betik beklenmiyor. */
 :root .home-page .hero .reveal {
   opacity: 1; transform: none; transition: none;
   animation: kahramanGiris .6s cubic-bezier(.22, 1, .36, 1) both;
@@ -1437,12 +963,8 @@ section { padding: var(--bolum) 0; }
 @keyframes kahramanGiris { from { transform: translateY(10px); } }
 @media (prefers-reduced-motion: reduce) { :root .home-page .hero .reveal { animation: none; } }
 .home-page .hero .lede { max-width: 38rem; font-size: 1.1rem; line-height: 1.65; }
-.home-page .hero-spec { flex-wrap: wrap; }
 .home-page .projects { padding-block: 2rem; }
 .home-page .project-card { border-radius: var(--radius-card); overflow: hidden; }
-.home-page .project-grid { gap: var(--space-grid); }
-.directory-status { color: var(--text-muted); font-size: .9rem; margin: .75rem 0 1.25rem; }
-.home-page .tool-search { border-radius: var(--radius-control); }
 .home-page .chips { flex-wrap: wrap; }
 .home-page .chip { min-height: 40px; border-radius: var(--radius-control); }
 .calculator-page .hero { padding-block: 1.5rem; }
@@ -1452,10 +974,9 @@ section { padding: var(--bolum) 0; }
 :root .calculator-page :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="hidden"], [type="color"], [type="submit"], [type="button"], [type="reset"]), select, textarea) {
   min-height: 44px; border-radius: var(--radius-control);
   border-color: var(--border); background-color: var(--surface); color: var(--text);
-  font-size: var(--type-form-control);
-  min-height: var(--control-h); padding-inline: var(--control-pad-x);
+  font-size: var(--type-form-control); padding-inline: var(--control-pad-x);
   padding-block: .45rem; line-height: 1.4; box-sizing: border-box;
-  border: 1px solid var(--border); border-radius: var(--radius-control);
+  border: 1px solid var(--border);
 }
 /* textarea çok satırlı: yüksekliği içerik ve rows belirler. */
 :root .calculator-page textarea { padding-block: .6rem; }
@@ -1517,50 +1038,23 @@ section { padding: var(--bolum) 0; }
   .home-page .hero-inner { gap: 1.5rem; }
   .calculator-page .hero { padding-block: .75rem 1rem; }
   .calculator-page .hero .eyebrow { margin-bottom: .5rem; }
-  .calculator-page .tool-icon { display: none; }
   .calculator-page .hero .lede { margin-bottom: 0; }
   .home-page .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 }
-
-/* 14. Çalışma masası cilası — marka yeşilini korur, hiyerarşiyi güçlendirir. */
 .home-page .hero-copy { max-width: 60rem; }
 .home-page .hero h1 { text-wrap: balance; }
 .home-page .section-head h2, .home-page .about > .wrap > h2, .home-page .contact > .wrap > h2 { font-size: var(--step-3); text-wrap: balance; }
-.home-page .tool-search { max-width: none; padding-inline-end: .65rem; }
-.tool-search-clear {
-  border: 0; background: transparent; color: var(--text-muted); cursor: pointer;
-  font: 600 .8rem var(--font-mono); padding: .55rem .4rem; white-space: nowrap;
-}
-.tool-search-clear:hover, .tool-search-clear:focus-visible { color: var(--brand-strong); }
-:root .tool-search input:focus-visible { outline: none; box-shadow: none; }
-.home-page .directory-status {
-  display: inline-flex; align-items: center; min-height: 1.8rem;
-  padding: .2rem .65rem; border: 1px solid var(--border); border-radius: 999px;
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
-  font-variant-numeric: tabular-nums;
-}
 .home-page .project-card { transition: transform .24s cubic-bezier(.22,1,.36,1), border-color .2s ease, box-shadow .2s ease; }
 .home-page .project-card:focus-within {
   border-color: color-mix(in srgb, var(--brand) 60%, var(--border));
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 14%, transparent);
 }
-.home-page .project-body { display: flex; flex: 1; flex-direction: column; }
-.home-page .project-body > p:not(.card-badges):not(.project-links) { color: var(--text-muted); }
-.home-page .project-links { margin-top: auto; padding-top: .8rem; }
-.home-page .project-links a { display: inline-flex; align-items: center; gap: .35rem; font-weight: 750; }
-.home-page .project-links a::after { content: "↗"; transition: transform .18s ease; }
-.home-page .project-links a:hover::after, .home-page .project-links a:focus-visible::after { transform: translate(2px, -2px); }
 .calc .panel, .calc .year-row { transition: border-color .2s ease, box-shadow .2s ease; }
 .calc .panel:focus-within { border-color: color-mix(in srgb, var(--brand) 48%, var(--border)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 10%, transparent); }
 .sum-grid .sum-card { min-height: 6.5rem; justify-content: center; }
 .sum-value { font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
-    .home-page .project-grid { gap: var(--space-grid-compact); }
   .home-page .project-card:hover { transform: none; }
-  .home-page .directory-status { margin-top: .1rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-page .project-links a::after { transition: none; }
 }
 
 /* Tool heading emblems share the card symbols, independently of favicons. */
@@ -1626,16 +1120,6 @@ section { padding: var(--bolum) 0; }
   .faq details { border-radius: var(--radius-inset); }
   .faq details[open] { border-color: color-mix(in srgb, var(--brand) 40%, var(--border)); }
 }
-
-/* ===================== ISI HARİTASI (ortak bileşen) =====================
-   finans/isi-haritasi.js'in stil katmanı. Site genelinde duruyor çünkü
-   birden çok araç kullanacak (ev al/kirala, erken kapatma vs yatırım,
-   şirket mi ücretli mi).
-
-   Renkler --dv-1 (mavi) ve --dv-2 (turuncu) üzerinden color-mix ile
-   üretiliyor; ayrı sabit listesi tutulmuyor ki token değişince ramp de
-   değişsin. Yeşil/kırmızı bilinçli kullanılmadı: bu bir iyi/kötü ölçeği
-   değil, iki seçenek arasında bir fark ölçeği. */
 .ih { margin: 1.5rem 0 0; }
 .ih figcaption { font-size: .88rem; font-weight: 650; margin-bottom: .8rem; line-height: 1.5; }
 .ih-sarmal { overflow-x: auto; }
@@ -1852,10 +1336,6 @@ section { padding: var(--bolum) 0; }
 .pk-sessiz {
   margin: 0 0 1rem; font-size: .8rem; color: var(--text-muted); line-height: 1.6;
 }
-
-/* ------------------------------------------------------------- onay denetimi
-   Ölçüm varsayılan olarak açık; çıkış gizlilik sayfasındaki bu tek düğme.
-   Eskiden burada bir onay şeridi de vardı, kaldırıldı. */
 .onay-dugme {
   font: 600 .82rem var(--font-body);
   padding: .55rem 1.1rem; min-height: 42px; min-width: 7.5rem;
@@ -1873,18 +1353,6 @@ section { padding: var(--bolum) 0; }
   border-radius: var(--radius-inset);
 }
 .onay-durum { margin: 0; flex: 1 1 16rem; font-size: .85rem; line-height: 1.6; }
-
-/* =========================================================================
-   YARDIMCI İKONLAR (2026-09-23)
-   Kaynak: Radix Icons, MIT lisansı © 2022 WorkOS
-   (github.com/radix-ui/icons). 15×15 ızgarada çizilmiş, tek renk.
-   Kural: ikon yalnızca bir şey SÖYLEDİĞİ yerde. Süs ikonu eklenmez.
-     dış bağlantı  → metindeki bağlantı siteden çıkarıyor
-     saat / takvim → künyedeki okuma süresi ve tarih
-     GitHub        → kaynak kod bağlantısı
-   HTML'e dokunulmuyor: maske + currentColor. İkon yazının rengini alır,
-   iki temada da çalışır; ekran okuyucu sözde öğeyi okumaz.
-   ========================================================================= */
 :root {
   --ikon-dis: url("data:image/svg+xml,%3Csvg viewBox='0 0 15 15' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M6.5 2C6.77614 2 7 2.22386 7 2.5C7 2.77614 6.77614 3 6.5 3H3V12H12V8.5C12 8.22386 12.2239 8 12.5 8C12.7761 8 13 8.22386 13 8.5V12C13 12.5523 12.5523 13 12 13H3C2.44772 13 2 12.5523 2 12V3C2 2.44772 2.44772 2 3 2H6.5ZM12.5 2C12.5327 2 12.5655 2.00242 12.5977 2.00879L12.6006 2.00977C12.6596 2.02181 12.7142 2.04529 12.7637 2.07617C12.7759 2.08379 12.7872 2.09279 12.7988 2.10156C12.8133 2.11247 12.8276 2.12336 12.8408 2.13574C12.8448 2.13951 12.8496 2.14255 12.8535 2.14648C12.8579 2.15091 12.861 2.15658 12.8652 2.16113C12.8782 2.17509 12.8901 2.18971 12.9014 2.20508C12.9096 2.21632 12.9176 2.22752 12.9248 2.23926C12.9352 2.25615 12.9438 2.27385 12.9521 2.29199C12.9559 2.30024 12.9605 2.30801 12.9639 2.31641C12.9719 2.33664 12.9781 2.35748 12.9834 2.37891C12.9859 2.38905 12.9893 2.39893 12.9912 2.40918C12.9966 2.43867 13 2.46896 13 2.5V5.5C13 5.77614 12.7761 6 12.5 6C12.2239 6 12 5.77614 12 5.5V3.70703L6.85352 8.85352C6.65825 9.04878 6.34175 9.04878 6.14648 8.85352C5.95122 8.65825 5.95122 8.34175 6.14648 8.14648L11.293 3H9.5C9.22386 3 9 2.77614 9 2.5C9 2.22386 9.22386 2 9.5 2H12.5Z' fill='black'/%3E%3C/svg%3E");
   --ikon-saat: url("data:image/svg+xml,%3Csvg viewBox='0 0 15 15' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.49933 0.877014C11.1567 0.877014 14.122 3.84175 14.1224 7.49908C14.1224 11.1567 11.157 14.1221 7.49933 14.1221C3.84199 14.1217 0.877258 11.1565 0.877258 7.49908C0.877669 3.842 3.84225 0.877426 7.49933 0.877014ZM7.49933 1.82623C4.36692 1.82664 1.82689 4.36667 1.82648 7.49908C1.82648 10.6318 4.36667 13.1715 7.49933 13.1719C10.6323 13.1719 13.1722 10.6321 13.1722 7.49908C13.1718 4.36642 10.6321 1.82623 7.49933 1.82623ZM7.50031 4.00006C7.77631 4.00023 8.00031 4.22402 8.00031 4.50006V7.29303L9.85382 9.14655L9.91827 9.22467C10.0463 9.41868 10.0245 9.68276 9.85382 9.85358C9.68303 10.0244 9.41897 10.046 9.22491 9.91803L9.14679 9.85358L7.14679 7.85358C7.05303 7.75982 7.00032 7.63265 7.00031 7.50006V4.50006C7.00031 4.22392 7.22416 4.00006 7.50031 4.00006Z' fill='black'/%3E%3C/svg%3E");
@@ -1919,21 +1387,12 @@ section { padding: var(--bolum) 0; }
 @media print {
   .prose a[href^="http"]::after { content: none; }
 }
-
-/* ---- 15. Kurumsal cila (7 Ekim 2026) ----
-   Site sahibinin isteği: finans ve sosyal güvenlik kaynağına yakışan,
-   profesyonel bir yüz. Yerleşim ve araç kartları aynı; değişen dil. */
-
-/* ---- 16. Tek menü (7 Ekim 2026) ----
-   Genel menü her sayfada aynı yedi öğedir (tools/menu.py yazar). Sayfanın
-   ait olduğu bölüm işaretlenir: sayfanın kendisi aria-current="page",
-   bölümün içi aria-current="true"; ikisi de mürekkep rengi ve alt çizgi. */
 /* "Bu sayfada": eski menülerdeki sayfa içi atlamalar (Hesapla, Nasıl
    hesaplanır, S.S.S.) başlığın altında ince bir satırda durur. Yapışkan
    değil; sayfa kaydıkça yerinde kalır. Dar ekranda yatay kayar. */
 .yerel-menu { border-bottom: 1px solid var(--border); }
 .yerel-menu .wrap {
-  display: flex; align-items: center; gap: 1.1rem; min-height: 44px;
+  display: flex; align-items: center; gap: 1.1rem;
   overflow-x: auto; scrollbar-width: none;
 }
 .yerel-menu .wrap::-webkit-scrollbar { display: none; }
@@ -1951,10 +1410,6 @@ section { padding: var(--bolum) 0; }
   text-decoration-thickness: 2px; text-underline-offset: 6px;
 }
 @media print { .yerel-menu { display: none; } }
-
-/* ---- 17. Site içi arama (7 Ekim 2026) ----
-   Komut paleti (arama.js) ve /ara/ sayfası. Örtü işlevsel bir katman:
-   AGENTS.md bölüm 5'te izin verilen "komut paleti örtüsü". Renkler token. */
 .ara-ortu {
   position: fixed; inset: 0; z-index: 300; display: flex; align-items: flex-start; justify-content: center;
   padding: 12vh 16px 16px; background: color-mix(in srgb, var(--text) 38%, transparent);
@@ -2044,10 +1499,6 @@ html.ara-acik { overflow: hidden; }
 .katalog-cipler a.chip[aria-current] { color: var(--text); border-color: var(--text); font-weight: 600; }
 .chip-sayi { margin-inline-start: .35rem; font: 500 .8rem var(--font-mono); color: var(--text-muted); }
 .katalog-durum { min-height: 1.3rem; font-size: var(--type-label); color: var(--text-muted); }
-.katalog-bolum { margin-top: 2.25rem; padding: 0; scroll-margin-top: 6rem; }
-.katalog-bolum > h2 { display: flex; align-items: baseline; gap: .75rem; font-size: var(--step-2); margin: 0 0 .35rem; }
-.katalog-sayi { font: 500 .8rem var(--font-mono); color: var(--text-muted); }
-.katalog-bolum > p { margin: 0 0 1.25rem; color: var(--text-muted); max-width: 38.75em; }
 /* /makaleler/: kategori bölümleri (tools/makale-listesi.py) */
 .ed-bolum { padding: 0; scroll-margin-top: 6rem; }
 .katalog-durum:empty { min-height: 0; margin: 0; }
@@ -2063,7 +1514,6 @@ html.ara-acik { overflow: hidden; }
    hemen ardından geliyorsa onun devamıdır: ikinci bir şerit açılmaz. */
 .related + .ilgili-uretilen { padding-top: 0; border-top: 0; margin-top: 0; }
 .related:has(+ .ilgili-uretilen) { padding-bottom: 1.5rem; }
-/* Bölüm işareti (bordro/dilim.svg): sitenin "Dilim" işareti, kendi karosuyla. */
 .bolum-isareti { display: block; width: 56px; height: 56px; margin: .4rem 0 .9rem; }
 
 /* Sayfalar arası geçiş: aynı sitede gezinirken kısa çapraz geçiş. Destekleyen
@@ -2072,10 +1522,6 @@ html.ara-acik { overflow: hidden; }
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .16s; animation-timing-function: ease-out; }
 }
-
-/* ---- Ocak 2027 panosu (17 Kasım 2026) ------------------------------------
-   Durum hapı yalnız renkle değil yazıyla da söyler. Renkler veri tokenlarından:
-   kesin = kazanç yeşili, hesaplandı = 1. seri, senaryo = 2. seri, bekleniyor = soluk. */
 .op-wrap { max-width: 980px; }
 .op-sayac { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; padding: 0; margin: 0 0 1.25rem; }
 .op-sayac li { display: inline-flex; align-items: center; gap: .5rem; }
@@ -2253,8 +1699,6 @@ h1, h2, h3, h4 { text-wrap: balance; font-weight: 600; }
 .tool-emblem::before, .tool-emblem::after { display: none; }
 .table-scroll, .table-wrap, .ed-grafik-kap { position: relative; }  /* gizli etiketler kabın içinde kalır; yoksa telefonda sayfayı genişletiyorlardı */
 .calc [role="tabpanel"] + .year-row { margin-top: 14px; }
-:root .project-links a { font-weight: 500; letter-spacing: 0; text-decoration: none; }
-:root .project-links a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 3px; }
 
 /* kd:type */
 @media screen {
@@ -2281,14 +1725,10 @@ h1, h2, h3, h4 { text-wrap: balance; font-weight: 600; }
   }
   :root body { font-family: Inter, system-ui, sans-serif; }
   :root body h1 { font-size: var(--kd-page); font-weight: 650; line-height: 1.15; overflow-wrap: anywhere; }
-  :root body :is(.hero-copy, .question, .start, .copy, .dash-head, .intro) h1 {
-    font-size: var(--kd-title);
-  }
   :root body :is(.site-nav > ul > li, .yan nav li, header nav, .nav) > a:not(.kd-brand),
   :root body :is(.tabs, .seg) > button, :root body [role="tab"] {
     font-size: var(--kd-nav); font-weight: 500;
   }
-  :root body :is(.lead, .question, .start, .copy, .dash-head, .intro) > p:not(.eyebrow),
   :root body h1 + p:not(.eyebrow), :root body p.lede {
     font-size: var(--kd-lead); font-weight: 400; line-height: 1.5;
   }
@@ -2348,9 +1788,6 @@ h1, h2, h3, h4 { text-wrap: balance; font-weight: 600; }
   }
 }
 /* /kd:type */
-/* Aile ölçeği gövdeye "Inter, system-ui" verir; Inter gelene kadar ölçüye
-   ayarlı yedek kullanılsın diye site yığını geri konur (yazı tipi aynı:
-   önce Inter). Yedeksiz sistem yazısıyla sayfa yüklenirken kayıyordu. */
 html:root body { font-family: var(--font-body); }
 @media screen {
   :root body .site-nav > ul > li > a { font-size: var(--kd-nav); font-weight: 500; }
@@ -2370,11 +1807,6 @@ html:root body { font-family: var(--font-body); }
   :root body .site-nav > ul > li > a { padding-inline: 3px; font-size: var(--kd-note); }
   :root body .site-nav > ul > li:nth-child(4) > a { width: 54px; }
 }
-
-/* ---- Alt hesap (mod) sekmeleri ----
-   Başlığın altında sekme çubuğu; seçilen alt hesap sekmeden sonraki içeriğin
-   yerine modul/<kimlik>/ çerçevesinde açılır (modlar.js). Seçili sekme alt
-   çizgiyle işaretlenir; hesap bölümünün üst çizgisi sekme tabanı olur. */
 .mod-sekmeler { margin-top: .5rem; scroll-margin-top: 5rem; }
 .mod-sekmeler ul { display: flex; gap: 1.5rem; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
 .mod-sekme { display: block; padding: .7rem 0 .65rem; border-bottom: 2px solid transparent; color: var(--text-muted);
@@ -2405,6 +1837,8 @@ html:root body { font-family: var(--font-body); }
   .prose :is(h2,h3),.lab h2,.rehber-konu h2,.hk-bolum h2 { letter-spacing:-.03em; text-wrap:balance; }
   .prose > p { text-wrap:pretty; }
   .prose a { overflow-wrap:anywhere; }
+  :is(.prose,.kd-harita,.breadcrumb) li > a:only-child { line-height:1.75; }
+  :is(.prose,.kd-harita,.breadcrumb) li:has(> a:only-child) { min-height:24px; }
   .prose .table-scroll:focus-visible { outline:2px solid var(--focus); outline-offset:2px; }
   .hero-inner .mod-sekmeler { margin-top:1.15rem; }
   .mod-sekmeler .mod-sekme[aria-current="true"] { color:var(--brand-strong); }
