@@ -63,7 +63,7 @@
   <link rel="stylesheet" href="style.css?v=8e8a3d69">
   <link rel="stylesheet" href="live.css?v=883e721b">
   <link rel="stylesheet" href="makaleler/editoryal.css?v=d3451b9e">
-  <link rel="stylesheet" href="home.css?v=5663e951">
+  <link rel="stylesheet" href="home.css?v=39303a77">
 
   <script type="application/ld+json">
 {
@@ -596,7 +596,36 @@
 
         <!-- EKONOMI -->
         <section class="eko" aria-labelledby="eko-title">
-          <div class="eko-head"><h2 id="eko-title">Türkiye ekonomisi</h2><div class="eko-actions"><button type="button" hidden aria-expanded="false" aria-controls="eko-view">Dönemleri incele</button><a href="https://veri.korayoner.dev/gezgin#g=bis-tufe-yillik-tr,bis-politika-faizi-tr,eurostat-issizlik-aylik-tr&amp;s=aylik">Veri Gezgini →</a></div></div>
+          <div class="eko-head"><h2 id="eko-title">Türkiye ekonomisi</h2><div class="eko-actions"><button type="button" hidden aria-expanded="false" aria-controls="eko-real">Alım gücünü hesapla</button><button type="button" hidden aria-expanded="false" aria-controls="eko-view">Dönemleri incele</button><a href="https://veri.korayoner.dev/gezgin#g=bis-tufe-yillik-tr,bis-politika-faizi-tr,eurostat-issizlik-aylik-tr&amp;s=aylik">Veri Gezgini →</a></div></div>
+          <section hidden id="eko-real" aria-label="Alım gücü senaryosu">
+            <div class="real-head">
+              <label>12 aylık dönem<select id="real-period"></select></label>
+              <div>Yıllık TÜFE <strong id="real-rate"></strong></div>
+              <button type="button">Örneğe dön</button>
+            </div>
+            <p>Başlangıç tutarlarını ve yıllık oranları değiştirin. Tutarlar yalnızca bu sayfada hesaplanır.</p>
+            <div class="real-grid">
+              <section aria-label="Net ücret">
+                <h3>Aylık net ücret</h3>
+                <div class="real-fields">
+                  <label>İlk ay (TL)<input type="text" inputmode="decimal" autocomplete="off" maxlength="18" value="40.000"></label>
+                  <label>Yıllık zam (%)<input type="text" inputmode="decimal" autocomplete="off" maxlength="10" value="25"></label>
+                </div>
+                <div class="real-result" aria-live="polite" aria-atomic="true"></div>
+                <a href="/araclar/ucret/">Ücret paneli →</a>
+              </section>
+              <section aria-label="Birikim">
+                <h3>Birikim</h3>
+                <div class="real-fields">
+                  <label>İlk tutar (TL)<input type="text" inputmode="decimal" autocomplete="off" maxlength="18" value="100.000"></label>
+                  <label>Net getiri (% / yıl)<input type="text" inputmode="decimal" autocomplete="off" maxlength="10" value="35"></label>
+                </div>
+                <div class="real-result" aria-live="polite" aria-atomic="true"></div>
+                <a href="/araclar/birikim/">Birikim paneli →</a>
+              </section>
+            </div>
+            <p>Reel tutar, dönem sonundaki tutarın enflasyon katsayısına (1 + TÜFE / 100) bölünmesiyle bulunur. İki ondalığa yuvarlanan BIS yıllık TÜFE oranı kullanılır. Birikime para eklenmediği veya çekilmediği varsayılır. Net getiriyi vergi ve masraflar sonrası girin.</p>
+          </section>
           <section hidden id="eko-view" aria-label="Dönem karşılaştırması">
             <div class="eko-controls">
               <label>Gösterge<select id="eko-a"><option value="bis-tufe-yillik-tr" data-unit="yuzde" data-step="1" data-end="2026-10" data-values="32.8668563205,31.0748410395,30.8923287835,30.6527803748,31.5348369177,30.8654538516,32.371739551,32.6148025957,32.1090355354,31.7540965282,31.5073432188,29.7315108868,29.7687491759">Yıllık TÜFE</option><option value="bis-politika-faizi-tr" data-unit="yuzde" data-step="1" data-end="2026-11" data-values="39.5,38,37,37,37,37,37,37,37,37,37,36,36">Politika faizi</option><option value="eurostat-issizlik-aylik-tr" data-unit="yuzde" data-step="1" data-end="2026-09" data-values="8.5,8.4,8.6,7.8,8.1,8.4,8.1,8.2,8.1,7.7,8.2,7.8,8.4">İşsizlik oranı</option><option value="bis-reel-efektif-kur-tr" data-unit="endeks" data-step="1" data-end="2026-11" data-values="102.96,101.72,104.89,105.26,107.46,108.8,108.37,108.63,109.31,108.06,108.23,110.21,110.42">Reel efektif kur</option><option value="eurostat-sanayi-uretimi-tr" data-unit="endeks" data-step="1" data-end="2026-10" data-values="107.1,109.8,111.1,107.9,110.7,109.7,113.8,110.3,110.5,109.4,108.4,110.8,110.2">Sanayi üretimi</option><option value="bis-reel-konut-fiyat-tr" data-unit="endeks" data-step="3" data-end="2026-Q2" data-values="223.3508,222.6666,220.7756,216.5682,211.1649">Reel konut fiyatı</option></select></label>
@@ -1003,6 +1032,6 @@
   <script src="bordro/parametreler.js?v=c65ed265" defer></script>
   <script src="bordro/motor.js?v=2de19617" defer></script>
   <script src="/offline.js?v=f19a7333" defer></script>
-  <script src="home.js?v=c1209bfa" defer></script>
+  <script src="home.js?v=26e2c6a8" defer></script>
 </body>
 </html>
