@@ -183,6 +183,11 @@
   --dv-1-ink: #6284ce;     --dv-2-ink: #c66843;  --dv-3-ink: #379a7f;
 }
 
+/* Kapaktaki maaş grafiği açık temada da sabit koyu zemin kullanır. */
+.net-alet {
+  --dv-1:#90afff; --dv-2:#f9bc70; --dv-3:#5fd0b2; --dv-grid:#394766;
+}
+
 /* ---- Seçilebilir renk paletleri (varsayılan indigo :root'ta) ---- */
 :root[data-accent="grafit"]   { --accent:#3d4b5c; --accent-strong:#2c3744; --accent-bright:#a3b1c2; --accent-bright-2:#8a9aae; --accent-glow:#c9d3de; }
 :root[data-accent="yesil"]    { --accent:#0e7c66; --accent-strong:#0a5f4e; --accent-bright:#2bb596; --accent-bright-2:#1f9c80; --accent-glow:#4fd3b4; }

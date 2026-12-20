@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "4637d9722fde1b30",
+  "version": "bf37357acdb89e01",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -19,14 +19,14 @@ self.offlineRelease = {
     "/favicon.svg?v=a93f7b1e",
     "/apple-touch-icon.png?v=f37ad915",
     "/manifest.webmanifest",
-    "/style.css?v=18889d63",
+    "/style.css?v=4e64c1b3",
     "/yazi/inter-latin-wght-normal.woff2",
     "/yazi/inter-latin-ext-wght-normal.woff2",
     "/yazi/jetbrains-mono-latin-wght-normal.woff2",
     "/yazi/jetbrains-mono-latin-ext-wght-normal.woff2",
     "/live.css?v=dfc18218",
     "/makaleler/editoryal.css?v=d3451b9e",
-    "/home.css?v=3374180d",
+    "/home.css?v=c3ad0ca0",
     "/paneller.css?v=92a0a948",
     "/logo.svg?v=434f8565",
     "/images/koray-oner-portre-360.webp",
