@@ -252,6 +252,8 @@ section[aria-labelledby="deney"] { padding-block: 2.5rem 3rem; }
 
 /* on iki ay */
 .bi-aylar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .35rem; }
+/* Telefonda 12 sütun 23 px'e düşüyordu; iki satır altışar ay, düğme ≥ 24 px. */
+@media (max-width: 520px) { .bi-aylar { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .bi-ay {
   display: grid; grid-template-rows: auto 96px auto; gap: .3rem; justify-items: center;
   padding: .35rem .1rem .3rem; border: 1px solid transparent; border-radius: 8px;

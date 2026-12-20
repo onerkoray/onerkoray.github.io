@@ -1478,6 +1478,14 @@ jobs:
           # Son adımda iki platformun ortak yayın ağacını denetle.
           npm ci --prefix scripts --ignore-scripts --no-audit --no-fund && node scripts/publish.mjs --quick
 
+      - name: Yayında görünür kusur yok mu
+        # 19 Aralık 2026: ana sayfada boş "Son eklenenler" başlığı, gezinti
+        # izinin üstünde biçimsiz alt hesap bağlantıları, masaüstünde 0,17-0,19
+        # CLS, 160 karakteri aşan 28 açıklama ve telefonda 24 px altı dokunma
+        # alanları hiçbir kontrole takılmadan yayına çıkmıştı. Bir önceki
+        # adımın kurduğu site-dist ağacını başsız Chrome'da ölçer.
+        run: node tools/yayin-kalite-test.js
+
       # ----------------------------------------------------------------
       # BILDIRIM
       #

@@ -1,4 +1,4 @@
-.home-page .hero h1 { max-width: 15ch; text-wrap: unset; }
+.home-page .hero h1 { max-width: 9.375em; text-wrap: unset; }
 .home-kimlik { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 1.4rem 0 0; font-size: var(--step--1); }
 .home-kimlik a { color: var(--text-muted); text-underline-offset: .2em; }
 .home-kimlik a:is(:hover,:focus-visible) { color: var(--text); }
@@ -31,20 +31,20 @@
 
 .rehber-hero { padding-block: clamp(2rem, 5vw, 4rem) clamp(1.6rem, 4vw, 3rem); }
 .rehber-hero h1 {
-  max-width: 32ch; margin: 0; font-size: var(--type-page-title);
+  max-width: 20em; margin: 0; font-size: var(--type-page-title);
   line-height: 1.07; letter-spacing: -.04em;
 }
-.rehber-hero .lede { max-width: 62ch; }
+.rehber-hero .lede { max-width: 38.75em; }
 .rehber-konu, .rehber-kaynaklar { padding-block: clamp(1.65rem, 4vw, 3.1rem); border-bottom: 1px solid var(--rule); }
 .rehber-konu { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: clamp(1rem, 3.5vw, 3rem); }
 .rehber-konu h2, .rehber-kaynaklar h2 { margin: 0; font-size: var(--step-2); }
-.rehber-konu header p, .rehber-kaynaklar > p { color: var(--text-muted); margin: .55rem 0 0; max-width: 64ch; }
+.rehber-konu header p, .rehber-kaynaklar > p { color: var(--text-muted); margin: .55rem 0 0; max-width: 40em; }
 .rehber-adimlar { margin: 0; padding: 0; list-style: none; }
 .rehber-adimlar li { padding-block: .82rem; border-top: 1px solid var(--rule); }
 .rehber-adimlar li:last-child { padding-bottom: 0; }
 .rehber-adimlar h3 { margin: 0 0 .2rem; font-size: var(--step-0); }
 .rehber-adimlar p { margin: 0; color: var(--text-muted); font-size: var(--step--1); }
-.rehber-kaynaklar .rehber-adimlar { margin-top: 1.25rem; max-width: 70ch; }
+.rehber-kaynaklar .rehber-adimlar { margin-top: 1.25rem; max-width: 43.75em; }
 .rehber-konu[id], .rehber-kaynaklar[id], .ed-yayin-listesi li[id],
 #konular, #calisma-ornekleri, #konu-dizini-baslik { scroll-margin-top: 7rem; }
 .yayin-konu-dizini { padding: 0; margin-block: 0 1.6rem; }

@@ -1,5 +1,5 @@
 /* Ana sayfaya özel yüzeyler; ortak araç ve makale şablonlarından bağımsız. */
-.home-page .hero-copy .lede { max-width: 55ch; line-height: 1.75; }
+.home-page .hero-copy .lede { max-width: 34.375em; line-height: 1.75; }
 .home-page .hero-note { padding-top: .75rem; margin-top: 1.5rem; }
 .home-page .hero-actions .btn:not(.btn-primary):is(:hover, :focus-visible) {
   background: color-mix(in srgb, var(--brand) 9%, var(--surface));
@@ -310,6 +310,11 @@
 #gn-tarih:not(.gn-hazir) .gn-olaylar { display: none; }
 .gn-olaylar li { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) auto; gap: .75rem; align-items: baseline; padding: .45rem 0; border-top: 1px solid var(--border); }
 .gn-olaylar li[hidden], .na-grafik[hidden], .na-serit[hidden] { display: none; }
+/* Net maaş grafiği ve şeridi baştan yerini tutar; betik çizince panel
+   büyümez, hero ve altındaki konu rehberi kaymaz (CLS). */
+.na-grafik svg { aspect-ratio: 360 / 132; }
+.js .na-grafik[hidden] { display: block; visibility: hidden; }
+.js .na-serit[hidden] { display: flex; visibility: hidden; }
 .gn-olaylar li:first-child { border-top: 0; }
 .gn-gun { font: 650 1.05rem/1.2 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text); }
 .gn-olaylar li:first-child .gn-gun { color: var(--brand-strong); }

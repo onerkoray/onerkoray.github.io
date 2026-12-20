@@ -254,21 +254,20 @@ function baslat() {
       ac(a);
     });
   });
-  /* Üst çubuktaki arama kutusu: komut paletini açar. Kutu varken menüdeki
-     "Ara" gizlenir (style.css bölüm 17). */
-  const ust = document.querySelector(".site-header .header-inner");
-  const tema = ust && ust.querySelector("#themeToggle");
-  if (tema && !ust.querySelector(".ara-dugme") && location.pathname !== "/ara/") {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "theme-toggle ara-dugme";
-    b.setAttribute("aria-label", en ? "Search the site" : "Sitede ara");
-    b.setAttribute("aria-haspopup", "dialog");
-    b.setAttribute("aria-keyshortcuts", "Control+K Meta+K /");
-    b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span class="theme-toggle-label">' + (en ? "Search tools and articles" : "Araç, makale ya da konu ara") + '</span><kbd aria-hidden="true">' + (/Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K") + '</kbd>';
-    b.addEventListener("click", () => ac(b));
-    ust.insertBefore(b, ust.querySelector(".palette") || tema);
-  }
+  /* Üst çubuktaki arama kutusu HTML'de durur (tools/menu.py yazar): betiksiz
+     açılışta /ara/ sayfasına gider, burada komut paletine bağlanır. Kutu
+     varken menüdeki "Ara" gizlenir (style.css bölüm 17). */
+  document.querySelectorAll(".site-header .ara-dugme").forEach((b) => {
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+      const k = b.querySelector("kbd");
+      if (k) k.textContent = "⌘ K";
+    }
+    b.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      ac(b);
+    });
+  });
   document.addEventListener("keydown", (e) => {
     const yaziyor = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName || "") || e.target.isContentEditable;
     if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === "k") { e.preventDefault(); ac(); return; }

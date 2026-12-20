@@ -6,8 +6,11 @@
  * bu iş ayrı ve bilerek ertelenmeyen küçük bir dosyada, <head> içinde.
  * Düğme ve palet mantığı script.js'te kalıyor; burası yalnızca okur. */
 (function () {
+  var kok = document.documentElement;
+  /* "js": betik çalışıyor. Betiğin sonradan dolduracağı alanlar ilk boyamada
+     yerini bu sınıfla ayırır (style.css, CLS); betiksiz açılışta boşluk kalmaz. */
+  kok.classList.add("js");
   try {
-    var kok = document.documentElement;
     var tema = localStorage.getItem("onerkoray.theme");
     if (tema === "light" || tema === "dark" || tema === "auto") kok.setAttribute("data-theme", tema);
     var renk = localStorage.getItem("onerkoray.accent");

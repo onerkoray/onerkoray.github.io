@@ -82,8 +82,11 @@ dosyalar(KOK).forEach(function (tam) {
 
   {
     var ogeler = [];
+    /* Yalnız genel menü: site-nav'ın ilk listesi. Altındaki "Konular" ve
+       "Sık kullanılan" grupları (tools/menu.py, geniş ekran) kısayoldur. */
+    var genel = ((h.match(/<nav class="site-nav"[^>]*>\s*<ul>([\s\S]*?)<\/ul>/) || [])[1]) || "";
     var re = /<li><a [^>]*?href="([^"]*)"[^>]*>([\s\S]*?)<\/a><\/li>/g, m;
-    while ((m = re.exec(h))) ogeler.push([m[2].replace(/<[^>]+>/g, "").trim(), cozumle(m[1], p)]);
+    while ((m = re.exec(genel))) ogeler.push([m[2].replace(/<[^>]+>/g, "").trim(), cozumle(m[1], p)]);
     var beklenen = [["Araçlar", "/araclar/"], ["Makaleler", "/makaleler/"], ["Grafikler", "/grafikler/"],
       ["Bordro Motoru", "/bordro/"], ["Araştırma", "/yayinlar/"], ["Hakkımda", "/hakkimda/"], ["Ara", "/ara/"]];
     if (en) {

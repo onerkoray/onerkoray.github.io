@@ -16,40 +16,10 @@ const out='site-dist';
 assert(!existsSync(out),'Yayın için temiz bir çalışma dizini gerekiyor');
 const read=f=>readFileSync(f,'utf8');
 const put=(f,s)=>{mkdirSync(dirname(join(out,f)),{recursive:true});writeFileSync(join(out,f),s)};
-const modes={
- 'finansal-emniyet-testi':['isten-ayrilma-hesaplama','dayanma','Gelir kesintisi'],
- 'prim-ikramiye-vergisi':['maas-hesaplama','prim','Prim ve ikramiye'],
- 'isveren-maliyeti-hesaplama':['maas-hesaplama','maliyet','İşveren maliyeti'],
- 'fazla-mesai-hesaplama':['maas-hesaplama','mesai','Fazla mesai'],
- 'cikis-takvimi':['isten-ayrilma-hesaplama','takvim','Çıkış takvimi'],
- 'calisma-bicimi-karsilastirma':['teklif-karsilastirma','statu','Çalışma biçimi'],
- 'issizlik-maasi-hesaplama':['isten-ayrilma-hesaplama','odenek','İşsizlik ödeneği'],
- 'emekli-zammi-hesaplama':['ne-zaman-emekli-olurum','artis','Emekli zammı'],
- 'emekli-ayligi-hesaplama':['ne-zaman-emekli-olurum','aylik','Emekli aylığı'],
- 'sigortalilik-statuleri':['ne-zaman-emekli-olurum','sigorta','Sigortalılık'],
- 'rapor-parasi-hesaplama':['isten-ayrilma-hesaplama','rapor','Rapor parası'],
- 'bag-kur-ve-borclanma-hesaplama':['ne-zaman-emekli-olurum','primler','Prim ve borçlanma'],
- 'serbest-meslek-makbuzu-hesaplama':['beyanname-hesaplama','makbuz','Serbest meslek'],
- 'kredi-karti-borcu-hesaplama':['kredi-hesaplama','kart','Kart borcu'],
- 'erken-kapatma-analizi':['kredi-hesaplama','erken','Erken kapatma'],
- 'borc-kapatma-plani':['kredi-hesaplama','plan','Borç planı'],
- 'borc-mu-birikim-mi':['birikim-hesaplama','oncelik','Borç veya birikim'],
- 'pesin-mi-taksit-mi':['kredi-hesaplama','taksit','Peşin veya taksit'],
- 'finansal-ikiz':['finansal-ozgurluk-hesaplama','ikiz','Finansal ikiz'],
- 'nakit-akisi-analizi':['vergi-kamasi-hesaplama','akis','Nakit akışı'],
- 'altin-mi-dolar-mi-mevduat-mi':['birikim-hesaplama','gecmis','Geçmiş getiriler'],
- 'tl-mi-doviz-mi-hesaplama':['birikim-hesaplama','kur','Başabaş kur'],
- 'kira-artisi-hesaplama':['ev-almak-mi-kiralamak-mi','kira','Kira artışı'],
- 'asgari-ucret-zam-senaryosu':['zam-hesaplama','asgari','Asgari ücret senaryosu'],
- 'reel-maas-hesaplama':['zam-hesaplama','reel','Reel maaş'],
- 'emekli-calisan-maas-hesaplama':['maas-hesaplama','sgdp','Emekli çalışan'],
- 'faiz-donusturucu':['kredi-hesaplama','oran','Faiz dönüşümü'],
- 'ne-kadar-kredi-cekebilirim':['kredi-hesaplama','limit','Kredi limiti'],
- 'kisisel-enflasyon':['enflasyon-hesaplama','sepet','Kişisel sepet'],
- 'vadeli-mevduat-hesaplama':['birikim-hesaplama','vade','Vadeli mevduat'],
- 'kira-getirisi-hesaplama':['ev-almak-mi-kiralamak-mi','yatirimci','Kira getirisi'],
-};
-const retired=new Set(['otv-hesaplama','vekalet-ucreti-hesaplama','fatura-olusturma','gecikme-zammi-hesaplama','veraset-ve-intikal-vergisi-hesaplama','mtv-hesaplama','engelli-arac-otv-istisnasi-hesaplama','nakit-koprusu','ucret-kar-payi-optimizasyonu','basabas-hesaplama','yatirim-fizibilite-hesaplama','dava-harci-hesaplama','icra-masrafi-hesaplama','kdv-hesaplama','gumruk-vergisi-hesaplama','doviz-kurlari',...Object.keys(modes)]);
+/* Kaldırılan araçlar ve moda dönüşenler tek dosyada (hizli-panel.py de okur). */
+const plan=JSON.parse(read('scripts/emekli-araclar.json'));
+const modes=Object.fromEntries(Object.entries(plan.modlar).map(([k,m])=>[k,[m.ev,m.kimlik,m.ad]]));
+const retired=new Set([...plan.kaldirilan,...Object.keys(modes)]);
 const origin='https://korayoner.dev';
 const key=x=>String(x).replace(/^https:\/\/korayoner\.dev\//,'').replace(/^(?:\.\.\/|\.\/|\/)+/,'').split(/[/?#]/)[0];
 const gone=x=>retired.has(key(x));
@@ -220,7 +190,7 @@ function panelHTML(full){
  '<details class="yontem"><summary>Aylık gözlemler ve CSV</summary><button type="button" class="chip" data-download>CSV indir</button><div tabindex="0" class="veri-tablo"><table><caption>Karşılaştırma dönemi</caption><thead><tr></tr></thead><tbody></tbody></table></div></details>'+
  '<script type="application/json">'+JSON.stringify(feed)+'</script></div><script src="/paneller.js" defer></script>';
 }
-const css='[data-paneller] svg{color:var(--accent);display:block;max-width:320px}[data-paneller] a{color:var(--text);text-decoration:none}[data-paneller] a:hover{text-decoration:underline}[data-paneller] a:last-child{color:var(--accent);font-size:.93rem}[data-paneller] .konu-izgara>div{min-width:0}[data-paneller] strong{font-size:1.12rem}[data-paneller] [data-fark]{margin:0 0 1rem}[data-paneller]{margin:1.5rem 0}[data-paneller] .konu-izgara>div{padding:1.2rem;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}[data-paneller] small,[data-paneller] output{display:block;margin:.5rem 0}[data-paneller] output{font-size:1.55rem;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums}[data-paneller] select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.35rem .6rem;border-radius:.35rem}[data-paneller] option{color:CanvasText;background:Canvas}[data-modlar]{padding-block:1rem;scroll-margin-top:5rem}[data-modlar] a{display:inline-block;padding:.65rem;margin-right:.7rem}[data-modlar] a[aria-current=true]{font-weight:bold;border-bottom:2px solid}[data-modlar] iframe{width:100%;border:0;height:80vh}main[hidden]{display:none!important}';
+const css='[data-paneller] svg{color:var(--accent);display:block;max-width:320px}[data-paneller] a{color:var(--text);text-decoration:none}[data-paneller] a:hover{text-decoration:underline}[data-paneller] a:last-child{color:var(--accent);font-size:.93rem}[data-paneller] .konu-izgara>div{min-width:0}[data-paneller] strong{font-size:1.12rem}[data-paneller] [data-fark]{margin:0 0 1rem}[data-paneller]{margin:1.5rem 0}[data-paneller] .konu-izgara>div{padding:1.2rem;border-bottom:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent)}[data-paneller] small,[data-paneller] output{display:block;margin:.5rem 0}[data-paneller] output{font-size:1.55rem;font-weight:700;letter-spacing:-.025em;font-variant-numeric:tabular-nums}[data-paneller] select{font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.35rem .6rem;border-radius:.35rem}[data-paneller] option{color:CanvasText;background:Canvas}.mod-sekmeler{margin-top:.5rem;scroll-margin-top:5rem}.mod-sekmeler ul{display:flex;gap:1.5rem;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}.mod-sekme{display:block;padding:.7rem 0 .65rem;border-bottom:2px solid transparent;color:var(--text-muted);font:500 var(--type-form-label,.95rem)/1.2 var(--font-body);text-decoration:none;white-space:nowrap}.mod-sekme:hover{color:var(--text)}.mod-sekme[aria-current=true]{color:var(--text);border-bottom-color:var(--brand);font-weight:600}.mod-cerceve{display:block;width:100%;border:0;height:80vh}.mod-cerceve[hidden],[data-mod-gizli]{display:none!important}';
 
 put('paneller.js','(() => {\n'+read('scripts/panel-model.js')+'\n'+read('scripts/paneller.js')+'\n})();');
 put('modlar.js',read('scripts/modlar.js'));
@@ -276,10 +246,16 @@ for(const [slug,[host,id,name]] of Object.entries(modes)){
  for(const f of readdirSync(slug))if(/\.(js|css)$/.test(f)&&!f.includes('test'))put('modul/'+id+'/'+f,paths(read(slug+'/'+f))+(id==='ikiz'&&f==='style.css'?'\n#gelecek{overflow-x:auto;max-width:100%}':''));
  (modesFor[host]??=[]).push({id,name,html:serialize(doc)});
 }
+/* Mod sekmeleri: başlığın (hero) hemen altında, sitenin sekme bileşeniyle.
+   19 Aralık 2026'ya kadar gezinti izinin üstünde, biçimsiz bağlantılar
+   olarak duruyordu. */
 function merge(host){
  const list=modesFor[host];
  if(!list)return '';
- return '<div class="wrap" data-modlar><nav aria-label="Hesap seçenekleri"><a href="#hesapla">Ana hesap</a>'+list.map(m=>'<a href="#mod-'+m.id+'">'+m.name+'</a><template id="mod-'+m.id+'" data-name="'+m.name+'">'+esc(m.html)+'</template>').join('')+'</nav><iframe hidden title="Hesap"></iframe></div><script src="/modlar.js" defer></script>';
+ const tab=(href,name,cur)=>'<li><a class="mod-sekme" href="'+href+'"'+(cur?' aria-current="true"':'')+'>'+name+'</a></li>';
+ return '<nav class="wrap mod-sekmeler" data-modlar aria-label="Hesap seçenekleri"><ul>'+tab('#hesapla','Ana hesap',true)+list.map(m=>tab('#mod-'+m.id,m.name)).join('')+'</ul>'+
+  list.map(m=>'<template id="mod-'+m.id+'" data-name="'+m.name+'">'+esc(m.html)+'</template>').join('')+
+  '</nav><iframe class="mod-cerceve" hidden title="Hesap"></iframe><script src="/modlar.js" defer></script>';
 }
 const labBundle=['panel-model.js','lab-model.js','panel-age.js','laboratuvar.js'].map(f=>read('scripts/'+f)).join('\n');
 put('laboratuvar.js','(() => {\n'+labBundle+'\n})();');
@@ -314,7 +290,14 @@ function page(file,s){
  }
  let html=serialize(doc);
  if((file===key(file)+'/index.html'&&modesFor[key(file)])||file==='index.html'||file==='araclar/index.html'){
-  html=html.replace('</head>','<link rel="stylesheet" href="/paneller.css"></head>').replace(/<main\b/,()=>merge(key(file))+'<main');
+  html=html.replace('</head>','<link rel="stylesheet" href="/paneller.css"></head>');
+  const sekme=merge(key(file));
+  if(sekme){
+   const i=html.indexOf('<section class="hero"');
+   const j=i<0?-1:html.indexOf('</section>',i);
+   assert(j>0,'Mod sekmeleri için başlık bölümü yok: '+file);
+   html=html.slice(0,j+10)+sekme+html.slice(j+10);
+  }
  }
  return html.replace(/(\/(?:paneller\.(?:css|js)|script\.js|finans\/mali-takvim\.js|modul\/[\w-]+\/[\w-]+\.(?:js|css)))(?:\?v=[a-f0-9]+)?(?=")/g,(_,path)=>path+'?v='+stamp);
 }
