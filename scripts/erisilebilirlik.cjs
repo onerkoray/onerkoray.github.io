@@ -66,6 +66,29 @@ async function inspect(browser, origin, { url, viewport, colorScheme }) {
     });
     for (const finding of findings) errors.add(finding);
     if (errors.size) throw Error([...errors].join(" | "));
+    if (url === "/") {
+      const link = page.locator('.home-kimlik a[href$="yayin-ilkeleri/#kaynaklar"]');
+      const header = page.locator(".site-header");
+      const height = await header.evaluate(el => el.offsetHeight);
+      // Önce bağlantıların altına in, ardından üst menüyle kesişen konuma dön.
+      await page.locator(".eko summary").click();
+      await page.locator(".eko").evaluate(el => el.scrollIntoView({ block: "start" }));
+      await page.waitForFunction(() => {
+        const h = document.querySelector(".site-header");
+        return getComputedStyle(h).position === "sticky" && h.getBoundingClientRect().top === 0;
+      });
+      await link.evaluate((a, h) => scrollBy(0, a.getBoundingClientRect().top - h + 8), height);
+      await page.waitForFunction(() => {
+        const a = document.querySelector('.home-kimlik a[href$="yayin-ilkeleri/#kaynaklar"]');
+        const r = a.getBoundingClientRect();
+        return r.height >= 24 && [r.top + 1, r.bottom - 1].every(y =>
+          a.contains(document.elementFromPoint(r.left + r.width / 2, y)));
+      });
+      await link.focus();
+      assert.ok(await link.evaluate(a => a === document.activeElement &&
+        a.getBoundingClientRect().top >= document.querySelector(".site-header").getBoundingClientRect().bottom),
+        "Kaynaklar bağlantısı üst menünün altında");
+    }
     results.push(budget);
   } finally {
     await page.context().close();

@@ -126,6 +126,8 @@
 .home-page .hero-actions .btn-primary:hover { background:var(--brand-strong); }
 .home-page .home-kimlik { margin:1.7rem 0 0; gap:.2rem 1.1rem; padding-top:1rem; border-top:1px solid var(--rule); }
 .home-page .home-kimlik a { display:inline-flex; align-items:center; min-height:28px; font-size:.83rem; text-decoration:none; font-weight:500; }
+/* Profil satırı geçilene kadar üst menü sayfayla birlikte kayar. */
+.home-page > .site-header:not(.profil-gecildi):not(:has([aria-expanded="true"])) { position:relative; }
 .home-page .home-kimlik a:hover { text-decoration:underline; }
 .home-page .hero-latest { grid-column:1/-1; display:grid; grid-template-columns:auto 1fr; align-items:center; gap:2rem; padding-top:1.4rem; border-top:1px solid var(--border-2); }
 .home-page .hero-latest h2 { margin:0; color:var(--brand-strong); }

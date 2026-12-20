@@ -1,3 +1,14 @@
+(function () {
+  'use strict';
+  var profil = document.querySelector('.home-kimlik');
+  var menu = document.querySelector('.site-header');
+  if (!profil || !menu || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (entries) {
+    var satir = entries[entries.length - 1];
+    menu.classList.toggle('profil-gecildi', !satir.isIntersecting && satir.boundingClientRect.bottom <= 0);
+  }, { rootMargin: '0px 0px 100% 0px' }).observe(profil);
+})();
+
 /* Grafik kartları: çizgi CSS ile çizilirken banttaki kat ×1'den sayar.
    Hareket azaltma tercihinde ya da JS yoksa sayı olduğu gibi durur. */
 (function () {
