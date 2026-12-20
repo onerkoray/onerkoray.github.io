@@ -59,7 +59,7 @@
     const baglanti = document.createElement("a");
     baglanti.href = url.href;
     baglanti.textContent = kisaAd;
-    baglanti.setAttribute("aria-label", kaynak.kurum + " — " + kaynak.belge);
+    baglanti.setAttribute("aria-label", kisaAd + " - " + kaynak.kurum + " — " + kaynak.belge);
     baglanti.title = kaynak.belge;
     return baglanti;
   }
