@@ -15,11 +15,11 @@
  ],
  "sayaclar": {
   "arac": 20,
-  "makale": 88,
+  "makale": 90,
   "metodoloji": 7,
   "grafik": 3,
   "sayfa": 17,
-  "indekslenebilir": 136
+  "indekslenebilir": 138
  },
  "sayfalar": [
   {
@@ -611,7 +611,7 @@
    "type": "sayfa",
    "parent": null,
    "title": "Çalışma Dizini: Araçlar, Yazılar ve Yayınlar",
-   "description": "Koray Öner'in çalışmaları tek yerde: 20 hesaplama aracı, 88 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
+   "description": "Koray Öner'in çalışmaları tek yerde: 20 hesaplama aracı, 90 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
    "category": null,
    "published": "2026-09-29T17:59:13+03:00",
    "updated": "2026-12-20",
@@ -1637,6 +1637,22 @@
    "noindex": false
   },
   {
+   "url": "https://korayoner.dev/makaleler/hastalik-raporu-kac-gun-odenir/",
+   "dosya": "makaleler/hastalik-raporu-kac-gun-odenir/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "5 günlük raporun kaç gününü SGK öder?",
+   "description": "30 Aralık’ta başlayan 5 günlük hastalık raporunda SGK hangi günleri öder? 4/a çalışanı için 90 gün şartı, yılbaşı örneği ve ödeme sorgulama adımları.",
+   "category": "emeklilik-sosyal-guvenlik",
+   "published": "2026-12-20T15:47:13+03:00",
+   "updated": "2026-12-20",
+   "updatedAt": "2026-12-20T15:47:13+03:00",
+   "image": "https://korayoner.dev/images/makale/hastalik-raporu-kac-gun-odenir.png",
+   "imageTitle": "5 günlük raporun kaç gününü SGK öder? — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
    "url": "https://korayoner.dev/makaleler/iki-isten-maas-beyanname-siniri/",
    "dosya": "makaleler/iki-isten-maas-beyanname-siniri/index.html",
    "type": "makale",
@@ -1735,6 +1751,22 @@
    "updatedAt": "2026-10-15T14:49:51+03:00",
    "image": "https://korayoner.dev/images/makale/issizlik-sigortasi-primi-nereye-gidiyor.png",
    "imageTitle": "İşsizlik Primi Nereye Gidiyor? Fon ve Ödenek — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
+   "url": "https://korayoner.dev/makaleler/isten-ayrilinca-sgk-saglik-hakki/",
+   "dosya": "makaleler/isten-ayrilinca-sgk-saglik-hakki/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "İşten ayrılınca sağlık sigortası kaç gün sürer?",
+   "description": "İşten çıkışta SGK sağlık hakkı 10 gün mü, 100 gün mü? Son bir yılda 89 ve 90 günü olan iki çalışanı karşılaştırın, SPAS kaydınızı kontrol edin.",
+   "category": "emeklilik-sosyal-guvenlik",
+   "published": "2026-12-20T15:47:13+03:00",
+   "updated": "2026-12-20",
+   "updatedAt": "2026-12-20T15:47:13+03:00",
+   "image": "https://korayoner.dev/images/makale/isten-ayrilinca-sgk-saglik-hakki.png",
+   "imageTitle": "İşten ayrılınca sağlık sigortası kaç gün sürer? — Koray Öner",
    "related": [],
    "noindex": false
   },

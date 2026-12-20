@@ -1,6 +1,6 @@
 # Koray Öner — korayoner.dev
 
-> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. 20 araç, 88 yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.
+> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. 20 araç, 90 yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.
 
 Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değiştikçe sayfalar güncellenir; her sayfanın güncelleme tarihi site haritasında (https://korayoner.dev/sitemap.xml) ve akışlarda aynıdır. Yazar ve sorumlu: Koray Öner.
 
@@ -44,6 +44,8 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Son yazılar
 
+- [İşten ayrılınca sağlık sigortası kaç gün sürer?](https://korayoner.dev/makaleler/isten-ayrilinca-sgk-saglik-hakki/): İşten çıkışta SGK sağlık hakkı 10 gün mü, 100 gün mü? Son bir yılda 89 ve 90 günü olan iki çalışanı karşılaştırın, SPAS kaydınızı kontrol edin.
+- [5 günlük raporun kaç gününü SGK öder?](https://korayoner.dev/makaleler/hastalik-raporu-kac-gun-odenir/): 30 Aralık’ta başlayan 5 günlük hastalık raporunda SGK hangi günleri öder? 4/a çalışanı için 90 gün şartı, yılbaşı örneği ve ödeme sorgulama adımları.
 - [Ocak 2027 kira artış oranı ne olacak?](https://korayoner.dev/makaleler/ocak-2027-kira-artis-orani/): Ocak 2027'de yenilenen kiraya en yüksek artış %31,04 ile %31,54 arasında olacak. Aralık enflasyonu oranı yalnız 0,12 puan oynatıyor. Senaryolar ve örnekler.
 - [Eski kiracıyla yeni kiracı arasındaki kira farkı](https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/): Ocak 2022'den beri yasal azami artışla oturan kiracı, aynı evin yeni kiracı kirasının %29'unu ödüyor. 70 başlangıç ayı, beşinci yıl ve on yıllık uzama takvimi.
 - [Kademeli emeklilik tablosu hangi teklifte var? Meclis'teki üç metin, basındaki dördüncü tablo](https://korayoner.dev/makaleler/kademeli-emeklilik-tablosu-teklifler/): Basında dolaşan kademeli emeklilik yaş tablosu TBMM'deki hiçbir teklifte yok. Üç teklif metnini okudum, giriş yılına göre yaşları aynı kariyerde hesapladım.
@@ -52,10 +54,8 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [Bir yatırım stratejisini sınamak kaç yıl sürer? İstatistiksel güç hesabı](https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/): Aylık oynaklık %4 iken yılda %6'lık gerçek bir üstünlüğü %80 olasılıkla görmek için 503 ay (42 yıl) veri gerekir. 10 yıllık geçmiş bunu %27,8 ihtimalle görür.
 - [TMS 29 enflasyon düzeltmesi borç oranını nasıl değiştirir? Varlığın yaşına göre hesap](https://korayoner.dev/makaleler/tms-29-borc-oranini-nasil-degistirir/): Enflasyon düzeltmesi borcu değil varlığı büyütür: örnekte borç/varlık 0,50'den 0,26'ya iniyor. Varlık 2013'te alınmışsa TÜFE katsayısı 8,12, oran 0,09.
 - [Faiz artınca bankayı mevduat mı korur? Mevduat imtiyazı hesabı](https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/): Faiz 3 puan artınca varsayımsal bankanın özkaynağı piyasa değeriyle −4,9'a iniyor; mevduat kalırsa imtiyaz onu 4,3'te tutuyor. Koruma mevduat betasına bağlı.
-- [Konut pahalanınca kimin sepeti ağırlaşır? Gelir gruplarına göre hesap](https://korayoner.dev/makaleler/konut-pahalaninca-kimin-sepeti-agirlasir/): En düşük gelirli %20 tüketiminin %38,7'sini konuta ayırıyor. %10'luk konut fiyat artışı onların sepetini %3,87, en yüksek gelirlininkini %2,57 artırır.
-- [Mevsimlik çalışan ne zaman emekli olur? Yılda kaç gün prim yeter](https://korayoner.dev/makaleler/mevsimlik-calisan-ne-zaman-emekli-olur/): 25 yaşında ilk kez sigortalı olan biri yılda 136 gün prim öderse 65'te emekli olur; 120 günde 70'e, 90 günde 85'e kayar. Bir ay isteğe bağlı prim farkı kapatır.
 
 ## Tam dizin
 
-- [llms-full.txt](https://korayoner.dev/llms-full.txt): 20 aracın ve 88 yazının tamamı, kategoriye göre, açıklamalarıyla; bordro motorunun son yılındaki asgari ücret ve SGK tavanı.
+- [llms-full.txt](https://korayoner.dev/llms-full.txt): 20 aracın ve 90 yazının tamamı, kategoriye göre, açıklamalarıyla; bordro motorunun son yılındaki asgari ücret ve SGK tavanı.
 - [Site haritası](https://korayoner.dev/sitemap.xml)
