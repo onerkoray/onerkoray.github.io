@@ -16,7 +16,7 @@
   return /*VERI*/{
  "kaynak": "Türkiye Veri Araştırmaları, açık API",
  "kaynakUrl": "https://veri.korayoner.dev/api/v1/karsilastirma.json",
- "sha256": "237fd670216f997994cbb211f8cce7a8fb9d8b85f3a1732cc1e094584eac98d5",
+ "sha256": "94caca4001c4193c2697f401e68ae6fc3cd8a46bc5c493320dda20acab9cef5e",
  "kural": {
   "kapsama_orani": "0.6",
   "en_az_emsal": 2,
@@ -2592,15 +2592,15 @@
    "son": {
     "donem": "2025",
     "ulkeler": [
-     {"kod": "COL", "deger": 73.1927322547325},
-     {"kod": "MEX", "deger": 70.2317168382282},
-     {"kod": "ZAF", "deger": 65.833941356909},
+     {"kod": "COL", "deger": 73.2401345085741},
+     {"kod": "MEX", "deger": 70.3650700002591},
+     {"kod": "ZAF", "deger": 67.2435813302816},
      {"kod": "BRA", "deger": 63.4399037108374},
-     {"kod": "POL", "deger": 57.9293324875899},
+     {"kod": "POL", "deger": 57.4716618557417},
+     {"kod": "IND", "deger": 56.8030840410781},
      {"kod": "CHL", "deger": 56.7442288894416},
-     {"kod": "IND", "deger": 56.670997869197},
      {"kod": "IDN", "deger": 55.2297591328854},
-     {"kod": "TUR", "deger": 54.705088365197},
+     {"kod": "TUR", "deger": 54.7131701283586},
      {"kod": "HUN", "deger": 52.5494903507651}
     ],
     "eksik": [],
@@ -2608,9 +2608,9 @@
     "api": {
      "sira": 9,
      "toplam": 10,
-     "medyan": 57.9293324875899,
+     "medyan": 57.4716618557417,
      "enDusuk": 52.5494903507651,
-     "enYuksek": 73.1927322547325
+     "enYuksek": 73.2401345085741
     }
    }
   },
@@ -2685,24 +2685,24 @@
     "donem": "2022",
     "ulkeler": [
      {"kod": "POL", "deger": 1.44162},
-     {"kod": "HUN", "deger": 1.39056},
-     {"kod": "TUR", "deger": 1.32342},
+     {"kod": "HUN", "deger": 1.39476},
+     {"kod": "TUR", "deger": 1.2963},
      {"kod": "BRA", "deger": 1.18873},
-     {"kod": "ZAF", "deger": 0.61479},
-     {"kod": "CHL", "deger": 0.39205},
-     {"kod": "MEX", "deger": 0.25727}
+     {"kod": "IND", "deger": 0.81699},
+     {"kod": "ZAF", "deger": 0.61377},
+     {"kod": "CHL", "deger": 0.39221},
+     {"kod": "MEX", "deger": 0.25719}
     ],
     "eksik": [
-     "IND",
      "IDN",
      "COL"
     ],
     "tarihsel": false,
     "api": {
      "sira": 3,
-     "toplam": 7,
-     "medyan": 0.90176,
-     "enDusuk": 0.25727,
+     "toplam": 8,
+     "medyan": 0.81699,
+     "enDusuk": 0.25719,
      "enYuksek": 1.44162
     }
    }
@@ -2777,8 +2777,8 @@
    "son": {
     "donem": "2025",
     "ulkeler": [
-     {"kod": "HUN", "deger": 55.06259383534},
-     {"kod": "POL", "deger": 54.3548387096774},
+     {"kod": "HUN", "deger": 55.0625989721564},
+     {"kod": "POL", "deger": 54.354840398343},
      {"kod": "MEX", "deger": 48.3954637764632},
      {"kod": "ZAF", "deger": 48.3864805816276},
      {"kod": "IDN", "deger": 46.6061121871889},
@@ -2795,7 +2795,7 @@
      "toplam": 10,
      "medyan": 46.6061121871889,
      "enDusuk": 43.2521594151681,
-     "enYuksek": 55.06259383534
+     "enYuksek": 55.0625989721564
     }
    }
   },
@@ -2823,8 +2823,8 @@
    "son": {
     "donem": "2025",
     "ulkeler": [
-     {"kod": "HUN", "deger": 32.8073121647108},
-     {"kod": "POL", "deger": 32.0345380648211},
+     {"kod": "HUN", "deger": 32.8073181210399},
+     {"kod": "POL", "deger": 32.0345361947139},
      {"kod": "CHL", "deger": 21.1865485606478},
      {"kod": "BRA", "deger": 16.6061543157117},
      {"kod": "TUR", "deger": 15.4532004859751},
@@ -2841,7 +2841,7 @@
      "toplam": 10,
      "medyan": 14.6118683506181,
      "enDusuk": 10.2164552226458,
-     "enYuksek": 32.8073121647108
+     "enYuksek": 32.8073181210399
     }
    }
   },
@@ -2969,8 +2969,8 @@
      {"kod": "CHL", "deger": 0.480257021978241},
      {"kod": "TUR", "deger": 0.419954927193433},
      {"kod": "BRA", "deger": 0.383150642409967},
-     {"kod": "POL", "deger": -0.338028518667454},
-     {"kod": "HUN", "deger": -0.501292808614035}
+     {"kod": "POL", "deger": -0.394941953268741},
+     {"kod": "HUN", "deger": -0.504298870769537}
     ],
     "eksik": [],
     "tarihsel": false,
@@ -2978,7 +2978,7 @@
      "sira": 7,
      "toplam": 10,
      "medyan": 0.784708535785041,
-     "enDusuk": -0.501292808614035,
+     "enDusuk": -0.504298870769537,
      "enYuksek": 1.14969203871645
     }
    }
@@ -3014,7 +3014,7 @@
      {"kod": "TUR", "deger": 2.186140373},
      {"kod": "HUN", "deger": 1.447561364},
      {"kod": "ZAF", "deger": 1.246728842},
-     {"kod": "BRA", "deger": 1.102669323},
+     {"kod": "BRA", "deger": 1.102669319},
      {"kod": "COL", "deger": 0.490283694},
      {"kod": "CHL", "deger": -2.147977358}
     ],
