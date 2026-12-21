@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 90 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 04:57:31 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 05:03:39 GMT</lastBuildDate>
+    <item>
+      <title>Ocak 2027'yi Meclis mi Belirleyecek?</title>
+      <link>https://korayoner.dev/makaleler/ocak-2027-meclis-mi-belirleyecek/</link>
+      <guid>https://korayoner.dev/makaleler/ocak-2027-meclis-mi-belirleyecek/</guid>
+      <pubDate>Sat, 03 Oct 2026 13:30:21 GMT</pubDate>
+      <dcterms:modified>2026-12-21T08:03:39+03:00</dcterms:modified>
+      <category>Mevzuat</category>
+      <description>Meclis 1 Ekim'de açıldı. Ocak 2027'de maaşa, aylığa ve vergiye dokunan 11 kalemin 7'si Meclis oyuna bağlı değil. Kim karar veriyor, bugün ne kesin?</description>
+    </item>
     <item>
       <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
       <link>https://korayoner.dev/grafikler/emsaller/</link>
@@ -294,15 +303,6 @@
       <dcterms:modified>2026-12-06T10:53:40+03:00</dcterms:modified>
       <category>Emeklilik &amp; Sosyal Güvenlik</category>
       <description>Taban 23.552 TL kanunla değişmezse Ocak zammı tabandakine yansımaz: zam %10,20 olursa 21.373 TL altındaki aylığa artış yok. 2019'dan beri 15 dönemin hesabı.</description>
-    </item>
-    <item>
-      <title>Ocak 2027'yi Meclis mi Belirleyecek?</title>
-      <link>https://korayoner.dev/makaleler/ocak-2027-meclis-mi-belirleyecek/</link>
-      <guid>https://korayoner.dev/makaleler/ocak-2027-meclis-mi-belirleyecek/</guid>
-      <pubDate>Sat, 03 Oct 2026 13:30:21 GMT</pubDate>
-      <dcterms:modified>2026-12-06T10:53:40+03:00</dcterms:modified>
-      <category>Mevzuat</category>
-      <description>Meclis 1 Ekim'de açıldı. Ocak 2027'de maaşa, aylığa ve vergiye dokunan 11 kalemin 7'si Meclis oyuna bağlı değil. Kim karar veriyor, bugün ne kesin?</description>
     </item>
     <item>
       <title>Ocak 2027 Emekli Zammı Ne Kadar Olacak?</title>
