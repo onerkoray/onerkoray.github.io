@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 90 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sun, 20 Dec 2026 17:02:16 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 04:57:31 GMT</lastBuildDate>
+    <item>
+      <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
+      <link>https://korayoner.dev/grafikler/emsaller/</link>
+      <guid>https://korayoner.dev/grafikler/emsaller/</guid>
+      <pubDate>Thu, 17 Dec 2026 12:13:27 GMT</pubDate>
+      <dcterms:modified>2026-12-21T04:57:31+00:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Türkiye; enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede Brezilya, Meksika, Polonya, Güney Afrika ve diğer emsallerin arasında nerede? Açık veriyle.</description>
+    </item>
     <item>
       <title>Ekonomi Grafikleri: Enflasyon, Faiz, Kur</title>
       <link>https://korayoner.dev/grafikler/</link>
@@ -105,15 +114,6 @@
       <dcterms:modified>2026-12-19T13:15:56+00:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>İşe giriş, işten ayrılış, işyeri bildirgesi, muhtasar ve denetim cezaları: 5510 m.102'ye göre tebliğ edilecek tutar, 30 ve 15 gün indirimleri, tavanlar.</description>
-    </item>
-    <item>
-      <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
-      <link>https://korayoner.dev/grafikler/emsaller/</link>
-      <guid>https://korayoner.dev/grafikler/emsaller/</guid>
-      <pubDate>Thu, 17 Dec 2026 12:13:27 GMT</pubDate>
-      <dcterms:modified>2026-12-17T18:23:24+00:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Türkiye; enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede Brezilya, Meksika, Polonya, Güney Afrika ve diğer emsallerin arasında nerede? Açık veriyle.</description>
     </item>
     <item>
       <title>Kıdem ve İhbar Tazminatı Hesaplama 2026</title>
