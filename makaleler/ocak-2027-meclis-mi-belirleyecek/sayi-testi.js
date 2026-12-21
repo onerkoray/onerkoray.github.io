@@ -51,7 +51,7 @@ t.gecsin("kısa cevap: teklif sunuldu", "teklif " + tarih(sunus) + "'da, son gü
 t.gecsin("tablo: teklif sunuldu", "Teklif " + tarih(sunus) + "'da sunuldu");
 t.gecsin("SSS: teklif sunuldu", "Teklif " + tarih(sunus) + "'da sunuldu; Anayasa m.161'e göre son gün 17 Ekim'di");
 t.gecmesin("bayat 'en geç' cümlesi", "teklif en geç 17 Ekim 2026'da gelir");
-t.dogru("gecerlilik ileri alındı", /name="gecerlilik" content="2026-12-21 \|/.test(t.html));
+t.dogru("gecerlilik ileri alındı", /name="gecerlilik" content="2026-12-23 \|/.test(t.html));
 t.dogru("yayın tarihi korunuyor", /"datePublished": "2026-10-03"/.test(t.html));
 /* Güncelleme satırı üreteçten (git geçmişi); tarih sabitlenmez, satırın varlığı denetlenir. */
 t.dogru("güncelleme satırı", /Güncelleme: <time datetime="2026-\d\d-\d\d">/.test(t.html));
@@ -112,7 +112,7 @@ t.dogru("yeni esaslar aralıksız", +y.sonEsas.split("/")[1] - +y.ilkEsas.split(
 t.dogru("3 Ekim listesi yeni aralıktan önce biter", Math.max.apply(null, K.TEKLIFLER.map(function (x) { return +x.esas.split("/")[1]; })) + 1 === +y.ilkEsas.split("/")[1]);
 t.dogru("hepsi komisyonda (17 Ekim)", y.komisyonda === y.eklenen);
 var ucUstu = K.TEKLIFLER.filter(function (x) { return x.imza > 3; }).length + y.cokImzali.length;
-t.gecsin("kısa cevap 17 Ekim", "listesinde " + y.toplam + " kayıt: " + (o.sayi + y.milletvekili) + " milletvekili teklifi ve 2027 bütçe teklifi");
+t.gecsin("kısa cevap 17 Ekim", (o.sayi + y.milletvekili) + " milletvekili teklifi ve 2027 bütçe teklifi vardı. " + y.toplam + " kaydın tamamı o tarihte komisyondaydı");
 t.yakin("üçten fazla imzalı iki", ucUstu, 2, 0);
 t.gecsin("kısa cevap imza", "yalnız ikisi üçten fazla imzalı");
 t.gecsin("güncelleme paragrafı", "kayıt sayısı " + y.toplam + "'a çıktı. 3 Ekim'den sonra giren " + y.eklenen + " kaydın " + y.milletvekili +
