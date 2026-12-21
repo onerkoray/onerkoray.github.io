@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 90 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 05:03:39 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 21:39:20 GMT</lastBuildDate>
+    <item>
+      <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
+      <link>https://korayoner.dev/grafikler/emsaller/</link>
+      <guid>https://korayoner.dev/grafikler/emsaller/</guid>
+      <pubDate>Thu, 17 Dec 2026 12:13:27 GMT</pubDate>
+      <dcterms:modified>2026-12-21T21:39:20+00:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Türkiye; enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede Brezilya, Meksika, Polonya, Güney Afrika ve diğer emsallerin arasında nerede? Açık veriyle.</description>
+    </item>
     <item>
       <title>Ocak 2027'yi Meclis mi Belirleyecek?</title>
       <link>https://korayoner.dev/makaleler/ocak-2027-meclis-mi-belirleyecek/</link>
@@ -15,15 +24,6 @@
       <dcterms:modified>2026-12-21T08:03:39+03:00</dcterms:modified>
       <category>Mevzuat</category>
       <description>Meclis 1 Ekim'de açıldı. Ocak 2027'de maaşa, aylığa ve vergiye dokunan 11 kalemin 7'si Meclis oyuna bağlı değil. Kim karar veriyor, bugün ne kesin?</description>
-    </item>
-    <item>
-      <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
-      <link>https://korayoner.dev/grafikler/emsaller/</link>
-      <guid>https://korayoner.dev/grafikler/emsaller/</guid>
-      <pubDate>Thu, 17 Dec 2026 12:13:27 GMT</pubDate>
-      <dcterms:modified>2026-12-21T04:57:31+00:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Türkiye; enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede Brezilya, Meksika, Polonya, Güney Afrika ve diğer emsallerin arasında nerede? Açık veriyle.</description>
     </item>
     <item>
       <title>Ekonomi Grafikleri: Enflasyon, Faiz, Kur</title>
