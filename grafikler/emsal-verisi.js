@@ -16,7 +16,7 @@
   return /*VERI*/{
  "kaynak": "Türkiye Veri Araştırmaları, açık API",
  "kaynakUrl": "https://veri.korayoner.dev/api/v1/karsilastirma.json",
- "sha256": "d87bf105346d92d6dc187f3b14661eb2b036a8a41e2dd53820c01d8c61703624",
+ "sha256": "237fd670216f997994cbb211f8cce7a8fb9d8b85f3a1732cc1e094584eac98d5",
  "kural": {
   "kapsama_orani": "0.6",
   "en_az_emsal": 2,
@@ -2504,27 +2504,27 @@
     "COL"
    ],
    "son": {
-    "donem": "2024",
+    "donem": "2025",
     "ulkeler": [
-     {"kod": "MEX", "deger": 20.130560879445},
-     {"kod": "IDN", "deger": 18.984004004374},
-     {"kod": "TUR", "deger": 16.8424801408013},
-     {"kod": "POL", "deger": 16.0769928111431},
-     {"kod": "HUN", "deger": 15.8584652615689},
-     {"kod": "IND", "deger": 13.1392199491326},
-     {"kod": "ZAF", "deger": 12.7973009661441},
-     {"kod": "BRA", "deger": 12.1108065153855},
-     {"kod": "COL", "deger": 10.2261345834627},
-     {"kod": "CHL", "deger": 9.37258927958029}
+     {"kod": "MEX", "deger": 19.9925555648823},
+     {"kod": "IDN", "deger": 19.0651099808827},
+     {"kod": "TUR", "deger": 15.5822371236284},
+     {"kod": "HUN", "deger": 15.1438280236576},
+     {"kod": "POL", "deger": 14.8540606641375},
+     {"kod": "IND", "deger": 13.5234340415156},
+     {"kod": "BRA", "deger": 11.7722632755736},
+     {"kod": "ZAF", "deger": 11.4448220130122},
+     {"kod": "COL", "deger": 9.90473208936292},
+     {"kod": "CHL", "deger": 8.95351962627781}
     ],
     "eksik": [],
     "tarihsel": false,
     "api": {
      "sira": 3,
      "toplam": 10,
-     "medyan": 13.1392199491326,
-     "enDusuk": 9.37258927958029,
-     "enYuksek": 20.130560879445
+     "medyan": 13.5234340415156,
+     "enDusuk": 8.95351962627781,
+     "enYuksek": 19.9925555648823
     }
    }
   },
