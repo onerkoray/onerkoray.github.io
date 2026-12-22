@@ -6,7 +6,25 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 90 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 21 Dec 2026 21:39:20 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 17:53:29 GMT</lastBuildDate>
+    <item>
+      <title>Emekliye İlave İyileştirme: Ocak 2027 Hesabı</title>
+      <link>https://korayoner.dev/makaleler/emekliye-ilave-iyilestirme-ocak-2027/</link>
+      <guid>https://korayoner.dev/makaleler/emekliye-ilave-iyilestirme-ocak-2027/</guid>
+      <pubDate>Wed, 04 Nov 2026 11:46:17 GMT</pubDate>
+      <dcterms:modified>2026-12-22T20:53:29+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>Bakanlık Ocak 2027 için yasal zamın üstüne iyileştirme çalışıyor; rakam yok. Program'daki pay, bin liranın faturası ve seyyanen, oran, taban farkı hesaplandı.</description>
+    </item>
+    <item>
+      <title>Prim Gününe Göre Emekli Artışı</title>
+      <link>https://korayoner.dev/makaleler/prim-gunune-gore-emekli-artisi/</link>
+      <guid>https://korayoner.dev/makaleler/prim-gunune-gore-emekli-artisi/</guid>
+      <pubDate>Mon, 16 Nov 2026 05:16:37 GMT</pubDate>
+      <dcterms:modified>2026-12-22T20:53:29+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>4/a'da emeklilik için aranan gün girişe göre 3.600 ile 7.200 arası. 2025'te SSK emeklilerinin %48,6'sı 58/60 yaş altında, çoğu 1999 öncesi kurala tabi.</description>
+    </item>
     <item>
       <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
       <link>https://korayoner.dev/grafikler/emsaller/</link>
@@ -141,15 +159,6 @@
       <dcterms:modified>2026-12-16T16:58:34+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Bankanın ilan ettiği faiz ödeyeceğiniz maliyet değildir. KKDF, BSMV ve masraflarla yıllık maliyet oranı, ödeme planı, erken kapama ve ek ödeme senaryoları.</description>
-    </item>
-    <item>
-      <title>Emekliye İlave İyileştirme: Ocak 2027 Hesabı</title>
-      <link>https://korayoner.dev/makaleler/emekliye-ilave-iyilestirme-ocak-2027/</link>
-      <guid>https://korayoner.dev/makaleler/emekliye-ilave-iyilestirme-ocak-2027/</guid>
-      <pubDate>Wed, 04 Nov 2026 11:46:17 GMT</pubDate>
-      <dcterms:modified>2026-12-16T08:53:16+03:00</dcterms:modified>
-      <category>Emeklilik &amp; Sosyal Güvenlik</category>
-      <description>Bakanlık Ocak 2027 için yasal zamın üstüne iyileştirme çalışıyor; rakam yok. Program'daki pay, bin liranın faturası ve seyyanen, oran, taban farkı hesaplandı.</description>
     </item>
     <item>
       <title>SGK'ya Devlet Katkısı Kalktı: Ne Değişti?</title>
@@ -438,15 +447,6 @@
       <dcterms:modified>2026-11-16T08:41:04+03:00</dcterms:modified>
       <category>Emeklilik &amp; Sosyal Güvenlik</category>
       <description>SGK 2025 verisiyle 12,25 milyon emeklinin yaşı: ortanca 62; 65 üstü payı SSK'da %31,7, Bağ-Kur'da %61,1, memurda %61,5. Aynı bütçeyle üç yaş dağıtımı.</description>
-    </item>
-    <item>
-      <title>Prim Gününe Göre Emekli Artışı</title>
-      <link>https://korayoner.dev/makaleler/prim-gunune-gore-emekli-artisi/</link>
-      <guid>https://korayoner.dev/makaleler/prim-gunune-gore-emekli-artisi/</guid>
-      <pubDate>Mon, 16 Nov 2026 05:16:37 GMT</pubDate>
-      <dcterms:modified>2026-11-16T08:41:04+03:00</dcterms:modified>
-      <category>Emeklilik &amp; Sosyal Güvenlik</category>
-      <description>4/a'da emeklilik için aranan gün girişe göre 3.600 ile 7.200 arası. 2025'te SSK emeklilerinin %48,6'sı 58/60 yaş altında, çoğu 1999 öncesi kurala tabi.</description>
     </item>
     <item>
       <title>2025 Kesin Hesabı: Bütçe ve Borç Sınırı</title>

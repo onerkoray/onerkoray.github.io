@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://korayoner.dev/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/koray-oner-kapak.png</image:loc>
       <image:title>Koray Öner — Bordro, Sosyal Güvenlik ve Ekonomik Analiz</image:title>
@@ -111,7 +111,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/makaleler/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/makaleler-koray-oner.png</image:loc>
       <image:title>Makaleler — Emeklilik, Bordro ve Vergi — Koray Öner</image:title>
@@ -535,7 +535,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/makaleler/emekliye-ilave-iyilestirme-ocak-2027/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/makale/emekliye-ilave-iyilestirme-ocak-2027.png</image:loc>
       <image:title>Emekliye İlave İyileştirme: Ocak 2027 Hesabı — Koray Öner</image:title>
@@ -895,7 +895,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/makaleler/prim-gunune-gore-emekli-artisi/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/makale/prim-gunune-gore-emekli-artisi.png</image:loc>
       <image:title>Prim Gününe Göre Emekli Artışı — Koray Öner</image:title>
