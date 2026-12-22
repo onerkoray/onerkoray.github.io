@@ -24,6 +24,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  teklif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Teklif kaydını ve öneri akışını sına
+        run: python3 tools/panel_tbmm_test.py
+      - name: TBMM 2/4177 durumunu iki yazının son incelemesiyle karşılaştır
+        env:
+          GH_TOKEN: ${{ github.ref == 'refs/heads/main' && github.token || '' }}
+        run: python3 tools/panel_tbmm.py
+
   izle:
     runs-on: ubuntu-latest
     timeout-minutes: 8
