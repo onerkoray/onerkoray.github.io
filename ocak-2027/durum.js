@@ -7,7 +7,7 @@
  *   memur zammı           finans/toplu-sozlesme.js + enflasyon farkı
  *   yeniden değerleme     makaleler/yeniden-degerleme-orani-2026/oran.js (Yİ-ÜFE)
  *                         ve finans/endeksleme-serileri.js (endeks serisi güncellenince)
- *   asgari ücret, dilim   bordro/parametreler.js (2027 girilince)
+  *   asgari ücret: ÇSGB cetveli (yalnızca gösterim), dilim: bordro/parametreler.js
  *   en düşük aylık        finans/emekli-taban.js (kanun girilince)
  *
  * DURUM ŞEMASI — veriden türer, elle yazılmaz:
@@ -84,6 +84,7 @@ function kalemler() {
   var aralikTufe = tarih("Aralık 2026 enflasyonu");
   var var2027 = parametreVar(YIL);
   var a26 = asgari(2026), a27 = var2027 ? asgari(YIL) : null;
+  var duyuru = { brut: 42966, net: 36521.10 };
   var ydoResmi = S.SERI[YIL] ? S.SERI[YIL].ydo : null;
   var ydoHesap = Y.kesin().oran;
   var ydo = ydoResmi != null ? ydoResmi : ydoHesap;
@@ -128,16 +129,16 @@ function kalemler() {
     },
     {
       id: "asgari", ad: "Asgari ücret (brüt)", birim: "tl",
-      durum: var2027 ? "kesin" : "bekleniyor",
-      deger: var2027 ? a27.brut : a26.brut, net: var2027 ? a27.net : a26.net,
-      aciklama: var2027 ? "2027 tutarı; net " + tl(a27.net, 2) + " TL." : "Bugün 2026 tutarı. Asgari Ücret Tespit Komisyonu Aralık'ta karar verir.",
-      ne: "2027-01-01", merci: "Asgari Ücret Tespit Komisyonu", baglanti: "zam-hesaplama/#mod-asgari"
+      durum: "kesin",
+      deger: duyuru.brut, net: duyuru.net,
+      aciklama: '1 Ocak–31 Aralık 2027 döneminde aylık net ' + tl(duyuru.net, 2) + ' TL. <a href="https://csgb.gov.tr/Media/5o0gwuqm/asgari-%C3%BCcret-2027.pdf">ÇSGB hesap cetveli (PDF)</a>',
+      ne: "2027-01-01", merci: "ÇSGB", baglanti: "makaleler/asgari-ucret-nasil-belirlenir/#takvim"
     },
     {
       id: "sgk", ad: "SGK prime esas kazanç tavanı", birim: "tl",
       durum: var2027 ? "kesin" : "bekleniyor",
       deger: (var2027 ? a27.brut : a26.brut) * SGK_TAVAN_KATSAYISI,
-      aciklama: "Asgari ücretin " + SGK_TAVAN_KATSAYISI + " katı (5510 m.82). " + (var2027 ? "" : "Asgari ücretle birlikte belli olur."),
+      aciklama: var2027 ? "Asgari ücretin " + SGK_TAVAN_KATSAYISI + " katı (5510 m.82)." : "Gösterilen tutar 2026 tavanıdır. 2027 için SGK tablosu bekleniyor.",
       ne: "2027-01-01", merci: "Asgari ücrete bağlı formül", baglanti: "makaleler/sgk-prim-tavani-9-kat/"
     },
     {
