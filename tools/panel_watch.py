@@ -247,6 +247,51 @@ def scan(ledger,today):
     return state,messages,new,docs
 
 
+EDITORIAL = {
+    "tax": ("Ücret tarifesinin ilk dilim sınırı", "vergi-dilimleri-2027-asgari-ucret",
+            ("ocak-2027", "araclar/vergi", "araclar/ucret")),
+    "cap": ("Özel sektör aylık prime esas kazanç tavanı", "sgk-prim-tavani-9-kat",
+            ("ocak-2027", "araclar/sgk", "araclar/ucret")),
+    "severance": ("Kıdem tazminatı tavanı", "kidem-tazminati-tavani",
+                  ("araclar/sgk",)),
+}
+
+
+def editorial(ledger, docs):
+    """Yalnızca yeni döneme ait kaynakları editöre göster. Hesaplara veri yazma."""
+    old = ledger[-1]
+    start = tomorrow(old["to"])
+    if start != "2027-01-01":
+        return []
+    hits = {k: [r for r in doc["rows"] if r["from"] <= start <= r["to"]]
+            for k, doc in docs.items()}
+
+    def tl(amount):
+        return f"{amount//100:,}".replace(",", ".") + f",{amount%100:02d} TL"
+
+    notes = []
+    for k, (label, article, panels) in EDITORIAL.items():
+        if len(hits[k]) != 1:
+            continue
+        row = hits[k][0]
+        if row["from"] != start:
+            continue
+        if k == "cap" and (len(hits["wage"]) != 1 or
+                           hits["wage"][0]["gross"] != row["floor"] or row["floor"] > row[k]):
+            notes.append("SGK ve ÇSGB tabanlarını karşılaştırın. Tavan için öneri bekletildi.")
+            continue
+        targets = [f"[Yazı](https://korayoner.dev/makaleler/{article}/)"]
+        targets.extend(f"[{p}](https://korayoner.dev/{p}/)" for p in panels)
+        notes.extend([f"#### {label}", "",
+                      f"{tl(old[k])} → **{tl(row[k])}** · {start} – {row['to']} · "
+                      f"[{LABEL[k]}]({docs[k]['url']})", "", " · ".join(targets), ""])
+    if not notes:
+        return []
+    return ["### 2027 yayın güncellemesi", "",
+            "Bağlantılı yazı ve panolardaki bilgi notlarını kaynak ve geçerlilik dönemiyle güncelleyin. "
+            "Hesaplar için tüm tabloların doğrulanması ve ayrı dönem onayı gerekir.", ""] + notes
+
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--apply")
@@ -265,6 +310,8 @@ def main():
     for k,doc in docs.items():
         latest=max(doc["rows"],key=lambda r:r["to"])
         report.append(f"- [{LABEL[k]}]({doc['url']}) · {latest['from']} – {latest['to']}")
+    if state in ("waiting", "ready"):
+        report.extend(editorial(ledger, docs))
     if new:
         key=digest([ledger,new])
         report+=["",f"Önerilen dönem {new['from']} – {new['to']}",
