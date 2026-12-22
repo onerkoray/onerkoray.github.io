@@ -52,7 +52,7 @@ dogru("memur = (1 + toplu) × (1 + fark) − 1, dört ondalık", yakin(me.deger,
 dogru("emekli durumu kalan aya göre", em.durum === (t.kalan ? "senaryo" : "kesin"));
 var var27 = (function () { try { return !!B.parametre(2027); } catch (e) { return false; } })();
 dogru("ÇSGB tutarları bordrodan bağımsız gösterilir", satir("asgari").durum === "kesin" && satir("asgari").deger === 42966 && satir("asgari").net === 36521.10);
-dogru("SGK tavanı ücret duyurusuyla değişmez", var27 ? satir("sgk").deger === satir("asgari").deger * 9 : satir("sgk").durum === "bekleniyor" && satir("sgk").deger === 297270);
+dogru("SGK tavanı ücret duyurusuyla değişmez", var27 ? satir("sgk").deger === satir("asgari").deger * 9 : satir("sgk").durum === "bekleniyor" && satir("sgk").deger === B.parametre(2026).donemler[0].sgkTavan);
 dogru("taban satırı tek kaynaktan", satir("taban").deger === E.TABAN[E.TABAN.length - 1].tutar || satir("taban").durum === "kesin");
 var d = satir("dilim");
 var ydo = satir("ydo");
