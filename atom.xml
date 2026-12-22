@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/atom.xml</id>
-  <updated>2026-12-22T19:55:20+00:00</updated>
+  <updated>2026-12-22T23:15:58+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -84,7 +84,7 @@
     <link href="https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/"/>
     <id>https://korayoner.dev/makaleler/stajyer-ucreti-devlet-katkisi/</id>
     <published>2026-12-07T07:27:25+03:00</published>
-    <updated>2026-12-12T15:47:48+03:00</updated>
+    <updated>2026-12-22T23:15:58+03:00</updated>
     <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
     <summary>2026'da stajyere en az 8.422,65 TL ödenir. 20'den az çalışanı olan işletmede bunun 5.615,10 TL'sini Devlet karşılar; MESEM öğrencisinde tamamını.</summary>
   </entry>
@@ -214,7 +214,7 @@
     <link href="https://korayoner.dev/mali-takvim/"/>
     <id>https://korayoner.dev/mali-takvim/</id>
     <published>2026-11-06T05:59:45+03:00</published>
-    <updated>2026-12-20T10:40:49+03:00</updated>
+    <updated>2026-12-22T23:15:58+03:00</updated>
     <category term="vergi-belge" label="Vergi &amp; Belge"/>
     <summary>Enflasyon açıklamaları, Ocak ve Temmuz zamları, MTV, emlak ve gelir vergisi son günleri. Hangi tarihin hangi hesabı değiştirdiği, takvime eklenebilir.</summary>
   </entry>
@@ -284,7 +284,7 @@
     <link href="https://korayoner.dev/makaleler/ise-giris-bildirgesi-gecikirse-ceza/"/>
     <id>https://korayoner.dev/makaleler/ise-giris-bildirgesi-gecikirse-ceza/</id>
     <published>2026-10-22T15:40:15+03:00</published>
-    <updated>2026-11-04T14:59:04+03:00</updated>
+    <updated>2026-12-22T23:15:58+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>Kanundaki ceza bir asgari ücret, 33.030 TL. Aynı eksik için ödenen 6.193 TL ile 123.862 TL arasında: farkı kimin fark ettiği ve ne zaman ödendiği belirliyor.</summary>
   </entry>
@@ -384,7 +384,7 @@
     <link href="https://korayoner.dev/makaleler/dogum-parasi-ne-kadar/"/>
     <id>https://korayoner.dev/makaleler/dogum-parasi-ne-kadar/</id>
     <published>2026-10-03T20:35:35+03:00</published>
-    <updated>2026-12-06T22:44:49+03:00</updated>
+    <updated>2026-12-22T23:15:58+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>Doğum izni 24 hafta, SGK 168 gün öder. 2026'da 60.000 TL brütte doğum parası 224.000 TL. Vergisiz olduğundan izin yılı bazı maaşlarda kayıp, bazısında kazanç.</summary>
   </entry>
@@ -444,7 +444,7 @@
     <link href="https://korayoner.dev/makaleler/asgari-ucretin-isverene-maliyeti/"/>
     <id>https://korayoner.dev/makaleler/asgari-ucretin-isverene-maliyeti/</id>
     <published>2026-09-26T00:17:23+03:00</published>
-    <updated>2026-09-26T00:20:37+03:00</updated>
+    <updated>2026-12-22T23:15:58+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>2026'da asgari ücret işverene 40.874,63 TL'ye mal oluyor, çalışana 28.075,50 TL geçiyor: her 100 TL'nin 68,69'u. 2021'de 64,48'di. Yedi yılın maliyet tablosu.</summary>
   </entry>
@@ -534,7 +534,7 @@
     <link href="https://korayoner.dev/makaleler/vergi-dilimleri-2027-asgari-ucret/"/>
     <id>https://korayoner.dev/makaleler/vergi-dilimleri-2027-asgari-ucret/</id>
     <published>2026-09-26T00:17:23+03:00</published>
-    <updated>2026-09-26T00:20:37+03:00</updated>
+    <updated>2026-12-22T23:15:58+03:00</updated>
     <category term="vergi-belge" label="Vergi &amp; Belge"/>
     <summary>Dilimler asgari ücretten her 10 puan geride kalınca ikinci eşiği aşan yılda 2.800 TL, üçüncüyü aşan 14.800 TL fazla vergi öder. Asgari ücretli etkilenmez.</summary>
   </entry>
@@ -1124,7 +1124,7 @@
     <link href="https://korayoner.dev/makaleler/asgari-ucret-nasil-belirlenir/"/>
     <id>https://korayoner.dev/makaleler/asgari-ucret-nasil-belirlenir/</id>
     <published>2026-09-06T07:55:54+03:00</published>
-    <updated>2026-09-24T06:58:23+03:00</updated>
+    <updated>2026-12-22T23:15:58+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>Asgari ücreti kim, nasıl ve ne zaman belirliyor? Komisyonun yapısı, aralık takvimi ve az bilinen bir gerçek: asgari ücret her çalışanın netini değiştirir.</summary>
   </entry>
@@ -1164,7 +1164,7 @@
     <link href="https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/"/>
     <id>https://korayoner.dev/makaleler/torba-yasa-ne-var-ne-yok/</id>
     <published>2026-09-05T02:57:58+03:00</published>
-    <updated>2026-12-12T16:02:23+03:00</updated>
+    <updated>2026-12-22T23:15:58+03:00</updated>
     <category term="mevzuat" label="Mevzuat"/>
     <summary>Torba yasa çıktı mı? 2/4042, 7599 sayılı Kanun olarak 10 Aralık'ta Resmî Gazete'de yayımlandı; 2/4054 komisyonda. 2026'da çıkan kanunlar ve takvim.</summary>
   </entry>
