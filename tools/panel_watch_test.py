@@ -20,6 +20,57 @@ class ChangeTests(unittest.TestCase):
     def status(self):
         return w.assess(self.ledger,self.docs,"2027-01-01")
 
+    def test_partial_editorial(self):
+        for available in (set(), {"tax"}, {"cap"}, {"severance"}, {"cap", "tax"}):
+            with self.subTest(available=available):
+                docs = deepcopy(self.docs)
+                old = self.ledger[-1]
+                for k in w.EDITORIAL.keys() - available:
+                    docs[k]["rows"] = [dict(old)]
+                state, messages, new = w.assess(self.ledger, docs, "2026-12-22")
+                self.assertEqual(state, "waiting")
+                self.assertIsNone(new)
+                notes = w.editorial(self.ledger, docs)
+                self.assertEqual(notes, w.editorial(self.ledger, docs))
+                text = "\n".join(notes)
+                for k, (_, article, panels) in w.EDITORIAL.items():
+                    self.assertEqual(text.count("/makaleler/"+article+"/"), int(k in available))
+                    if k in available:
+                        self.assertIn(docs[k]["url"], text)
+                        for panel in panels:
+                            self.assertIn("/"+panel+"/", text)
+                with patch.object(w, "scan", return_value=(state, messages, new, docs)), \
+                     patch("sys.argv", ["watch", "--apply", "unapproved"]), \
+                     patch.dict(w.os.environ, {}, clear=True), patch("builtins.print"), \
+                     patch.object(w.Path, "write_text") as write:
+                    self.assertRaises(ValueError, w.main)
+                    write.assert_not_called()
+
+    def test_editorial_guard(self):
+        self.assertEqual("\n".join(w.editorial(self.ledger, self.docs)).count("/makaleler/"), 3)
+        self.docs["cap"]["rows"][0]["floor"] -= 1
+        self.docs["tax"]["rows"] *= 2
+        text = "\n".join(w.editorial(self.ledger, self.docs))
+        self.assertNotIn("sgk-prim-tavani", text)
+        self.assertNotIn("vergi-dilimleri", text)
+        self.assertIn("kidem-tazminati-tavani", text)
+
+    def test_issue_report(self):
+        self.docs["severance"]["rows"] = [dict(self.ledger[-1])]
+        with tempfile.TemporaryDirectory() as folder:
+            env = {"RUNNER_TEMP":folder, "GITHUB_OUTPUT":folder+"/out",
+                   "GITHUB_STEP_SUMMARY":folder+"/summary"}
+            with patch.dict(w.os.environ, env, clear=True), patch("sys.argv", ["watch"]), \
+                 patch.object(w, "scan", return_value=(*self.status(), self.docs)), patch("builtins.print"):
+                report = Path(folder)/"panel-status.md"
+                w.main()
+                first = report.read_text(encoding="utf8")
+                w.main()
+                self.assertEqual(first, report.read_text(encoding="utf8"))
+                self.assertEqual(first.count("/makaleler/"), 2)
+                self.assertNotIn("Önerilen dönem", first)
+                self.assertNotIn("~~~", first)
+
     def test_scope(self):
         self.assertEqual(self.status()[0],"ready")
         new=self.status()[2]
