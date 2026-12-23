@@ -25,6 +25,20 @@
   var AYK = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
   function tarih(s) { var p = s.split("-"); return +p[2] + " " + AY[+p[1] - 1] + " " + p[0]; }
 
+  var fiili = $("ig-fiili");
+  var yil = Number(document.querySelector('[data-s="yil"]').textContent);
+  function hizliHesap() {
+    var tutar = I.katilimTutari(yil, fiili.valueAsNumber);
+    fiili.setAttribute("aria-invalid", String(tutar === null));
+    $("ig-tutar").textContent = tutar === null
+      ? "0 ile " + I.AZAMI_FIILI_GUN + " arasında tam gün girin."
+      : tl(tutar);
+  }
+  fiili.max = String(I.AZAMI_FIILI_GUN);
+  fiili.addEventListener("input", hizliHesap);
+  hizliHesap();
+  $("ig-hizli").hidden = false;
+
   var program = "genclik";
   document.querySelectorAll("[data-program]").forEach(function (b) {
     b.addEventListener("click", function () {

@@ -758,6 +758,9 @@ jobs:
         run: node makaleler/torba-teklif-gss-borcu-istihdam-tesviki/sayi-testi.js
       - name: Enflasyon Raporu 2026-IV reel faiz yazısının sayıları
         run: node makaleler/enflasyon-raporu-2026-iv-reel-faiz/sayi-testi.js
+      - name: Kayıt dışı istihdam oranı ve cinsiyet farkı
+        run: node makaleler/kayit-disi-istihdam-orani/sayi-testi.js
+
       - name: İşten sonra sağlık hakkı hesabı
         run: node makaleler/isten-ayrilinca-sgk-saglik-hakki/sayi-testi.js
 

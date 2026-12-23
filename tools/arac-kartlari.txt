@@ -106,7 +106,7 @@
               <p>Günde 1.375 TL'lik cep harçlığının başlangıç tarihinize göre ay ay dökümü: 140 gün sınırının
               dolduğu gün, toplam tutar, hane geliri şartı ve emekliliğe sayılmayan günler.</p>
               <p class="project-links"><a href="iskur-genclik-programi-hesaplama/">Aracı aç</a> · <a href="makaleler/iskur-19-bin-tl-gercekte-ne/">19 bin TL gerçekte ne?</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-12-12">12 Aralık 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-23">23 Aralık 2026</time></p>
             </div>
           </li>
           <li class="project-card reveal" data-cat="maas" data-tags="teklif karşılaştırma iş teklifi net sözleşme brüt sözleşme yıllık toplam net maaş pazarlığı hangi teklif daha iyi">

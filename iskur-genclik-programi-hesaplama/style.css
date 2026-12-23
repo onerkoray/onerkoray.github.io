@@ -68,3 +68,16 @@
 
 @media (prefers-reduced-motion: reduce) { .ig-sonuc { transition: none; } }
 @media print { .ig-sonuc { position: static; } }
+
+.ig-hizli:not([hidden]) {
+  display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: center;
+  margin-top: 1rem; font-weight: 600; color: var(--text);
+}
+.ig-hizli input {
+  width: 5.25rem; min-height: 44px; padding: .45rem .6rem;
+  font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: .5rem;
+}
+.ig-hizli output { font: 700 1.35rem/1.25 var(--font-display); font-variant-numeric: tabular-nums; }
+.ig-hizli input[aria-invalid="true"] + output { color: var(--dv-loss-ink); font: inherit; }
+.ig-hizli a { padding-block: .5rem; }
