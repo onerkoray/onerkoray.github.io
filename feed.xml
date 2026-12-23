@@ -3,10 +3,28 @@
   <channel>
     <title>Koray Öner — Araçlar ve Yazılar</title>
     <link>https://korayoner.dev/</link>
-    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 90 yazı.</description>
+    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 91 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 23 Dec 2026 05:47:48 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 10:30:56 GMT</lastBuildDate>
+    <item>
+      <title>Kayıt dışı istihdam oranı kaç? Türkiye 2025</title>
+      <link>https://korayoner.dev/makaleler/kayit-disi-istihdam-orani/</link>
+      <guid>https://korayoner.dev/makaleler/kayit-disi-istihdam-orani/</guid>
+      <pubDate>Wed, 23 Dec 2026 10:22:09 GMT</pubDate>
+      <dcterms:modified>2026-12-23T13:30:56+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>Türkiye’de kayıt dışı istihdam oranı 2025’te %26,59’a indi. Kadın ve erkeklerde oran nasıl değişti? ILO verileriyle beş yıllık karşılaştırma ve SGK tanımı.</description>
+    </item>
+    <item>
+      <title>İŞKUR Gençlik Programı 2026 · Günde 1.375 TL</title>
+      <link>https://korayoner.dev/iskur-genclik-programi-hesaplama/</link>
+      <guid>https://korayoner.dev/iskur-genclik-programi-hesaplama/</guid>
+      <pubDate>Tue, 06 Oct 2026 04:05:16 GMT</pubDate>
+      <dcterms:modified>2026-12-23T13:14:02+03:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>İŞKUR Gençlik Programı ve İUP için günlük cep harçlığını ve saat karşılığını görün. Katıldığınız gün sayısıyla toplamı veya takvimle ay ay ödemeyi hesaplayın.</description>
+    </item>
     <item>
       <title>Ocak 2027'yi Meclis mi Belirleyecek?</title>
       <link>https://korayoner.dev/makaleler/ocak-2027-meclis-mi-belirleyecek/</link>
@@ -267,15 +285,6 @@
       <dcterms:modified>2026-12-13T20:07:44+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Ocak 2027'de yenilenen kiraya en yüksek artış %31,04 ile %31,54 arasında olacak. Aralık enflasyonu oranı yalnız 0,12 puan oynatıyor. Senaryolar ve örnekler.</description>
-    </item>
-    <item>
-      <title>İŞKUR Gençlik Maaşı Ne Kadar? Günde 1.375 TL</title>
-      <link>https://korayoner.dev/iskur-genclik-programi-hesaplama/</link>
-      <guid>https://korayoner.dev/iskur-genclik-programi-hesaplama/</guid>
-      <pubDate>Tue, 06 Oct 2026 04:05:16 GMT</pubDate>
-      <dcterms:modified>2026-12-12T16:02:23+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>İŞKUR Gençlik Programı ve NEET İşgücü Uyum Programı: günde 1.375 TL, ay ay ne kadar, 140 gün sınırı ne zaman dolar, hane geliri şartı ve emeklilik primi.</description>
     </item>
     <item>
       <title>Enflasyon Raporu 2026-IV: Reel Faiz Ne Diyor?</title>

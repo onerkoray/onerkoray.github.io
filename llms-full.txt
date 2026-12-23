@@ -1,13 +1,13 @@
 # Koray Öner — korayoner.dev
 
-> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. 20 araç, 90 yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.
+> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. 20 araç, 91 yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.
 
 Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değiştikçe sayfalar güncellenir; her sayfanın güncelleme tarihi site haritasında (https://korayoner.dev/sitemap.xml) ve akışlarda aynıdır. Yazar ve sorumlu: Koray Öner.
 
 ## Araçlar: Maaş & Tazminat
 
 - [Bordro Denetimi](https://korayoner.dev/bordro-denetim/): Bordronuzdaki kesinti satırlarını beklenen tutarla karşılaştırın. Fark varsa o rakamı hangi kümülatif matrahın ürettiğini gösterir.
-- [İŞKUR Gençlik Programı Ödeme Hesaplama](https://korayoner.dev/iskur-genclik-programi-hesaplama/): İŞKUR Gençlik Programı ve NEET İşgücü Uyum Programı: günde 1.375 TL, ay ay ne kadar, 140 gün sınırı ne zaman dolar, hane geliri şartı ve emeklilik primi.
+- [İŞKUR Gençlik Programı Ödeme Hesaplama](https://korayoner.dev/iskur-genclik-programi-hesaplama/): İŞKUR Gençlik Programı ve İUP için günlük cep harçlığını ve saat karşılığını görün. Katıldığınız gün sayısıyla toplamı veya takvimle ay ay ödemeyi hesaplayın.
 - [İşten Ayrılma Hesaplama](https://korayoner.dev/isten-ayrilma-hesaplama/): İşten ayrılınca eline ne zaman ne geçer? Fesih türüne göre kıdem, ihbar, yıllık izin, son ay ücreti ve işsizlik maaşı — tek ekranda, ödeme takvimiyle.
 - [Kıdem Tazminatı Hesaplama](https://korayoner.dev/kidem-tazminati-hesaplama/): 2026 kıdem tazminatı hesaplama: güncel tavan, giydirilmiş brüt ücret, damga vergisi ve ihbar tazminatıyla gün gün hesaplayın, PDF rapor alın.
 - [Maaş Hesaplama](https://korayoner.dev/maas-hesaplama/): 2026 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2026 geçmiş yıllar ve netten brüte dahil.
@@ -105,6 +105,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Yazılar: Emeklilik & Sosyal Güvenlik
 
+- [Kayıt dışı istihdam oranı kaç? Türkiye 2025](https://korayoner.dev/makaleler/kayit-disi-istihdam-orani/): Türkiye’de kayıt dışı istihdam oranı 2025’te %26,59’a indi. Kadın ve erkeklerde oran nasıl değişti? ILO verileriyle beş yıllık karşılaştırma ve SGK tanımı.
 - [İşten ayrılınca sağlık sigortası kaç gün sürer?](https://korayoner.dev/makaleler/isten-ayrilinca-sgk-saglik-hakki/): İşten çıkışta SGK sağlık hakkı 10 gün mü, 100 gün mü? Son bir yılda 89 ve 90 günü olan iki çalışanı karşılaştırın, SPAS kaydınızı kontrol edin.
 - [5 günlük raporun kaç gününü SGK öder?](https://korayoner.dev/makaleler/hastalik-raporu-kac-gun-odenir/): 30 Aralık’ta başlayan 5 günlük hastalık raporunda SGK hangi günleri öder? 4/a çalışanı için 90 gün şartı, yılbaşı örneği ve ödeme sorgulama adımları.
 - [Kademeli emeklilik tablosu hangi teklifte var? Meclis'teki üç metin, basındaki dördüncü tablo](https://korayoner.dev/makaleler/kademeli-emeklilik-tablosu-teklifler/): Basında dolaşan kademeli emeklilik yaş tablosu TBMM'deki hiçbir teklifte yok. Üç teklif metnini okudum, giriş yılına göre yaşları aynı kariyerde hesapladım.
@@ -167,7 +168,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [Gizlilik Politikası](https://korayoner.dev/gizlilik/): Bu sitede hangi veriler işleniyor, hangi çerezler kullanılıyor ve haklarınız neler? Hesaplama verileriniz cihazınızdan çıkmaz.
 - [Hakkımda](https://korayoner.dev/hakkimda/): Koray Öner kimdir? Serbest çalışan yazılım geliştirici. Bordro ve vergi araçlarındaki her sayıyı yasal parametreden türetip her değişiklikte yeniden doğruluyor.
 - [İletişim](https://korayoner.dev/iletisim/): Koray Öner ile iletişim: hata bildirimi, yeni araç önerisi, işbirliği ve KVKK başvuruları için doğru kanallar.
-- [Çalışma dizini](https://korayoner.dev/koray-oner/): Koray Öner'in çalışmaları tek yerde: 20 hesaplama aracı, 90 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.
+- [Çalışma dizini](https://korayoner.dev/koray-oner/): Koray Öner'in çalışmaları tek yerde: 20 hesaplama aracı, 91 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.
 - [Kullanım Koşulları](https://korayoner.dev/kullanim-kosullari/): Hesaplama araçlarının kapsamı, doğruluk taahhüdü, sorumluluk sınırları ve lisans bilgileri. Araçlar bilgilendirme amaçlıdır.
 - [2026 Brüt–Net Tablosu](https://korayoner.dev/maas-hesaplama/brut-net-tablosu/): 2026 brüt net maaş tablosu: 35.000 TL'den 500.000 TL'ye kadar brüt maaşların net karşılıkları ve her tutar için ay ay bordro dökümü.
 - [Makaleler](https://korayoner.dev/makaleler/): Emeklilik, bordro, tazminat ve vergi konularında kaynağı gösterilen, güncel tutulan rehberler. Mevzuat değiştikçe güncellenir.

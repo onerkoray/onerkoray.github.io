@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="tr">
   <title>Koray Öner — Yazılar</title>
-  <subtitle>Bordro, vergi, sosyal güvenlik ve kişisel finans üzerine, hesabı ve kaynağı verilen 90 yazı.</subtitle>
+  <subtitle>Bordro, vergi, sosyal güvenlik ve kişisel finans üzerine, hesabı ve kaynağı verilen 91 yazı.</subtitle>
   <link href="https://korayoner.dev/makaleler/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/makaleler/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/makaleler/atom.xml</id>
-  <updated>2026-12-23T08:47:48+03:00</updated>
+  <updated>2026-12-23T13:30:56+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
+
+  <entry>
+    <title>Kayıt dışı istihdam oranı kaç? Türkiye 2025</title>
+    <link href="https://korayoner.dev/makaleler/kayit-disi-istihdam-orani/"/>
+    <id>https://korayoner.dev/makaleler/kayit-disi-istihdam-orani/</id>
+    <published>2026-12-23T13:22:09+03:00</published>
+    <updated>2026-12-23T13:30:56+03:00</updated>
+    <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
+    <summary>Türkiye’de kayıt dışı istihdam oranı 2025’te %26,59’a indi. Kadın ve erkeklerde oran nasıl değişti? ILO verileriyle beş yıllık karşılaştırma ve SGK tanımı.</summary>
+  </entry>
 
   <entry>
     <title>5 günlük raporun kaç gününü SGK öder?</title>

@@ -1,6 +1,6 @@
 # Koray Öner — korayoner.dev
 
-> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. 20 araç, 90 yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.
+> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. 20 araç, 91 yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.
 
 Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değiştikçe sayfalar güncellenir; her sayfanın güncelleme tarihi site haritasında (https://korayoner.dev/sitemap.xml) ve akışlarda aynıdır. Yazar ve sorumlu: Koray Öner.
 
@@ -28,7 +28,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [Memur Zammı Hesaplama](https://korayoner.dev/memur-zammi-hesaplama/): Ocak 2027 memur ve memur emeklisi zammı en az %7,44. Temmuz–Kasım 2026 enflasyonu %9,49; senaryolar, enflasyon farkı eşiği ve maaşınızın yeni tutarı.
 - [İşten Ayrılma Hesaplama](https://korayoner.dev/isten-ayrilma-hesaplama/): İşten ayrılınca eline ne zaman ne geçer? Fesih türüne göre kıdem, ihbar, yıllık izin, son ay ücreti ve işsizlik maaşı — tek ekranda, ödeme takvimiyle.
 - [Kıdem Tazminatı Hesaplama](https://korayoner.dev/kidem-tazminati-hesaplama/): 2026 kıdem tazminatı hesaplama: güncel tavan, giydirilmiş brüt ücret, damga vergisi ve ihbar tazminatıyla gün gün hesaplayın, PDF rapor alın.
-- [İŞKUR Gençlik Programı Ödeme Hesaplama](https://korayoner.dev/iskur-genclik-programi-hesaplama/): İŞKUR Gençlik Programı ve NEET İşgücü Uyum Programı: günde 1.375 TL, ay ay ne kadar, 140 gün sınırı ne zaman dolar, hane geliri şartı ve emeklilik primi.
+- [İŞKUR Gençlik Programı Ödeme Hesaplama](https://korayoner.dev/iskur-genclik-programi-hesaplama/): İŞKUR Gençlik Programı ve İUP için günlük cep harçlığını ve saat karşılığını görün. Katıldığınız gün sayısıyla toplamı veya takvimle ay ay ödemeyi hesaplayın.
 - [Ne Zaman Emekli Olurum?](https://korayoner.dev/ne-zaman-emekli-olurum/): EYT, 1999–2008 ya da 2008 sonrası: yaş, prim günü ve sigortalılık süresinden emeklilik tarihinizi, bağlayıcı şartı ve borçlanmanın etkisini hesaplar.
 - [SGK İdari Para Cezası Hesaplama](https://korayoner.dev/sgk-idari-para-cezasi-hesaplama/): İşe giriş, işten ayrılış, işyeri bildirgesi, muhtasar ve denetim cezaları: 5510 m.102'ye göre tebliğ edilecek tutar, 30 ve 15 gün indirimleri, tavanlar.
 - [Beyanname hesaplama](https://korayoner.dev/beyanname-hesaplama/): Beyanname vermem gerekir mi? Ücret, kira, menkul sermaye iradı ve serbest meslek gelirini birlikte değerlendirir, GVK m.86 sınırını uygular.
@@ -44,6 +44,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Son yazılar
 
+- [Kayıt dışı istihdam oranı kaç? Türkiye 2025](https://korayoner.dev/makaleler/kayit-disi-istihdam-orani/): Türkiye’de kayıt dışı istihdam oranı 2025’te %26,59’a indi. Kadın ve erkeklerde oran nasıl değişti? ILO verileriyle beş yıllık karşılaştırma ve SGK tanımı.
 - [İşten ayrılınca sağlık sigortası kaç gün sürer?](https://korayoner.dev/makaleler/isten-ayrilinca-sgk-saglik-hakki/): İşten çıkışta SGK sağlık hakkı 10 gün mü, 100 gün mü? Son bir yılda 89 ve 90 günü olan iki çalışanı karşılaştırın, SPAS kaydınızı kontrol edin.
 - [5 günlük raporun kaç gününü SGK öder?](https://korayoner.dev/makaleler/hastalik-raporu-kac-gun-odenir/): 30 Aralık’ta başlayan 5 günlük hastalık raporunda SGK hangi günleri öder? 4/a çalışanı için 90 gün şartı, yılbaşı örneği ve ödeme sorgulama adımları.
 - [Ocak 2027 kira artış oranı ne olacak?](https://korayoner.dev/makaleler/ocak-2027-kira-artis-orani/): Ocak 2027'de yenilenen kiraya en yüksek artış %31,04 ile %31,54 arasında olacak. Aralık enflasyonu oranı yalnız 0,12 puan oynatıyor. Senaryolar ve örnekler.
@@ -53,9 +54,8 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [GSS borcu silindi mi? Her Aralık bir yıl siliniyor, borç son üç yılda](https://korayoner.dev/makaleler/gss-borcu-silindi-mi/): 1 Ocak 2017 öncesi GSS prim borcu 7599 sayılı Kanunla 10 Aralık'ta silindi. Kalan 2017–2026 borcunun %79'u son üç yılda; 2026'da prim ayda 1.981,80 TL.
 - [Bir yatırım stratejisini sınamak kaç yıl sürer? İstatistiksel güç hesabı](https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/): Aylık oynaklık %4 iken yılda %6'lık gerçek bir üstünlüğü %80 olasılıkla görmek için 503 ay (42 yıl) veri gerekir. 10 yıllık geçmiş bunu %27,8 ihtimalle görür.
 - [TMS 29 enflasyon düzeltmesi borç oranını nasıl değiştirir? Varlığın yaşına göre hesap](https://korayoner.dev/makaleler/tms-29-borc-oranini-nasil-degistirir/): Enflasyon düzeltmesi borcu değil varlığı büyütür: örnekte borç/varlık 0,50'den 0,26'ya iniyor. Varlık 2013'te alınmışsa TÜFE katsayısı 8,12, oran 0,09.
-- [Faiz artınca bankayı mevduat mı korur? Mevduat imtiyazı hesabı](https://korayoner.dev/makaleler/faiz-artinca-bankayi-mevduat-mi-korur/): Faiz 3 puan artınca varsayımsal bankanın özkaynağı piyasa değeriyle −4,9'a iniyor; mevduat kalırsa imtiyaz onu 4,3'te tutuyor. Koruma mevduat betasına bağlı.
 
 ## Tam dizin
 
-- [llms-full.txt](https://korayoner.dev/llms-full.txt): 20 aracın ve 90 yazının tamamı, kategoriye göre, açıklamalarıyla; bordro motorunun son yılındaki asgari ücret ve SGK tavanı.
+- [llms-full.txt](https://korayoner.dev/llms-full.txt): 20 aracın ve 91 yazının tamamı, kategoriye göre, açıklamalarıyla; bordro motorunun son yılındaki asgari ücret ve SGK tavanı.
 - [Site haritası](https://korayoner.dev/sitemap.xml)
