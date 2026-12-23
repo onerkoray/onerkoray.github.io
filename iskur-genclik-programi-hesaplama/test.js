@@ -89,6 +89,14 @@ var k = I.asgariKarsilastirma(2026, 10);
 ok("aylık 19.250, net asgarinin %68,6'sı", yakin(k.oran, 19250 / net, 1e-9) && k.oran.toFixed(3) === "0.686");
 ok("saat başına 183,33 TL; net asgari 124,78 TL", yakin(k.saatlik, 1375 / 7.5) && yakin(k.asgariSaatlik, net / 225));
 
+baslik("Fiili gün hesabı");
+[0, 3, 12, 14, I.AZAMI_FIILI_GUN].forEach(function (n) {
+  ok(n + " günlük ödeme", I.katilimTutari(2026, n) === I.gunluk(2026) * n);
+});
+[-1, 1.5, NaN, I.AZAMI_FIILI_GUN + 1].forEach(function (n) {
+  ok("Geçersiz gün " + n, I.katilimTutari(2026, n) === null);
+});
+ok("Açıklanmamış tutarı sıfır gösterme", I.katilimTutari(2099, 1) === null);
 baslik("Sayfa başlığındaki tutar motordan");
 (function () {
   var html = require("fs").readFileSync(require("path").join(__dirname, "index.html"), "utf8");

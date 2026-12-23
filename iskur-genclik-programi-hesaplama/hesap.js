@@ -61,6 +61,11 @@
   }
 
   function gunluk(yil) { return GUNLUK[yil] || null; }
+  function katilimTutari(yil, gunSayisi) {
+    var tutar = gunluk(yil);
+    if (!tutar || !Number.isInteger(gunSayisi) || gunSayisi < 0 || gunSayisi > AZAMI_FIILI_GUN) return null;
+    return gunSayisi * tutar;
+  }
   function netAsgari(yil, ay) {
     try { return B.donem(B.parametre(yil), ay || 1).asgariNet; } catch (e) { return null; }
   }
@@ -147,7 +152,7 @@
   return {
     surum: SURUM, GUNLUK: GUNLUK, AZAMI_FIILI_GUN: AZAMI_FIILI_GUN, AZAMI_AY: AZAMI_AY,
     GUNLUK_SAAT: GUNLUK_SAAT, PRIM_ORANI: PRIM_ORANI, PROGRAMLAR: PROGRAMLAR,
-    gunluk: gunluk, netAsgari: netAsgari, haneSiniri: haneSiniri, takvim: takvim,
+    gunluk: gunluk, katilimTutari: katilimTutari, netAsgari: netAsgari, haneSiniri: haneSiniri, takvim: takvim,
     haneUygun: haneUygun, asgariKarsilastirma: asgariKarsilastirma, ayEkle: ayEkle
   };
 });
