@@ -758,6 +758,12 @@ jobs:
         run: node makaleler/torba-teklif-gss-borcu-istihdam-tesviki/sayi-testi.js
       - name: Enflasyon Raporu 2026-IV reel faiz yazısının sayıları
         run: node makaleler/enflasyon-raporu-2026-iv-reel-faiz/sayi-testi.js
+      - name: İŞKUR Gençlik hane gelirinin sınır hesapları
+        run: node makaleler/iskur-genclik-hane-geliri/sayi-testi.js
+
+      - name: Finansal özgürlük için gereken başlangıç birikimi
+        run: node makaleler/finansal-ozgurluk-icin-ne-kadar-para-gerekir/sayi-testi.js
+
       - name: Kayıt dışı istihdam oranı ve cinsiyet farkı
         run: node makaleler/kayit-disi-istihdam-orani/sayi-testi.js
 

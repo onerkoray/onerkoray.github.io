@@ -3140,6 +3140,41 @@ var KAPAKLAR = {
     alt: "Eşik yılda 136 gün; 120 günde 70, 90 günde 85 yaş",
     cizim: mevsimEmeklilikYasi
   },
+  "iskur-genclik-hane-geliri": {
+    kicker: "İŞKUR · 2026",
+    baslik: "Hane geliri sınırı",
+    alt: "Aynı evde iki kazanç varsa sınır nasıl hesaplanır?",
+    cizim: function () {
+      const { ilk, ornekler, tl, sinir } = require("../makaleler/iskur-genclik-hane-geliri/hesap.js");
+      let s = baslikSatirlari("İkinci kazanç için ne kadar yer kalıyor?", "2026 · İlk kazanç " + tl(ilk) + " · Hane sınırı " + tl(sinir), ornekler.map(x=>tl(x.toplam)).join(", "));
+      const x = v => 29 + 385 * v / ornekler[2].toplam;
+      ornekler.forEach(({ikinci,toplam},i)=>{
+        const y = 94 + i * 78;
+        s += '<rect x="29" y="'+y+'" width="'+(x(ilk)-29)+'" height="32" rx="3" fill="'+R.marka+'"/>';
+        s += '<rect x="'+(x(ilk)+2)+'" y="'+y+'" width="'+(x(toplam)-x(ilk)-2)+'" height="32" rx="3" fill="'+R.s3+'"/>';
+        s += cubukEtiket(312,y-7,tl(ikinci),14) + cubukEtiket(504,y+22,tl(toplam),17);
+      });
+      s += '<path d="M'+x(sinir)+' 72V299" stroke="'+R.murekkep+'" stroke-dasharray="5 3" stroke-width="2"/>';
+      return s + altYazi(300,330,"Mavi · ilk kazanç     Yeşil · ikinci kazanç     Kesikli çizgi · sınır") + "</svg>";
+    }
+  },
+  "finansal-ozgurluk-icin-ne-kadar-para-gerekir": {
+    kicker: "Finans · Birikim",
+    baslik: "Finansal özgürlük",
+    alt: "Aylık 30.000 TL açık için kaç lira gerekir?",
+    cizim: function () {
+      const { acik, oranlar, hedef, yaz } = require("../makaleler/finansal-ozgurluk-icin-ne-kadar-para-gerekir/hesap.js");
+      const tutarlar = oranlar.map(r=>hedef(acik,20,r));
+      let s = baslikSatirlari("20 yıllık gider için gereken birikim", "Her ay " + yaz(acik) + " TL çekim · Yıllık net reel getiri", tutarlar.map(yaz).join(", ")+" TL");
+      oranlar.forEach((oran,i)=>{
+        const y = 110 + i*80, w = 335 * tutarlar[i] / tutarlar[0];
+        s += cubukEtiket(46,y+6,"%"+yaz(oran*100),18);
+        s += '<rect x="86" y="'+(y-18)+'" width="'+w.toFixed(2)+'" height="36" rx="3" fill="'+R.marka+'"/>';
+        s += cubukEtiket(172+w,y+6,yaz(tutarlar[i])+" TL",18);
+      });
+      return s + altYazi(300,333,"Sabit getiri varsayımı · Ay sonunda çekim · Dönem sonunda sıfır bakiye") + "</svg>";
+    }
+  },
   "kayit-disi-istihdam-orani": {
     kicker: "İşgücü · ILOSTAT",
     baslik: "Kayıt dışı istihdam",
