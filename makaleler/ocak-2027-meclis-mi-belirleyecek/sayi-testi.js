@@ -51,7 +51,8 @@ t.gecsin("kısa cevap: teklif sunuldu", "teklif " + tarih(sunus) + "'da, son gü
 t.gecsin("tablo: teklif sunuldu", "Teklif " + tarih(sunus) + "'da sunuldu");
 t.gecsin("SSS: teklif sunuldu", "Teklif " + tarih(sunus) + "'da sunuldu; Anayasa m.161'e göre son gün 17 Ekim'di");
 t.gecmesin("bayat 'en geç' cümlesi", "teklif en geç 17 Ekim 2026'da gelir");
-t.dogru("gecerlilik ileri alındı", /name="gecerlilik" content="2026-12-23 \|/.test(t.html));
+t.dogru("Bütçenin TBMM kabul kaydı", t.html.includes("https://www.tbmm.gov.tr/Yasama/Kanun/636D5EB8-96E7-4816-A56C-01A1451BE769") && t.html.includes("21 Aralık 2026’da kabul etti") && !t.html.includes("oylamanın sonucunu bu kayıttan doğrulayamadık"));
+t.dogru("gecerlilik ileri alındı", /name="gecerlilik" content="2026-12-31 \|/.test(t.html));
 t.dogru("yayın tarihi korunuyor", /"datePublished": "2026-10-03"/.test(t.html));
 /* Güncelleme satırı üreteçten (git geçmişi); tarih sabitlenmez, satırın varlığı denetlenir. */
 t.dogru("güncelleme satırı", /Güncelleme: <time datetime="2026-\d\d-\d\d">/.test(t.html));
