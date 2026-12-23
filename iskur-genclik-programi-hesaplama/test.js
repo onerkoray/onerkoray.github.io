@@ -101,6 +101,10 @@ baslik("Sayfa başlığındaki tutar motordan");
 (function () {
   var html = require("fs").readFileSync(require("path").join(__dirname, "index.html"), "utf8");
   var tt = (/<title>([^<]*)<\/title>/.exec(html) || ["", ""])[1];
+  [3, 12].forEach(function (gun) {
+    var tutar = I.katilimTutari(2026, gun).toLocaleString("tr-TR") + " TL";
+    ok(gun + " günlük katılım örneği", html.includes(gun + " gün katılırsanız " + tutar), tutar);
+  });
   ok("<title> günlük tutarı GUNLUK'tan", tt.indexOf("Günde " + I.gunluk(2026).toLocaleString("tr-TR") + " TL") >= 0, tt);
 })();
 

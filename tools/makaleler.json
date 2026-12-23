@@ -1,5 +1,17 @@
 [
   {
+    "slug": "finansal-ozgurluk-icin-ne-kadar-para-gerekir",
+    "kicker": "Finans",
+    "alt": "Ayda 30.000 TL açık ve 20 yıl için gereken birikim, yıllık reel getiri %0 iken 7.200.000 TL, %2 iken 5.940.283 TL, %4 iken 4.981.578 TL.",
+    "altyazi": "Aynı aylık harcama açığı için üç sabit getiri varsayımı. İlk çekim bir ay sonra yapılır, son çekimde bakiye sıfırlanır."
+  },
+  {
+    "slug": "iskur-genclik-hane-geliri",
+    "kicker": "Emeklilik ve sosyal güvenlik",
+    "alt": "İki kazancın toplamı 82.000 TL olduğunda 2.226,50 TL pay kalıyor. Toplam 86.000 TL olduğunda sınır 1.773,50 TL aşılıyor.",
+    "altyazi": "İki örnekte de ilk kazanç 44.000 TL. İkinci kazancın 38.000 TL’den 42.000 TL’ye çıkması haneyi sınırın öteki tarafına geçiriyor."
+  },
+  {
     "slug": "kayit-disi-istihdam-orani",
     "kicker": "Emeklilik ve sosyal güvenlik",
     "alt": "2024’ten 2025’e kayıt dışı istihdam oranı kadınlarda 2,50, erkeklerde 0,42 puan geriledi. Toplam düşüş 1,12 puan.",

@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/araclar/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/araclar/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/araclar/atom.xml</id>
-  <updated>2026-12-23T13:14:02+03:00</updated>
+  <updated>2026-12-23T14:34:53+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -34,9 +34,9 @@
     <link href="https://korayoner.dev/iskur-genclik-programi-hesaplama/"/>
     <id>https://korayoner.dev/iskur-genclik-programi-hesaplama/</id>
     <published>2026-10-06T07:05:16+03:00</published>
-    <updated>2026-12-23T13:14:02+03:00</updated>
+    <updated>2026-12-23T14:34:53+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
-    <summary>İŞKUR Gençlik Programı ve İUP için günlük cep harçlığını ve saat karşılığını görün. Katıldığınız gün sayısıyla toplamı veya takvimle ay ay ödemeyi hesaplayın.</summary>
+    <summary>İŞKUR Gençlik Programı 2026 ödemesi günlük 1.375 TL. Haftada 3 gün katılımla ne kadar alırsınız? Gün sayısını girin, ay ay tutarı ve hane sınırını görün.</summary>
   </entry>
 
   <entry>
@@ -130,13 +130,13 @@
   </entry>
 
   <entry>
-    <title>Finansal Özgürlük (FIRE) Hesaplama</title>
+    <title>Finansal Özgürlük Hesaplama · Birikim Hedefi</title>
     <link href="https://korayoner.dev/finansal-ozgurluk-hesaplama/"/>
     <id>https://korayoner.dev/finansal-ozgurluk-hesaplama/</id>
     <published>2026-09-08T19:26:45+03:00</published>
-    <updated>2026-12-20T09:57:00+03:00</updated>
+    <updated>2026-12-23T14:34:53+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
-    <summary>Planınız hangi olasılıkla tutar? Monte Carlo ile getiri ve enflasyonu birlikte rastgeleleştirir, başarı oranını ve sürdürülebilir çekimi hesaplar.</summary>
+    <summary>Birikim, aylık tasarruf ve giderlerinizi girin. Birikiminizin kaç yıl yeteceğini farklı getiri ve enflasyon senaryolarında sınayın.</summary>
   </entry>
 
   <entry>

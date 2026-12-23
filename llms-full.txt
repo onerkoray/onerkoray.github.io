@@ -1,13 +1,13 @@
 # Koray Öner — korayoner.dev
 
-> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. 20 araç, 91 yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.
+> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. 20 araç, 93 yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.
 
 Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değiştikçe sayfalar güncellenir; her sayfanın güncelleme tarihi site haritasında (https://korayoner.dev/sitemap.xml) ve akışlarda aynıdır. Yazar ve sorumlu: Koray Öner.
 
 ## Araçlar: Maaş & Tazminat
 
 - [Bordro Denetimi](https://korayoner.dev/bordro-denetim/): Bordronuzdaki kesinti satırlarını beklenen tutarla karşılaştırın. Fark varsa o rakamı hangi kümülatif matrahın ürettiğini gösterir.
-- [İŞKUR Gençlik Programı Ödeme Hesaplama](https://korayoner.dev/iskur-genclik-programi-hesaplama/): İŞKUR Gençlik Programı ve İUP için günlük cep harçlığını ve saat karşılığını görün. Katıldığınız gün sayısıyla toplamı veya takvimle ay ay ödemeyi hesaplayın.
+- [İŞKUR Gençlik Programı Ödeme Hesaplama](https://korayoner.dev/iskur-genclik-programi-hesaplama/): İŞKUR Gençlik Programı 2026 ödemesi günlük 1.375 TL. Haftada 3 gün katılımla ne kadar alırsınız? Gün sayısını girin, ay ay tutarı ve hane sınırını görün.
 - [İşten Ayrılma Hesaplama](https://korayoner.dev/isten-ayrilma-hesaplama/): İşten ayrılınca eline ne zaman ne geçer? Fesih türüne göre kıdem, ihbar, yıllık izin, son ay ücreti ve işsizlik maaşı — tek ekranda, ödeme takvimiyle.
 - [Kıdem Tazminatı Hesaplama](https://korayoner.dev/kidem-tazminati-hesaplama/): 2026 kıdem tazminatı hesaplama: güncel tavan, giydirilmiş brüt ücret, damga vergisi ve ihbar tazminatıyla gün gün hesaplayın, PDF rapor alın.
 - [Maaş Hesaplama](https://korayoner.dev/maas-hesaplama/): 2026 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2026 geçmiş yıllar ve netten brüte dahil.
@@ -30,7 +30,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [Birikim ve BES Hesaplama](https://korayoner.dev/birikim-hesaplama/): Nominal getiri yanıltır. Enflasyona göre reel getiri, BES devlet katkısı ve hak kazanma, hedef için aylık katkı ve birikimin kaç yıl yeteceği tek ekranda.
 - [Enflasyon Hesaplama](https://korayoner.dev/enflasyon-hesaplama/): Geçmişteki bir tutar bugün kaç TL eder? 2005'ten bu yana aylık TÜFE ile iki tarih arası enflasyon, yıllık ortalama ve alım gücü kaybı.
 - [Ev Almak mı Kiralamak mı](https://korayoner.dev/ev-almak-mi-kiralamak-mi/): Peşinatı yatırsaydınız ne olurdu? Kira ile satın almayı fark yatırımı, masraflar ve enflasyonla karşılaştırır; başabaş yılını ve başabaş kirayı bulur.
-- [Finansal Özgürlük Hesaplama](https://korayoner.dev/finansal-ozgurluk-hesaplama/): Planınız hangi olasılıkla tutar? Monte Carlo ile getiri ve enflasyonu birlikte rastgeleleştirir, başarı oranını ve sürdürülebilir çekimi hesaplar.
+- [Finansal Özgürlük Hesaplama](https://korayoner.dev/finansal-ozgurluk-hesaplama/): Birikim, aylık tasarruf ve giderlerinizi girin. Birikiminizin kaç yıl yeteceğini farklı getiri ve enflasyon senaryolarında sınayın.
 - [Kredi Hesaplama](https://korayoner.dev/kredi-hesaplama/): Bankanın ilan ettiği faiz ödeyeceğiniz maliyet değildir. KKDF, BSMV ve masraflarla yıllık maliyet oranı, ödeme planı, erken kapama ve ek ödeme senaryoları.
 
 ## Yazılar: Maaş & Tazminat
@@ -78,6 +78,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Yazılar: Kredi & Finans
 
+- [Finansal özgürlük için ne kadar para gerekir?](https://korayoner.dev/makaleler/finansal-ozgurluk-icin-ne-kadar-para-gerekir/): Aylık gider ve emekli geliri birikim hedefini nasıl değiştirir? TÜİK’in 2025 hane harcamasıyla 10, 20 ve 30 yıllık dokuz reel getiri senaryosu.
 - [Ocak 2027 kira artış oranı ne olacak?](https://korayoner.dev/makaleler/ocak-2027-kira-artis-orani/): Ocak 2027'de yenilenen kiraya en yüksek artış %31,04 ile %31,54 arasında olacak. Aralık enflasyonu oranı yalnız 0,12 puan oynatıyor. Senaryolar ve örnekler.
 - [Eski kiracıyla yeni kiracı arasındaki kira farkı](https://korayoner.dev/makaleler/eski-kiraci-yeni-kiraci-kira-farki/): Ocak 2022'den beri yasal azami artışla oturan kiracı, aynı evin yeni kiracı kirasının %29'unu ödüyor. 70 başlangıç ayı, beşinci yıl ve on yıllık uzama takvimi.
 - [Bir yatırım stratejisini sınamak kaç yıl sürer? İstatistiksel güç hesabı](https://korayoner.dev/makaleler/yatirim-stratejisini-sinamak-kac-yil-surer/): Aylık oynaklık %4 iken yılda %6'lık gerçek bir üstünlüğü %80 olasılıkla görmek için 503 ay (42 yıl) veri gerekir. 10 yıllık geçmiş bunu %27,8 ihtimalle görür.
@@ -105,6 +106,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Yazılar: Emeklilik & Sosyal Güvenlik
 
+- [İŞKUR Gençlik hane geliri nasıl hesaplanır?](https://korayoner.dev/makaleler/iskur-genclik-hane-geliri/): 2026 İŞKUR Gençlik Programı hane geliri sınırı 84.226,50 TL. Kimlerin kazancı toplanır, hangi ay esas alınır? Üç örnekle sınır ve yurt istisnası.
 - [Kayıt dışı istihdam oranı kaç? Türkiye 2025](https://korayoner.dev/makaleler/kayit-disi-istihdam-orani/): Türkiye’de kayıt dışı istihdam oranı 2025’te %26,59’a indi. Kadın ve erkeklerde oran nasıl değişti? ILO verileriyle beş yıllık karşılaştırma ve SGK tanımı.
 - [İşten ayrılınca sağlık sigortası kaç gün sürer?](https://korayoner.dev/makaleler/isten-ayrilinca-sgk-saglik-hakki/): İşten çıkışta SGK sağlık hakkı 10 gün mü, 100 gün mü? Son bir yılda 89 ve 90 günü olan iki çalışanı karşılaştırın, SPAS kaydınızı kontrol edin.
 - [5 günlük raporun kaç gününü SGK öder?](https://korayoner.dev/makaleler/hastalik-raporu-kac-gun-odenir/): 30 Aralık’ta başlayan 5 günlük hastalık raporunda SGK hangi günleri öder? 4/a çalışanı için 90 gün şartı, yılbaşı örneği ve ödeme sorgulama adımları.
@@ -168,7 +170,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [Gizlilik Politikası](https://korayoner.dev/gizlilik/): Bu sitede hangi veriler işleniyor, hangi çerezler kullanılıyor ve haklarınız neler? Hesaplama verileriniz cihazınızdan çıkmaz.
 - [Hakkımda](https://korayoner.dev/hakkimda/): Koray Öner kimdir? Serbest çalışan yazılım geliştirici. Bordro ve vergi araçlarındaki her sayıyı yasal parametreden türetip her değişiklikte yeniden doğruluyor.
 - [İletişim](https://korayoner.dev/iletisim/): Koray Öner ile iletişim: hata bildirimi, yeni araç önerisi, işbirliği ve KVKK başvuruları için doğru kanallar.
-- [Çalışma dizini](https://korayoner.dev/koray-oner/): Koray Öner'in çalışmaları tek yerde: 20 hesaplama aracı, 91 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.
+- [Çalışma dizini](https://korayoner.dev/koray-oner/): Koray Öner'in çalışmaları tek yerde: 20 hesaplama aracı, 93 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.
 - [Kullanım Koşulları](https://korayoner.dev/kullanim-kosullari/): Hesaplama araçlarının kapsamı, doğruluk taahhüdü, sorumluluk sınırları ve lisans bilgileri. Araçlar bilgilendirme amaçlıdır.
 - [2026 Brüt–Net Tablosu](https://korayoner.dev/maas-hesaplama/brut-net-tablosu/): 2026 brüt net maaş tablosu: 35.000 TL'den 500.000 TL'ye kadar brüt maaşların net karşılıkları ve her tutar için ay ay bordro dökümü.
 - [Makaleler](https://korayoner.dev/makaleler/): Emeklilik, bordro, tazminat ve vergi konularında kaynağı gösterilen, güncel tutulan rehberler. Mevzuat değiştikçe güncellenir.

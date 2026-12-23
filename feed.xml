@@ -3,10 +3,46 @@
   <channel>
     <title>Koray Öner — Araçlar ve Yazılar</title>
     <link>https://korayoner.dev/</link>
-    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 91 yazı.</description>
+    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 93 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 23 Dec 2026 10:30:56 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 11:34:53 GMT</lastBuildDate>
+    <item>
+      <title>Finansal Özgürlük Hesaplama · Birikim Hedefi</title>
+      <link>https://korayoner.dev/finansal-ozgurluk-hesaplama/</link>
+      <guid>https://korayoner.dev/finansal-ozgurluk-hesaplama/</guid>
+      <pubDate>Tue, 08 Sep 2026 16:26:45 GMT</pubDate>
+      <dcterms:modified>2026-12-23T14:34:53+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Birikim, aylık tasarruf ve giderlerinizi girin. Birikiminizin kaç yıl yeteceğini farklı getiri ve enflasyon senaryolarında sınayın.</description>
+    </item>
+    <item>
+      <title>İŞKUR Gençlik Programı 2026 · Günde 1.375 TL</title>
+      <link>https://korayoner.dev/iskur-genclik-programi-hesaplama/</link>
+      <guid>https://korayoner.dev/iskur-genclik-programi-hesaplama/</guid>
+      <pubDate>Tue, 06 Oct 2026 04:05:16 GMT</pubDate>
+      <dcterms:modified>2026-12-23T14:34:53+03:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>İŞKUR Gençlik Programı 2026 ödemesi günlük 1.375 TL. Haftada 3 gün katılımla ne kadar alırsınız? Gün sayısını girin, ay ay tutarı ve hane sınırını görün.</description>
+    </item>
+    <item>
+      <title>Finansal özgürlük için ne kadar para gerekir?</title>
+      <link>https://korayoner.dev/makaleler/finansal-ozgurluk-icin-ne-kadar-para-gerekir/</link>
+      <guid>https://korayoner.dev/makaleler/finansal-ozgurluk-icin-ne-kadar-para-gerekir/</guid>
+      <pubDate>Wed, 23 Dec 2026 11:34:53 GMT</pubDate>
+      <dcterms:modified>2026-12-23T14:34:53+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Aylık gider ve emekli geliri birikim hedefini nasıl değiştirir? TÜİK’in 2025 hane harcamasıyla 10, 20 ve 30 yıllık dokuz reel getiri senaryosu.</description>
+    </item>
+    <item>
+      <title>İŞKUR Gençlik hane geliri nasıl hesaplanır?</title>
+      <link>https://korayoner.dev/makaleler/iskur-genclik-hane-geliri/</link>
+      <guid>https://korayoner.dev/makaleler/iskur-genclik-hane-geliri/</guid>
+      <pubDate>Wed, 23 Dec 2026 11:34:53 GMT</pubDate>
+      <dcterms:modified>2026-12-23T14:34:53+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>2026 İŞKUR Gençlik Programı hane geliri sınırı 84.226,50 TL. Kimlerin kazancı toplanır, hangi ay esas alınır? Üç örnekle sınır ve yurt istisnası.</description>
+    </item>
     <item>
       <title>Kayıt dışı istihdam oranı kaç? Türkiye 2025</title>
       <link>https://korayoner.dev/makaleler/kayit-disi-istihdam-orani/</link>
@@ -15,15 +51,6 @@
       <dcterms:modified>2026-12-23T13:30:56+03:00</dcterms:modified>
       <category>Emeklilik &amp; Sosyal Güvenlik</category>
       <description>Türkiye’de kayıt dışı istihdam oranı 2025’te %26,59’a indi. Kadın ve erkeklerde oran nasıl değişti? ILO verileriyle beş yıllık karşılaştırma ve SGK tanımı.</description>
-    </item>
-    <item>
-      <title>İŞKUR Gençlik Programı 2026 · Günde 1.375 TL</title>
-      <link>https://korayoner.dev/iskur-genclik-programi-hesaplama/</link>
-      <guid>https://korayoner.dev/iskur-genclik-programi-hesaplama/</guid>
-      <pubDate>Tue, 06 Oct 2026 04:05:16 GMT</pubDate>
-      <dcterms:modified>2026-12-23T13:14:02+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>İŞKUR Gençlik Programı ve İUP için günlük cep harçlığını ve saat karşılığını görün. Katıldığınız gün sayısıyla toplamı veya takvimle ay ay ödemeyi hesaplayın.</description>
     </item>
     <item>
       <title>Ocak 2027'yi Meclis mi Belirleyecek?</title>
@@ -159,15 +186,6 @@
       <dcterms:modified>2026-12-20T15:47:13+03:00</dcterms:modified>
       <category>Emeklilik &amp; Sosyal Güvenlik</category>
       <description>İşten çıkışta SGK sağlık hakkı 10 gün mü, 100 gün mü? Son bir yılda 89 ve 90 günü olan iki çalışanı karşılaştırın, SPAS kaydınızı kontrol edin.</description>
-    </item>
-    <item>
-      <title>Finansal Özgürlük (FIRE) Hesaplama</title>
-      <link>https://korayoner.dev/finansal-ozgurluk-hesaplama/</link>
-      <guid>https://korayoner.dev/finansal-ozgurluk-hesaplama/</guid>
-      <pubDate>Tue, 08 Sep 2026 16:26:45 GMT</pubDate>
-      <dcterms:modified>2026-12-20T09:57:00+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Planınız hangi olasılıkla tutar? Monte Carlo ile getiri ve enflasyonu birlikte rastgeleleştirir, başarı oranını ve sürdürülebilir çekimi hesaplar.</description>
     </item>
     <item>
       <title>FIRE Simülasyonu Metodolojisi</title>
