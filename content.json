@@ -16,11 +16,11 @@
  ],
  "sayaclar": {
   "arac": 20,
-  "makale": 91,
+  "makale": 93,
   "metodoloji": 7,
   "grafik": 3,
   "sayfa": 17,
-  "indekslenebilir": 139
+  "indekslenebilir": 141
  },
  "sayfalar": [
   {
@@ -386,14 +386,14 @@
    "dosya": "finansal-ozgurluk-hesaplama/index.html",
    "type": "arac",
    "parent": null,
-   "title": "Finansal Özgürlük (FIRE) Hesaplama",
-   "description": "Planınız hangi olasılıkla tutar? Monte Carlo ile getiri ve enflasyonu birlikte rastgeleleştirir, başarı oranını ve sürdürülebilir çekimi hesaplar.",
+   "title": "Finansal Özgürlük Hesaplama · Birikim Hedefi",
+   "description": "Birikim, aylık tasarruf ve giderlerinizi girin. Birikiminizin kaç yıl yeteceğini farklı getiri ve enflasyon senaryolarında sınayın.",
    "category": "kredi-finans",
    "published": "2026-09-08T19:26:45+03:00",
-   "updated": "2026-12-20",
-   "updatedAt": "2026-12-20T09:57:00+03:00",
+   "updated": "2026-12-23",
+   "updatedAt": "2026-12-23T14:34:53+03:00",
    "image": "https://korayoner.dev/images/finansal-ozgurluk-hesaplama-koray-oner.png",
-   "imageTitle": "Finansal Özgürlük (FIRE) Hesaplama — Koray Öner",
+   "imageTitle": "Finansal Özgürlük Hesaplama · Birikim Hedefi — Koray Öner",
    "related": [
     "https://korayoner.dev/vergi-kamasi-hesaplama/",
     "https://korayoner.dev/finansal-ozgurluk-hesaplama/metodoloji/",
@@ -521,11 +521,11 @@
    "type": "arac",
    "parent": null,
    "title": "İŞKUR Gençlik Programı 2026 · Günde 1.375 TL",
-   "description": "İŞKUR Gençlik Programı ve İUP için günlük cep harçlığını ve saat karşılığını görün. Katıldığınız gün sayısıyla toplamı veya takvimle ay ay ödemeyi hesaplayın.",
+   "description": "İŞKUR Gençlik Programı 2026 ödemesi günlük 1.375 TL. Haftada 3 gün katılımla ne kadar alırsınız? Gün sayısını girin, ay ay tutarı ve hane sınırını görün.",
    "category": "maas-tazminat",
    "published": "2026-10-06T07:05:16+03:00",
    "updated": "2026-12-23",
-   "updatedAt": "2026-12-23T13:14:02+03:00",
+   "updatedAt": "2026-12-23T14:34:53+03:00",
    "image": "https://korayoner.dev/images/iskur-genclik-programi-hesaplama-koray-oner.png",
    "imageTitle": "İŞKUR Gençlik Programı 2026 · Günde 1.375 TL — Koray Öner",
    "related": [
@@ -612,7 +612,7 @@
    "type": "sayfa",
    "parent": null,
    "title": "Çalışma Dizini: Araçlar, Yazılar ve Yayınlar",
-   "description": "Koray Öner'in çalışmaları tek yerde: 20 hesaplama aracı, 91 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
+   "description": "Koray Öner'in çalışmaları tek yerde: 20 hesaplama aracı, 93 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
    "category": null,
    "published": "2026-09-29T17:59:13+03:00",
    "updated": "2026-12-23",
@@ -1606,6 +1606,22 @@
    "noindex": false
   },
   {
+   "url": "https://korayoner.dev/makaleler/finansal-ozgurluk-icin-ne-kadar-para-gerekir/",
+   "dosya": "makaleler/finansal-ozgurluk-icin-ne-kadar-para-gerekir/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "Finansal özgürlük için ne kadar para gerekir?",
+   "description": "Aylık gider ve emekli geliri birikim hedefini nasıl değiştirir? TÜİK’in 2025 hane harcamasıyla 10, 20 ve 30 yıllık dokuz reel getiri senaryosu.",
+   "category": "kredi-finans",
+   "published": "2026-12-23T14:34:53+03:00",
+   "updated": "2026-12-23",
+   "updatedAt": "2026-12-23T14:34:53+03:00",
+   "image": "https://korayoner.dev/images/makale/finansal-ozgurluk-icin-ne-kadar-para-gerekir.png",
+   "imageTitle": "Finansal özgürlük için ne kadar para gerekir? — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
    "url": "https://korayoner.dev/makaleler/fiyatlar-kac-ayda-ikiye-katlaniyor/",
    "dosya": "makaleler/fiyatlar-kac-ayda-ikiye-katlaniyor/index.html",
    "type": "makale",
@@ -1714,6 +1730,22 @@
    "updatedAt": "2026-12-15T17:36:52+03:00",
    "image": "https://korayoner.dev/images/makale/iskur-19-bin-tl-gercekte-ne.png",
    "imageTitle": "İŞKUR 19 Bin TL Maaş Değil: Günde 1.375 TL — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
+   "url": "https://korayoner.dev/makaleler/iskur-genclik-hane-geliri/",
+   "dosya": "makaleler/iskur-genclik-hane-geliri/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "İŞKUR Gençlik hane geliri nasıl hesaplanır?",
+   "description": "2026 İŞKUR Gençlik Programı hane geliri sınırı 84.226,50 TL. Kimlerin kazancı toplanır, hangi ay esas alınır? Üç örnekle sınır ve yurt istisnası.",
+   "category": "emeklilik-sosyal-guvenlik",
+   "published": "2026-12-23T14:34:53+03:00",
+   "updated": "2026-12-23",
+   "updatedAt": "2026-12-23T14:34:53+03:00",
+   "image": "https://korayoner.dev/images/makale/iskur-genclik-hane-geliri.png",
+   "imageTitle": "İŞKUR Gençlik hane geliri nasıl hesaplanır? — Koray Öner",
    "related": [],
    "noindex": false
   },

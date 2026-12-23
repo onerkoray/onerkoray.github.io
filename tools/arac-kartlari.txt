@@ -163,7 +163,7 @@
               <p class="card-badges" aria-hidden="true"><span>Yeni</span></p>
               <p>Diğer hesaplayıcılar tek bir gelecek gösterir. Asıl soru: bu plan hangi olasılıkla tutar? Binlerce senaryo üretir ve Türkiye için kritik farkla getiri ile enflasyonu birlikte rastgeleleştirir.</p>
               <p class="project-links"><a href="finansal-ozgurluk-hesaplama/">Aracı aç</a> · <a href="finansal-ozgurluk-hesaplama/metodoloji/">Metodoloji</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-12-20">20 Aralık 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2026-12-23">23 Aralık 2026</time></p>
             </div>
           </li>
           <li class="project-card reveal" data-cat="finans" data-tags="birikim bes bireysel emeklilik devlet katkısı bileşik faiz reel getiri enflasyon stopaj emeklilik birikimi hedef tasarruf fire">

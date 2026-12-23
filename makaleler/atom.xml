@@ -1,13 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="tr">
   <title>Koray Öner — Yazılar</title>
-  <subtitle>Bordro, vergi, sosyal güvenlik ve kişisel finans üzerine, hesabı ve kaynağı verilen 91 yazı.</subtitle>
+  <subtitle>Bordro, vergi, sosyal güvenlik ve kişisel finans üzerine, hesabı ve kaynağı verilen 93 yazı.</subtitle>
   <link href="https://korayoner.dev/makaleler/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/makaleler/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/makaleler/atom.xml</id>
-  <updated>2026-12-23T13:30:56+03:00</updated>
+  <updated>2026-12-23T14:34:53+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
+
+  <entry>
+    <title>Finansal özgürlük için ne kadar para gerekir?</title>
+    <link href="https://korayoner.dev/makaleler/finansal-ozgurluk-icin-ne-kadar-para-gerekir/"/>
+    <id>https://korayoner.dev/makaleler/finansal-ozgurluk-icin-ne-kadar-para-gerekir/</id>
+    <published>2026-12-23T14:34:53+03:00</published>
+    <updated>2026-12-23T14:34:53+03:00</updated>
+    <category term="kredi-finans" label="Kredi &amp; Finans"/>
+    <summary>Aylık gider ve emekli geliri birikim hedefini nasıl değiştirir? TÜİK’in 2025 hane harcamasıyla 10, 20 ve 30 yıllık dokuz reel getiri senaryosu.</summary>
+  </entry>
+
+  <entry>
+    <title>İŞKUR Gençlik hane geliri nasıl hesaplanır?</title>
+    <link href="https://korayoner.dev/makaleler/iskur-genclik-hane-geliri/"/>
+    <id>https://korayoner.dev/makaleler/iskur-genclik-hane-geliri/</id>
+    <published>2026-12-23T14:34:53+03:00</published>
+    <updated>2026-12-23T14:34:53+03:00</updated>
+    <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
+    <summary>2026 İŞKUR Gençlik Programı hane geliri sınırı 84.226,50 TL. Kimlerin kazancı toplanır, hangi ay esas alınır? Üç örnekle sınır ve yurt istisnası.</summary>
+  </entry>
 
   <entry>
     <title>Kayıt dışı istihdam oranı kaç? Türkiye 2025</title>
