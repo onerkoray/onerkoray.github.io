@@ -3140,6 +3140,25 @@ var KAPAKLAR = {
     alt: "Eşik yılda 136 gün; 120 günde 70, 90 günde 85 yaş",
     cizim: mevsimEmeklilikYasi
   },
+  "kayit-disi-istihdam-orani": {
+    kicker: "İşgücü · ILOSTAT",
+    baslik: "Kayıt dışı istihdam",
+    alt: "Türkiye’de kadın ve erkek oranları arasındaki fark daraldı",
+    cizim: function () {
+      const { dusus, yaz } = require("../makaleler/kayit-disi-istihdam-orani/hesap.js");
+      const seri = [["Kadın", "SEX_F"], ["Toplam", "SEX_T"], ["Erkek", "SEX_M"]];
+      const etiket = seri.map(([ad, kod]) => ad + " " + yaz(dusus(kod), 2) + " puan").join(", ");
+      let s = baslikSatirlari("Kayıt dışı istihdam oranı ne kadar düştü?", "2024–2025 · Türkiye · Yüzde puan", etiket);
+      const max = Math.max(...seri.map(([,kod]) => dusus(kod)));
+      seri.forEach(([ad,kod], i) => {
+        const y = 110 + i * 83, w = 360 * dusus(kod) / max;
+        s += cubukEtiket(58, y + 6, ad, 16);
+        s += '<rect x="111" y="' + (y-17) + '" width="' + w.toFixed(2) + '" height="34" rx="3" fill="' + R.marka + '"/>';
+        s += cubukEtiket(149 + w, y + 6, yaz(dusus(kod), 2), 18);
+      });
+      return s + altYazi(300, 340, "Kaynak · ILOSTAT  /  EMP_NIFL_SEX_RT_A") + "</svg>";
+    }
+  },
   "isten-ayrilinca-sgk-saglik-hakki": {
     kicker: "Sosyal güvenlik · SGK",
     baslik: "İşten sonra sağlık hakkı",
