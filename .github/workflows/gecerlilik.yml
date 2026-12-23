@@ -1,0 +1,52 @@
+name: Geçerlilik ön uyarısı
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "**/index.html"
+      - "tools/gecerlilik*.js"
+      - ".github/gecerlilik*.cjs"
+      - ".github/workflows/gecerlilik.yml"
+  pull_request:
+    paths:
+      - "tools/gecerlilik*.js"
+      - ".github/gecerlilik*.cjs"
+      - ".github/workflows/gecerlilik.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: node --test .github/gecerlilik.test.cjs
+
+  izle:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    concurrency:
+      group: gecerlilik-editor-43
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3
+        with:
+          script: |
+            const { publish } = require('./.github/gecerlilik.cjs');
+            core.info(await publish(github, context.repo));

@@ -85,6 +85,12 @@ function oku(dosya) {
   };
 }
 
+function tara(b = bugun(), hepsi = htmlDosyalari(KOK, []).map(oku).filter(Boolean)) {
+  return hepsi.map(k => k.bozuk ? k : {...k, kalan: Math.round((k.zaman - b) / 86400000)})
+    .filter(k => k.bozuk || k.kalan <= UYARI_GUN)
+    .sort((a,c) => Number(!!c.bozuk) - Number(!!a.bozuk) || a.zaman - c.zaman || a.yol.localeCompare(c.yol, "tr"));
+}
+
 function main() {
   var kontrol = process.argv.indexOf("--check") !== -1;
   var b = bugun();
@@ -93,13 +99,9 @@ function main() {
   var kayitlar = hepsi.filter(function (k) { return !k.bozuk; });
   kayitlar.sort(function (a, c) { return a.zaman - c.zaman; });
 
-  var dolmus = [];
-  var yaklasan = [];
-  kayitlar.forEach(function (k) {
-    var gun = Math.round((k.zaman - b) / 86400000);
-    if (gun <= 0) dolmus.push(k);
-    else if (gun <= UYARI_GUN) { k.kalan = gun; yaklasan.push(k); }
-  });
+  var bildirimler = tara(b, kayitlar);
+  var dolmus = bildirimler.filter(k => k.kalan <= 0);
+  var yaklasan = bildirimler.filter(k => k.kalan > 0);
 
   if (!kontrol) {
     bozuklar.forEach(function (k) {
@@ -156,4 +158,5 @@ function main() {
   return 0;
 }
 
-process.exit(main());
+module.exports = { tara, UYARI_GUN };
+if (require.main === module) process.exit(main());
