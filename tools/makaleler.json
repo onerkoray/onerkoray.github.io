@@ -1,5 +1,29 @@
 [
   {
+    "slug": "genel-tatil-ucreti-bordro",
+    "kicker": "Bordro",
+    "alt": "Bir, iki ve üç tam tatil günü çalışan işçinin brüt ek ödemesi sırasıyla 2.000, 4.000 ve 6.000 TL.",
+    "altyazi": "Çubuklar yalnızca aylığın üzerine eklenen brüt tutarı gösteriyor. Günlük ücret bütün örneklerde aynı."
+  },
+  {
+    "slug": "egitim-saglik-gideri-indirimi",
+    "kicker": "Vergi",
+    "alt": "45.000 TL eğitim gideri sabitken sağlık harcaması 15.000 TL’ye ulaştığında indirim 60.000 TL’de kalıyor.",
+    "altyazi": "Üç senaryoda da eğitim gideri ve beyan edilen gelir sabit. Sağlık giderinin artışı ortak sınır dolunca indirimi artırmıyor."
+  },
+  {
+    "slug": "kismi-calismada-prim-gunu",
+    "kicker": "Emeklilik ve sosyal güvenlik",
+    "alt": "74 saat 59 dakika ve 75 saat için 10, 75 saat 1 dakika için 11 prim günü.",
+    "altyazi": "Çubuklarda yatay eksen aylık çalışma süresini, yükseklik ise prim gününü gösterir. Son iki sütun arasında yalnızca bir dakika var."
+  },
+  {
+    "slug": "kismi-emeklilik-prim-gunu",
+    "kicker": "Emeklilik ve sosyal güvenlik",
+    "alt": "5.000 günü olan 2013 girişlinin 100, 2014 girişlinin 200, 2016 girişlinin 400 günü eksik.",
+    "altyazi": "Her sütun gerekli gün ile birikmiş gün arasındaki pozitif farkı gösterir. Yaş bekleme süresi grafiğe dahil değildir."
+  },
+  {
     "slug": "maas-gunu-nakit-acigi",
     "kicker": "Finans",
     "alt": "Kiranın ayın 2’si yerine 16’sında ödenmesi en büyük nakit açığını 22.000 TL’den 4.000 TL’ye indiriyor.",

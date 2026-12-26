@@ -21,7 +21,7 @@
   <!-- ARAMA:BASLANGIC -->
   <script type="module" src="/arama.js?v=e27620f9"></script>
   <!-- ARAMA:BITIS -->
-  <link rel="stylesheet" href="../rehber.css?v=ab93e445">
+  <link rel="stylesheet" href="../rehber.css?v=cf00def0">
 
   <link rel="icon" href="../favicon.ico?v=8c9cba75" sizes="32x32">
   <link rel="icon" href="favicon.svg?v=ca936c22" type="image/svg+xml">
@@ -566,11 +566,62 @@
         <section class="yayin-konu-dizini" aria-labelledby="konu-dizini-baslik">
           <h2 id="konu-dizini-baslik">Konuya göre okumaya başlayın</h2>
           <ul class="konu-sira">
+            <li class="konu-satir"><strong>Uygulamalı yöntem</strong><span><a href="#yontem-dosyalari">Bordro, vergi, SGK ve emeklilik örnekleri</a></span></li>
             <li class="konu-satir"><strong>Ücret ve vergi</strong><span><a href="#calisma-22819021">Prim tavanı ve vergi kaması</a> · <a href="#calisma-22818390">Ücret vergisinde dilim kayması</a></span></li>
             <li class="konu-satir"><strong>Sosyal güvenlik</strong><span><a href="#calisma-22819909">Emekliliğin finansal matematiği</a> · <a href="#calisma-22852165">BES devlet katkısı ve fon giderleri</a></span></li>
             <li class="konu-satir"><strong>Hane ve işletme finansı</strong><span><a href="#calisma-23771234">Hane bütçesinde konut</a> · <a href="#calisma-22972368">Enflasyon muhasebesi ve borç oranı</a></span></li>
             <li class="konu-satir"><strong>Bankacılık ve yatırım</strong><span><a href="#calisma-24446986">Mevduat ve banka kırılganlığı</a> · <a href="#calisma-24446973">Yatırım stratejilerini sınama</a></span></li>
           </ul>
+        </section>
+
+        <section id="yontem-dosyalari" aria-labelledby="dosya-baslik">
+          <h2 id="dosya-baslik">Yöntem dosyaları</h2>
+          <p>Tek bir girdi değiştiğinde sonuç nasıl değişiyor? Bu dört uygulama notunda aynı yöntemi üç örnekte sınayabilirsiniz. Her yazıda resmî dayanak, hesap kodu ve karşılaştırma tablosu bulunur.</p>
+          <div class="chips"><a class="chip" id="sekme-bordro" href="#yontem-bordro">Bordro</a> <a class="chip" id="sekme-vergi" href="#yontem-vergi">Vergi</a> <a class="chip" id="sekme-sgk" href="#yontem-sgk">SGK</a> <a class="chip" id="sekme-emeklilik" href="#yontem-emeklilik">Emeklilik</a></div>
+          <div id="yontem-bordro" class="legal-note">
+            <h3>Maktu aylığa kaç lira eklenir?</h3>
+            <p><strong>Doğrusal ilişki.</strong> 60.000 TL brüt aylık ve 2.000 TL günlük ücret sabit. Çalışılan her tam genel tatil günü için bir günlük ücret eklenir.</p>
+            <div class="chips" role="group" aria-label="Çalışılan tam tatil günü" hidden>
+              <span>Çalışılan tam tatil günü</span>
+              <button class="chip" type="button" aria-pressed="true" data-sonuc="2.000 TL">1 gün</button> <button class="chip" type="button" aria-pressed="false" data-sonuc="4.000 TL">2 gün</button> <button class="chip" type="button" aria-pressed="false" data-sonuc="6.000 TL">3 gün</button>
+            </div>
+            <p>Ek brüt ücret <strong><output>2.000 TL</output></strong></p>
+            <p>Yarım günleri ve sözleşmeyle artırılmış ödemeleri dışarıda bıraktım.</p>
+            <p><a href="/makaleler/genel-tatil-ucreti-bordro/">Genel tatilde çalışınca bordroya kaç günlük ücret eklenir?</a></p>
+          </div>
+          <div id="yontem-vergi" class="legal-note">
+            <h3>Ortak indirim sınırı nerede dolar?</h3>
+            <p><strong>Üst sınır.</strong> Beyan edilen gelir 600.000 TL, uygun eğitim gideri 45.000 TL. İndirim, uygun giderler toplamı ile gelirin %10’undan küçük olanıdır.</p>
+            <div class="chips" role="group" aria-label="Sağlık harcaması" hidden>
+              <span>Sağlık harcaması</span>
+              <button class="chip" type="button" aria-pressed="true" data-sonuc="50.000 TL">5.000 TL</button> <button class="chip" type="button" aria-pressed="false" data-sonuc="60.000 TL">15.000 TL</button> <button class="chip" type="button" aria-pressed="false" data-sonuc="60.000 TL">30.000 TL</button>
+            </div>
+            <p>Gelirden indirim <strong><output>50.000 TL</output></strong></p>
+            <p>15.000 TL sağlık giderinden sonra indirim artmaz. Sonuç vergi iadesini göstermez.</p>
+            <p><a href="/makaleler/egitim-saglik-gideri-indirimi/">Eğitim ve sağlık giderlerinde yüzde 10 sınırı nasıl paylaşılır?</a></p>
+          </div>
+          <div id="yontem-sgk" class="legal-note">
+            <h3>Bir dakika kaç prim gününü değiştirir?</h3>
+            <p><strong>Basamaklı değişim.</strong> Yazılı kısmi süreli sözleşmede aylık dakikayı 450’ye bölüp kesri bir üst tam güne tamamladım.</p>
+            <div class="chips" role="group" aria-label="Ay içinde çalışılan süre" hidden>
+              <span>Ay içinde çalışılan süre</span>
+              <button class="chip" type="button" aria-pressed="true" data-sonuc="10 gün">74 sa 59 dk</button> <button class="chip" type="button" aria-pressed="false" data-sonuc="10 gün">75 sa</button> <button class="chip" type="button" aria-pressed="false" data-sonuc="11 gün">75 sa 1 dk</button>
+            </div>
+            <p>Bildirilecek süre <strong><output>10 gün</output></strong></p>
+            <p>Saat ücretli, haftalık normal süresi 45 saat olan işyeri örneği. Sözleşmesiz puantaja uygulanmaz.</p>
+            <p><a href="/makaleler/kismi-calismada-prim-gunu/">Kısmi çalışmada 75 saat ne zaman 11 prim günü olur?</a></p>
+          </div>
+          <div id="yontem-emeklilik" class="legal-note">
+            <h3>İlk giriş yılı değişirse kaç gün eksik kalır?</h3>
+            <p><strong>Giriş yılına göre fark.</strong> 5.000 gün hizmet sabit. İlk sigorta yılına ait kısmi emeklilik eşiğinden mevcut günleri çıkardım. Açık en az sıfırdır.</p>
+            <div class="chips" role="group" aria-label="İlk 4/a sigortalılık yılı" hidden>
+              <span>İlk 4/a sigortalılık yılı</span>
+              <button class="chip" type="button" aria-pressed="true" data-sonuc="100 gün">2013</button> <button class="chip" type="button" aria-pressed="false" data-sonuc="200 gün">2014</button> <button class="chip" type="button" aria-pressed="false" data-sonuc="400 gün">2016</button>
+            </div>
+            <p>Eksik süre <strong><output>100 gün</output></strong></p>
+            <p>Yalnızca 4/a hizmeti varsayıldı. Yaş ve aylık bağlama koşulları ayrıca incelenir.</p>
+            <p><a href="/makaleler/kismi-emeklilik-prim-gunu/">4/a’da kısmi emeklilik için kaç prim günü eksik?</a></p>
+          </div>
         </section>
 
         <div class="legal-note">
@@ -791,6 +842,7 @@
       </ul>
     </div>
   </footer>
+<script src="yontem.js?v=56a53e84" defer></script>
 <script src="../script.js?v=7899f926" defer></script>
 </body>
 </html>

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="tr">
   <title>Koray Öner — Araçlar ve Yazılar</title>
-  <subtitle>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 96 yazı.</subtitle>
+  <subtitle>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 100 yazı.</subtitle>
   <link href="https://korayoner.dev/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/atom.xml</id>
-  <updated>2026-12-26T17:46:33+03:00</updated>
+  <updated>2026-12-26T19:17:59+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -17,6 +17,46 @@
     <updated>2026-12-26T17:46:33+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>Her ay 5.000 TL ayıran biri için ay başı ve ay sonu katkılarını karşılaştırın. Ödeme gününün etkisini dört ara bakiyeyle takip edin.</summary>
+  </entry>
+
+  <entry>
+    <title>Eğitim ve Sağlık Gideri İndiriminde %10 Sınırı</title>
+    <link href="https://korayoner.dev/makaleler/egitim-saglik-gideri-indirimi/"/>
+    <id>https://korayoner.dev/makaleler/egitim-saglik-gideri-indirimi/</id>
+    <published>2026-12-26T17:36:01+03:00</published>
+    <updated>2026-12-26T19:17:59+03:00</updated>
+    <category term="vergi-belge" label="Vergi &amp; Belge"/>
+    <summary>Eğitim ve sağlık belgelerini aynı beyannamede birleştiren üç örnek. Ortak sınırın hangi noktada dolduğunu ve ne kadar giderin dışarıda kaldığını görün.</summary>
+  </entry>
+
+  <entry>
+    <title>Genel Tatil Ücreti Bordroda Nasıl Okunur?</title>
+    <link href="https://korayoner.dev/makaleler/genel-tatil-ucreti-bordro/"/>
+    <id>https://korayoner.dev/makaleler/genel-tatil-ucreti-bordro/</id>
+    <published>2026-12-26T17:36:01+03:00</published>
+    <updated>2026-12-26T19:17:59+03:00</updated>
+    <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
+    <summary>Maktu aylıkla çalışan bir işçinin bordrosunda tatil gününün toplam karşılığı ile ayrıca ödenmesi gereken brüt tutarı ayırın.</summary>
+  </entry>
+
+  <entry>
+    <title>Kısmi Çalışmada SGK Prim Günü Hesabı</title>
+    <link href="https://korayoner.dev/makaleler/kismi-calismada-prim-gunu/"/>
+    <id>https://korayoner.dev/makaleler/kismi-calismada-prim-gunu/</id>
+    <published>2026-12-26T17:36:01+03:00</published>
+    <updated>2026-12-26T19:17:59+03:00</updated>
+    <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
+    <summary>Kısmi süreli sözleşmede 75 saatten bir dakika fazlası neden 11 gün eder? Aylık süreyi gün sayısına çevirirken yapılan iki hatayı örnekle inceleyin.</summary>
+  </entry>
+
+  <entry>
+    <title>4/a Kısmi Emeklilikte Eksik Prim Günü</title>
+    <link href="https://korayoner.dev/makaleler/kismi-emeklilik-prim-gunu/"/>
+    <id>https://korayoner.dev/makaleler/kismi-emeklilik-prim-gunu/</id>
+    <published>2026-12-26T17:36:01+03:00</published>
+    <updated>2026-12-26T19:17:59+03:00</updated>
+    <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
+    <summary>Aynı 5.000 prim günüyle üç kişinin eksiği neden farklı? İlk 4/a giriş yılına göre gün şartını, kalan süreyi ve yaş kontrolünü ayrı okuyun.</summary>
   </entry>
 
   <entry>

@@ -227,6 +227,14 @@ jobs:
         run: node makaleler/zamdan-sonra-ne-kadar-kalir/sayi-testi.js
       - name: Bir ayın bileşik etkisi sayı testi
         run: node makaleler/birikim-ayin-basinda-mi-sonunda-mi/sayi-testi.js
+      - name: Bordroda tatil ücreti sayı testi
+        run: node makaleler/genel-tatil-ucreti-bordro/sayi-testi.js
+      - name: İki gider, tek sınır sayı testi
+        run: node makaleler/egitim-saglik-gideri-indirimi/sayi-testi.js
+      - name: Saatten prim gününe sayı testi
+        run: node makaleler/kismi-calismada-prim-gunu/sayi-testi.js
+      - name: İlk giriş ve prim eşiği sayı testi
+        run: node makaleler/kismi-emeklilik-prim-gunu/sayi-testi.js
       - name: Peşin indirim ve taksit makalesi sayı doğrulaması
         run: node makaleler/pesin-indirim-mi-taksit-mi/sayi-testi.js
 

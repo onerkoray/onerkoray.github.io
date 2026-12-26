@@ -16,11 +16,11 @@
  ],
  "sayaclar": {
   "arac": 20,
-  "makale": 96,
+  "makale": 100,
   "metodoloji": 7,
   "grafik": 3,
   "sayfa": 17,
-  "indekslenebilir": 144
+  "indekslenebilir": 148
  },
  "sayfalar": [
   {
@@ -612,7 +612,7 @@
    "type": "sayfa",
    "parent": null,
    "title": "Çalışma Dizini: Araçlar, Yazılar ve Yayınlar",
-   "description": "Koray Öner'in çalışmaları tek yerde: 20 hesaplama aracı, 96 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
+   "description": "Koray Öner'in çalışmaları tek yerde: 20 hesaplama aracı, 100 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.",
    "category": null,
    "published": "2026-09-29T17:59:13+03:00",
    "updated": "2026-12-26",
@@ -1428,6 +1428,22 @@
    "noindex": false
   },
   {
+   "url": "https://korayoner.dev/makaleler/egitim-saglik-gideri-indirimi/",
+   "dosya": "makaleler/egitim-saglik-gideri-indirimi/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "Eğitim ve Sağlık Gideri İndiriminde %10 Sınırı",
+   "description": "Eğitim ve sağlık belgelerini aynı beyannamede birleştiren üç örnek. Ortak sınırın hangi noktada dolduğunu ve ne kadar giderin dışarıda kaldığını görün.",
+   "category": "vergi-belge",
+   "published": "2026-12-26T17:36:01+03:00",
+   "updated": "2026-12-26",
+   "updatedAt": "2026-12-26T19:17:59+03:00",
+   "image": "https://korayoner.dev/images/makale/egitim-saglik-gideri-indirimi.png",
+   "imageTitle": "Eğitim ve Sağlık Gideri İndiriminde %10 Sınırı — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
    "url": "https://korayoner.dev/makaleler/emekli-maasi-nasil-hesaplanir/",
    "dosya": "makaleler/emekli-maasi-nasil-hesaplanir/index.html",
    "type": "makale",
@@ -1650,6 +1666,22 @@
    "updatedAt": "2026-09-25T18:52:41+03:00",
    "image": "https://korayoner.dev/images/makale/fiyatlar-kac-ayda-ikiye-katlaniyor.png",
    "imageTitle": "Fiyatlar Kaç Ayda İkiye Katlanıyor? 2005–2026 — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
+   "url": "https://korayoner.dev/makaleler/genel-tatil-ucreti-bordro/",
+   "dosya": "makaleler/genel-tatil-ucreti-bordro/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "Genel Tatil Ücreti Bordroda Nasıl Okunur?",
+   "description": "Maktu aylıkla çalışan bir işçinin bordrosunda tatil gününün toplam karşılığı ile ayrıca ödenmesi gereken brüt tutarı ayırın.",
+   "category": "maas-tazminat",
+   "published": "2026-12-26T17:36:01+03:00",
+   "updated": "2026-12-26",
+   "updatedAt": "2026-12-26T19:17:59+03:00",
+   "image": "https://korayoner.dev/images/makale/genel-tatil-ucreti-bordro.png",
+   "imageTitle": "Genel Tatil Ücreti Bordroda Nasıl Okunur? — Koray Öner",
    "related": [],
    "noindex": false
   },
@@ -2000,6 +2032,38 @@
    "updatedAt": "2026-09-26T00:20:37+03:00",
    "image": "https://korayoner.dev/images/makale/kiraya-vermek-icin-ev-almak-mantikli-mi.png",
    "imageTitle": "Kiraya Vermek İçin Ev Almak Mantıklı mı? — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
+   "url": "https://korayoner.dev/makaleler/kismi-calismada-prim-gunu/",
+   "dosya": "makaleler/kismi-calismada-prim-gunu/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "Kısmi Çalışmada SGK Prim Günü Hesabı",
+   "description": "Kısmi süreli sözleşmede 75 saatten bir dakika fazlası neden 11 gün eder? Aylık süreyi gün sayısına çevirirken yapılan iki hatayı örnekle inceleyin.",
+   "category": "emeklilik-sosyal-guvenlik",
+   "published": "2026-12-26T17:36:01+03:00",
+   "updated": "2026-12-26",
+   "updatedAt": "2026-12-26T19:17:59+03:00",
+   "image": "https://korayoner.dev/images/makale/kismi-calismada-prim-gunu.png",
+   "imageTitle": "Kısmi Çalışmada SGK Prim Günü Hesabı — Koray Öner",
+   "related": [],
+   "noindex": false
+  },
+  {
+   "url": "https://korayoner.dev/makaleler/kismi-emeklilik-prim-gunu/",
+   "dosya": "makaleler/kismi-emeklilik-prim-gunu/index.html",
+   "type": "makale",
+   "parent": null,
+   "title": "4/a Kısmi Emeklilikte Eksik Prim Günü",
+   "description": "Aynı 5.000 prim günüyle üç kişinin eksiği neden farklı? İlk 4/a giriş yılına göre gün şartını, kalan süreyi ve yaş kontrolünü ayrı okuyun.",
+   "category": "emeklilik-sosyal-guvenlik",
+   "published": "2026-12-26T17:36:01+03:00",
+   "updated": "2026-12-26",
+   "updatedAt": "2026-12-26T19:17:59+03:00",
+   "image": "https://korayoner.dev/images/makale/kismi-emeklilik-prim-gunu.png",
+   "imageTitle": "4/a Kısmi Emeklilikte Eksik Prim Günü — Koray Öner",
    "related": [],
    "noindex": false
   },
@@ -3081,8 +3145,8 @@
    "description": "Koray Öner'in DOI'li çalışmaları (vergi kaması, dilim kayması, emeklilik, banka kârlılığı, hanehalkı bütçesi), dayandıkları veri ve yöntem, açık kaynak kod.",
    "category": null,
    "published": "2026-09-21T08:39:36+03:00",
-   "updated": "2026-12-06",
-   "updatedAt": "2026-12-06T21:31:37+03:00",
+   "updated": "2026-12-26",
+   "updatedAt": "2026-12-26T19:17:59+03:00",
    "image": "https://korayoner.dev/images/koray-oner-kapak.png",
    "imageTitle": "Araştırma: DOI'li Çalışmalar, Veri ve Kod — Koray Öner",
    "related": [

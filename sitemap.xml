@@ -143,7 +143,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/yayinlar/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/koray-oner-kapak.png</image:loc>
       <image:title>Araştırma: DOI'li Çalışmalar, Veri ve Kod — Koray Öner</image:title>
@@ -510,6 +510,14 @@
     </image:image>
   </url>
   <url>
+    <loc>https://korayoner.dev/makaleler/egitim-saglik-gideri-indirimi/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image>
+      <image:loc>https://korayoner.dev/images/makale/egitim-saglik-gideri-indirimi.png</image:loc>
+      <image:title>Eğitim ve Sağlık Gideri İndiriminde %10 Sınırı — Koray Öner</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://korayoner.dev/makaleler/emekli-maasi-nasil-hesaplanir/</loc>
     <lastmod>2026-09-23</lastmod>
     <image:image>
@@ -611,6 +619,14 @@
     <image:image>
       <image:loc>https://korayoner.dev/images/makale/fiyatlar-kac-ayda-ikiye-katlaniyor.png</image:loc>
       <image:title>Fiyatlar Kaç Ayda İkiye Katlanıyor? 2005–2026 — Koray Öner</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://korayoner.dev/makaleler/genel-tatil-ucreti-bordro/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image>
+      <image:loc>https://korayoner.dev/images/makale/genel-tatil-ucreti-bordro.png</image:loc>
+      <image:title>Genel Tatil Ücreti Bordroda Nasıl Okunur? — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
@@ -771,6 +787,22 @@
     <image:image>
       <image:loc>https://korayoner.dev/images/makale/kiraya-vermek-icin-ev-almak-mantikli-mi.png</image:loc>
       <image:title>Kiraya Vermek İçin Ev Almak Mantıklı mı? — Koray Öner</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://korayoner.dev/makaleler/kismi-calismada-prim-gunu/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image>
+      <image:loc>https://korayoner.dev/images/makale/kismi-calismada-prim-gunu.png</image:loc>
+      <image:title>Kısmi Çalışmada SGK Prim Günü Hesabı — Koray Öner</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://korayoner.dev/makaleler/kismi-emeklilik-prim-gunu/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <image:image>
+      <image:loc>https://korayoner.dev/images/makale/kismi-emeklilik-prim-gunu.png</image:loc>
+      <image:title>4/a Kısmi Emeklilikte Eksik Prim Günü — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
