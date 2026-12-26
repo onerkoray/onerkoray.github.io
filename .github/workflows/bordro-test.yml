@@ -221,6 +221,12 @@ jobs:
 
       - name: İşsizlik sigortası fonu makalesi sayı doğrulaması
         run: node makaleler/issizlik-sigortasi-primi-nereye-gidiyor/sayi-testi.js
+      - name: Maaştan önceki açık sayı testi
+        run: node makaleler/maas-gunu-nakit-acigi/sayi-testi.js
+      - name: Zamdan geriye kalan sayı testi
+        run: node makaleler/zamdan-sonra-ne-kadar-kalir/sayi-testi.js
+      - name: Bir ayın bileşik etkisi sayı testi
+        run: node makaleler/birikim-ayin-basinda-mi-sonunda-mi/sayi-testi.js
       - name: Peşin indirim ve taksit makalesi sayı doğrulaması
         run: node makaleler/pesin-indirim-mi-taksit-mi/sayi-testi.js
 

@@ -3073,7 +3073,40 @@ function kiraMakasKohort() {
   return s + "</svg>";
 }
 
+function haneGrafik(slug, baslik) {
+  const veri = require(path.join(KOK, "makaleler", slug, "hesap.js")).ornek().grafik;
+  const max = Math.max(...veri.map(s => s[1]));
+  const satir = veri.map(([ad,v],i) => {
+    const y = 112 + i * (veri.length === 2 ? 126 : 84);
+    const renk = i === veri.length - 1 ? R.marka : R.s3;
+    return '<text x="32" y="'+y+'" fill="'+R.murekkep+'" font-size="21">'+ad+'</text>' +
+      '<text x="568" y="'+y+'" text-anchor="end" font-weight="700" font-size="21" fill="'+R.murekkep+'">'+nf0.format(v)+' TL</text>' +
+      '<rect x="32" y="'+(y+12)+'" width="536" height="19" fill="#e6e9ef"/>' +
+      '<rect x="32" y="'+(y+12)+'" width="'+(536*v/max).toFixed(2)+'" height="19" fill="'+renk+'"/>';
+  }).join("");
+  return '<svg viewBox="0 0 600 360" role="img" aria-label="'+baslik+'">' +
+    '<text x="32" y="42" font-size="23" font-weight="700" fill="'+R.murekkep+'">'+baslik+'</text>' +
+    '<text x="32" y="69" font-size="16" fill="'+R.ikincil+'">'+
+    (veri.length === 2 ? "Maaşa kadar gereken nakit" : veri[0][0] === "Ana para" ? "Yıl sonu bakiyesi" : "Her ay ayrılabilen tutar") +
+    ' · temsili bütçe</text>'+satir+'</svg>';
+}
+
 var KAPAKLAR = {
+  "maas-gunu-nakit-acigi": {
+    kicker: "Hane bütçesi", baslik: "Maaştan önceki açık",
+    alt: "Aynı bütçede iki kira takvimi",
+    cizim: function () { return haneGrafik("maas-gunu-nakit-acigi", "Aynı bütçede iki kira takvimi"); }
+  },
+  "zamdan-sonra-ne-kadar-kalir": {
+    kicker: "Hane bütçesi", baslik: "Zamdan geriye kalan",
+    alt: "Aynı net maaş, farklı kira payları",
+    cizim: function () { return haneGrafik("zamdan-sonra-ne-kadar-kalir", "Aynı net maaş, farklı kira payları"); }
+  },
+  "birikim-ayin-basinda-mi-sonunda-mi": {
+    kicker: "Hane bütçesi", baslik: "Bir ayın bileşik etkisi",
+    alt: "Aynı katkı, iki farklı başlangıç günü",
+    cizim: function () { return haneGrafik("birikim-ayin-basinda-mi-sonunda-mi", "Aynı katkı, iki farklı başlangıç günü"); }
+  },
   "ocak-2027-kira-artis-orani": {
     kicker: "Kira · TÜFE",
     baslik: "Ocak 2027 kira artış oranı ne olacak?",
