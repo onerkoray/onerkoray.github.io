@@ -3,10 +3,37 @@
   <channel>
     <title>Koray Öner — Araçlar ve Yazılar</title>
     <link>https://korayoner.dev/</link>
-    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 93 yazı.</description>
+    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 96 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 26 Dec 2026 05:28:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 14:36:01 GMT</lastBuildDate>
+    <item>
+      <title>Ay Başında mı Ay Sonunda mı Birikim Yapmalı?</title>
+      <link>https://korayoner.dev/makaleler/birikim-ayin-basinda-mi-sonunda-mi/</link>
+      <guid>https://korayoner.dev/makaleler/birikim-ayin-basinda-mi-sonunda-mi/</guid>
+      <pubDate>Sat, 26 Dec 2026 14:36:01 GMT</pubDate>
+      <dcterms:modified>2026-12-26T17:36:01+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Her ay 5.000 TL ayıran biri için ay başı ve ay sonu katkılarını karşılaştırın. Ödeme gününün etkisini dört ara bakiyeyle takip edin.</description>
+    </item>
+    <item>
+      <title>Maaştan Önce Nakit Açığı Neden Olur?</title>
+      <link>https://korayoner.dev/makaleler/maas-gunu-nakit-acigi/</link>
+      <guid>https://korayoner.dev/makaleler/maas-gunu-nakit-acigi/</guid>
+      <pubDate>Sat, 26 Dec 2026 14:36:01 GMT</pubDate>
+      <dcterms:modified>2026-12-26T17:36:01+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Maaşı ayın 15’inde yatan bir hanenin günlük bakiyesi üzerinden kira tarihinin etkisini ve maaşa kadar gereken nakdi hesaplayın.</description>
+    </item>
+    <item>
+      <title>Maaşa %20 Zam Gelince Ne Kadar Para Kalır?</title>
+      <link>https://korayoner.dev/makaleler/zamdan-sonra-ne-kadar-kalir/</link>
+      <guid>https://korayoner.dev/makaleler/zamdan-sonra-ne-kadar-kalir/</guid>
+      <pubDate>Sat, 26 Dec 2026 14:36:01 GMT</pubDate>
+      <dcterms:modified>2026-12-26T17:36:01+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>İki hanede aynı ücret artışı aylık birikimi birinde 100 TL, diğerinde 2.500 TL artırıyor. Farkı kira payı ve gider artışlarıyla izleyin.</description>
+    </item>
     <item>
       <title>Ekonomi Grafikleri: Enflasyon, Faiz, Kur</title>
       <link>https://korayoner.dev/grafikler/</link>
