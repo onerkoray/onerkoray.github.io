@@ -21,7 +21,7 @@
   <!-- ARAMA:BASLANGIC -->
   <script type="module" src="/arama.js?v=e27620f9"></script>
   <!-- ARAMA:BITIS -->
-  <link rel="stylesheet" href="../rehber.css?v=cf00def0">
+  <link rel="stylesheet" href="../rehber.css?v=d7cf61ee">
 
   <link rel="icon" href="../favicon.ico?v=8c9cba75" sizes="32x32">
   <link rel="icon" href="favicon.svg?v=ca936c22" type="image/svg+xml">
@@ -566,6 +566,7 @@
         <section class="yayin-konu-dizini" aria-labelledby="konu-dizini-baslik">
           <h2 id="konu-dizini-baslik">Konuya göre okumaya başlayın</h2>
           <ul class="konu-sira">
+            <li class="konu-satir"><strong>Veri setleri</strong><span><a href="#veri-katalogu">Arşiv kataloğu</a> · <a href="#emsal-deneyi">Emsal analizi</a></span></li>
             <li class="konu-satir"><strong>Uygulamalı yöntem</strong><span><a href="#yontem-dosyalari">Bordro, vergi, SGK ve emeklilik örnekleri</a></span></li>
             <li class="konu-satir"><strong>Ücret ve vergi</strong><span><a href="#calisma-22819021">Prim tavanı ve vergi kaması</a> · <a href="#calisma-22818390">Ücret vergisinde dilim kayması</a></span></li>
             <li class="konu-satir"><strong>Sosyal güvenlik</strong><span><a href="#calisma-22819909">Emekliliğin finansal matematiği</a> · <a href="#calisma-22852165">BES devlet katkısı ve fon giderleri</a></span></li>
@@ -735,6 +736,53 @@
         </ol>
 <!-- YAYIN-LISTE:BITIS -->
 
+        <section id="veri-katalogu" aria-labelledby="vk-ad">
+          <h2 id="vk-ad">Veri setleri kataloğu</h2>
+          <p>Bir çalışmaya atıf için kullandığınız sürümün DOI bağlantısını açın. Ülke karşılaştırması için <a href="#emsal-deneyi">emsal analizine</a> geçin.</p>
+          <input type="search" id="vk-filtre" placeholder="Başlık, konu, lisans veya DOI ara" aria-label="Arşivde veri seti ara" hidden>
+          <span role="status" id="vk-adet"></span>
+          <ul id="vk-liste">
+            <li><strong>Civil Day Atlas · Yerel gün süreleri ve tarihsel revizyonlar</strong><small>Sürüm 1.2.0 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://doi.org/10.5281/zenodo.25235365">10.5281/zenodo.25235365</a></small></li>
+            <li><strong>GIRD R8 · Ekonomik göstergelerde veri revizyonları</strong><small>Sürüm 0.9.0-main-r8 · <a href="https://research.korayoner.dev/#gird-r8-rights">Bileşen lisansları</a> · <a href="https://doi.org/10.5281/zenodo.25162320">10.5281/zenodo.25162320</a></small></li>
+            <li><strong>Blastmap · İlk 100 bin sitenin altyapı bağımlılıkları</strong><small>Sürüm 2026-12-10 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://doi.org/10.5281/zenodo.25034688">10.5281/zenodo.25034688</a></small></li>
+            <li><strong>Wordtrail · İngilizce Wiktionary köken bilgisi ağı</strong><small>Sürüm 2026-10-30 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · <a href="https://doi.org/10.5281/zenodo.25034693">10.5281/zenodo.25034693</a></small></li>
+            <li><strong>Blastmap · Haftalık DNS, CDN ve barındırma kayıtları</strong><small>Sürüm 2026-12-09 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://doi.org/10.5281/zenodo.25034198">10.5281/zenodo.25034198</a></small></li>
+            <li><strong>Earth Afterlight · Ülke ve bölgelere göre gece ışıkları, 2012–2025</strong><small>Sürüm 1 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://doi.org/10.6084/m9.figshare.35196664">10.6084/m9.figshare.35196664</a></small></li>
+          </ul>
+          <p><a href="https://research.korayoner.dev/">Tam künye ve atıf dosyaları</a></p>
+
+          <h3 id="emsal-deneyi">Bir ülke sonucu ne kadar değiştirir?</h3>
+          <p>Türkiye’nin bir göstergedeki konumunu değerlendirirken karşılaştırma grubunun etkisini ölçün. Örneğin kişi başına gelirde en yüksek değeri alan ülkeyi çıkarın. Ortalama ve medyan aynı ölçüde mi değişti?</p>
+          <button type="button" class="btn" id="vk-ac" hidden>Ekonomik göstergeleri incele</button>
+          <div id="vk-panel" hidden>
+            <label for="vk-kaynak">Kaynak kurum</label><select id="vk-kaynak"></select>
+            <label for="vk-seri">Gösterge</label><select id="vk-seri"></select>
+            <label for="vk-haric">Duyarlılık testi · dışarıda bırakılan ülke</label><select id="vk-haric"></select>
+            <h4 id="vk-baslik"></h4>
+            <p id="vk-bilgi"></p>
+            <p id="vk-sonuc" role="status"></p>
+            <div class="table-scroll"><table class="data-table">
+              <caption>Karşılaştırma grubunun etkisi</caption>
+              <thead><tr><th scope="col">Ölçü</th><th scope="col">Tümü</th><th scope="col">Seçim</th></tr></thead>
+              <tbody>
+                <tr id="vk-medyan"><th scope="row">Medyan</th><td></td><td></td></tr>
+                <tr id="vk-ortalama"><th scope="row">Ortalama</th><td></td><td></td></tr>
+                <tr id="vk-fark"><th scope="row">Türkiye − medyan</th><td></td><td></td></tr>
+              </tbody>
+            </table></div>
+            <ol id="vk-grafik" aria-label="Seçilen ülkelerin değerleri"></ol>
+            <p id="vk-alt"></p><p id="vk-eksik"></p>
+            <button id="vk-indir" type="button" class="btn">Veri ve sonucu indir (JSON)</button>
+            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=99269b2b" download>Hesap kodunu indir</a></p>
+          </div>
+          <details><summary>Yöntem ve yeniden üretim</summary>
+            <p>Her göstergenin kendi son ortak dönemi kullanılır. Türkiye, ülke grupları ve eksik gözlemler emsal hesabının dışındadır. Her ülkenin ağırlığı eşittir. Medyan sıralı dizinin ortası, çift sayıda gözlemde ortadaki iki değerin ortalamasıdır. En az iki emsal kalmalıdır.</p>
+            <p>Fark, Türkiye değerinden emsal medyanının çıkarılmasıyla bulunur. Yüzdelerde fark yüzde puandır. Tabloda en çok üç ondalık gösterilir. Bu kesit ülkeler arasındaki farkın nedenini açıklamaz.</p>
+            <p>JSON dosyası kullanılan ülke değerlerini, dönemi, hariç tutulan ülkeyi, lisansı, kaynak dosyanın SHA-256 özetini ve yuvarlanmamış sonuçları içerir. Dosyayı <code>veri.json</code> adıyla hesap kodunun yanına kaydedin. Node.js ile <code>node katalog.js veri.json</code> komutu çevrimdışı hesaplar ve kayıtlı sonuçla uyuşmazsa hata verir. Bu işlem kaynağın doğruluğunu sınamaz.</p>
+          </details>
+          <p><a href="../grafikler/emsaller/">Türkiye ve emsalleri</a> · <a href="https://veri.korayoner.dev/api/v1/karsilastirma.json">Karşılaştırma verisi</a></p>
+        </section>
+
         <h2 id="veri-yontem">Veri ve yöntem</h2>
         <p>Çalışmalardaki ve sitedeki yazılardaki rakamlar aynı kaynaklardan ve
           aynı hesap motorlarından gelir. Bir sayının nereden geldiğini buradan
@@ -842,6 +890,7 @@
       </ul>
     </div>
   </footer>
+<script src="katalog.js?v=99269b2b" defer></script>
 <script src="yontem.js?v=56a53e84" defer></script>
 <script src="../script.js?v=7899f926" defer></script>
 </body>
