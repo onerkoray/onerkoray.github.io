@@ -1,6 +1,6 @@
 # Koray Öner — korayoner.dev
 
-> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. 20 araç, 96 yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.
+> Türkiye'de maaş, vergi, SGK, emeklilik ve hane finansı için hesaplama araçları ve bu hesapların kuralını anlatan yazılar. 20 araç, 100 yazı. Hesaplar tarayıcıda yapılır; hesap içeren her yazının rakamları sitenin hesap motorlarından testle yeniden üretilir.
 
 Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değiştikçe sayfalar güncellenir; her sayfanın güncelleme tarihi site haritasında (https://korayoner.dev/sitemap.xml) ve akışlarda aynıdır. Yazar ve sorumlu: Koray Öner.
 
@@ -35,6 +35,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Yazılar: Maaş & Tazminat
 
+- [Genel tatilde çalışınca bordroya kaç günlük ücret eklenir?](https://korayoner.dev/makaleler/genel-tatil-ucreti-bordro/): Maktu aylıkla çalışan bir işçinin bordrosunda tatil gününün toplam karşılığı ile ayrıca ödenmesi gereken brüt tutarı ayırın.
 - [Ocak 2027 memur zammı ne kadar olacak?](https://korayoner.dev/makaleler/ocak-2027-memur-zammi/): Memur ve memur emeklisinin Ocak 2027 zammı: toplu sözleşmedeki %5 ve enflasyon farkı. Fark doğdu; üç senaryoda zam ve maaşa etkisi.
 - [İşe giriş bildirgesi gecikirse SGK cezası ne kadar?](https://korayoner.dev/makaleler/ise-giris-bildirgesi-gecikirse-ceza/): Kanundaki ceza bir asgari ücret, 33.030 TL. Aynı eksik için ödenen 6.193 TL ile 123.862 TL arasında: farkı kimin fark ettiği ve ne zaman ödendiği belirliyor.
 - [Doğum parası ne kadar? 24 haftalık iznin hesabı](https://korayoner.dev/makaleler/dogum-parasi-ne-kadar/): Doğum izni 24 hafta, SGK 168 gün öder. 2026'da 60.000 TL brütte doğum parası 224.000 TL. Vergisiz olduğundan izin yılı bazı maaşlarda kayıp, bazısında kazanç.
@@ -54,6 +55,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Yazılar: Vergi & Belge
 
+- [Eğitim ve sağlık giderlerinde yüzde 10 sınırı nasıl paylaşılır?](https://korayoner.dev/makaleler/egitim-saglik-gideri-indirimi/): Eğitim ve sağlık belgelerini aynı beyannamede birleştiren üç örnek. Ortak sınırın hangi noktada dolduğunu ve ne kadar giderin dışarıda kaldığını görün.
 - [2025 kesin hesabı: Meclis'in onayladığı bütçe ne kadar tuttu?](https://korayoner.dev/makaleler/kesin-hesap-2025-sayistay/): Sayıştay raporlarıyla hesap: harcama ödeneğin %0,1 altında, net borçlanma limiti yıl içinde 1,94 trilyondan 2,73 trilyon TL'ye çıktı. 2027 için ne söyler?
 - [2026 yeniden değerleme oranı: Ekim verisiyle hesap %27,83](https://korayoner.dev/makaleler/yeniden-degerleme-orani-2026/): 2026 yeniden değerleme oranı %27,83: Ekim verisiyle hesap ve 24 Kasım tebliği aynı. 2027 vergi dilimleri ve MTV'ye etkisi, Ekim gelmeden kurulan aralık.
 - [2027 bütçesinde faiz: her 100 TL verginin kaçı faize gidiyor?](https://korayoner.dev/makaleler/butce-2027-faiz-vergi/): 2027 bütçe teklifine göre faiz ödeneği 3.975 milyar TL: her 100 TL verginin 19,97 TL'si. Rakamlar OVP ile aynı; açık 3.868 milyar TL, tamamına yakını faiz.
@@ -109,6 +111,8 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Yazılar: Emeklilik & Sosyal Güvenlik
 
+- [4/a’da kısmi emeklilik için kaç prim günü eksik?](https://korayoner.dev/makaleler/kismi-emeklilik-prim-gunu/): Aynı 5.000 prim günüyle üç kişinin eksiği neden farklı? İlk 4/a giriş yılına göre gün şartını, kalan süreyi ve yaş kontrolünü ayrı okuyun.
+- [Kısmi çalışmada 75 saat ne zaman 11 prim günü olur?](https://korayoner.dev/makaleler/kismi-calismada-prim-gunu/): Kısmi süreli sözleşmede 75 saatten bir dakika fazlası neden 11 gün eder? Aylık süreyi gün sayısına çevirirken yapılan iki hatayı örnekle inceleyin.
 - [İŞKUR Gençlik hane geliri nasıl hesaplanır?](https://korayoner.dev/makaleler/iskur-genclik-hane-geliri/): 2026 İŞKUR Gençlik Programı hane geliri sınırı 84.226,50 TL. Kimlerin kazancı toplanır, hangi ay esas alınır? Üç örnekle sınır ve yurt istisnası.
 - [Kayıt dışı istihdam oranı kaç? Türkiye 2025](https://korayoner.dev/makaleler/kayit-disi-istihdam-orani/): Türkiye’de kayıt dışı istihdam oranı 2025’te %26,59’a indi. Kadın ve erkeklerde oran nasıl değişti? ILO verileriyle beş yıllık karşılaştırma ve SGK tanımı.
 - [İşten ayrılınca sağlık sigortası kaç gün sürer?](https://korayoner.dev/makaleler/isten-ayrilinca-sgk-saglik-hakki/): İşten çıkışta SGK sağlık hakkı 10 gün mü, 100 gün mü? Son bir yılda 89 ve 90 günü olan iki çalışanı karşılaştırın, SPAS kaydınızı kontrol edin.
@@ -173,7 +177,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 - [Gizlilik Politikası](https://korayoner.dev/gizlilik/): Bu sitede hangi veriler işleniyor, hangi çerezler kullanılıyor ve haklarınız neler? Hesaplama verileriniz cihazınızdan çıkmaz.
 - [Hakkımda](https://korayoner.dev/hakkimda/): Koray Öner kimdir? Serbest çalışan yazılım geliştirici. Bordro ve vergi araçlarındaki her sayıyı yasal parametreden türetip her değişiklikte yeniden doğruluyor.
 - [İletişim](https://korayoner.dev/iletisim/): Koray Öner ile iletişim: hata bildirimi, yeni araç önerisi, işbirliği ve KVKK başvuruları için doğru kanallar.
-- [Çalışma dizini](https://korayoner.dev/koray-oner/): Koray Öner'in çalışmaları tek yerde: 20 hesaplama aracı, 96 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.
+- [Çalışma dizini](https://korayoner.dev/koray-oner/): Koray Öner'in çalışmaları tek yerde: 20 hesaplama aracı, 100 testli yazı, 12 DOI'li yayın ve açık kaynak hesap çekirdeği; alanlara ve tarihe göre.
 - [Kullanım Koşulları](https://korayoner.dev/kullanim-kosullari/): Hesaplama araçlarının kapsamı, doğruluk taahhüdü, sorumluluk sınırları ve lisans bilgileri. Araçlar bilgilendirme amaçlıdır.
 - [2026 Brüt–Net Tablosu](https://korayoner.dev/maas-hesaplama/brut-net-tablosu/): 2026 brüt net maaş tablosu: 35.000 TL'den 500.000 TL'ye kadar brüt maaşların net karşılıkları ve her tutar için ay ay bordro dökümü.
 - [Makaleler](https://korayoner.dev/makaleler/): Emeklilik, bordro, tazminat ve vergi konularında kaynağı gösterilen, güncel tutulan rehberler. Mevzuat değiştikçe güncellenir.

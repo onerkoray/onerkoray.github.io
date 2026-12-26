@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "f011d90762da80b5",
+  "version": "6be4dc183408eafa",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -14,7 +14,7 @@ self.offlineRelease = {
     "/onay.js?v=efa24a36",
     "/tema-erken.js?v=86ac7506",
     "/arama.js?v=e27620f9",
-    "/rehber.css?v=ab93e445",
+    "/rehber.css?v=cf00def0",
     "/favicon.ico?v=8c9cba75",
     "/favicon.svg?v=a93f7b1e",
     "/apple-touch-icon.png?v=f37ad915",
@@ -30,11 +30,11 @@ self.offlineRelease = {
     "/paneller.css?v=01c657f3",
     "/logo.svg?v=434f8565",
     "/images/koray-oner-portre-360.webp",
+    "/images/makale/genel-tatil-ucreti-bordro-kart.svg",
+    "/images/makale/egitim-saglik-gideri-indirimi-kart.svg",
+    "/images/makale/kismi-calismada-prim-gunu-kart.svg",
+    "/images/makale/kismi-emeklilik-prim-gunu-kart.svg",
     "/images/makale/maas-gunu-nakit-acigi-kart.svg",
-    "/images/makale/zamdan-sonra-ne-kadar-kalir-kart.svg",
-    "/images/makale/birikim-ayin-basinda-mi-sonunda-mi-kart.svg",
-    "/images/makale/finansal-ozgurluk-icin-ne-kadar-para-gerekir-kart.svg",
-    "/images/makale/iskur-genclik-hane-geliri-kart.svg",
     "/paneller.js?v=44eb5fe0",
     "/images/koray-oner-portre.jpg",
     "/script.js?v=7899f926",

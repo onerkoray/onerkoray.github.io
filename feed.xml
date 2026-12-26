@@ -3,10 +3,46 @@
   <channel>
     <title>Koray Öner — Araçlar ve Yazılar</title>
     <link>https://korayoner.dev/</link>
-    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 96 yazı.</description>
+    <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 100 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 26 Dec 2026 14:46:33 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 16:17:59 GMT</lastBuildDate>
+    <item>
+      <title>Eğitim ve Sağlık Gideri İndiriminde %10 Sınırı</title>
+      <link>https://korayoner.dev/makaleler/egitim-saglik-gideri-indirimi/</link>
+      <guid>https://korayoner.dev/makaleler/egitim-saglik-gideri-indirimi/</guid>
+      <pubDate>Sat, 26 Dec 2026 14:36:01 GMT</pubDate>
+      <dcterms:modified>2026-12-26T19:17:59+03:00</dcterms:modified>
+      <category>Vergi &amp; Belge</category>
+      <description>Eğitim ve sağlık belgelerini aynı beyannamede birleştiren üç örnek. Ortak sınırın hangi noktada dolduğunu ve ne kadar giderin dışarıda kaldığını görün.</description>
+    </item>
+    <item>
+      <title>Genel Tatil Ücreti Bordroda Nasıl Okunur?</title>
+      <link>https://korayoner.dev/makaleler/genel-tatil-ucreti-bordro/</link>
+      <guid>https://korayoner.dev/makaleler/genel-tatil-ucreti-bordro/</guid>
+      <pubDate>Sat, 26 Dec 2026 14:36:01 GMT</pubDate>
+      <dcterms:modified>2026-12-26T19:17:59+03:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>Maktu aylıkla çalışan bir işçinin bordrosunda tatil gününün toplam karşılığı ile ayrıca ödenmesi gereken brüt tutarı ayırın.</description>
+    </item>
+    <item>
+      <title>Kısmi Çalışmada SGK Prim Günü Hesabı</title>
+      <link>https://korayoner.dev/makaleler/kismi-calismada-prim-gunu/</link>
+      <guid>https://korayoner.dev/makaleler/kismi-calismada-prim-gunu/</guid>
+      <pubDate>Sat, 26 Dec 2026 14:36:01 GMT</pubDate>
+      <dcterms:modified>2026-12-26T19:17:59+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>Kısmi süreli sözleşmede 75 saatten bir dakika fazlası neden 11 gün eder? Aylık süreyi gün sayısına çevirirken yapılan iki hatayı örnekle inceleyin.</description>
+    </item>
+    <item>
+      <title>4/a Kısmi Emeklilikte Eksik Prim Günü</title>
+      <link>https://korayoner.dev/makaleler/kismi-emeklilik-prim-gunu/</link>
+      <guid>https://korayoner.dev/makaleler/kismi-emeklilik-prim-gunu/</guid>
+      <pubDate>Sat, 26 Dec 2026 14:36:01 GMT</pubDate>
+      <dcterms:modified>2026-12-26T19:17:59+03:00</dcterms:modified>
+      <category>Emeklilik &amp; Sosyal Güvenlik</category>
+      <description>Aynı 5.000 prim günüyle üç kişinin eksiği neden farklı? İlk 4/a giriş yılına göre gün şartını, kalan süreyi ve yaş kontrolünü ayrı okuyun.</description>
+    </item>
     <item>
       <title>Ay Başında mı Ay Sonunda mı Birikim Yapmalı?</title>
       <link>https://korayoner.dev/makaleler/birikim-ayin-basinda-mi-sonunda-mi/</link>
