@@ -1,0 +1,89 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+
+async function indir(page, secici, hedef) {
+  const [dosya] = await Promise.all([
+    page.waitForEvent("download"),
+    page.locator(secici).click()
+  ]);
+  await dosya.saveAs(hedef);
+  await dosya.delete();
+}
+
+// Yalnızca yerel yayın paketinde çalışır. İndirilen kod kaynakla aynı olmalı.
+async function emsal(page, dokunmatik) {
+  const bul = id => page.locator("#vk-" + id);
+  const seri = "wb-ny-gdp-pcap-cd-tur";
+  const istekler = [];
+  page.on("request", req => {
+    const url = new URL(req.url());
+    if (url.pathname.startsWith("/yayinlar/donem/")) istekler.push(url.pathname);
+  });
+  await bul("ac").click();
+  await bul("panel").waitFor();
+  await bul("seri").selectOption(seri);
+  await bul("haric").selectOption("BRA");
+  assert.deepEqual(istekler, [], "Geçmiş istenmeden yüklendi");
+  await bul("tarih").locator("summary").click();
+  await bul("aralik").waitFor();
+  await bul("ilk").selectOption({ label: "2010" });
+  await bul("bitis").selectOption({ label: "2020" });
+  assert.ok(await bul("bitis").evaluate(s => [...s.options].find(o=>o.text==="2010").disabled));
+  assert.ok(await bul("ilk").evaluate(s => [...s.options].find(o=>o.text==="2020").disabled));
+  assert.deepEqual(await bul("farklar").locator("th").allTextContents(), ["2010","2020","Değişim"]);
+  assert.equal(await bul("seyir").locator("path").count(),2);
+  assert.ok(await bul("seyir").locator("path").evaluateAll(ps => ps.every(p=>p.getTotalLength()>0)));
+  assert.ok(await bul("tarih").evaluate(e=>e.scrollWidth<=e.clientWidth),"Karşılaştırma taşıyor");
+  await bul("imlec").press("Home");
+  assert.match(await bul("okuma").innerText(), /^2010 /);
+  const isaret = bul("seyir").locator(".vk-isaret");
+  const x = () => isaret.evaluate(e=>e.x1.baseVal.value);
+  const sol = await x();
+  if (dokunmatik) await bul("seyir").tap();
+  else await bul("seyir").click();
+  assert.match(await bul("okuma").innerText(), /^2015 /);
+  const orta = await x();
+  await bul("imlec").press("End");
+  assert.match(await bul("okuma").innerText(), /^2020 /);
+  assert.ok(sol < orta && orta < await x(), "Grafik imleci hareket etmedi");
+  assert.deepEqual(istekler, ["/yayinlar/donem/"+seri+".json"]);
+
+  const dizin = fs.mkdtempSync(path.join(os.tmpdir(),"emsal-"));
+  try {
+    const kod = path.join(dizin,"katalog.js");
+    const veri = path.join(dizin,"veri.json");
+    await indir(page,'#vk-panel a[download][href^="katalog.js"]',kod);
+    await page.context().setOffline(true);
+    await indir(page,"#vk-indir",veri);
+    assert.ok(fs.readFileSync(kod).equals(fs.readFileSync(path.join(__dirname,"../yayinlar/katalog.js"))),
+      "İndirilen hesap kodu kaynakla uyuşmuyor");
+    const d = JSON.parse(fs.readFileSync(veri,"utf8"));
+    assert.equal(d.seri.id,seri);
+    assert.equal(d.tarihce.haric,"BRA");
+    assert.ok(!d.karsilastirma.ortak.includes("BRA"));
+    const rows = d.karsilastirma.dizi;
+    assert.deepEqual(rows.map(r=>r[0]),Array.from({length:11},(_,i)=>String(2010+i)));
+    const fmt = n => n.toLocaleString("tr-TR",{maximumFractionDigits:3});
+    const fark = [1,2].map(i=>rows.at(-1)[i]-rows[0][i]);
+    assert.deepEqual(await bul("farklar").locator("tr:last-child td").allTextContents(),fark.map(fmt));
+    // Çalışma dizininde yalnızca indirilen iki dosya var.
+    const calistir = () => spawnSync(process.execPath,[
+      "--permission","--allow-fs-read="+dizin, kod, veri
+    ],{cwd:dizin,encoding:"utf8",timeout:6000});
+    const sonuc = calistir();
+    assert.equal(sonuc.status,0,sonuc.stderr);
+    d.karsilastirma.degisim[0] += 1;
+    fs.writeFileSync(veri,JSON.stringify(d));
+    const bozuk = calistir();
+    assert.equal(bozuk.status,1);
+    assert.match(bozuk.stderr,/AssertionError/);
+  } finally {
+    fs.rmSync(dizin,{recursive:true,force:true});
+  }
+}
+module.exports = emsal;
