@@ -404,11 +404,57 @@ def ay_listesi(ilk, son):
     return ["%d-%02d" % ya for ya in aylar(ilk, son)]
 
 
+def bis_toplu(ham, akis, surum, siklik):
+    """Resmî düz CSV arşivini diske açmadan, tam boyut anahtarına göre ayır."""
+    import csv
+    import io
+    import zipfile
+
+    gruplar = {}
+    with zipfile.ZipFile(io.BytesIO(ham)) as arsiv:
+        if len(arsiv.infolist()) != 1 or arsiv.infolist()[0].file_size > 550_000_000:
+            raise ValueError("Beklenmeyen BIS arşivi")
+        with arsiv.open(arsiv.infolist()[0]) as dosya:
+            oku = csv.reader(io.TextIOWrapper(dosya, encoding="utf-8-sig", newline=""))
+            adlar = [x.partition(":")[0] for x in next(oku, [])]
+            if adlar[:4] != ["STRUCTURE", "STRUCTURE_ID", "ACTION", "FREQ"]:
+                raise ValueError("Beklenmeyen BIS başlığı")
+            t = adlar.index("TIME_PERIOD")
+            v = adlar.index("OBS_VALUE")
+            c = adlar.index("OBS_CONF")
+            s = adlar.index("OBS_STATUS")
+            for r in oku:
+                if not r or r[3].partition(":")[0] != siklik:
+                    continue
+                if r[1].partition(": ")[0] != f"BIS:{akis}({surum})":
+                    raise ValueError("BIS akışı veya sürümü değişti")
+                if not r[t] or r[c].partition(":")[0] != "F":
+                    continue
+                kod = ".".join(x.partition(":")[0] for x in r[3:t])
+                grup = gruplar.setdefault(kod, {})
+                if r[t] in grup:
+                    raise ValueError("Tekrarlanan BIS dönemi")
+                grup[r[t]] = (r[v], r[s].partition(":")[0])
+    return gruplar
+
+
 def bis_seri(akis, ek):
     import csv
     kodlar = "+".join(k for k, _ in BIS_ALANLAR)
-    metin = al(BIS_URL % (akis, kodlar, ek), 120).decode("utf-8")
     seri = {k: {} for k, _ in BIS_ALANLAR}
+    try:
+        metin = al(BIS_URL % (akis, kodlar, ek), 120).decode("utf-8")
+    except urllib.error.HTTPError as hata:
+        if hata.code not in (500, 502, 503, 504):
+            raise
+        print(f"::warning::BIS API HTTP {hata.code}, {akis} için resmî toplu dosya kullanılıyor.")
+        ham = al(f"https://data.bis.org/static/bulk/{akis}_csv_flat.zip", 120)
+        gruplar = bis_toplu(ham, akis, "1.0", "M")
+        for k in seri:
+            for ay, (v, _) in gruplar["M." + k + ek].items():
+                if ay >= BIS_ILK and v and v != "NaN":
+                    seri[k][ay] = round(float(v), 2)
+        return seri
     for r in csv.DictReader(io.StringIO(metin)):
         # "NaN" yayımlanmamış ay demek (ör. ABD'de hükümet kapanması yüzünden
         # Ekim 2025 TÜFE'si derlenmedi): boş bırakılır, sıfır sayılmaz.
