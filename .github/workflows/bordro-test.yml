@@ -227,6 +227,8 @@ jobs:
         run: node makaleler/zamdan-sonra-ne-kadar-kalir/sayi-testi.js
       - name: Bir ayın bileşik etkisi sayı testi
         run: node makaleler/birikim-ayin-basinda-mi-sonunda-mi/sayi-testi.js
+      - name: Veri kataloğunda emsal ve duyarlılık hesapları
+        run: node tools/katalog-test.js
       - name: Bordroda tatil ücreti sayı testi
         run: node makaleler/genel-tatil-ucreti-bordro/sayi-testi.js
       - name: İki gider, tek sınır sayı testi
