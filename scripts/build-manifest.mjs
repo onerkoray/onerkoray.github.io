@@ -31,7 +31,7 @@ import { fileURLToPath } from "node:url";
 const KOK = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 const SITE = "https://korayoner.dev";
 const CIKTI = join(KOK, "content.json");
-const ATLA = new Set([".git", "node_modules", "_cekirdek", "_karsilastirma", "docs", "decorpalette",
+const ATLA = new Set([".git", "node_modules", "site-dist", "_cekirdek", "_karsilastirma", "docs", "decorpalette",
   "dither-studio", "tools", "scripts", "_kontak", ".github", "pagefind",
   /* Hesap modülleri: ev aracının sekmesinde açılır, ayrı sayfa değildir. */
   "modul"]);

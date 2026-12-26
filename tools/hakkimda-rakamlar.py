@@ -78,7 +78,7 @@ def gecerlilik_sayisi():
     """<meta name="gecerlilik"> taşıyan, yani son kullanma tarihi olan sayfa."""
     n = 0
     for d, ds, fs in os.walk(KOK):
-        ds[:] = [x for x in ds if x not in (".git", "_cekirdek", "node_modules")]
+        ds[:] = [x for x in ds if x not in (".git", "_cekirdek", "node_modules", "site-dist")]
         for f in fs:
             if f != "index.html":
                 continue

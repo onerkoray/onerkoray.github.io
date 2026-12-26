@@ -58,7 +58,7 @@ def sayfalari_bul():
     for desen in ("*.html", "*/*.html", "*/*/*.html", "*/*/*/*.html"):
         for p in glob.glob(desen):
             p = p.replace(os.sep, "/")
-            if p.split("/")[0] in ("tools", "images", "node_modules"):
+            if p.split("/")[0] in ("tools", "images", "node_modules", "site-dist"):
                 continue
             bulunan.add(p)
     return sorted(bulunan)
