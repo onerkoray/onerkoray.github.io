@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://korayoner.dev/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/koray-oner-kapak.png</image:loc>
       <image:title>Koray Öner — Bordro, Sosyal Güvenlik ve Ekonomik Analiz</image:title>
@@ -55,7 +55,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/en/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/en-koray-oner.png</image:loc>
       <image:title>Koray Öner — Turkish Payroll, Open Source and Research</image:title>
@@ -71,7 +71,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/hakkimda/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/hakkimda-koray-oner.png</image:loc>
       <image:title>Koray Öner Kimdir? — Yazılım Geliştirici | Hakkımda</image:title>
@@ -111,7 +111,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/makaleler/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/makaleler-koray-oner.png</image:loc>
       <image:title>Makaleler — Emeklilik, Bordro ve Vergi — Koray Öner</image:title>
