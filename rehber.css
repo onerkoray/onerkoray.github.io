@@ -72,3 +72,8 @@
   :is(.konu-rehberi,.rehber-hero) .konu-izgara > a { padding: 1rem; border-inline-start: 1px solid var(--rule); }
   :is(.konu-rehberi,.rehber-hero) .konu-izgara > a:nth-child(3n+1) { padding-inline-start: 0; border-inline-start: 0; }
 }
+
+#yontem-dosyalari .chip[aria-selected="true"] { color: var(--text); border-bottom-color: var(--brand); font-weight: 700; }
+#yontem-dosyalari .chips { flex-wrap: wrap; margin-bottom: .75rem; }
+#yontem-dosyalari [hidden] { display: none; }
+#yontem-dosyalari output { font-variant-numeric: tabular-nums; color: var(--brand); font-size: 1.35em; }

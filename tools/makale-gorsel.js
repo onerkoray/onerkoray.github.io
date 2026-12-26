@@ -3073,25 +3073,45 @@ function kiraMakasKohort() {
   return s + "</svg>";
 }
 
-function haneGrafik(slug, baslik) {
+function haneGrafik(slug, baslik, birim = "TL", alan) {
   const veri = require(path.join(KOK, "makaleler", slug, "hesap.js")).ornek().grafik;
   const max = Math.max(...veri.map(s => s[1]));
   const satir = veri.map(([ad,v],i) => {
     const y = 112 + i * (veri.length === 2 ? 126 : 84);
     const renk = i === veri.length - 1 ? R.marka : R.s3;
     return '<text x="32" y="'+y+'" fill="'+R.murekkep+'" font-size="21">'+ad+'</text>' +
-      '<text x="568" y="'+y+'" text-anchor="end" font-weight="700" font-size="21" fill="'+R.murekkep+'">'+nf0.format(v)+' TL</text>' +
+      '<text x="568" y="'+y+'" text-anchor="end" font-weight="700" font-size="21" fill="'+R.murekkep+'">'+nf0.format(v)+' '+birim+'</text>' +
       '<rect x="32" y="'+(y+12)+'" width="536" height="19" fill="#e6e9ef"/>' +
       '<rect x="32" y="'+(y+12)+'" width="'+(536*v/max).toFixed(2)+'" height="19" fill="'+renk+'"/>';
   }).join("");
   return '<svg viewBox="0 0 600 360" role="img" aria-label="'+baslik+'">' +
     '<text x="32" y="42" font-size="23" font-weight="700" fill="'+R.murekkep+'">'+baslik+'</text>' +
     '<text x="32" y="69" font-size="16" fill="'+R.ikincil+'">'+
-    (veri.length === 2 ? "Maaşa kadar gereken nakit" : veri[0][0] === "Ana para" ? "Yıl sonu bakiyesi" : "Her ay ayrılabilen tutar") +
-    ' · temsili bütçe</text>'+satir+'</svg>';
+    (alan ? alan + " · temsili örnek" : (veri.length === 2 ? "Maaşa kadar gereken nakit" : veri[0][0] === "Ana para" ? "Yıl sonu bakiyesi" : "Her ay ayrılabilen tutar") +
+    ' · temsili bütçe')+'</text>'+satir+'</svg>';
 }
 
 var KAPAKLAR = {
+  "genel-tatil-ucreti-bordro": {
+    kicker: "Yöntem dosyaları", baslik: "Bordroda tatil ücreti",
+    alt: "Aylığa eklenen brüt tutar",
+    cizim: function () { return haneGrafik("genel-tatil-ucreti-bordro", "Aylığa eklenen brüt tutar", "TL", "Çalışılan tam tatil günü"); }
+  },
+  "egitim-saglik-gideri-indirimi": {
+    kicker: "Yöntem dosyaları", baslik: "İki gider, tek sınır",
+    alt: "Gelirden indirilebilen tutar",
+    cizim: function () { return haneGrafik("egitim-saglik-gideri-indirimi", "Gelirden indirilebilen tutar", "TL", "Sağlık harcaması"); }
+  },
+  "kismi-calismada-prim-gunu": {
+    kicker: "Yöntem dosyaları", baslik: "Saatten prim gününe",
+    alt: "Bildirilecek prim günü",
+    cizim: function () { return haneGrafik("kismi-calismada-prim-gunu", "Bildirilecek prim günü", "gün", "Ay içinde çalışılan süre"); }
+  },
+  "kismi-emeklilik-prim-gunu": {
+    kicker: "Yöntem dosyaları", baslik: "İlk giriş ve prim eşiği",
+    alt: "5.000 güne göre prim açığı",
+    cizim: function () { return haneGrafik("kismi-emeklilik-prim-gunu", "5.000 güne göre prim açığı", "gün", "İlk 4/a sigortalılık yılı"); }
+  },
   "maas-gunu-nakit-acigi": {
     kicker: "Hane bütçesi", baslik: "Maaştan önceki açık",
     alt: "Aynı bütçede iki kira takvimi",
