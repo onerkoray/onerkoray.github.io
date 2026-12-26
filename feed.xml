@@ -6,7 +6,25 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 93 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Wed, 23 Dec 2026 11:34:53 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 05:28:00 GMT</lastBuildDate>
+    <item>
+      <title>Ekonomi Grafikleri: Enflasyon, Faiz, Kur</title>
+      <link>https://korayoner.dev/grafikler/</link>
+      <guid>https://korayoner.dev/grafikler/</guid>
+      <pubDate>Sat, 26 Sep 2026 09:57:20 GMT</pubDate>
+      <dcterms:modified>2026-12-26T05:28:00+00:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Türkiye'de fiyatlar, enflasyon, faiz, kur, altın, asgari ücret ve büyüme 2005'ten bugüne, G20 ile. TCMB, TÜİK, BIS ve Dünya Bankası verisi.</description>
+    </item>
+    <item>
+      <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
+      <link>https://korayoner.dev/grafikler/emsaller/</link>
+      <guid>https://korayoner.dev/grafikler/emsaller/</guid>
+      <pubDate>Thu, 17 Dec 2026 12:13:27 GMT</pubDate>
+      <dcterms:modified>2026-12-26T05:28:00+00:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Türkiye; enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede Brezilya, Meksika, Polonya, Güney Afrika ve diğer emsallerin arasında nerede? Açık veriyle.</description>
+    </item>
     <item>
       <title>Finansal Özgürlük Hesaplama · Birikim Hedefi</title>
       <link>https://korayoner.dev/finansal-ozgurluk-hesaplama/</link>
@@ -134,15 +152,6 @@
       <description>Enflasyon açıklamaları, Ocak ve Temmuz zamları, MTV, emlak ve gelir vergisi son günleri. Hangi tarihin hangi hesabı değiştirdiği, takvime eklenebilir.</description>
     </item>
     <item>
-      <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
-      <link>https://korayoner.dev/grafikler/emsaller/</link>
-      <guid>https://korayoner.dev/grafikler/emsaller/</guid>
-      <pubDate>Thu, 17 Dec 2026 12:13:27 GMT</pubDate>
-      <dcterms:modified>2026-12-22T19:55:20+00:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Türkiye; enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede Brezilya, Meksika, Polonya, Güney Afrika ve diğer emsallerin arasında nerede? Açık veriyle.</description>
-    </item>
-    <item>
       <title>Emekliye İlave İyileştirme: Ocak 2027 Hesabı</title>
       <link>https://korayoner.dev/makaleler/emekliye-ilave-iyilestirme-ocak-2027/</link>
       <guid>https://korayoner.dev/makaleler/emekliye-ilave-iyilestirme-ocak-2027/</guid>
@@ -159,15 +168,6 @@
       <dcterms:modified>2026-12-22T20:53:29+03:00</dcterms:modified>
       <category>Emeklilik &amp; Sosyal Güvenlik</category>
       <description>4/a'da emeklilik için aranan gün girişe göre 3.600 ile 7.200 arası. 2025'te SSK emeklilerinin %48,6'sı 58/60 yaş altında, çoğu 1999 öncesi kurala tabi.</description>
-    </item>
-    <item>
-      <title>Ekonomi Grafikleri: Enflasyon, Faiz, Kur</title>
-      <link>https://korayoner.dev/grafikler/</link>
-      <guid>https://korayoner.dev/grafikler/</guid>
-      <pubDate>Sat, 26 Sep 2026 09:57:20 GMT</pubDate>
-      <dcterms:modified>2026-12-20T20:02:16+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Türkiye'de fiyatlar, enflasyon, faiz, kur, altın, asgari ücret ve büyüme 2005'ten bugüne, G20 ile. TCMB, TÜİK, BIS ve Dünya Bankası verisi.</description>
     </item>
     <item>
       <title>5 günlük raporun kaç gününü SGK öder?</title>
