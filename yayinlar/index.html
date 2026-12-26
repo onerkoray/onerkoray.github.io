@@ -21,7 +21,7 @@
   <!-- ARAMA:BASLANGIC -->
   <script type="module" src="/arama.js?v=e27620f9"></script>
   <!-- ARAMA:BITIS -->
-  <link rel="stylesheet" href="../rehber.css?v=d7cf61ee">
+  <link rel="stylesheet" href="../rehber.css?v=6dd4ae03">
 
   <link rel="icon" href="../favicon.ico?v=8c9cba75" sizes="32x32">
   <link rel="icon" href="favicon.svg?v=ca936c22" type="image/svg+xml">
@@ -770,15 +770,40 @@
                 <tr id="vk-fark"><th scope="row">Türkiye − medyan</th><td></td><td></td></tr>
               </tbody>
             </table></div>
+            <details id="vk-tarih">
+              <summary>Dönemleri karşılaştır</summary>
+              <p>İki uç dönemde de verisi olan ülkelerle karşılaştırın. Yukarıdaki ülke tercihi burada da geçerlidir. Aşağıdaki ülke sıralaması son kesiti gösterir.</p>
+              <p role="status" id="vk-uyari"></p>
+              <button type="button" class="btn" id="vk-tekrar" hidden>Yeniden dene</button>
+              <div id="vk-aralik" hidden>
+                <label>Başlangıç<select id="vk-ilk"></select></label>
+                <label>Bitiş<select id="vk-bitis"></select></label>
+              </div>
+              <div id="vk-donem-sonuc" hidden>
+                <p id="vk-olcek"></p>
+                <p id="vk-anahtar"><span>Türkiye</span> · <span>Emsal medyanı</span></p>
+                <svg id="vk-seyir" viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="Türkiye ve ortak emsal medyanının zaman içindeki değişimi"></svg>
+                <input type="range" id="vk-imlec" min="0" step="1" aria-label="Grafikte dönem seç">
+                <output for="vk-imlec" id="vk-okuma"></output>
+                <table class="data-table">
+                  <caption>Seçilen aralıkta değişim</caption>
+                  <thead><tr><th scope="col">Dönem</th><th scope="col">Türkiye</th><th scope="col">Medyan</th></tr></thead>
+                  <tbody id="vk-farklar"></tbody>
+                </table>
+                <p id="vk-yorum"></p>
+                <p id="vk-grup"></p>
+                <p>Çizgiye dokunun veya sürgüyü kullanın. Eksik dönemler birleştirilmez. Ortak grupta bir gözlem eksikse o dönemde medyan hesaplanmaz. Yüzde değerlerin değişimi yüzde puandır.</p>
+              </div>
+            </details>
             <ol id="vk-grafik" aria-label="Seçilen ülkelerin değerleri"></ol>
             <p id="vk-alt"></p><p id="vk-eksik"></p>
             <button id="vk-indir" type="button" class="btn">Veri ve sonucu indir (JSON)</button>
-            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=99269b2b" download>Hesap kodunu indir</a></p>
+            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=6e837c30" download>Hesap kodunu indir</a></p>
           </div>
           <details><summary>Yöntem ve yeniden üretim</summary>
-            <p>Her göstergenin kendi son ortak dönemi kullanılır. Türkiye, ülke grupları ve eksik gözlemler emsal hesabının dışındadır. Her ülkenin ağırlığı eşittir. Medyan sıralı dizinin ortası, çift sayıda gözlemde ortadaki iki değerin ortalamasıdır. En az iki emsal kalmalıdır.</p>
+            <p>İlk tabloda göstergenin son ortak dönemi kullanılır. Dönem karşılaştırması açıkken indirme ayrıca seçilen aralığı ve ortak ülke grubunu içerir. Türkiye, ülke grupları ve eksik gözlemler emsal hesabının dışındadır. Her ülkenin ağırlığı eşittir. Medyan sıralı dizinin ortası, çift sayıda gözlemde ortadaki iki değerin ortalamasıdır. En az iki emsal kalmalıdır.</p>
             <p>Fark, Türkiye değerinden emsal medyanının çıkarılmasıyla bulunur. Yüzdelerde fark yüzde puandır. Tabloda en çok üç ondalık gösterilir. Bu kesit ülkeler arasındaki farkın nedenini açıklamaz.</p>
-            <p>JSON dosyası kullanılan ülke değerlerini, dönemi, hariç tutulan ülkeyi, lisansı, kaynak dosyanın SHA-256 özetini ve yuvarlanmamış sonuçları içerir. Dosyayı <code>veri.json</code> adıyla hesap kodunun yanına kaydedin. Node.js ile <code>node katalog.js veri.json</code> komutu çevrimdışı hesaplar ve kayıtlı sonuçla uyuşmazsa hata verir. Bu işlem kaynağın doğruluğunu sınamaz.</p>
+            <p>JSON dosyası kullanılan ülke değerlerini, dönemi, hariç tutulan ülkeyi, lisansı, kaynak dosyanın SHA-256 özetini ve yuvarlanmamış sonuçları içerir. Dosyayı <code>veri.json</code> adıyla hesap kodunun yanına kaydedin. Node.js ile <code>node katalog.js veri.json</code> komutu çevrimdışı her iki hesabı da yeniden üretir ve kayıtlı sonuçla uyuşmazsa hata verir. Bu işlem kaynağın doğruluğunu sınamaz.</p>
           </details>
           <p><a href="../grafikler/emsaller/">Türkiye ve emsalleri</a> · <a href="https://veri.korayoner.dev/api/v1/karsilastirma.json">Karşılaştırma verisi</a></p>
         </section>
@@ -890,7 +915,7 @@
       </ul>
     </div>
   </footer>
-<script src="katalog.js?v=99269b2b" defer></script>
+<script src="katalog.js?v=6e837c30" defer></script>
 <script src="yontem.js?v=56a53e84" defer></script>
 <script src="../script.js?v=7899f926" defer></script>
 </body>
