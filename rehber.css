@@ -75,5 +75,7 @@
 
 #yontem-dosyalari .chip[aria-selected="true"] { color: var(--text); border-bottom-color: var(--brand); font-weight: 700; }
 #yontem-dosyalari .chips { flex-wrap: wrap; margin-bottom: .75rem; }
+#yontem-dosyalari .chips > span { flex-basis: 100%; font-weight: 600; }
+#yontem-dosyalari .legal-note .chips { column-gap: 1rem; }
 #yontem-dosyalari [hidden] { display: none; }
 #yontem-dosyalari output { font-variant-numeric: tabular-nums; color: var(--brand); font-size: 1.35em; }
