@@ -24,3 +24,33 @@ const sonuc = hesapla({seri,haric:"C",toplamlar:["EUU"]});
 assert.deepEqual(sonuc.secim,{n:2,medyan:-2,ortalama:-2,fark:2});
 assert.equal(sonuc.tum.medyan,1);
 console.log(veri.seriler.length,"gösterge,",sayi,"duyarlılık hesabı geçti.");
+
+const { karsilastir } = hesapla;
+let adet = 0;
+for (const s of veri.seriler) {
+  const d = require("../yayinlar/donem/"+s.id+".json");
+  assert.equal(d.surum,veri.sha256);
+  assert.equal(d.id,s.id);
+  assert.equal(d.satirlar.at(-1)[0],s.son.donem);
+  if (d.satirlar.length>1) {
+    const sonuc = karsilastir(d);
+    if (sonuc) assert.equal(sonuc.dizi.length,d.satirlar.length);
+  }
+  for (const u of s.son.ulkeler) {
+    if (!toplamlar.includes(u.kod)) assert.equal(d.satirlar.at(-1)[u.kod==="TUR"?1:d.kodlar.indexOf(u.kod)+2],u.deger);
+  }
+  for (const r of d.satirlar) {
+    assert.equal(r.length,d.kodlar.length+2);
+    assert.ok(Number.isFinite(r[1]) && r.slice(2).filter(Number.isFinite).length>=2);
+    adet++;
+  }
+}
+const kesit = {kodlar:["A","B","C","D"],satirlar:[
+  ["2020",0,-2,4,5,null],["2021",1,null,7,4,0],["2023",3,6,8,9,0]]};
+const k = karsilastir(kesit);
+assert.deepEqual(k.ortak,["A","B","C"]);
+assert.equal(k.dizi[1][2],null);
+assert.equal(k.degisim[3],-1);
+assert.equal(karsilastir({...kesit,haric:"C"}).dizi[0][2],1);
+assert.equal(karsilastir({...kesit,haric:"C",satirlar:kesit.satirlar.slice(0,2)}),null);
+console.log(adet,"dönem doğrulandı.");

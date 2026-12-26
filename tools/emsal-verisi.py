@@ -96,7 +96,62 @@ def cek(kaynak, gv):
         ozet = hashlib.sha256(ham).hexdigest()
         if girdi.get("sha256") != ozet:
             hata.append("SHA-256 manifestle tutmuyor")
-    return json.loads(ham), hashlib.sha256(ham).hexdigest(), hata
+    return json.loads(ham), hashlib.sha256(ham).hexdigest(), hata, manifest
+
+
+def tarihce(api, manifest, ozet, kaynak, gv):
+    """Her gösterge için aynı yayından ülke bazlı, seyrek dönem matrisi."""
+    from concurrent.futures import ThreadPoolExecutor
+    from statistics import median
+    import re
+
+    dosyalar = {d["path"]: d for d in manifest["files"]}
+
+    def derle(s):
+        kod = s["id"]
+        if not re.fullmatch(r"[a-z0-9-]+", kod):
+            raise ValueError(kod)
+        ad = "emsal/" + kod + ".json"
+        ham = getir(kaynak, ad, gv)
+        meta = dosyalar[ad]
+        if len(ham) != meta["bytes"] or hashlib.sha256(ham).hexdigest() != meta["sha256"]:
+            raise ValueError("Emsal dosyası doğrulanamadı: " + ad)
+        e = json.loads(ham)
+        if any(e[k] != s[k] for k in ("id", "birim", "siklik", "kaynak_kod")):
+            raise ValueError("Seri kimliği değişti: " + kod)
+        kodlar = [k for k in s["emsal"] if k not in KURAL["toplamlar"]]
+        veri = {}
+        for k in kodlar:
+            for x in e["ulkeler"].get(k, []):
+                key = (k, x["donem"])
+                if key in veri:
+                    raise ValueError("Yinelenen gözlem: " + str(key))
+                veri[key] = None if x["deger"] is None else sayi(x["deger"])
+        satirlar = []
+        for donem, tr, med, alt, ust, sira, n in s["seyir"]:
+            vals = [veri.get((k, donem)) for k in kodlar]
+            grup = [x for x in vals if x is not None]
+            if (len(grup) + 1 != n or len(grup) < 2 or
+                    not math.isclose(median(grup), sayi(med), abs_tol=1e-8)):
+                raise ValueError("Emsal kapsamı uyuşmuyor: " + kod + " " + donem)
+            satirlar.append([donem, sayi(tr), *vals])
+        if not satirlar or satirlar[-1][0] != s["son"]["donem"]:
+            raise ValueError("Son dönem uyuşmuyor: " + kod)
+        return kod, {"id": kod, "surum": ozet, "sha256": meta["sha256"],
+                     "kodlar": kodlar, "satirlar": satirlar}
+
+    with ThreadPoolExecutor(max_workers=4) as havuz:
+        return dict(havuz.map(derle, (s for s in api["seriler"] if s.get("son"))))
+
+
+def tarihce_yaz(veri):
+    dizin = os.path.join(KOK, "yayinlar", "donem")
+    os.makedirs(dizin, exist_ok=True)
+    for kod, belge in veri.items():
+        metin = json.dumps(belge, ensure_ascii=False, separators=(",", ":")) + "\n"
+        yol = os.path.join(dizin, kod + ".json")
+        with io.open(yol, "w", encoding="utf-8", newline="\n") as f:
+            f.write(metin)
 
 
 def kirp(api, ozet, panel_idleri):
@@ -246,13 +301,14 @@ def main(argv):
     kaynak = None
     if "--kaynak" in argv:
         kaynak = argv[argv.index("--kaynak") + 1]
-    api, ozet, hata = cek(kaynak, gv)
+    api, ozet, hata, manifest = cek(kaynak, gv)
     v = kirp(api, ozet, set(paneller()))
     h2, faiz_n, tufe_n = dogrula(v, gv)
     hata += h2
     if hata:
         print("Emsal verisi yazılmadı, eski dosya yerinde:\n  " + "\n  ".join(hata[:20]), file=sys.stderr)
         return 1
+    tarihce_yaz(tarihce(api, manifest, ozet, kaynak, gv))
     yeni = metin(v)
     if os.path.exists(HEDEF) and io.open(HEDEF, encoding="utf-8").read() == yeni:
         print("Emsal verisi zaten güncel (%d gösterge)." % len(v["seriler"]))

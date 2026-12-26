@@ -19,12 +19,46 @@ function hesapla({ seri, haric = "", toplamlar }) {
   return { tur, tum: ozet(""), secim: ozet(haric) };
 }
 
+function sira(d) {
+  const [y,ek] = d.split("-");
+  if (!ek) return +y;
+  const n = ek[0] === "Q" ? 4 : ek[0] === "S" ? 2 : 12;
+  return +y*n + Number(ek.replace(/^[QS]/,""));
+}
+
+// Uç dönemlerin ortak grubunu koru. Ara dönemde eksik ülkeyi sıfır sayma.
+function karsilastir({kodlar, satirlar, haric}) {
+  const bas = satirlar[0], son = satirlar.at(-1);
+  if (satirlar.length < 2 || satirlar.some((r,i) => i && sira(r[0])<=sira(satirlar[i-1][0]))) {
+    throw Error("Dönem sırası geçersiz");
+  }
+  const ortak = kodlar.filter((k,i) => k !== haric &&
+    Number.isFinite(bas[i+2]) && Number.isFinite(son[i+2]));
+  if (ortak.length < 2) return null;
+  const dizi = satirlar.map(r => {
+    const ulkeler = ortak.map(kod => ({kod,deger:r[2+kodlar.indexOf(kod)]}));
+    if (ulkeler.some(x=>!Number.isFinite(x.deger))) return [r[0],r[1],null,null,null];
+    ulkeler.push({kod:"TUR",deger:r[1]});
+    const {tum} = hesapla({seri:{son:{ulkeler}},toplamlar:[]});
+    return [r[0],r[1],tum.medyan,tum.ortalama,tum.fark];
+  });
+  const degisim = dizi.at(-1).slice(1).map((v,i)=>v-dizi[0][i+1]);
+  return {ortak,dizi,degisim};
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = hesapla;
+  hesapla.karsilastir = karsilastir;
   if (require.main === module) {
     const veri = JSON.parse(require("node:fs").readFileSync(process.argv[2], "utf8"));
     const sonuc = hesapla(veri);
     require("node:assert/strict").deepEqual(sonuc, veri.sonuc);
+    if (veri.tarihce) {
+      require("node:assert/strict").equal(veri.haric,veri.tarihce.haric);
+      const k = karsilastir(veri.tarihce);
+      require("node:assert/strict").deepEqual(k, veri.karsilastirma);
+      console.log(k.degisim);
+    }
     console.log(sonuc);
   }
 } else {
@@ -53,6 +87,132 @@ if (typeof module !== "undefined" && module.exports) {
   const fmt = x => x.toLocaleString("tr-TR",{maximumFractionDigits:3});
   const kaynak = bul("kaynak"), gosterge = bul("seri"), haric = bul("haric");
   let dosya, paket;
+  const ilk = bul("ilk"), bitis = bul("bitis"), imlec = bul("imlec");
+  const grafik = bul("seyir"), tarih = bul("tarih");
+  let arsiv, istek, nokta;
+  function tarihGoster() {
+    paket.yontem = 1;
+    delete paket.tarihce;
+    delete paket.karsilastirma;
+    bul("donem-sonuc").hidden = true;
+    bul("uyari").textContent = "";
+    if (!arsiv || !tarih.open) return;
+    const i = +ilk.value, j = +bitis.value;
+    for (const o of ilk.options) o.disabled = +o.value >= j;
+    for (const o of bitis.options) o.disabled = +o.value <= i;
+    const veri = {kodlar:arsiv.kodlar, satirlar:arsiv.satirlar.slice(i,j+1),
+      sha256:arsiv.sha256, haric:haric.value};
+    const sonuc = karsilastir(veri);
+    if (!sonuc) {
+      bul("uyari").textContent = "İki ortak emsal kalmadı. Dönemi veya ülke seçimini değiştirin. İndirme yalnızca son kesiti içerir.";
+      return;
+    }
+    paket.yontem = 2;
+    paket.tarihce = veri;
+    paket.karsilastirma = sonuc;
+    const {ortak,dizi,degisim} = sonuc;
+    const a = dizi[0], b = dizi.at(-1);
+    const eksik = sira(b[0])-sira(a[0])+1-dizi.filter(r=>r[2]!==null).length;
+    bul("grup").textContent = ortak.length + " ortak emsal · " + ortak.map(k=>ad[k]||k).join(", ") +
+      (eksik ? ". Tam karşılaştırma yapılamayan dönem sayısı " + eksik + "." : "");
+    const satir = (isim, ...deger) => {
+      const tr = document.createElement("tr");
+      const th = document.createElement("th");
+      th.scope = "row";
+      th.textContent = isim;
+      tr.append(th);
+      for (const v of deger) tr.insertCell().textContent = fmt(v);
+      return tr;
+    };
+    bul("farklar").replaceChildren(satir(a[0],...a.slice(1,3)),satir(b[0],...b.slice(1,3)),
+      satir("Değişim",...degisim.slice(0,2)));
+    const u = paket.seri.birim;
+    bul("yorum").textContent = "Türkiye ile medyan arasındaki farkın değişimi " +
+      (degisim[3]>0?"+":"") + fmt(degisim[3]) + " " +
+      (["yuzde","yuzde-gsyh"].includes(u) ? "yüzde puan" : birim[u]||u) + ".";
+    bul("donem-sonuc").hidden = false;
+    const vals = dizi.flatMap(r=>r.slice(1,3)).filter(Number.isFinite);
+    const min = Math.min(...vals), max = Math.max(...vals);
+    const x = r => 6+588*(sira(r[0])-sira(a[0]))/(sira(b[0])-sira(a[0]));
+    const y = v => max===min ? 90 : 170-160*(v-min)/(max-min);
+    const ekle = (tip,attr) => {
+      const el = document.createElementNS("http://www.w3.org/2000/svg",tip);
+      for (const [k,v] of Object.entries(attr)) el.setAttribute(k,v);
+      grafik.append(el);
+      return el;
+    };
+    grafik.replaceChildren();
+    for (const h of [10,90,170]) ekle("line",{x1:6,x2:594,y1:h,y2:h});
+    for (const c of [1,2]) {
+      let yol = "";
+      dizi.forEach((r,k) => {
+        if (r[c]===null) return;
+        const bagla = k && dizi[k-1][c]!==null && sira(r[0])-sira(dizi[k-1][0])===1;
+        yol += (bagla?"L":"M")+x(r).toFixed(2)+" "+y(r[c]).toFixed(2);
+        if (!bagla || k===dizi.length-1) ekle("circle",{cx:x(r),cy:y(r[c]),r:3,class:"vk-c"+c});
+      });
+      ekle("path",{d:yol,class:"vk-c"+c});
+    }
+    const cubuk = ekle("line",{y1:1,y2:179,class:"vk-isaret"});
+    bul("olcek").textContent = a[0]+" – "+b[0]+" · Dikey eksen "+fmt(min)+" – "+fmt(max)+" "+(birim[u]||u);
+    imlec.max = dizi.length-1;
+    nokta = k => {
+      const r = dizi[k];
+      imlec.value = k;
+      cubuk.setAttribute("x1",x(r));
+      cubuk.setAttribute("x2",x(r));
+      const metin = r[0]+" · Türkiye "+fmt(r[1])+" · Medyan "+(r[2]===null?"eksik":fmt(r[2]))+
+        (r[2]===null?"":" · Fark "+fmt(r[4]));
+      bul("okuma").textContent = metin;
+      imlec.setAttribute("aria-valuetext",metin);
+    };
+    imlec.oninput = () => nokta(+imlec.value);
+    grafik.onpointerdown = grafik.onpointermove = e => {
+      if (e.type==="pointermove" && e.pointerType!=="mouse") return;
+      const rect = grafik.getBoundingClientRect();
+      const px = 600*(e.clientX-rect.left)/rect.width;
+      nokta(dizi.reduce((best,r,k)=>Math.abs(x(r)-px)<Math.abs(x(dizi[best])-px)?k:best,0));
+    };
+    nokta(dizi.length-1);
+  }
+  async function yukle() {
+    istek?.abort();
+    istek = null;
+    arsiv = null;
+    bul("aralik").hidden = bul("tekrar").hidden = true;
+    tarihGoster();
+    if (!tarih.open) return;
+    const id = gosterge.value;
+    const denetim = istek = new AbortController();
+    const sure = setTimeout(()=>denetim.abort(),15000);
+    bul("uyari").textContent = "Dönemler yükleniyor…";
+    try {
+      const yanit = await fetch("donem/"+id+".json?v="+dosya.sha256.slice(0,12),{signal:denetim.signal});
+      if (!yanit.ok) throw Error();
+      const veri = await yanit.json();
+      if (istek!==denetim) return;
+      if (veri.surum!==dosya.sha256 || veri.id!==id) throw Error();
+      if (veri.satirlar.length<2) {
+        bul("uyari").textContent = "Bu göstergede ikinci dönem yok.";
+        return;
+      }
+      arsiv = veri;
+      const n = veri.satirlar.length;
+      for (const menu of [ilk,bitis]) menu.replaceChildren(...veri.satirlar.map((r,k)=>new Option(r[0],k)));
+      ilk.value = Math.max(0,n-1-({aylik:12,ceyreklik:4,yariyillik:2}[paket.seri.siklik]||5));
+      bitis.value = n-1;
+      bul("aralik").hidden = false;
+      tarihGoster();
+    } catch {
+      if (istek===denetim) {
+        bul("uyari").textContent = "Dönemler doğrulanamadı. Son kesit kullanılabilir.";
+        bul("tekrar").hidden = false;
+      }
+    } finally { clearTimeout(sure); }
+  }
+  tarih.ontoggle = yukle;
+  bul("tekrar").onclick = yukle;
+  ilk.onchange = bitis.onchange = tarihGoster;
   function ciz() {
     const seri = dosya.seriler.find(x => x.id === gosterge.value);
     const {son} = seri;
@@ -109,6 +269,7 @@ if (typeof module !== "undefined" && module.exports) {
     if (grup.length>2) for (const {kod} of grup) haric.add(new Option(ad[kod]||kod,kod));
     haric.disabled = grup.length<=2;
     ciz();
+    yukle();
   }
   function listele() {
     gosterge.replaceChildren();
@@ -127,11 +288,12 @@ if (typeof module !== "undefined" && module.exports) {
   }
   kaynak.onchange = listele;
   gosterge.onchange = sec;
-  haric.onchange = ciz;
+  haric.onchange = () => { ciz(); if (arsiv) tarihGoster(); };
   bul("indir").onclick = () => {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(paket,null,2)],{type:"application/json"}));
-    a.download = paket.seri.id+"-"+paket.seri.son.donem+"-"+(paket.haric||"tum")+".json";
+    const aralik = paket.tarihce?.satirlar;
+    a.download = paket.seri.id+"-"+(aralik ? aralik[0][0]+"_"+aralik.at(-1)[0] : paket.seri.son.donem)+"-"+(paket.haric||"tum")+".json";
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   };

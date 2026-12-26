@@ -96,3 +96,19 @@
 #vk-panel .data-table :is(th,td) { padding-inline: .15rem; white-space: normal; }
 #vk-panel .data-table td { white-space: nowrap; }
 #veri-katalogu .btn { background: var(--brand); color: var(--bg); font-weight: 600; }
+
+#vk-tarih { margin-block: 1.25rem; border-block: 1px solid var(--rule); padding-block: .8rem; }
+#vk-tarih summary { font-weight: 600; cursor: pointer; }
+#vk-aralik { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
+#vk-seyir { width: 100%; height: clamp(150px,30vw,214px); cursor: crosshair; }
+#vk-seyir line { stroke: var(--dv-grid); }
+#vk-seyir .vk-isaret { stroke: var(--dv-axis); }
+#vk-seyir path { stroke-width: 2; vector-effect: non-scaling-stroke; fill: none; }
+#vk-seyir .vk-c1 { stroke: var(--dv-1); }
+#vk-seyir .vk-c2 { stroke: var(--dv-2); stroke-dasharray: 6 4; }
+#vk-seyir circle.vk-c1 { fill: var(--dv-1); }
+#vk-seyir circle.vk-c2 { fill: var(--dv-2); }
+#vk-anahtar span::before { content: ""; width: 1.6em; display: inline-block; vertical-align: middle; margin-right: .4em; border-top: 3px solid var(--dv-1); }
+#vk-anahtar span + span::before { border-top: 3px dashed var(--dv-2); }
+#vk-tarih #vk-imlec { padding: 0; margin: 0; accent-color: var(--dv-1); }
+#vk-okuma { display: block; min-height: 3.3em; font-size: .9rem; }
