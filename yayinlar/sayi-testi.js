@@ -67,14 +67,25 @@ Y.CALISMALAR.forEach(function (c) {
   gecer("DOI sayfada: " + c.doi, kacKez(c.doi) >= 1);
 });
 
-var sayfaDoi = (HTML.match(/10\.5281\/zenodo\.\d+/g) || []);
+var katalog = HTML.match(/<ul id="vk-liste">[\s\S]*?<\/ul>/)[0];
+var satirlar = katalog.match(/<li>.*?<\/li>/g) || [];
+gecer("Veri seti sayısı ve DOI tekilliği", satirlar.length === Y.VERI_SETLERI.length &&
+  new Set(Y.VERI_SETLERI.map(x => x.doi)).size === satirlar.length);
+Y.VERI_SETLERI.forEach(function (x) {
+  const bag = 'href="https://doi.org/' + x.doi + '"';
+  gecer("Veri setinin DOI, sürüm ve lisansı: " + x.doi,
+    satirlar.filter(s => s.includes(bag + '>' + x.doi + '</a>') &&
+      s.includes('Sürüm ' + x.surum + ' ·') && s.includes('href="' + x.lisans + '"')).length === 1);
+});
+var sayfaDoi = (HTML.match(/10\.(?:5281\/zenodo|6084\/m9\.figshare)\.\d+/g) || []);
+var kayitlar = Y.CALISMALAR.concat(Y.VERI_SETLERI);
 var benzersiz = sayfaDoi.filter(function (d, i) {
   return sayfaDoi.indexOf(d) === i;
 });
 gecer("sayfadaki her DOI modülde var",
-  benzersiz.every(function (d) { return Y.calisma(d) !== null; }),
-  benzersiz.filter(function (d) { return !Y.calisma(d); }).join(", "));
-gecer("sayfada modüldeki kadar farklı DOI", benzersiz.length === Y.CALISMALAR.length,
+  benzersiz.every(function (d) { return kayitlar.some(x => x.doi === d); }),
+  benzersiz.filter(function (d) { return !kayitlar.some(x => x.doi === d); }).join(", "));
+gecer("sayfada modüldeki kadar farklı DOI", benzersiz.length === kayitlar.length,
   String(benzersiz.length));
 
 /* KONTROL: arama gerçekten yapılıyor mu? Olmayan bir DOI bulunmamalı. */

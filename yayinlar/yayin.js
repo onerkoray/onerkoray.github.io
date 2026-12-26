@@ -322,6 +322,14 @@
   return {
     DOI_KOK: DOI_KOK, TUR: TUR, LISANS: LISANS,
     CALISMALAR: CALISMALAR,
+    VERI_SETLERI: [
+      {"doi":"10.5281/zenodo.25235365","surum":"1.2.0","lisans":"https://creativecommons.org/licenses/by/4.0/"},
+      {"doi":"10.5281/zenodo.25162320","surum":"0.9.0-main-r8","lisans":"https://research.korayoner.dev/#gird-r8-rights"},
+      {"doi":"10.5281/zenodo.25034688","surum":"2026-12-10","lisans":"https://creativecommons.org/licenses/by/4.0/"},
+      {"doi":"10.5281/zenodo.25034693","surum":"2026-10-30","lisans":"https://creativecommons.org/licenses/by-sa/4.0/"},
+      {"doi":"10.5281/zenodo.25034198","surum":"2026-12-09","lisans":"https://creativecommons.org/licenses/by/4.0/"},
+      {"doi":"10.6084/m9.figshare.35196664","surum":"1","lisans":"https://creativecommons.org/licenses/by/4.0/"}
+    ],
     yil: yil,
     adres: adres,
     tur: tur,

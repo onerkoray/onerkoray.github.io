@@ -90,7 +90,7 @@
 #vk-grafik li { display: grid; grid-template-columns: 7em 1fr 6em; align-items: center; gap: .4em; text-align: right; font-size: .875rem; }
 #vk-grafik li > :first-child { text-align: left; }
 #vk-grafik svg { width: 100%; height: 1rem; fill: var(--text-muted); }
-#vk-grafik strong + svg { fill: var(--brand); }
+#vk-grafik strong + svg { fill: var(--dv-1); }
 #vk-bilgi, #vk-liste, #veri-katalogu code { overflow-wrap: anywhere; }
 #vk-panel .data-table { min-width: 0; font-size: .875rem; }
 #vk-panel .data-table :is(th,td) { padding-inline: .15rem; white-space: normal; }
