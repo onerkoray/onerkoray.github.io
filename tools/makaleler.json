@@ -1,5 +1,23 @@
 [
   {
+    "slug": "maas-gunu-nakit-acigi",
+    "kicker": "Finans",
+    "alt": "Kiranın ayın 2’si yerine 16’sında ödenmesi en büyük nakit açığını 22.000 TL’den 4.000 TL’ye indiriyor.",
+    "altyazi": "Maaş yatana kadar gereken başlangıç bakiyesi. Örnek ayda tüm ödemeler aynı tutarda, yalnız kiranın günü değişiyor."
+  },
+  {
+    "slug": "zamdan-sonra-ne-kadar-kalir",
+    "kicker": "Finans",
+    "alt": "Maaş artışından sonra aylık birikim yüksek kiralı evde 5.100 TL, düşük kiralı evde 7.500 TL.",
+    "altyazi": "Her iki hanenin başlangıç birikimi ayda 5.000 TL. Çubuklar bir ayda ayrılabilen parayı gösteriyor."
+  },
+  {
+    "slug": "birikim-ayin-basinda-mi-sonunda-mi",
+    "kicker": "Finans",
+    "alt": "Aynı 60.000 TL katkı ay sonunda yatırılırsa 67.060 TL, ay başında yatırılırsa 68.402 TL birikiyor.",
+    "altyazi": "Yıl sonu bakiyeleri en yakın liraya yuvarlandı. Tablodaki bakiyeler ve aralarındaki fark tam hassasiyetle hesaplanıp kuruşa yuvarlandı."
+  },
+  {
     "slug": "finansal-ozgurluk-icin-ne-kadar-para-gerekir",
     "kicker": "Finans",
     "alt": "Ayda 30.000 TL açık ve 20 yıl için gereken birikim, yıllık reel getiri %0 iken 7.200.000 TL, %2 iken 5.940.283 TL, %4 iken 4.981.578 TL.",

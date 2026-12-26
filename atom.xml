@@ -1,13 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="tr">
   <title>Koray Öner — Araçlar ve Yazılar</title>
-  <subtitle>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 93 yazı.</subtitle>
+  <subtitle>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 96 yazı.</subtitle>
   <link href="https://korayoner.dev/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/atom.xml</id>
-  <updated>2026-12-26T05:28:00+00:00</updated>
+  <updated>2026-12-26T17:46:33+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
+
+  <entry>
+    <title>Ay Başında mı Ay Sonunda mı Birikim Yapmalı?</title>
+    <link href="https://korayoner.dev/makaleler/birikim-ayin-basinda-mi-sonunda-mi/"/>
+    <id>https://korayoner.dev/makaleler/birikim-ayin-basinda-mi-sonunda-mi/</id>
+    <published>2026-12-26T17:36:01+03:00</published>
+    <updated>2026-12-26T17:46:33+03:00</updated>
+    <category term="kredi-finans" label="Kredi &amp; Finans"/>
+    <summary>Her ay 5.000 TL ayıran biri için ay başı ve ay sonu katkılarını karşılaştırın. Ödeme gününün etkisini dört ara bakiyeyle takip edin.</summary>
+  </entry>
+
+  <entry>
+    <title>Maaştan Önce Nakit Açığı Neden Olur?</title>
+    <link href="https://korayoner.dev/makaleler/maas-gunu-nakit-acigi/"/>
+    <id>https://korayoner.dev/makaleler/maas-gunu-nakit-acigi/</id>
+    <published>2026-12-26T17:36:01+03:00</published>
+    <updated>2026-12-26T17:46:33+03:00</updated>
+    <category term="kredi-finans" label="Kredi &amp; Finans"/>
+    <summary>Maaşı ayın 15’inde yatan bir hanenin günlük bakiyesi üzerinden kira tarihinin etkisini ve maaşa kadar gereken nakdi hesaplayın.</summary>
+  </entry>
+
+  <entry>
+    <title>Maaşa %20 Zam Gelince Ne Kadar Para Kalır?</title>
+    <link href="https://korayoner.dev/makaleler/zamdan-sonra-ne-kadar-kalir/"/>
+    <id>https://korayoner.dev/makaleler/zamdan-sonra-ne-kadar-kalir/</id>
+    <published>2026-12-26T17:36:01+03:00</published>
+    <updated>2026-12-26T17:46:33+03:00</updated>
+    <category term="kredi-finans" label="Kredi &amp; Finans"/>
+    <summary>İki hanede aynı ücret artışı aylık birikimi birinde 100 TL, diğerinde 2.500 TL artırıyor. Farkı kira payı ve gider artışlarıyla izleyin.</summary>
+  </entry>
 
   <entry>
     <title>Finansal özgürlük için ne kadar para gerekir?</title>
