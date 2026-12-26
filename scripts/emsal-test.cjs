@@ -15,7 +15,7 @@ async function indir(page, secici, hedef) {
   await dosya.delete();
 }
 
-// Yalnızca yerel yayın paketinde çalışır. İndirilen kod kaynakla aynı olmalı.
+// Yerel ve canlı denetimde indirilen kodu karşılaştır, yalnızca depodaki kodu çalıştır.
 async function emsal(page, dokunmatik) {
   const bul = id => page.locator("#vk-" + id);
   const seri = "wb-ny-gdp-pcap-cd-tur";
@@ -55,12 +55,13 @@ async function emsal(page, dokunmatik) {
 
   const dizin = fs.mkdtempSync(path.join(os.tmpdir(),"emsal-"));
   try {
+    const kaynak = path.join(__dirname,"../yayinlar/katalog.js");
     const kod = path.join(dizin,"katalog.js");
     const veri = path.join(dizin,"veri.json");
     await indir(page,'#vk-panel a[download][href^="katalog.js"]',kod);
     await page.context().setOffline(true);
     await indir(page,"#vk-indir",veri);
-    assert.ok(fs.readFileSync(kod).equals(fs.readFileSync(path.join(__dirname,"../yayinlar/katalog.js"))),
+    assert.ok(fs.readFileSync(kod).equals(fs.readFileSync(kaynak)),
       "İndirilen hesap kodu kaynakla uyuşmuyor");
     const d = JSON.parse(fs.readFileSync(veri,"utf8"));
     assert.equal(d.seri.id,seri);
@@ -73,7 +74,7 @@ async function emsal(page, dokunmatik) {
     assert.deepEqual(await bul("farklar").locator("tr:last-child td").allTextContents(),fark.map(fmt));
     // Çalışma dizininde yalnızca indirilen iki dosya var.
     const calistir = () => spawnSync(process.execPath,[
-      "--permission","--allow-fs-read="+dizin, kod, veri
+      "--permission","--allow-fs-read="+dizin, "--allow-fs-read="+kaynak, kaynak, veri
     ],{cwd:dizin,encoding:"utf8",timeout:6000});
     const sonuc = calistir();
     assert.equal(sonuc.status,0,sonuc.stderr);

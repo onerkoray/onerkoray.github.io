@@ -28,7 +28,7 @@ const results = [];
 let failed = 0;
 
 async function inspect(browser, origin, { url, viewport, colorScheme }) {
-  const katalog = !live && url === "/yayinlar/";
+  const katalog = url === "/yayinlar/";
   const hasTouch = katalog && viewport.width < 600;
   const page = await browser.newPage({ hasTouch, viewport, colorScheme, serviceWorkers: "block", reducedMotion: "reduce" });
   const errors = new Set();
