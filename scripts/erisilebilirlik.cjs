@@ -8,6 +8,7 @@ const { once } = require("node:events");
 const { chromium } = require("playwright-core");
 const { server, measure, within } = require("./yayin-olcum.cjs");
 const ui = require("./arayuz-test.cjs");
+const emsal = require("./emsal-test.cjs");
 const axe = fs.readFileSync(require.resolve("axe-core/axe.min.js"), "utf8");
 // --live yalnızca sabit üretim adresine gider. site-dist sayfa listesini sağlar.
 const live = process.argv.includes("--live");
@@ -27,7 +28,9 @@ const results = [];
 let failed = 0;
 
 async function inspect(browser, origin, { url, viewport, colorScheme }) {
-  const page = await browser.newPage({ viewport, colorScheme, serviceWorkers: "block", reducedMotion: "reduce" });
+  const katalog = !live && url === "/yayinlar/";
+  const hasTouch = katalog && viewport.width < 600;
+  const page = await browser.newPage({ hasTouch, viewport, colorScheme, serviceWorkers: "block", reducedMotion: "reduce" });
   const errors = new Set();
   try {
     page.setDefaultTimeout(15000);
@@ -160,6 +163,10 @@ async function inspect(browser, origin, { url, viewport, colorScheme }) {
       await ui.search(page, live);
       await ui.salary(page);
     }
+    if (katalog) {
+      await emsal(page, hasTouch);
+      console.log("Emsal dönem, grafik ve çevrimdışı hesap geçti", viewport.width, colorScheme);
+    }
     const links = articles.has(url) ? await ui.contents(page, url === ui.article) : 0;
     if (errors.size) throw Error([...errors].join(" | "));
     sections += links;
@@ -171,7 +178,7 @@ async function inspect(browser, origin, { url, viewport, colorScheme }) {
 
 async function main() {
   assert.ok(within([14, 199999]) && !within([15, 199999]) && !within([14, 200000]));
-  for (const url of ["/", "/bordro/", "/404.html"]) assert.ok(routes.includes(url), url + " eksik");
+  for (const url of ["/", "/bordro/", "/yayinlar/", "/404.html"]) assert.ok(routes.includes(url), url + " eksik");
   assert.ok(articles.has(ui.article), "Bölüm geçişi için örnek makale eksik");
   const executablePath = [process.env.CHROME, "/usr/bin/google-chrome", "/usr/bin/chromium",
     "C:/Program Files/Google/Chrome/Application/chrome.exe"].find(p => p && fs.existsSync(p));
