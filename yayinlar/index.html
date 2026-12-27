@@ -874,7 +874,27 @@
                 </details>
                 <h4>Uzun dönem dengesi ve kısa dönem uyumu</h4>
                 <p id="vk-denge-not" role="status"></p>
-                <p id="vk-ecm-yorum"></p>
+                <div id="vk-dinamik" hidden>
+                  <label for="vk-ecm-p">ΔY gecikmesi · varsayılan BIC</label>
+                  <select id="vk-ecm-p"></select>
+                  <p id="vk-ecm-olcut"></p>
+                  <details>
+                    <summary>AIC ve BIC ile modelleri karşılaştır</summary>
+                    <table>
+                      <caption>Aynı dönemlerde bilgi ölçütleri · düşük değer tercih edilir</caption>
+                      <thead><tr><th scope="col">Gecikme</th><th scope="col">AIC</th><th scope="col">BIC</th></tr></thead>
+                      <tbody id="vk-puanlar"></tbody>
+                    </table>
+                    <p>En fazla dört gecikme denenir. Tekil modeller atlanır. Puanlar n × ln(RSS/n) üzerine AIC için 2k, BIC için k × ln(n) eklenerek hesaplanır. k katsayı sayısıdır. Katsayılar her modelin kullanabildiği tüm dönemlerle yeniden tahmin edilir.</p>
+                  </details>
+                  <h5>Başlangıç sapması nasıl değişiyor?</h5>
+                  <svg id="vk-donus" width="100%" viewBox="0 0 420 168" role="img" aria-label="Başlangıçta 100 olan sapmanın 12 dönemlik seyri, kesikli çizgi denge"></svg>
+                  <label for="vk-ufuk">Başlangıçtan sonraki dönem</label>
+                  <input type="range" min="0" max="12" value="3" id="vk-ufuk">
+                  <output id="vk-donus-oku" for="vk-ufuk"></output>
+                  <p>Başlangıç farkı 100, önceki değişim farkları sıfır kabul edilir. Açıklayıcılar iki senaryoda aynı yolu izler. Kesikli çizgi dengeyi gösterir. Bu koşullu senaryo bir tahmin değildir.</p>
+                </div>
+                <p id="vk-ecm-yorum" role="status"></p>
                 <table hidden>
                   <caption>Hata düzeltme modeli (ECM) · Bağımlı değişken ΔY</caption>
                   <thead><tr><th scope="col">Terim</th><th scope="col">Katsayı</th><th scope="col">Klasik SH</th></tr></thead>

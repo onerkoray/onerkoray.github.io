@@ -236,6 +236,16 @@ console.log("ADF, KPSS ve sahte regresyon uyarısı doğrulandı.");
   }
   const iki=incele(veri.map(r=>r.slice(0,3)));
   yakin(iki.tau,-7.8367612849);
+  assert.equal(iki.kiyas.n,115);
+  assert.equal(iki.kiyas.bic,0);
+  assert.equal(iki.kiyas.aic,0);
+  yakin(iki.kiyas.modeller[0].bic,-272.84343231544);
+  const ikiLag=iki.kiyas.modeller[2];
+  yakin(ikiLag.bic,-264.5165793272);
+  yakin(ikiLag.beta[1],-.84002105646);
+  yakin(ikiLag.beta[4],.04094040596);
+  yakin(ikiLag.yol[2],100*((1+ikiLag.beta[1])**2+ikiLag.beta[1]*ikiLag.beta[3]));
+  assert.equal(ikiLag.yol.length,13);
   yakin(iki.kritik,-3.33613-6.1101/119-6.823/119**2);
   yakin(iki.ecm.beta[1],-.7559414);
   yakin(iki.ecm.beta[2],1.72451884);
