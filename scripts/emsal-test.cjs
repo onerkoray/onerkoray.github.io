@@ -110,6 +110,19 @@ async function emsal(page, dokunmatik) {
   assert.match(await bul("pencere-oku").innerText(),/^2011 – 2014/);
   await bul("pencere-sec").press("End");
   assert.match(await bul("pencere-oku").innerText(),/^2017 – 2020/);
+  const fiyat="wb-fp-cpi-totl-zg-tur", gelir="wb-ny-gdp-pcap-cd-tur";
+  await bul("kontrol-0").selectOption(fiyat);
+  await bul("coklu").waitFor();
+  assert.equal(await bul("kontrol-1").locator('option[value="'+fiyat+'"]').count(),0);
+  await bul("kontrol-1").selectOption(gelir);
+  await bul("coklu").waitFor();
+  assert.equal(await bul("etkiler").locator("svg").count(),3);
+  assert.match(await bul("vif").innerText(),/VIF/);
+  await bul("kontrol-1").selectOption("");
+  await bul("coklu").waitFor();
+  assert.equal(await bul("etkiler").locator("svg").count(),2);
+  await bul("kontrol-1").selectOption(gelir);
+  await bul("coklu").waitFor();
   assert.ok(await bul("analiz").evaluate(e=>e.scrollWidth<=e.clientWidth),"Analiz taşıyor");
   const dizin = fs.mkdtempSync(path.join(os.tmpdir(),"emsal-"));
   try {
@@ -160,6 +173,15 @@ async function emsal(page, dokunmatik) {
     assert.equal(analiz.pencere,4);
     assert.equal(analiz.sonuc.hareket.length,7);
     assert.equal(analiz.esik,1.5);
+    const coklu=analiz.sonuc.coklu;
+    assert.equal(coklu.n,10);
+    assert.deepEqual(analiz.kontroller.map(k=>k.id),[fiyat,gelir]);
+    assert.ok(coklu.katsayilar.every(k=>k.vif>=1 && Math.abs(k.kismi)<=1));
+    const vif=coklu.katsayilar[0].vif;
+    coklu.katsayilar[0].vif=0;
+    fs.writeFileSync(veri,JSON.stringify(analiz));
+    assert.match(calistir().stderr,/AssertionError/);
+    coklu.katsayilar[0].vif=vif;
     const saglam=analiz.sonuc.saglam;
     assert.ok(Number.isFinite(saglam.egim));
     analiz.sonuc.saglam=null;

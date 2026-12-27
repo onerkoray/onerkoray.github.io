@@ -136,3 +136,27 @@ assert.equal(direnc.duyarlilik.n,8);
 assert.equal(uc.length,9);
 assert.throws(()=>hesapla.saglam(uc,0));
 assert.throws(()=>hesapla.saglam(uc.map(([t,x])=>[t,x,1]),3));
+
+// Ortogonal X, U, E ile Z=X+U ve Y=7+2X+3Z+E. VIF=2, artık varyansı 1.
+const modelX=[-1,-1,1,1,-1,-1,1,1];
+const modelZ=modelX.map((x,i)=>x+(i%2?1:-1));
+const ham=modelX.map((x,i)=>[String(2000+i),x,7+2*x+3*modelZ[i]+(i<4?-1:1)]);
+const kontrol=v=>({veri:v.map((z,i)=>[String(2000+i),z])});
+const sonucM=hesapla.coklu(ham,[kontrol(modelZ)],0,false);
+yakin(sonucM.sabit,7);
+yakin(sonucM.basit.egim,5);
+yakin(sonucM.r2,34/35);
+yakin(sonucM.duzeltilmis,0.96);
+for(const [j,b] of sonucM.katsayilar.entries()) {
+  yakin(b.vif,2);
+  yakin(b.egim,j+2);
+  yakin(b.kismi,j?3/Math.sqrt(10):Math.sqrt(2/3));
+}
+assert.match(hesapla.coklu(ham,[kontrol(modelX)],0,false).hata,/bağlantılı/);
+assert.match(hesapla.coklu(ham,[kontrol(modelX.map(()=>1))],0,false).hata,/sabit/);
+assert.ok(hesapla.coklu(ham.slice(0,3),[kontrol(modelZ)],0,false).hata);
+const kopuk=kontrol([0,2,null,3,4,0,1,7]);
+const eksik=hesapla.coklu(ham,[kopuk],1,true);
+assert.deepEqual(eksik.donemler,["2002","2005","2006","2007"]);
+const tam=hesapla.coklu(ham.map(([t,x],i)=>[t,x,modelZ[i]]),[kontrol(modelZ)],0,false);
+assert.equal(tam.katsayilar[0].kismi,null);
