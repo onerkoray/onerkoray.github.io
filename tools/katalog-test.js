@@ -65,3 +65,28 @@ assert.deepEqual([iki.alt,iki.medyan,iki.ust],[5,6,7]);
 assert.equal(karsilastir({...kesit,haric:"C"}).dizi[0][2],1);
 assert.equal(karsilastir({...kesit,haric:"C",satirlar:kesit.satirlar.slice(0,2)}),null);
 console.log(adet,"dönem doğrulandı.");
+const {eslestir,regresyon}=hesapla;
+const cift=eslestir([["2018",1],["2019",2],["2020",null],["2021",4],["2022",5]],
+  [["2018",5],["2019",3],["2020",0],["2021",-1],["2022",-3]]);
+assert.equal(cift.length,4);
+const model=regresyon(cift,false);
+assert.deepEqual([model.r,model.r2,model.egim,model.sabit],[-1,1,-2,7]);
+assert.equal(regresyon(cift,true).n,2);
+assert.ok(regresyon(cift.map(([t,x])=>[t,x,0]),false).hata);
+assert.throws(()=>eslestir([["2020",2],["2020",1]],[]));
+assert.equal(regresyon([["1",1,1],["2",2,0],["3",3,1]],false).r,0);
+let modeller=0;
+for(const x of veri.seriler) for(const y of veri.seriler) {
+  if(x===y || x.siklik!==y.siklik) continue;
+  const satir=s=>require("../yayinlar/donem/"+s.id+".json").satirlar;
+  const ortak=eslestir(satir(x),satir(y));
+  for(const fark of [false,true]) {
+    const m=regresyon(ortak,fark);
+    if(m.hata) continue;
+    assert.ok(m.r2>=0 && m.r2<=1 && Number.isFinite(m.egim));
+    const ters=regresyon(ortak.map(([t,a,b])=>[t,b,a]),fark);
+    assert.ok(Math.abs(m.egim*ters.egim-m.r2)<1e-10);
+    modeller++;
+  }
+}
+console.log(modeller,"regresyon doğrulandı.");

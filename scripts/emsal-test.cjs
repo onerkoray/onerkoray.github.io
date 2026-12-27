@@ -63,6 +63,26 @@ async function emsal(page, dokunmatik) {
   assert.ok(sol < orta && orta < await x(), "Grafik imleci hareket etmedi");
   assert.deepEqual(istekler, ["/yayinlar/donem/"+seri+".json"]);
 
+  await bul("model").click();
+  await bul("uyum").waitFor();
+  await bul("bas").selectOption({label:"2010"});
+  await bul("son").selectOption({label:"2020"});
+  const puan = bul("sacilim").locator("circle");
+  assert.equal(await puan.count(),12);
+  const istatistik = await bul("istatistik").innerText();
+  await bul("takas").click();
+  assert.equal(await bul("istatistik").innerText(),istatistik);
+  await bul("tip").selectOption("fark");
+  assert.equal(await puan.count(),11);
+  await bul("gozlem").press("Home");
+  assert.match(await bul("nokta").innerText(),/^2011 /);
+  await bul("sacilim").evaluate(e=>e.scrollIntoView({block:"center",behavior:"instant"}));
+  const pos=await puan.nth(4).boundingBox();
+  const xy=[pos.x+pos.width/2,pos.y+pos.height/2];
+  if(dokunmatik) await page.touchscreen.tap(...xy);
+  else await page.mouse.click(...xy);
+  assert.match(await bul("nokta").innerText(),/^2015 /);
+  assert.ok(await bul("analiz").evaluate(e=>e.scrollWidth<=e.clientWidth),"Analiz taşıyor");
   const dizin = fs.mkdtempSync(path.join(os.tmpdir(),"emsal-"));
   try {
     const kaynak = path.join(__dirname,"../yayinlar/katalog.js");
@@ -102,6 +122,15 @@ async function emsal(page, dokunmatik) {
     const bozuk = calistir();
     assert.equal(bozuk.status,1);
     assert.match(bozuk.stderr,/AssertionError/);
+    await indir(page,"#vk-model-indir",veri);
+    const analiz=JSON.parse(fs.readFileSync(veri,"utf8"));
+    assert.equal(analiz.sonuc.n,10);
+    assert.equal(analiz.fark,true);
+    assert.equal(analiz.cifti[0].id,"wb-sl-uem-totl-zs-tur");
+    assert.equal(calistir().status,0);
+    analiz.sonuc.egim+=1;
+    fs.writeFileSync(veri,JSON.stringify(analiz));
+    assert.match(calistir().stderr,/AssertionError/);
   } finally {
     fs.rmSync(dizin,{recursive:true,force:true});
   }
