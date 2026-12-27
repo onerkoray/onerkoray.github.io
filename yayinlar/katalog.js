@@ -198,6 +198,96 @@ function saglam(dizi,esik) {
   return {spearman,kendall,egim,sabit,alt,ust,aykiri,duyarlilik};
 }
 
+// Üst kuyruk: modelde 2–4 açıklayıcı var. Tek derecede düzenlenmiş
+// üst eksik gamma için küçük x'te seri, büyük x'te sürekli kesir.
+function kiKare(lm,df) {
+  const x=lm/2;
+  if (df===2) return Math.exp(-x);
+  if (df===4) return (1+x)*Math.exp(-x);
+  if (df!==3) throw Error("Beklenmeyen serbestlik derecesi");
+  const carpan=2*x*Math.sqrt(x/Math.PI)*Math.exp(-x);
+  if (x<2.5) {
+    let terim=2/3, toplam=terim;
+    for (let k=1;k<=32;k++) {
+      terim*=x/(1.5+k);
+      toplam+=terim;
+    }
+    return 1-carpan*toplam;
+  }
+  let payda=0;
+  for (let k=64;k>=1;k--) payda=k*(1.5-k)/(x-.5+2*k+payda);
+  return carpan/(x-.5+payda);
+}
+
+function dwDegeri(e) {
+  let pay=0, payda=0;
+  for (let i=0;i<e.length;i++) {
+    payda+=e[i]**2;
+    if (i) pay+=(e[i]-e[i-1])**2;
+  }
+  return pay/payda;
+}
+
+// Sabit tasarım altında normal hata benzetimi. Her örnekten sabit terim
+// ve açıklayıcı uzayı çıkarılır. Sabit tohum çevrimdışı tekrarı sağlar.
+function dwOlasilik(dw,n,baz) {
+  let tohum=73939133;
+  function rastgele() {
+    tohum^=tohum<<13;
+    tohum^=tohum>>>17;
+    tohum^=tohum<<5;
+    return ((tohum>>>0)+.5)/4294967296;
+  }
+  let sol=0, sag=0;
+  const e=new Float64Array(n);
+  for (let tur=0;tur<1999;tur++) {
+    let toplam=0;
+    for (let i=0;i<n;i+=2) {
+      const boy=Math.sqrt(-2*Math.log(rastgele())), aci=2*Math.PI*rastgele();
+      toplam+=(e[i]=boy*Math.cos(aci));
+      if (i+1<n) toplam+=(e[i+1]=boy*Math.sin(aci));
+    }
+    for (let i=0;i<n;i++) e[i]-=toplam/n;
+    for (const q of baz) {
+      let b=0;
+      for (let i=0;i<n;i++) b+=q[i]*e[i];
+      for (let i=0;i<n;i++) e[i]-=q[i]*b;
+    }
+    const v=dwDegeri(e);
+    if (v<=dw) sol++;
+    if (v>=dw) sag++;
+  }
+  return Math.min(1,(1+Math.min(sol,sag))/1000);
+}
+
+function tanilar(ortak,hata,olcek,baz,agirlik) {
+  const n=hata.length, p=baz.length, df=n-p-1;
+  const kareler=v=>v.reduce((s,x)=>s+x*x,0);
+  const tam=kareler(hata)<1e-24;
+  const e=hata.map(x=>tam?0:x*olcek), sse=kareler(e);
+  const h=e.map((_,i)=>baz.reduce((s,q)=>s+q[i]**2,1/n));
+  const gozlemler=ortak.map(([t,,y],i)=>[t,y-e[i],e[i],h[i]]);
+  const kesinti=ortak.some(([t],i)=>i && sira(t)!==sira(ortak[i-1][0])+1);
+  const dw=tam || kesinti ? null : dwDegeri(e);
+  const dwP=dw===null || df<2 ? null : dwOlasilik(dw,n,baz);
+  const hc3=!tam && h.every(v=>1-v>1e-10);
+  const hatalar=agirlik.map(w=>({
+    klasik:tam?null:Math.sqrt(sse/df*kareler(w)),
+    hc3:hc3?Math.sqrt(kareler(w.map((v,i)=>v*e[i]/(1-h[i])))):null
+  }));
+  // Sabit terimli yardımcı regresyon: merkezlenmiş artık karelerini
+  // aynı ortonormal baz üzerine izdüşür, açıklanan kareler toplamını bul.
+  const z=e.map(v=>v*v-sse/n), toplam=kareler(z);
+  let bp=null;
+  if (!tam && toplam>1e-24*sse*sse/n) {
+    const ess=Math.min(toplam,kareler(baz.map(q=>q.reduce((s,v,i)=>s+v*z[i],0))));
+    const lm=ess/(2*(sse/n)**2), koenker=n*ess/toplam;
+    const olasilik=x=>Number(kiKare(x,p).toPrecision(12));
+    bp={lm,p:olasilik(lm),koenker,koenkerP:olasilik(koenker),df:p};
+  }
+  return {df,tam,kesinti,gozlemler,hatalar,dw,dwP,bp};
+}
+
 // Frisch–Waugh–Lovell: her açıklayıcıyı ve Y'yi diğer sütunlardan arındır.
 // Merkezlenmiş birim vektörler ve iki geçişli Gram–Schmidt kullanılır.
 function coklu(dizi,kontroller,gecikme,fark) {
@@ -237,7 +327,7 @@ function coklu(dizi,kontroller,gecikme,fark) {
     return u;
   }
   const tekil={n,hata:"Açıklayıcılar tam veya tama yakın doğrusal bağlantılı. Katsayılar ve sonlu VIF güvenilir biçimde hesaplanamıyor. Bir göstergeyi çıkarın."};
-  const katsayilar=[];
+  const katsayilar=[], agirlik=[], taban=[];
   const sinir=v=>Math.max(-1,Math.min(1,v));
   for (let j=0;j<p;j++) {
     const baz=[];
@@ -249,6 +339,8 @@ function coklu(dizi,kontroller,gecikme,fark) {
     const a=artik(xs[j],baz), b=artik(y,baz);
     const ax=norm(a), by=norm(b);
     if (ax<1e-9) return tekil;
+    if (j===0) taban.push(...baz,a.map(x=>x/ax));
+    agirlik.push(a.map(x=>x/(ax*ax*olcek[j+1])));
     const beta=carp(a,b)/(ax*ax);
     katsayilar.push({egim:beta*olcek[0]/olcek[j+1],beta,
       kismi:by<1e-12 ? null : sinir(carp(a,b)/(ax*by)),vif:Math.max(1,1/(ax*ax))});
@@ -257,18 +349,20 @@ function coklu(dizi,kontroller,gecikme,fark) {
   const hata=y.map((v,i)=>katsayilar.reduce((s,k,j)=>s-k.beta*xs[j][i],v));
   const r2=Math.max(0,1-carp(hata,hata));
   const basit=regresyon(ortak.map(r=>r.slice(0,3)),false);
-  return {n,donemler:ortak.map(r=>r[0]),sabit,katsayilar,r2,duzeltilmis:1-(1-r2)*(n-1)/(n-p-1),
+  const w0=y.map((_,i)=>agirlik.reduce((s,w,j)=>s-ort[j+1]*w[i],1/n));
+  const tani=tanilar(ortak,hata,olcek[0],taban,[w0,...agirlik]);
+  return {n,donemler:ortak.map(r=>r[0]),sabit,katsayilar,r2,tani,duzeltilmis:1-(1-r2)*(n-1)/(n-p-1),
     basit:{egim:basit.egim,r:basit.r,r2:basit.r2}};
 }
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = hesapla;
-  Object.assign(hesapla,{eslestir,regresyon,zamanModeli,kritik,saglam,coklu});
+  Object.assign(hesapla,{eslestir,regresyon,zamanModeli,kritik,saglam,coklu,kiKare});
   hesapla.karsilastir = karsilastir;
   hesapla.dagilim = dagilim;
   if (require.main === module) {
     const veri = JSON.parse(require("node:fs").readFileSync(process.argv[2], "utf8"));
-    if (["ols-1","ols-2","iliski-3","iliski-4"].includes(veri.yontem)) {
+    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5"].includes(veri.yontem)) {
       const yeni=veri.yontem!=="ols-1";
       const [x,y]=veri.cifti;
       const assert=require("node:assert/strict");
@@ -282,12 +376,13 @@ if (typeof module !== "undefined" && module.exports) {
       const sonuc=yeni ? zamanModeli(secim,veri.fark,veri.pencere) : regresyon(secim,veri.fark);
       assert(!sonuc.hata);
       if (veri.yontem.startsWith("iliski-")) sonuc.saglam=saglam(sonuc.dizi,veri.esik);
-      if (veri.yontem==="iliski-4") {
+      if (["iliski-4","iliski-5"].includes(veri.yontem)) {
         const tum=[x,y,...veri.kontroller];
         assert.equal(new Set(tum.map(s=>s.id)).size,tum.length);
         assert(tum.every(s=>s.siklik===x.siklik));
         sonuc.coklu=coklu(sonuc.dizi,veri.kontroller,veri.gecikme,veri.fark);
         assert(!sonuc.coklu.hata);
+        if (veri.yontem==="iliski-4") delete sonuc.coklu.tani;
       }
       assert.deepEqual(sonuc,veri.sonuc);
       console.log(sonuc);
@@ -882,7 +977,90 @@ if (typeof module !== "undefined" && module.exports) {
       kutu.append(label,menu);
     }
   }
+  function taniGoster(m) {
+    const {df,tam,kesinti,gozlemler,hatalar,dw,dwP,bp}=m.tani;
+    const yaz=x=>x===null?"—":sayi(x);
+    const olasilik=x=>x<.0001?"p < 0,0001":"p = "+sayi(x);
+    bul("dw").textContent=kesinti?"Durbin–Watson hesaplanmadı. Dönem dizisinde boşluk var.":
+      dw===null?"Durbin–Watson tam uyumda tanımsızdır.":
+      "Durbin–Watson d = "+yaz(dw)+(dwP===null?" · Benzetim için serbestlik derecesi yetersiz.":" · Yaklaşık "+olasilik(dwP));
+    bul("bp").textContent=bp ?
+      "Breusch–Pagan LM = "+yaz(bp.lm)+" · "+olasilik(bp.p)+" · sd = "+bp.df+
+      ". Koenker LM = "+yaz(bp.koenker)+" · "+olasilik(bp.koenkerP)+".":
+      "Artık karelerinde yeterli değişim yok. Varyans testleri hesaplanmadı.";
+    bul("sh").replaceChildren(...hatalar.map((v,i)=>{
+      const tr=document.createElement("tr"), th=document.createElement("th");
+      th.scope="row";
+      th.textContent=i===0?"Sabit":i===1?"X":"Kontrol "+(i-1);
+      tr.append(th);
+      tr.insertCell().textContent=yaz(v.klasik);
+      tr.insertCell().textContent=yaz(v.hc3);
+      return tr;
+    }));
+    bul("sh-not").textContent="Artık serbestlik derecesi "+df+". "+
+      (tam?"Tam uyumda belirsizlik tahminleri gösterilmez.":
+      hatalar[0].hc3===null?"Kaldıraç 1’e çok yakın olduğu için HC3 hesaplanamadı.":
+      "HC3 değişen varyansa karşı düzeltme yapar. Zaman bağımlılığını gidermez.");
+    const g=bul("artik"), mod=bul("artik-tip"), secici=bul("artik-sec");
+    secici.max=gozlemler.length-1;
+    secici.value=secici.max;
+    function ciz() {
+      g.replaceChildren();
+      const zaman=mod.value==="zaman";
+      const yatay=r=>zaman?sira(r[0]):r[1];
+      const xs=gozlemler.map(yatay), a=Math.min(...xs), b=Math.max(...xs);
+      const boy=Math.max(...gozlemler.map(r=>Math.abs(r[2])));
+      const X=r=>b===a?220:80+282*(yatay(r)-a)/(b-a);
+      const Y=r=>110-86*r[2]/(boy||1);
+      const ekle=(tag,attr)=>{
+        const el=document.createElementNS(g.namespaceURI,tag);
+        for (const [k,v] of Object.entries(attr)) el.setAttribute(k,v);
+        g.append(el);
+        return el;
+      };
+      const yazi=(x,y,t,yon="middle")=>{
+        ekle("text",{x,y,fill:"currentColor","font-size":14,"text-anchor":yon}).textContent=t;
+      };
+      const kisa=x=>x.toLocaleString("tr-TR",{maximumSignificantDigits:3,notation:Math.abs(x)>9999 || (x && Math.abs(x)<.001)?"scientific":"standard"});
+      for (const f of boy?[-1,0,1]:[0]) {
+        const y=110-86*f;
+        ekle("line",{x1:76,x2:376,y1:y,y2:y,stroke:f?"var(--dv-grid)":"currentColor","stroke-dasharray":f?"none":"4 4"});
+        yazi(70,y+5,kisa(f*boy),"end");
+      }
+      if (a===b) yazi(220,220,kisa(a));
+      else {
+        yazi(80,220,zaman?gozlemler[0][0]:kisa(a));
+        yazi(362,220,zaman?gozlemler.at(-1)[0]:kisa(b));
+      }
+      if (zaman) {
+        const yol=gozlemler.map((r,i)=>(i && xs[i]-xs[i-1]===1?"L":"M")+X(r)+" "+Y(r)).join(" ");
+        ekle("path",{d:yol,fill:"none",stroke:"var(--dv-1)","stroke-width":1.5});
+      }
+      for (const r of gozlemler) ekle("circle",{cx:X(r),cy:Y(r),r:3.6,fill:"var(--dv-1)"});
+      const halka=ekle("circle",{r:7,stroke:"currentColor","stroke-width":2,fill:"none"});
+      function sec(i) {
+        const r=gozlemler[i];
+        secici.value=i;
+        secici.setAttribute("aria-valuetext",r[0]);
+        halka.setAttribute("cx",X(r));
+        halka.setAttribute("cy",Y(r));
+        bul("artik-oku").textContent=r[0]+" · Gözlem "+sayi(r[1]+r[2])+" · Tahmin "+sayi(r[1])+
+          " · Artık "+sayi(r[2])+" · Kaldıraç "+sayi(r[3]);
+      }
+      secici.oninput=()=>sec(+secici.value);
+      g.onclick=e=>{
+        const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(g.getScreenCTM().inverse());
+        const mesafe=r=>Math.hypot(p.x-X(r),p.y-Y(r));
+        sec(gozlemler.reduce((k,r,i)=>mesafe(r)<mesafe(gozlemler[k])?i:k,0));
+      };
+      g.setAttribute("aria-label",mod.selectedOptions[0].text);
+      sec(+secici.value);
+    }
+    mod.onchange=ciz;
+    ciz();
+  }
   function karsilastirma(m,kontroller) {
+    taniGoster(m);
     const x=m.katsayilar[0];
     const yaz=v=>v===null?"Tanımsız":sayi(v);
     const satir=(ad,a,b)=>{
@@ -955,7 +1133,7 @@ if (typeof module !== "undefined" && module.exports) {
       }
       durum.textContent+=m.donemler[0]+" – "+m.donemler.at(-1);
       karsilastirma(m,kontroller);
-      rapor.yontem="iliski-4";
+      rapor.yontem="iliski-5";
       rapor.kontroller=kontroller;
       rapor.sonuc.coklu=m;
       indirBtn.textContent="İki modeli indir (JSON)";

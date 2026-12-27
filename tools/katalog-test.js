@@ -160,3 +160,31 @@ const eksik=hesapla.coklu(ham,[kopuk],1,true);
 assert.deepEqual(eksik.donemler,["2002","2005","2006","2007"]);
 const tam=hesapla.coklu(ham.map(([t,x],i)=>[t,x,modelZ[i]]),[kontrol(modelZ)],0,false);
 assert.equal(tam.katsayilar[0].kismi,null);
+
+// Artıklar [-1,-1,-2,-2,1,1,2,2]. h=3/8, SSE=20, yardımcı ESS=18.
+const deney=ham.map(([t,x,y],i)=>[t,x,y+(x>0?(i<4?-1:1):0)]);
+const tani=hesapla.coklu(deney,[kontrol(modelZ)],0,false).tani;
+yakin(tani.dw,11/20);
+assert.ok(tani.dwP>=.001 && tani.dwP<=1);
+assert.deepEqual(tani,hesapla.coklu(deney,[kontrol(modelZ)],0,false).tani);
+yakin(tani.bp.lm,1.44);
+yakin(tani.bp.koenker,8);
+yakin(tani.bp.koenkerP,Math.exp(-4));
+yakin(hesapla.kiKare(7.81472790325,3),.05);
+yakin(hesapla.kiKare(1,3),.8012519569);
+yakin(hesapla.kiKare(9.487729037,4),.05);
+tani.gozlemler.forEach(([,tahmin,e,h],i)=>{
+  yakin(h,3/8);
+  yakin(tahmin+e,deney[i][2]);
+});
+yakin(tani.hatalar[0].klasik,Math.sqrt(.5));
+yakin(tani.hatalar[0].hc3,Math.sqrt(.8));
+yakin(tani.hatalar[1].klasik,1);
+yakin(tani.hatalar[1].hc3,Math.sqrt(1.6));
+assert.equal(sonucM.tani.bp,null);
+assert.equal(eksik.tani.dw,null);
+assert.equal(tam.tani.dw,null);
+assert.equal(tam.tani.hatalar[1].hc3,null);
+const kaldirac=hesapla.coklu(ham,[kontrol([1,0,0,0,0,0,0,0])],0,false);
+assert.equal(kaldirac.tani.hatalar[0].hc3,null);
+console.log("Artıklar, Durbin–Watson, Breusch–Pagan, Koenker ve HC3 doğrulandı.");
