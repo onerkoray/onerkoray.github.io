@@ -817,7 +817,7 @@
             <ol id="vk-grafik" aria-label="Seçilen ülkelerin değerleri"></ol>
             <p id="vk-alt"></p><p id="vk-eksik"></p>
             <button id="vk-indir" type="button" class="btn">Veri ve sonucu indir (JSON)</button>
-            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=d231b22e" download>Hesap kodunu indir</a></p>
+            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=8266e493" download>Hesap kodunu indir</a></p>
           </div>
           <details><summary>Yöntem ve yeniden üretim</summary>
             <p>İlk tabloda göstergenin son ortak dönemi kullanılır. Dönem karşılaştırması açıkken indirme ayrıca seçilen aralığı ve ortak ülke grubunu, ülke değişimlerini ve çeyrekleri içerir. Türkiye, ülke grupları ve eksik gözlemler emsal hesabının dışındadır. Her ülkenin ağırlığı eşittir. Medyan sıralı dizinin ortası, çift sayıda gözlemde ortadaki iki değerin ortalamasıdır. En az iki emsal kalmalıdır.</p>
@@ -917,18 +917,38 @@
                   <label for="vk-artik-sec">Grafikten veya sürgüden bir dönem seçin</label>
                   <input type="range" id="vk-artik-sec" min="0" step="1">
                   <output id="vk-artik-oku" for="vk-artik-sec"></output>
+                  <h5>Hangi gözlemler modeli etkiliyor?</h5>
+                  <p id="vk-cook-ozet"></p>
+                  <div id="vk-etki-panel">
+                    <svg id="vk-cook" width="100%" viewBox="0 0 420 163" role="img" aria-label="Dönemlere göre Cook uzaklığı ve kesikli inceleme eşiği"></svg>
+                    <label for="vk-etki-sec">Cook uzaklığına göre dönem seçin</label>
+                    <select id="vk-etki-sec"></select>
+                    <p id="vk-etki-oku" role="status"></p>
+                    <table>
+                      <caption>Seçilen gözlem çıkarılsaydı</caption>
+                      <thead><tr><th scope="col">Terim</th><th scope="col">Tümü</th><th scope="col">Hariç</th><th scope="col">Fark</th></tr></thead>
+                      <tbody id="vk-silme"></tbody>
+                    </table>
+                  </div>
+                  <p>Cook uzaklığı tek bir gözlemin tüm tahminleri ne kadar etkilediğini ölçer. Kesikli 4/n çizgisi inceleme için bir işarettir. Ana modelden gözlem çıkarılmaz.</p>
                   <h5>Ardışık bağımlılık ve değişen varyans</h5>
                   <p id="vk-dw"></p>
                   <p id="vk-bp"></p>
                   <p>Az gözlemde testlerin gücü sınırlıdır. Yüksek p değeri varsayımların sağlandığını kanıtlamaz.</p>
+                  <label for="vk-hac">Newey–West (HAC) · gecikme sayısı</label>
+                  <select id="vk-hac"></select>
+                  <p id="vk-hac-not" role="status"></p>
                   <table>
                     <caption>Katsayıların standart hataları</caption>
-                    <thead><tr><th scope="col">Terim</th><th scope="col">Klasik</th><th scope="col">HC3</th></tr></thead>
+                    <thead><tr><th scope="col">Terim</th><th scope="col">Klasik</th><th scope="col">HC3</th><th scope="col">HAC</th></tr></thead>
                     <tbody id="vk-sh"></tbody>
                   </table>
                   <p id="vk-sh-not"></p>
                   <details>
                     <summary>Artık testleri nasıl okunur?</summary>
+                    <p>HAC hem değişen varyansı hem de ardışık hatalar arasındaki bağımlılığı hesaba katar. Seçilen gecikme yalnızca standart hataları etkiler. X’in tarihini veya katsayıları değiştirmez. Küçük örneklemde sonuçlar bant seçimine duyarlı olabilir.</p>
+                    <p>Otomatik bant, 4 × (n / 100)^(2/9) değerinin aşağı yuvarlanmasıyla seçilir. En fazla 24 ve n − 1 gecikme kullanılır. Bartlett ağırlığı 1 − j / (L + 1), varyans düzeltmesi n / (n − k) olarak uygulanır. L bant genişliği, j gecikme, k sabit dahil katsayı sayısıdır. Sıfır gecikme HC1’e karşılık gelir.</p>
+                    <p>Cook uzaklığı, gözlem dışarıda bırakıldığında tahminlerdeki değişimlerin kareleri toplamının k ile modelin ortalama hata karesinin çarpımına bölünmesidir. Standartlaştırılmış artık kaldıraç etkisini hesaba katar. Kaldıraç 1’e çok yakınsa gözlemi çıkarmak modeli tekil hale getirebilir.</p>
                     <p>Artık, gözlenen Y’den model tahmininin çıkarılmasıyla bulunur. Kaldıraç, gözlemin açıklayıcı değişkenler açısından ne kadar sıra dışı olduğunu ölçer.</p>
                     <p>Durbin–Watson, ardışık artık farklarının kareleri toplamını artık kareleri toplamına böler. Değer 0 ile 4 arasındadır. 2’ye yakın değerler zayıf, daha düşük değerler pozitif, daha yüksek değerler negatif birinci sıra bağımlılığa işaret edebilir. Dönem atlanırsa hesap yapılmaz.</p>
                     <p>İki taraflı p değeri, aynı açıklayıcılarla bağımsız, eşit varyanslı normal hata varsayımı altında 1.999 benzetimden hesaplanır. Her turda model yeniden uyarlanır. Sabit tohumla iki kuyruktan küçük olanın düzeltilmiş olasılığı ikiyle çarpılır.</p>
@@ -944,7 +964,7 @@
                   <p>VIF = 1 / (1 − R²). Bu R², ilgili açıklayıcının diğer açıklayıcılarla kurulan modeline aittir. VIF 1 ise doğrusal örtüşme yoktur. Yüksek değerler eğim tahminlerinin belirsizliğini artırabilir. Göstergeler otomatik çıkarılmaz. İlişki nedensellik göstermez.</p>
                 </details>
                 <button type="button" class="btn" id="vk-model-indir">Analizi indir (JSON)</button>
-                <a href="katalog.js?v=d231b22e" download>Hesap kodu</a>
+                <a href="katalog.js?v=8266e493" download>Hesap kodu</a>
               </div>
               <p><a id="vk-x-kaynak">X kaynağı</a> · <a id="vk-y-kaynak">Y kaynağı</a></p>
             </div>
@@ -1071,7 +1091,7 @@
       </ul>
     </div>
   </footer>
-<script src="katalog.js?v=d231b22e" defer></script>
+<script src="katalog.js?v=8266e493" defer></script>
 <script src="yontem.js?v=56a53e84" defer></script>
 <script src="../script.js?v=7899f926" defer></script>
 </body>

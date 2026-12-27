@@ -188,3 +188,19 @@ assert.equal(tam.tani.hatalar[1].hc3,null);
 const kaldirac=hesapla.coklu(ham,[kontrol([1,0,0,0,0,0,0,0])],0,false);
 assert.equal(kaldirac.tani.hatalar[0].hc3,null);
 console.log("Artıklar, Durbin–Watson, Breusch–Pagan, Koenker ve HC3 doğrulandı.");
+
+assert.equal(tani.hac.otomatik,2);
+yakin(tani.hac.bantlar[0][0],Math.sqrt(.5));
+yakin(tani.hac.bantlar[1][0],Math.sqrt(.8));
+yakin(tani.etki[2].cook,.32);
+assert.equal(kaldirac.tani.etki[0],null);
+assert.equal(eksik.tani.hac,null);
+assert.equal(tam.tani.hac,null);
+assert.ok(tam.tani.etki.every(x=>x===null));
+const beta=m=>[m.sabit,...m.katsayilar.map(k=>k.egim)];
+const tum=beta(hesapla.coklu(deney,[kontrol(modelZ)],0,false));
+tani.etki.forEach(({degisim},i)=>{
+  const kalan=hesapla.coklu(deney.filter((_,j)=>j!==i),[kontrol(modelZ)],0,false);
+  beta(kalan).forEach((v,j)=>yakin(v,tum[j]+degisim[j]));
+});
+console.log("HAC, Cook ve tek gözlem çıkarma doğrulandı.");
