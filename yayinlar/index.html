@@ -824,6 +824,41 @@
             <p>Fark, Türkiye değerinden emsal medyanının çıkarılmasıyla bulunur. Yüzdelerde fark yüzde puandır. Tabloda en çok üç ondalık gösterilir. Bu kesit ülkeler arasındaki farkın nedenini açıklamaz.</p>
             <p>JSON dosyası kullanılan ülke değerlerini, dönemi, hariç tutulan ülkeyi, lisansı, kaynak dosyanın SHA-256 özetini ve yuvarlanmamış sonuçları içerir. Dosyayı <code>veri.json</code> adıyla hesap kodunun yanına kaydedin. Node.js ile <code>node katalog.js veri.json</code> komutu çevrimdışı tüm hesapları yeniden üretir ve kayıtlı sonuçla uyuşmazsa hata verir. Bu işlem kaynağın doğruluğunu sınamaz.</p>
           </details>
+          <h3 id="iliski">Türkiye’de iki gösterge nasıl birlikte değişiyor?</h3>
+          <p>Örneğin büyümenin yüksek olduğu yıllarda işsizlik nasıl seyrediyor? İki seri seçin, dönemi daraltın ve aynı ilişkiyi dönem farklarıyla sınayın.</p>
+          <button id="vk-model" class="btn" type="button" aria-controls="vk-analiz" hidden>Korelasyon ve regresyonu incele</button>
+          <div id="vk-analiz" hidden>
+            <label for="vk-x">X · Açıklayıcı gösterge</label><select id="vk-x"></select>
+            <label for="vk-y">Y · Açıklanan gösterge (aynı sıklık)</label><select id="vk-y"></select>
+            <button type="button" class="btn" id="vk-takas">X ve Y’yi değiştir</button>
+            <p id="vk-durum" role="status"></p>
+            <button type="button" class="btn" id="vk-yenile" hidden>Tekrar yükle</button>
+            <div id="vk-ayar" hidden>
+              <label for="vk-bas">İlk dönem</label><select id="vk-bas"></select>
+              <label for="vk-son">Son dönem</label><select id="vk-son"></select>
+              <label for="vk-tip">Gözlem biçimi</label>
+              <select id="vk-tip"><option value="duzey">Yayımlanan değerler</option><option value="fark">Ardışık dönem farkları</option></select>
+              <p id="vk-istatistik" role="status"></p>
+              <div id="vk-uyum" hidden>
+                <p id="vk-eksen"></p>
+                <svg id="vk-sacilim" width="100%" viewBox="0 0 420 248" role="img" aria-labelledby="vk-eksen vk-istatistik"></svg>
+                <label for="vk-gozlem">Noktaya dokunun veya dönemi sürgüyle seçin</label>
+                <input id="vk-gozlem" type="range" min="0" step="1">
+                <output id="vk-nokta" for="vk-gozlem"></output>
+                <p id="vk-denklem"></p>
+                <button type="button" class="btn" id="vk-model-indir">Analizi indir (JSON)</button>
+                <a href="katalog.js?v=00eedd3e" download>Hesap kodu</a>
+              </div>
+              <p><a id="vk-x-kaynak">X kaynağı</a> · <a id="vk-y-kaynak">Y kaynağı</a></p>
+            </div>
+            <details>
+              <summary>Yöntem, sınırlar ve yeniden üretim</summary>
+              <p>Her nokta Türkiye için ortak bir dönemi gösterir. Eksik gözlemler doldurulmaz. Fark modunda yalnızca aralık içindeki ardışık dönemler kullanılır. Yüzdelerin farkı yüzde puandır.</p>
+              <p>Pearson r doğrusal ilişkinin yönünü ve gücünü ölçer. Kesikli doğru, sabit terimli en küçük kareler uyumudur. Eğim, X’te bir birim artışa karşılık gelen tahmini Y değişimidir. R², örneklemdeki Y değişkenliğinin doğrusal modelle açıklanan payıdır. Artık, gözlenen Y ile doğrunun verdiği değer arasındaki farktır.</p>
+              <p>Ortak eğilimler, uç değerler ve dönemler arası bağımlılık yüksek korelasyon üretebilir. Sonuç nedensellik göstermez. Az gözlemle katsayılar kararsız olabilir. Dönemi değiştirip sonuçları karşılaştırın.</p>
+              <p>JSON dosyasını <code>veri.json</code> adıyla hesap kodunun yanına kaydedin. <code>node katalog.js veri.json</code> seçilen iki seriyi çevrimdışı eşleştirir ve katsayıları yeniden hesaplar.</p>
+            </details>
+          </div>
           <p><a href="../grafikler/emsaller/">Türkiye ve emsalleri</a> · <a href="https://veri.korayoner.dev/api/v1/karsilastirma.json">Karşılaştırma verisi</a></p>
         </section>
 
