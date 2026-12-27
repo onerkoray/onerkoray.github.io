@@ -817,7 +817,7 @@
             <ol id="vk-grafik" aria-label="Seçilen ülkelerin değerleri"></ol>
             <p id="vk-alt"></p><p id="vk-eksik"></p>
             <button id="vk-indir" type="button" class="btn">Veri ve sonucu indir (JSON)</button>
-            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=595ffd1f" download>Hesap kodunu indir</a></p>
+            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=683e0404" download>Hesap kodunu indir</a></p>
           </div>
           <details><summary>Yöntem ve yeniden üretim</summary>
             <p>İlk tabloda göstergenin son ortak dönemi kullanılır. Dönem karşılaştırması açıkken indirme ayrıca seçilen aralığı ve ortak ülke grubunu, ülke değişimlerini ve çeyrekleri içerir. Türkiye, ülke grupları ve eksik gözlemler emsal hesabının dışındadır. Her ülkenin ağırlığı eşittir. Medyan sıralı dizinin ortası, çift sayıda gözlemde ortadaki iki değerin ortalamasıdır. En az iki emsal kalmalıdır.</p>
@@ -825,7 +825,7 @@
             <p>JSON dosyası kullanılan ülke değerlerini, dönemi, hariç tutulan ülkeyi, lisansı, kaynak dosyanın SHA-256 özetini ve yuvarlanmamış sonuçları içerir. Dosyayı <code>veri.json</code> adıyla hesap kodunun yanına kaydedin. Node.js ile <code>node katalog.js veri.json</code> komutu çevrimdışı tüm hesapları yeniden üretir ve kayıtlı sonuçla uyuşmazsa hata verir. Bu işlem kaynağın doğruluğunu sınamaz.</p>
           </details>
           <h3 id="iliski">Türkiye’de iki gösterge nasıl birlikte değişiyor?</h3>
-          <p>Örneğin büyümenin yüksek olduğu yıllarda işsizlik nasıl seyrediyor? İki seri seçin. Bir göstergenin diğerinden önce değişip değişmediğini gecikme ekleyerek inceleyin. Hareketli korelasyonla farklı dönemleri karşılaştırın.</p>
+          <p>Örneğin büyümenin yüksek olduğu yıllarda işsizlik nasıl seyrediyor? İki seri seçin. Bir göstergenin diğerinden önce değişip değişmediğini gecikme ekleyerek inceleyin. Aykırı dönemleri inceleyin ve sağlam regresyonla eğimin ne kadar değiştiğine bakın.</p>
           <button id="vk-model" class="btn" type="button" aria-controls="vk-analiz" hidden>Korelasyon ve regresyonu incele</button>
           <div id="vk-analiz" hidden>
             <label for="vk-x">X · Açıklayıcı gösterge</label><select id="vk-x"></select>
@@ -843,12 +843,41 @@
               <select id="vk-tip"><option value="duzey">Yayımlanan değerler</option><option value="fark">Ardışık dönem farkları</option></select>
               <p id="vk-istatistik" role="status"></p>
               <div id="vk-uyum" hidden>
+                <table>
+                  <caption>Aynı gözlemlerde üç ilişki ölçüsü</caption>
+                  <tbody id="vk-katsayi">
+                    <tr><th scope="row">Pearson r</th><td></td></tr>
+                    <tr><th scope="row">Spearman ρ</th><td></td></tr>
+                    <tr><th scope="row">Kendall τ-b</th><td></td></tr>
+                  </tbody>
+                </table>
+                <p>Değerler yerine sıraları karşılaştırmak için Spearman ve Kendall’a bakın. Katsayılar farklı ölçeklerde yorumlanır.</p>
+                <label for="vk-dogrular">Grafikte göster</label>
+                <select id="vk-dogrular">
+                  <option value="ikisi">İki regresyon doğrusunu karşılaştır</option>
+                  <option value="ols">En küçük kareler · kesikli</option>
+                  <option value="sen">Theil–Sen · düz</option>
+                </select>
                 <p id="vk-eksen"></p>
                 <svg id="vk-sacilim" width="100%" viewBox="0 0 420 248" role="img" aria-labelledby="vk-eksen vk-istatistik"></svg>
                 <label for="vk-gozlem">Noktaya dokunun veya dönemi sürgüyle seçin</label>
                 <input id="vk-gozlem" type="range" min="0" step="1">
                 <output id="vk-nokta" for="vk-gozlem"></output>
                 <p id="vk-denklem"></p>
+                <p id="vk-sen"></p>
+                <h4>Hangi dönemler eğilimden uzak?</h4>
+                <label for="vk-esik">Theil–Sen artıklarında aykırılık eşiği</label>
+                <select id="vk-esik">
+                  <option value="1.5">1,5 × çeyrekler arası genişlik</option>
+                  <option value="3">3 × çeyrekler arası genişlik</option>
+                </select>
+                <p id="vk-aykiri" role="status"></p>
+                <div id="vk-incele" hidden>
+                  <label for="vk-uzak">İşaretli dönemi grafikte bul</label>
+                  <select id="vk-uzak"></select>
+                  <p id="vk-duyar"></p>
+                </div>
+                <h4>Tahminler ne kadar belirsiz?</h4>
                 <p id="vk-guven"></p>
                 <p>Bu %95 aralıklar bağımsız gözlemler varsayar. Zaman serilerinde ardışık değerler birbirine bağlıysa aralıklar gereğinden dar olabilir.</p>
                 <h4>İlişki zaman içinde değişiyor mu?</h4>
@@ -862,7 +891,7 @@
                   <output id="vk-pencere-oku" for="vk-pencere-sec"></output>
                 </div>
                 <button type="button" class="btn" id="vk-model-indir">Analizi indir (JSON)</button>
-                <a href="katalog.js?v=595ffd1f" download>Hesap kodu</a>
+                <a href="katalog.js?v=683e0404" download>Hesap kodu</a>
               </div>
               <p><a id="vk-x-kaynak">X kaynağı</a> · <a id="vk-y-kaynak">Y kaynağı</a></p>
             </div>
@@ -870,8 +899,11 @@
               <summary>Yöntem, sınırlar ve yeniden üretim</summary>
               <p>Her nokta Türkiye için Y dönemini ve seçilen gecikme kadar önceki X değerini eşleştirir. Ters yön için X ve Y’yi değiştirin. Eksik gözlemler doldurulmaz. Fark modunda yalnızca aralık içindeki ardışık dönemler kullanılır. Yüzdelerin farkı yüzde puandır.</p>
               <p>Pearson r doğrusal ilişkinin yönünü ve gücünü ölçer. Kesikli doğru, sabit terimli en küçük kareler uyumudur. Eğim, X’te bir birim artışa karşılık gelen tahmini Y değişimidir. R², örneklemdeki Y değişkenliğinin doğrusal modelle açıklanan payıdır. Artık, gözlenen Y ile doğrunun verdiği değer arasındaki farktır.</p>
+              <p>Spearman ρ, eşit değerlere ortalama sıra verildikten sonra hesaplanan Pearson korelasyonudur. Kendall τ-b, sıralaması uyumlu ve ters olan gözlem çiftlerinin sayı farkını, X ve Y’de eşit olmayan çift sayılarının geometrik ortalamasına böler.</p>
+              <p>Theil–Sen eğimi, X değerleri farklı tüm çiftlerin eğimlerinin medyanıdır. Sabit terim, Y − eğim × X değerlerinin medyanıdır. Bu yöntem tekil uç değerlerin etkisini azaltabilir.</p>
+              <p>Sağlam doğrunun artıklarında alt çeyreğin altında veya üst çeyreğin üstünde, seçilen katsayı ile çeyrekler arası genişliğin çarpımından daha uzakta kalan dönemler işaretlenir. Çeyrekler doğrusal ara değerle hesaplanır. Bu tarama yalnızca dikey sapmaları ölçer. Bir işaret veri hatası anlamına gelmez. Küçük örneklemlerde sonuçlar değişken olabilir.</p>
               <p>Hareketli r yalnızca kesintisiz, her iki değişkenin de değiştiği pencerelerde hesaplanır. Her pencerenin tarihi son Y gözlemidir. Fark modunda beş değişim için altı ardışık değer gerekir.</p>
-              <p>İki taraflı %95 güven aralıklarında Pearson r için Fisher z dönüşümü (en az dört çift, iki değişkenli normal dağılım), eğim için Student t (n − 2 serbestlik derecesi, bağımsız, sabit varyanslı normal hatalar) kullanılır. Tam doğrusal uyumda aralık gösterilmez. Aralıklar tek tek hesaplanır, çoklu denemeleri veya örtüşen pencereleri düzeltmez.</p>
+              <p>Güven aralıkları yalnızca Pearson r ve en küçük kareler eğimi içindir. İki taraflı %95 güven aralıklarında Pearson r için Fisher z dönüşümü (en az dört çift, iki değişkenli normal dağılım), eğim için Student t (n − 2 serbestlik derecesi, bağımsız, sabit varyanslı normal hatalar) kullanılır. Tam doğrusal uyumda aralık gösterilmez. Aralıklar tek tek hesaplanır, çoklu denemeleri veya örtüşen pencereleri düzeltmez.</p>
               <p>Ortak eğilimler, uç değerler ve dönemler arası bağımlılık yüksek korelasyon üretebilir. Sonuç nedensellik göstermez. Az gözlemle katsayılar kararsız olabilir. Dönemi değiştirip sonuçları karşılaştırın.</p>
               <p>JSON dosyasını <code>veri.json</code> adıyla hesap kodunun yanına kaydedin. <code>node katalog.js veri.json</code> seçilen iki seriyi çevrimdışı eşleştirir ve katsayıları yeniden hesaplar.</p>
             </details>
@@ -986,7 +1018,7 @@
       </ul>
     </div>
   </footer>
-<script src="katalog.js?v=595ffd1f" defer></script>
+<script src="katalog.js?v=683e0404" defer></script>
 <script src="yontem.js?v=56a53e84" defer></script>
 <script src="../script.js?v=7899f926" defer></script>
 </body>

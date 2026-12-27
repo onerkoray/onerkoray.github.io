@@ -65,6 +65,24 @@ async function emsal(page, dokunmatik) {
 
   await bul("model").click();
   await bul("uyum").waitFor();
+  const kare=bul("sacilim").locator("rect");
+  const adet=await kare.count();
+  const katsayi=await bul("katsayi").locator("td").allTextContents();
+  assert.equal(katsayi.length,3);
+  assert.ok(katsayi.every(v=>v.length && Math.abs(Number(v.replace(",",".")))<=1));
+  if (adet) {
+    await bul("uzak").selectOption({index:1});
+    assert.match(await bul("nokta").innerText(),/İşaretli/);
+  }
+  await bul("esik").selectOption("3");
+  assert.ok(await kare.count()<=adet);
+  assert.deepEqual(await bul("katsayi").locator("td").allTextContents(),katsayi);
+  await bul("esik").selectOption("1.5");
+  const cizgiler=bul("sacilim").locator('line[visibility="visible"]');
+  for (const tur of ["sen","ols","ikisi"]) {
+    await bul("dogrular").selectOption(tur);
+    assert.equal(await cizgiler.count(),tur==="ikisi"?2:1);
+  }
   await bul("bas").selectOption({label:"2010"});
   await bul("son").selectOption({label:"2020"});
   const puan = bul("sacilim").locator("circle");
@@ -141,6 +159,13 @@ async function emsal(page, dokunmatik) {
     assert.equal(analiz.gecikme,1);
     assert.equal(analiz.pencere,4);
     assert.equal(analiz.sonuc.hareket.length,7);
+    assert.equal(analiz.esik,1.5);
+    const saglam=analiz.sonuc.saglam;
+    assert.ok(Number.isFinite(saglam.egim));
+    analiz.sonuc.saglam=null;
+    fs.writeFileSync(veri,JSON.stringify(analiz));
+    assert.match(calistir().stderr,/AssertionError/);
+    analiz.sonuc.saglam=saglam;
     const aralik=analiz.sonuc.egim95;
     analiz.sonuc.egim95=null;
     fs.writeFileSync(veri,JSON.stringify(analiz));
