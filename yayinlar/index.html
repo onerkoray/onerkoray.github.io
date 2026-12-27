@@ -906,6 +906,35 @@
                   <p>Her çubuk, diğer açıklayıcılar sabit tutulduğunda Y ile kalan doğrusal ilişkiyi gösterir. Orta çizgi sıfırdır. Sol uç −1, sağ uç +1’dir.</p>
                   <div id="vk-etkiler"></div>
                   <p id="vk-vif"></p>
+                  <h5>Model hangi dönemlerde yanılıyor?</h5>
+                  <label for="vk-artik-tip">Artık grafiği</label>
+                  <select id="vk-artik-tip">
+                    <option value="zaman">Döneme göre artıklar</option>
+                    <option value="tahmin">Tahmin edilen Y değerine göre artıklar</option>
+                  </select>
+                  <p>Kesikli çizgi sıfırdır. Üstteki noktalar modelin düşük, alttakiler yüksek tahmin yaptığı gözlemlerdir.</p>
+                  <svg id="vk-artik" width="100%" viewBox="0 0 420 232" role="img" aria-label="Çoklu modelin artıkları"></svg>
+                  <label for="vk-artik-sec">Grafikten veya sürgüden bir dönem seçin</label>
+                  <input type="range" id="vk-artik-sec" min="0" step="1">
+                  <output id="vk-artik-oku" for="vk-artik-sec"></output>
+                  <h5>Ardışık bağımlılık ve değişen varyans</h5>
+                  <p id="vk-dw"></p>
+                  <p id="vk-bp"></p>
+                  <p>Az gözlemde testlerin gücü sınırlıdır. Yüksek p değeri varsayımların sağlandığını kanıtlamaz.</p>
+                  <table>
+                    <caption>Katsayıların standart hataları</caption>
+                    <thead><tr><th scope="col">Terim</th><th scope="col">Klasik</th><th scope="col">HC3</th></tr></thead>
+                    <tbody id="vk-sh"></tbody>
+                  </table>
+                  <p id="vk-sh-not"></p>
+                  <details>
+                    <summary>Artık testleri nasıl okunur?</summary>
+                    <p>Artık, gözlenen Y’den model tahmininin çıkarılmasıyla bulunur. Kaldıraç, gözlemin açıklayıcı değişkenler açısından ne kadar sıra dışı olduğunu ölçer.</p>
+                    <p>Durbin–Watson, ardışık artık farklarının kareleri toplamını artık kareleri toplamına böler. Değer 0 ile 4 arasındadır. 2’ye yakın değerler zayıf, daha düşük değerler pozitif, daha yüksek değerler negatif birinci sıra bağımlılığa işaret edebilir. Dönem atlanırsa hesap yapılmaz.</p>
+                    <p>İki taraflı p değeri, aynı açıklayıcılarla bağımsız, eşit varyanslı normal hata varsayımı altında 1.999 benzetimden hesaplanır. Her turda model yeniden uyarlanır. Sabit tohumla iki kuyruktan küçük olanın düzeltilmiş olasılığı ikiyle çarpılır.</p>
+                    <p>Breusch–Pagan, hata varyansının açıklayıcılarla değişip değişmediğini sınar. Artık kareleri aynı açıklayıcılarla modellenir. Klasik test normal hata varsayar. Koenker sürümü gözlem sayısı ile yardımcı modelin R² çarpımını kullanır. İki p değeri de yaklaşık ki-kare dağılımına dayanır. Ardışık bağımlılık sonuçları bozabilir.</p>
+                    <p>Klasik standart hatalar sabit varyans varsayar. HC3 hesabında her artık, birden o gözlemin kaldıracı çıkarılarak elde edilen değere bölünür. Düzeltme katsayıları değiştirmez.</p>
+                  </details>
                 </div>
                 <details>
                   <summary>Çoklu model nasıl okunur?</summary>
