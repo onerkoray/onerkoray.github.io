@@ -61,12 +61,13 @@ function dagilim({kodlar, satirlar}, ortak) {
 }
 
 // Aynı sıklıktaki Türkiye serilerinde tam eşleşme. Eksik dönemlerin üzerinden fark alınmaz.
-function eslestir(x,y) {
+function eslestir(x,y,gecikme=0) {
+  if (!Number.isInteger(gecikme) || gecikme<0 || gecikme>12) throw Error("Geçersiz gecikme");
   const sirali = d => d.every(([t],i)=>Number.isFinite(sira(t)) && (!i || sira(t)>sira(d[i-1][0])));
   if (!sirali(x) || !sirali(y)) throw Error("Tekrarlı veya sırasız dönem");
-  const ikinci = new Map(y);
-  return x.filter(([t,v])=>Number.isFinite(v) && Number.isFinite(ikinci.get(t)))
-    .map(([t,v])=>[t,v,ikinci.get(t)]);
+  const onceki=new Map(x.map(([t,v])=>[sira(t)+gecikme,v]));
+  return y.filter(([t,v])=>Number.isFinite(v) && Number.isFinite(onceki.get(sira(t))))
+    .map(([t,v])=>[t,onceki.get(sira(t)),v]);
 }
 
 function regresyon(ortak,fark) {
@@ -92,22 +93,75 @@ function regresyon(ortak,fark) {
   return {n,r,r2:r*r,egim,sabit,dizi};
 }
 
+// Student t için iki taraflı %95 kritik değer. t = √ν tan(θ) dönüşümü
+// yoğunluğu cos(θ)^(ν−1) ile orantılı yapar. İntegrali yinelemeyle hesapla.
+function kritik(df) {
+  let alt=0, ust=Math.PI/2;
+  for (let i=0;i<48;i++) {
+    const aci=(alt+ust)/2, s=Math.sin(aci), c=Math.cos(aci);
+    const tek=df%2===1;
+    let alan=tek?aci:s, toplam=tek?Math.PI/2:1, terim=tek?s*c:s*c*c;
+    for (let m=tek?2:3;m<df;m+=2) {
+      alan=(terim+(m-1)*alan)/m;
+      toplam*=(m-1)/m;
+      terim*=c*c;
+    }
+    if (alan/toplam<0.95) alt=aci;
+    else ust=aci;
+  }
+  return Math.sqrt(df)*Math.tan((alt+ust)/2);
+}
+
+// Tarayıcı ile Node'un aşkın fonksiyonlarında son basamaklar değişebilir.
+function sinirlar(a,b) {
+  return [a,b].map(v=>Number(v.toPrecision(12)));
+}
+
+function fisher(r,n) {
+  if (n<4 || Math.abs(r)>=1-Number.EPSILON) return null;
+  const z=Math.atanh(r), pay=1.95996398454/Math.sqrt(n-3);
+  return sinirlar(Math.tanh(z-pay),Math.tanh(z+pay));
+}
+
+function zamanModeli(satirlar,fark,pencere) {
+  if (!Number.isInteger(pencere) || pencere<4 || pencere>120) throw Error("Geçersiz pencere");
+  const d=regresyon(satirlar,fark);
+  if (d.hata) return d;
+  const {n,r,dizi,egim,sabit}=d;
+  const mx=dizi.reduce((s,v)=>s+v[1],0)/n;
+  const xx=dizi.reduce((s,v)=>s+(v[1]-mx)**2,0);
+  const hata=dizi.reduce((s,[,x,y])=>s+(y-sabit-egim*x)**2,0);
+  const pay=kritik(n-2)*Math.sqrt(hata/((n-2)*xx));
+  const hareket=[];
+  for (let j=pencere;j<=n;j++) {
+    const blok=dizi.slice(j-pencere,j);
+    const ilk=blok[0][0], son=blok.at(-1)[0];
+    if (sira(son)-sira(ilk)!==pencere-1) continue;
+    const yerel=regresyon(blok,false);
+    if (!yerel.hata) hareket.push({ilk,son,r:yerel.r,aralik:fisher(yerel.r,pencere)});
+  }
+  return {...d,r95:fisher(r,n),egim95:Math.abs(r)>=1-Number.EPSILON || !pay ? null : sinirlar(egim-pay,egim+pay),hareket};
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = hesapla;
-  Object.assign(hesapla,{eslestir,regresyon});
+  Object.assign(hesapla,{eslestir,regresyon,zamanModeli,kritik});
   hesapla.karsilastir = karsilastir;
   hesapla.dagilim = dagilim;
   if (require.main === module) {
     const veri = JSON.parse(require("node:fs").readFileSync(process.argv[2], "utf8"));
-    if (veri.yontem==="ols-1") {
+    if (["ols-1","ols-2"].includes(veri.yontem)) {
+      const yeni=veri.yontem==="ols-2";
       const [x,y]=veri.cifti;
       const assert=require("node:assert/strict");
       assert.equal(x.siklik,y.siklik);
       assert.notEqual(x.id,y.id);
-      const ortak=eslestir(x.veri,y.veri);
+      if (yeni) assert(Number.isInteger(veri.gecikme));
+      const ortak=eslestir(x.veri,y.veri,yeni?veri.gecikme:0);
       const i=ortak.findIndex(r=>r[0]===veri.ilk), j=ortak.findIndex(r=>r[0]===veri.son);
       assert(i>=0 && j>i && typeof veri.fark==="boolean");
-      const sonuc=regresyon(ortak.slice(i,j+1),veri.fark);
+      const secim=ortak.slice(i,j+1);
+      const sonuc=yeni ? zamanModeli(secim,veri.fark,veri.pencere) : regresyon(secim,veri.fark);
       assert(!sonuc.hata);
       assert.deepEqual(sonuc,veri.sonuc);
       console.log(sonuc);
@@ -463,8 +517,7 @@ if (typeof module !== "undefined" && module.exports) {
     yListe(x);
     if (bul("ayar").hidden) return esle();
     cifti.reverse();
-    ortak=ortak.map(([t,a,b])=>[t,b,a]);
-    ciftGoster();
+    donemSec(true);
   };
   async function esle() {
     sorgu?.abort();
@@ -483,15 +536,13 @@ if (typeof module !== "undefined" && module.exports) {
       }));
       if (sorgu!==istek) return;
       cifti=veriler;
-      ortak=eslestir(cifti[0].veri,cifti[1].veri);
-      if (ortak.length<3) {
-        bul("durum").textContent="Üç ortak dönem bulunamadı. Başka bir gösterge seçin.";
-        return;
-      }
-      for (const m of [bas,son]) m.replaceChildren(...ortak.map(([t],i)=>new Option(t,i)));
-      son.value=ortak.length-1;
+      const ad={aylik:"ay",ceyreklik:"çeyrek",yillik:"yıl",yariyillik:"yarıyıl"}[cifti[0].siklik];
+      lag.replaceChildren(new Option("Aynı dönem",0));
+      for (let i=1;i<=12;i++) lag.add(new Option(i+" "+ad+" önce",i));
+      pencere.replaceChildren(...[4,5,6,8,10,12,16,20,24,36,48,60,120].map(n=>new Option(n+" "+ad,n)));
+      pencere.value=cifti[0].siklik==="aylik"?12:cifti[0].siklik==="ceyreklik"?8:5;
       bul("ayar").hidden=false;
-      ciftGoster();
+      donemSec(false);
     } catch {
       if (sorgu!==istek) return;
       istek.abort();
@@ -500,6 +551,66 @@ if (typeof module !== "undefined" && module.exports) {
       bul("yenile").hidden=false;
     } finally {clearTimeout(sure);}
   }
+  const lag=bul("gecikme"), pencere=bul("pencere");
+  const aralikMetni=a=>a ? "["+sayi(a[0])+"; "+sayi(a[1])+"]" : "hesaplanamadı";
+  function donemSec(koru) {
+    const ilk=koru && bas.selectedOptions[0]?.text, sonT=koru && son.selectedOptions[0]?.text;
+    ortak=eslestir(cifti[0].veri,cifti[1].veri,+lag.value);
+    for (const m of [bas,son]) m.replaceChildren(...ortak.map(([t],i)=>new Option(t,i)));
+    const i=ortak.findIndex(r=>r[0]===ilk), j=ortak.findIndex(r=>r[0]===sonT);
+    bas.value=i>=0 && i<=ortak.length-3 ? i : 0;
+    son.value=j>=+bas.value+2 ? j : ortak.length-1;
+    ciftGoster();
+  }
+  function xTarihi(t) {
+    return cifti[0].veri.find(([d])=>sira(d)===sira(t)-Number(lag.value))[0];
+  }
+  lag.onchange=()=>donemSec(true);
+  pencere.onchange=modelHesapla;
+  function hareketGoster(rows) {
+    const g=bul("hareket"), secici=bul("pencere-sec");
+    bul("akis").hidden=!rows.length;
+    bul("pencere-ozet").textContent=rows.length ?
+      rows.length+" pencere · Kesikli çizgi sıfırı gösterir. Eksik veya sabit pencereler atlanır." :
+      "Bu uzunlukta kesintisiz ve değişken bir pencere yok. Süreyi kısaltın veya tarih aralığını genişletin.";
+    g.replaceChildren();
+    if (!rows.length) return;
+    const ekle=(tag,attr)=>{
+      const el=document.createElementNS(g.namespaceURI,tag);
+      for (const [k,v] of Object.entries(attr)) el.setAttribute(k,v);
+      g.append(el);
+      return el;
+    };
+    const a=sira(rows[0].son), b=sira(rows.at(-1).son);
+    const X=d=>a===b?216:58+316*(sira(d.son)-a)/(b-a), Y=r=>78-62*r;
+    const yazi=(x,y,t)=>{ekle("text",{x,y,fill:"currentColor","font-size":14,"text-anchor":"middle"}).textContent=t;};
+    for(const r of [1,0,-1]) {
+      yazi(23,Y(r)+5,r);
+      ekle("line",{x1:46,x2:387,y1:Y(r),y2:Y(r),stroke:r?"var(--dv-grid)":"currentColor","stroke-dasharray":r?"none":"4 5"});
+    }
+    yazi(X(rows[0]),168,rows[0].son);
+    if (a!==b) yazi(X(rows.at(-1)),168,rows.at(-1).son);
+    const yol=rows.map((d,i)=>(i && sira(d.son)===sira(rows[i-1].son)+1?"L":"M")+X(d)+" "+Y(d.r)).join(" ");
+    ekle("path",{d:yol,fill:"none",stroke:"var(--dv-1)","stroke-width":2});
+    for (const d of rows) ekle("circle",{cx:X(d),cy:Y(d.r),r:rows.length>100?1.6:3,fill:"var(--dv-1)"});
+    const halka=ekle("circle",{r:6,fill:"none",stroke:"currentColor","stroke-width":2});
+    function sec(i) {
+      const d=rows[i];
+      secici.value=i;
+      secici.setAttribute("aria-valuetext",d.ilk+" – "+d.son);
+      halka.setAttribute("cx",X(d));
+      halka.setAttribute("cy",Y(d.r));
+      bul("pencere-oku").textContent=d.ilk+" – "+d.son+" · r = "+sayi(d.r)+" · %95 aralık "+aralikMetni(d.aralik);
+    }
+    secici.disabled=rows.length===1;
+    secici.max=rows.length-1;
+    secici.oninput=()=>sec(+secici.value);
+    g.onclick=e=>{
+      const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(g.getScreenCTM().inverse());
+      sec(rows.reduce((k,d,i)=>Math.abs(X(d)-p.x)<Math.abs(X(rows[k])-p.x)?i:k,0));
+    };
+    sec(rows.length-1);
+  }
   function ciftGoster() {
     for (const [i,k] of ["x","y"].entries()) {
       const a=bul(k+"-kaynak"), s=cifti[i];
@@ -507,25 +618,35 @@ if (typeof module !== "undefined" && module.exports) {
       a.textContent=k.toUpperCase()+" · "+s.kaynak+" · "+s.kaynakKod;
     }
     const siklik={aylik:"Aylık",ceyreklik:"Çeyreklik",yillik:"Yıllık",yariyillik:"Yarıyıllık"};
-    bul("durum").textContent=siklik[cifti[0].siklik]+" · "+ortak.length+" ortak dönem";
+    bul("durum").textContent=siklik[cifti[0].siklik]+" · "+ortak.length+" eşleşen dönem";
     modelHesapla();
   }
   bas.onchange=son.onchange=tip.onchange=modelHesapla;
   function modelHesapla() {
+    bas.disabled=son.disabled=ortak.length<3;
+    bul("eslesme").textContent=+lag.value ? "Y tarihlerini seçin. X için aralık öncesindeki değerler de kullanılabilir." : "X ve Y aynı tarihten alınır.";
+    if (ortak.length<3) {
+      rapor=null;
+      bul("uyum").hidden=true;
+      bul("istatistik").textContent="Üç eşleşmiş dönem bulunamadı. Gecikmeyi veya göstergeyi değiştirin.";
+      return;
+    }
     const i=+bas.value,j=+son.value,fark=tip.value==="fark";
     for (const o of bas.options) o.disabled=+o.value>j-2;
     for (const o of son.options) o.disabled=+o.value<i+2;
-    const d=regresyon(ortak.slice(i,j+1),fark);
+    const d=zamanModeli(ortak.slice(i,j+1),fark,+pencere.value);
     bul("uyum").hidden=!!d.hata;
     rapor=null;
     bul("istatistik").textContent=d.n+" gözlem · "+(d.hata ||
       "Pearson r = "+sayi(d.r)+" · R² = "+sayi(d.r2));
     if (d.hata) return;
-    rapor={yontem:"ols-1",kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
+    bul("guven").textContent="%95 güven aralıkları · Pearson r "+aralikMetni(d.r95)+" · Eğim "+aralikMetni(d.egim95);
+    hareketGoster(d.hareket);
+    rapor={yontem:"ols-2",gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
       ilk:ortak[i][0],son:ortak[j][0],fark,sonuc:d};
     const etiket = s => (fark?"Δ ":"")+s.baslik+" ("+
       (fark && ["yuzde","yuzde-gsyh"].includes(s.birim)?"yüzde puan":birim[s.birim]||s.birim)+")";
-    bul("eksen").textContent="X → "+etiket(cifti[0])+" · Y ↑ "+etiket(cifti[1]);
+    bul("eksen").textContent="X → "+(+lag.value?lag.selectedOptions[0].text+" · ":"")+etiket(cifti[0])+" · Y ↑ "+etiket(cifti[1]);
     bul("denklem").textContent="Tahmini Y = "+sayi(d.sabit)+(d.egim<0?" − ":" + ")+sayi(Math.abs(d.egim))+" × X";
     sacilim(d);
   }
@@ -559,7 +680,7 @@ if (typeof module !== "undefined" && module.exports) {
       slider.setAttribute("aria-valuetext",t);
       halka.setAttribute("cx",X(x));
       halka.setAttribute("cy",Y(y));
-      bul("nokta").textContent=t+" · X "+sayi(x)+" · Y "+sayi(y)+" · Artık "+sayi(y-uyum(x));
+      bul("nokta").textContent=t+" · X "+(+lag.value?"("+xTarihi(t)+") ":"")+sayi(x)+" · Y "+sayi(y)+" · Artık "+sayi(y-uyum(x));
     }
     slider.max=dizi.length-1;
     slider.oninput=()=>sec(+slider.value);

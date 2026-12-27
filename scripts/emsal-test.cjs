@@ -82,6 +82,16 @@ async function emsal(page, dokunmatik) {
   if(dokunmatik) await page.touchscreen.tap(...xy);
   else await page.mouse.click(...xy);
   assert.match(await bul("nokta").innerText(),/^2015 /);
+  await bul("gecikme").selectOption("1");
+  await bul("pencere").selectOption("4");
+  await bul("gozlem").press("Home");
+  assert.match(await bul("nokta").innerText(),/^2011 · X [(]2010[)]/);
+  assert.match(await bul("guven").innerText(),/Pearson r \[.+Eğim \[/);
+  assert.equal(await bul("hareket").locator("circle").count(),8);
+  await bul("pencere-sec").press("Home");
+  assert.match(await bul("pencere-oku").innerText(),/^2011 – 2014/);
+  await bul("pencere-sec").press("End");
+  assert.match(await bul("pencere-oku").innerText(),/^2017 – 2020/);
   assert.ok(await bul("analiz").evaluate(e=>e.scrollWidth<=e.clientWidth),"Analiz taşıyor");
   const dizin = fs.mkdtempSync(path.join(os.tmpdir(),"emsal-"));
   try {
@@ -128,6 +138,14 @@ async function emsal(page, dokunmatik) {
     assert.equal(analiz.fark,true);
     assert.equal(analiz.cifti[0].id,"wb-sl-uem-totl-zs-tur");
     assert.equal(calistir().status,0);
+    assert.equal(analiz.gecikme,1);
+    assert.equal(analiz.pencere,4);
+    assert.equal(analiz.sonuc.hareket.length,7);
+    const aralik=analiz.sonuc.egim95;
+    analiz.sonuc.egim95=null;
+    fs.writeFileSync(veri,JSON.stringify(analiz));
+    assert.match(calistir().stderr,/AssertionError/);
+    analiz.sonuc.egim95=aralik;
     analiz.sonuc.egim+=1;
     fs.writeFileSync(veri,JSON.stringify(analiz));
     assert.match(calistir().stderr,/AssertionError/);

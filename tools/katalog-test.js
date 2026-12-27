@@ -90,3 +90,27 @@ for(const x of veri.seriler) for(const y of veri.seriler) {
   }
 }
 console.log(modeller,"regresyon doğrulandı.");
+
+const {kritik,zamanModeli}=hesapla;
+const yakin=(v,hedef)=>assert.ok(Math.abs(v-hedef)<1e-8);
+yakin(kritik(1),12.706204736);
+yakin(kritik(8),2.306004135);
+yakin(kritik(500),1.964719837);
+for (const [once,sonra] of [["2020","2021"],["2020-12","2021-01"],["2020-Q4","2021-Q1"]]) {
+  assert.deepEqual(eslestir([[once,5]],[[sonra,3]],1),[[sonra,5,3]]);
+}
+assert.deepEqual(eslestir([["2020-02",2]],[["2020-04",3]],1),[]);
+assert.throws(()=>eslestir([],[],-1));
+const seri5=[1,2,3,3,6].map((v,i)=>[String(i+1),i+1,v]);
+const zaman=zamanModeli(seri5,false,4);
+yakin(zaman.r95[0],0.2636683224);
+yakin(zaman.egim95[1],1.90089809);
+assert.equal(zaman.hareket.length,2);
+yakin(zaman.hareket[0].r,0.943879807);
+assert.equal(zamanModeli(seri5.slice(0,3),false,4).r95,null);
+assert.equal(zamanModeli(cift,false,4).hareket.length,0);
+assert.equal(zamanModeli(cift,false,4).egim95,null);
+assert.match(zamanModeli(seri5,true,4).hata,/Sabit/);
+assert.equal(zamanModeli(seri5.map(([t,x,y])=>[t,x*x,y]),true,4).hareket.length,1);
+assert.equal(zamanModeli([...seri5.slice(0,4),["7",7,9]],false,4).hareket.length,1);
+assert.throws(()=>zamanModeli(seri5,false,3));
