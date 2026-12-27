@@ -329,6 +329,57 @@ function tanilar(ortak,hata,olcek,baz,agirlik) {
 
 // Frisch–Waugh–Lovell: her açıklayıcıyı ve Y'yi diğer sütunlardan arındır.
 // Merkezlenmiş birim vektörler ve iki geçişli Gram–Schmidt kullanılır.
+// Sabit terimli ADF(1) ve düzey durağanlığı için KPSS.
+function duraganlik(dizi) {
+  const n=dizi.length;
+  if(dizi.some(([t],i)=>i && sira(t)-sira(dizi[i-1][0])!==1)) return {n,hata:"Dönemler kesintili. Boşluk içermeyen bir aralık seçin."};
+  if(n<10) return {n,hata:"En az 10 ortak dönem gerekli. Aralığı genişletin."};
+  const m=n-2, kritik=-2.86154-2.8903/m-4.234/m**2-40.040/m**3;
+  const bant=Math.floor(4*(n/100)**(2/9));
+  const carp=(x,y)=>x.reduce((s,v,i)=>s+v*y[i],0);
+  function merkez(x) {
+    const ort=x.reduce((s,v)=>s+v,0)/x.length;
+    return x.map(v=>v-ort);
+  }
+  function test(_,j) {
+    const v=dizi.map(r=>r[j+1]-dizi[0][j+1]);
+    const boy=Math.max(...v.map(Math.abs));
+    if(!boy) return {adf:null,kpss:null,durum:"Tanımsız"};
+    const e=merkez(v.map(x=>x/boy));
+    let uzun=carp(e,e), birikim=0, toplam=0;
+    for(const x of e) {
+      birikim+=x;
+      toplam+=birikim**2;
+    }
+    for(let l=1;l<=bant;l++) uzun+=2*(1-l/(bant+1))*carp(e.slice(l),e);
+    const kpss=uzun>0?toplam/(n*uzun):null;
+    // Gecikmeli farkı hem düzeyden hem bağımlı değişkenden ayır.
+    const d=e.slice(1).map((x,i)=>x-e[i]);
+    const z=merkez(d.slice(0,-1)), zz=carp(z,z);
+    let adf=null;
+    if(zz>1e-22) {
+      const ayir=a=>{
+        const b=carp(a,z)/zz;
+        return a.map((x,i)=>x-b*z[i]);
+      };
+      const x=ayir(merkez(e.slice(1,-1))), y=ayir(merkez(d.slice(1)));
+      const xx=carp(x,x);
+      if(xx>1e-22) {
+        const b=carp(x,y)/xx, u=y.map((a,i)=>a-b*x[i]), ss=carp(u,u);
+        if(ss>1e-22) adf=b*Math.sqrt(xx*(m-3)/ss);
+      }
+    }
+    const durum=adf===null || kpss===null?"Tanımsız":
+      adf<kritik && kpss<=.463?"Durağanlık destekleniyor":
+      adf>=kritik && kpss>.463?"Durağanlık aleyhine":
+      adf<kritik?"Çelişkili":"Belirsiz";
+    return {adf,kpss,durum};
+  }
+  const seriler=dizi[0].slice(1).map(test);
+  const risk=s=>s.durum==="Durağanlık aleyhine";
+  return {n,kritik,bant,seriler,risk:risk(seriler[1]) && seriler.some((s,i)=>i!==1 && risk(s))};
+}
+
 function coklu(dizi,kontroller,gecikme,fark) {
   if (!kontroller.length || kontroller.length>3) throw Error("Kontrol sayısı geçersiz");
   const seriler=kontroller.map(s=>new Map(s.veri.map(([t,v])=>[sira(t)+gecikme,v])));
@@ -390,18 +441,18 @@ function coklu(dizi,kontroller,gecikme,fark) {
   const basit=regresyon(ortak.map(r=>r.slice(0,3)),false);
   const w0=y.map((_,i)=>agirlik.reduce((s,w,j)=>s-ort[j+1]*w[i],1/n));
   const tani=tanilar(ortak,hata,olcek[0],taban,[w0,...agirlik]);
-  return {n,donemler:ortak.map(r=>r[0]),sabit,katsayilar,r2,tani,duzeltilmis:1-(1-r2)*(n-1)/(n-p-1),
+  return {n,duraganlik:duraganlik(ortak),donemler:ortak.map(r=>r[0]),sabit,katsayilar,r2,tani,duzeltilmis:1-(1-r2)*(n-1)/(n-p-1),
     basit:{egim:basit.egim,r:basit.r,r2:basit.r2}};
 }
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = hesapla;
-  Object.assign(hesapla,{eslestir,regresyon,zamanModeli,kritik,saglam,coklu,kiKare});
+  Object.assign(hesapla,{eslestir,regresyon,zamanModeli,kritik,saglam,coklu,kiKare,duraganlik});
   hesapla.karsilastir = karsilastir;
   hesapla.dagilim = dagilim;
   if (require.main === module) {
     const veri = JSON.parse(require("node:fs").readFileSync(process.argv[2], "utf8"));
-    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6"].includes(veri.yontem)) {
+    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7"].includes(veri.yontem)) {
       const yeni=veri.yontem!=="ols-1";
       const [x,y]=veri.cifti;
       const assert=require("node:assert/strict");
@@ -415,7 +466,9 @@ if (typeof module !== "undefined" && module.exports) {
       const sonuc=yeni ? zamanModeli(secim,veri.fark,veri.pencere) : regresyon(secim,veri.fark);
       assert(!sonuc.hata);
       if (veri.yontem.startsWith("iliski-")) sonuc.saglam=saglam(sonuc.dizi,veri.esik);
-      if (["iliski-4","iliski-5","iliski-6"].includes(veri.yontem)) {
+      const son=veri.yontem==="iliski-7";
+      if(son) sonuc.duraganlik=duraganlik(sonuc.dizi);
+      if (["iliski-4","iliski-5","iliski-6"].includes(veri.yontem) || (son && veri.kontroller)) {
         const tum=[x,y,...veri.kontroller];
         assert.equal(new Set(tum.map(s=>s.id)).size,tum.length);
         assert(tum.every(s=>s.siklik===x.siklik));
@@ -426,7 +479,8 @@ if (typeof module !== "undefined" && module.exports) {
           delete sonuc.coklu.tani.hac;
           delete sonuc.coklu.tani.etki;
         }
-        if (veri.yontem==="iliski-6") {
+        if(!son) delete sonuc.coklu.duraganlik;
+        if (son || veri.yontem==="iliski-6") {
           const {hac}=sonuc.coklu.tani;
           if (hac) {
             assert(Number.isInteger(veri.hacBant) && veri.hacBant>=0 && veri.hacBant<hac.bantlar.length);
@@ -932,7 +986,8 @@ if (typeof module !== "undefined" && module.exports) {
     bul("duyar").textContent=t ? "İşaretli dönemler çıkarılsaydı "+t.n+" gözlem kalırdı. Pearson r = "+
       sayi(t.r)+" · En küçük kareler eğimi = "+sayi(t.egim)+"." :
       "İşaretli dönemler olmadan yeniden hesaplamak için yeterli değişken gözlem yok.";
-    rapor={yontem:"iliski-3",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
+    d.duraganlik=duraganlik(d.dizi);
+    rapor={yontem:"iliski-7",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
       ilk:ortak[i][0],son:ortak[j][0],fark,sonuc:d};
     const etiket = s => (fark?"Δ ":"")+s.baslik+" ("+
       (fark && ["yuzde","yuzde-gsyh"].includes(s.birim)?"yüzde puan":birim[s.birim]||s.birim)+")";
@@ -1026,6 +1081,31 @@ if (typeof module !== "undefined" && module.exports) {
       };
       kutu.append(label,menu);
     }
+  }
+  function duraganlikGoster(d) {
+    const tablo=bul("birim-kok"), not=bul("duraganlik-not");
+    tablo.replaceChildren();
+    tablo.closest("table").hidden=!!d.hata;
+    if(d.hata) {
+      not.textContent="Sahte regresyon riski değerlendirilemedi. "+d.hata;
+      return;
+    }
+    const belirsiz=d.seriler.some(s=>s.durum!=="Durağanlık destekleniyor");
+    not.textContent=(d.risk?"Sahte regresyon riski yüksek. Y ve en az bir açıklayıcı seri için iki test de durağanlık aleyhine. ":
+      belirsiz?"Durağanlık tüm serilerde desteklenmiyor. Yüksek R² tek başına güvenilir bir ilişki göstermez. ":
+      "Her iki test de tüm serilerde durağanlığı destekliyor. Bu sonuç nedensellik göstermez. ")+
+      (belirsiz && !rapor.fark?"İlk farklarla karşılaştırın. ":"")+
+      (rapor.fark?"İlk farklar":"Düzeyler")+" · "+d.n+" ortak dönem · ADF sınırı "+sayi(d.kritik)+" · KPSS bandı "+d.bant+"."+
+      (d.n<30?" Kısa örneklemde sonuçlar yalnızca ön inceleme içindir.":"");
+    tablo.replaceChildren(...d.seriler.map((s,i)=>{
+      const tr=document.createElement("tr"), th=document.createElement("th");
+      th.scope="row";
+      th.textContent=i===0?"X":i===1?"Y":"K"+(i-1);
+      tr.append(th);
+      for(const v of [s.adf,s.kpss]) tr.insertCell().textContent=v===null?"—":sayi(+v.toPrecision(4));
+      tr.insertCell().textContent=s.durum;
+      return tr;
+    }));
   }
   function hacGoster({hac,kesinti}) {
     const sec=bul("hac"), once=sec.value;
@@ -1238,7 +1318,7 @@ if (typeof module !== "undefined" && module.exports) {
     ekIstek?.abort();
     bul("coklu").hidden=bul("model-tekrar").hidden=true;
     if (!rapor) return;
-    rapor.yontem="iliski-3";
+    duraganlikGoster(rapor.sonuc.duraganlik);
     delete rapor.kontroller;
     delete rapor.hacBant;
     delete rapor.hacHatalar;
@@ -1268,7 +1348,7 @@ if (typeof module !== "undefined" && module.exports) {
       }
       durum.textContent+=m.donemler[0]+" – "+m.donemler.at(-1);
       karsilastirma(m,kontroller);
-      rapor.yontem="iliski-6";
+      duraganlikGoster(m.duraganlik);
       rapor.kontroller=kontroller;
       rapor.sonuc.coklu=m;
       indirBtn.textContent="İki modeli indir (JSON)";

@@ -110,6 +110,9 @@ async function emsal(page, dokunmatik) {
   assert.match(await bul("pencere-oku").innerText(),/^2011 – 2014/);
   await bul("pencere-sec").press("End");
   assert.match(await bul("pencere-oku").innerText(),/^2017 – 2020/);
+  const testler=bul("birim-kok").locator("tr");
+  assert.equal(await testler.count(),2);
+  assert.match(await bul("duraganlik-not").innerText(),/10 ortak dönem/);
   const fiyat="wb-fp-cpi-totl-zg-tur", gelir="wb-ny-gdp-pcap-cd-tur";
   await bul("kontrol-0").selectOption(fiyat);
   await bul("coklu").waitFor();
@@ -125,6 +128,8 @@ async function emsal(page, dokunmatik) {
   await bul("coklu").waitFor();
   assert.match(await bul("dw").innerText(),/Durbin–Watson d =/);
   assert.match(await bul("bp").innerText(),/Koenker LM =/);
+  assert.equal(await testler.count(),4);
+  assert.match(await testler.last().innerText(),/K2/);
   assert.equal(await bul("sh").locator("tr").count(),4);
   const hucre=bul("sh").locator("tr").first().locator("td").last();
   const otomatik=await hucre.innerText();
@@ -208,6 +213,13 @@ async function emsal(page, dokunmatik) {
     assert.equal(analiz.hacBant,1);
     assert.deepEqual(analiz.hacHatalar,tani.hac.bantlar[1]);
     assert.equal(tani.etki.length,coklu.n);
+    assert.equal(analiz.yontem,"iliski-7");
+    assert.equal(coklu.duraganlik.seriler.length,4);
+    coklu.duraganlik.risk=!coklu.duraganlik.risk;
+    fs.writeFileSync(veri,JSON.stringify(analiz));
+    assert.match(calistir().stderr,/AssertionError/);
+    delete coklu.duraganlik;
+    delete analiz.sonuc.duraganlik;
     delete coklu.tani;
     fs.writeFileSync(veri,JSON.stringify(analiz));
     assert.match(calistir().stderr,/AssertionError/);
@@ -222,6 +234,8 @@ async function emsal(page, dokunmatik) {
     assert.equal(calistir().status,0);
     analiz.yontem="iliski-6";
     coklu.tani=tani;
+    fs.writeFileSync(veri,JSON.stringify(analiz));
+    assert.equal(calistir().status,0);
     const vif=coklu.katsayilar[0].vif;
     coklu.katsayilar[0].vif=0;
     fs.writeFileSync(veri,JSON.stringify(analiz));
