@@ -86,6 +86,10 @@ for(const x of veri.seriler) for(const y of veri.seriler) {
     assert.ok(m.r2>=0 && m.r2<=1 && Number.isFinite(m.egim));
     const ters=regresyon(ortak.map(([t,a,b])=>[t,b,a]),fark);
     assert.ok(Math.abs(m.egim*ters.egim-m.r2)<1e-10);
+    const s=hesapla.saglam(m.dizi,1.5);
+    assert.ok(Math.abs(s.spearman)<=1 && Math.abs(s.kendall)<=1);
+    assert.ok(Number.isFinite(s.egim) && Number.isFinite(s.sabit));
+    assert.ok(s.aykiri.every(a=>a.artik<s.alt || a.artik>s.ust));
     modeller++;
   }
 }
@@ -114,3 +118,21 @@ assert.match(zamanModeli(seri5,true,4).hata,/Sabit/);
 assert.equal(zamanModeli(seri5.map(([t,x,y])=>[t,x*x,y]),true,4).hareket.length,1);
 assert.equal(zamanModeli([...seri5.slice(0,4),["7",7,9]],false,4).hareket.length,1);
 assert.throws(()=>zamanModeli(seri5,false,3));
+
+const bag=hesapla.saglam([["a",1,1],["b",1,2],["c",2,2],["d",3,3]],1.5);
+yakin(bag.spearman,5/6);
+yakin(bag.kendall,4/5);
+yakin(bag.egim,1);
+const tersBag=hesapla.saglam([["a",1,3],["b",1,3],["c",2,1]],3);
+assert.equal(tersBag.kendall,-1);
+assert.equal(tersBag.spearman,-1);
+const uc=Array.from({length:9},(_,i)=>[String(i),i,i===8?100:2*i+1]);
+const direnc=hesapla.saglam(uc,1.5);
+assert.deepEqual(direnc.aykiri,[{donem:"8",artik:83}]);
+assert.equal(direnc.egim,2);
+assert.equal(direnc.sabit,1);
+assert.equal(direnc.duyarlilik.egim,2);
+assert.equal(direnc.duyarlilik.n,8);
+assert.equal(uc.length,9);
+assert.throws(()=>hesapla.saglam(uc,0));
+assert.throws(()=>hesapla.saglam(uc.map(([t,x])=>[t,x,1]),3));
