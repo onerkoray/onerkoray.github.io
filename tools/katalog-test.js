@@ -34,7 +34,13 @@ for (const s of veri.seriler) {
   assert.equal(d.satirlar.at(-1)[0],s.son.donem);
   if (d.satirlar.length>1) {
     const sonuc = karsilastir(d);
-    if (sonuc) assert.equal(sonuc.dizi.length,d.satirlar.length);
+    if (sonuc) {
+      assert.equal(sonuc.dizi.length,d.satirlar.length);
+      const {alt,medyan,ust,ulkeler} = hesapla.dagilim(d,sonuc.ortak);
+      assert.ok(alt<=medyan && medyan<=ust);
+      assert.equal(ulkeler.length,sonuc.ortak.length+1);
+      assert.equal(ulkeler.find(x=>x.kod==="TUR").delta,sonuc.degisim[0]);
+    }
   }
   for (const u of s.son.ulkeler) {
     if (!toplamlar.includes(u.kod)) assert.equal(d.satirlar.at(-1)[u.kod==="TUR"?1:d.kodlar.indexOf(u.kod)+2],u.deger);
@@ -51,6 +57,11 @@ const k = karsilastir(kesit);
 assert.deepEqual(k.ortak,["A","B","C"]);
 assert.equal(k.dizi[1][2],null);
 assert.equal(k.degisim[3],-1);
+const dag = hesapla.dagilim(kesit,k.ortak);
+assert.deepEqual([dag.alt,dag.medyan,dag.ust],[4,4,6]);
+assert.deepEqual(dag.ulkeler.map(x=>x.kod),["A","B","C","TUR"]);
+const iki = hesapla.dagilim(kesit,["A","B"]);
+assert.deepEqual([iki.alt,iki.medyan,iki.ust],[5,6,7]);
 assert.equal(karsilastir({...kesit,haric:"C"}).dizi[0][2],1);
 assert.equal(karsilastir({...kesit,haric:"C",satirlar:kesit.satirlar.slice(0,2)}),null);
 console.log(adet,"dönem doğrulandı.");
