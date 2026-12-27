@@ -204,3 +204,20 @@ tani.etki.forEach(({degisim},i)=>{
   beta(kalan).forEach((v,j)=>yakin(v,tum[j]+degisim[j]));
 });
 console.log("HAC, Cook ve tek gözlem çıkarma doğrulandı.");
+
+const duraDizi=v=>v.map((x,i)=>[String(1950+i),x,x*2+7]);
+const kisa=duraDizi([1,3,2,7,4,2,1,4,2,3]);
+const ikiTest=hesapla.duraganlik(kisa);
+yakin(ikiTest.seriler[0].adf,-1.9837051728);
+yakin(ikiTest.seriler[1].kpss,.10774292915);
+assert.equal(ikiTest.risk,false);
+assert.equal(ikiTest.seriler[0].durum,"Belirsiz");
+const egilim=duraDizi(Array.from({length:50},(_,i)=>i+(i*17)%7));
+const uyari=hesapla.duraganlik(egilim);
+yakin(uyari.seriler[1].adf,-.80457778016);
+yakin(uyari.seriler[0].kpss,1.34955705947);
+assert.equal(uyari.risk,true);
+assert.equal(hesapla.duraganlik(egilim.map(([t,x])=>[t,x,2])).seriler[1].adf,null);
+assert.match(hesapla.duraganlik(egilim.filter((_,i)=>i!==5)).hata,/kesintili/);
+assert.match(hesapla.duraganlik(kisa.slice(1)).hata,/10/);
+console.log("ADF, KPSS ve sahte regresyon uyarısı doğrulandı.");

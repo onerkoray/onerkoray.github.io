@@ -817,7 +817,7 @@
             <ol id="vk-grafik" aria-label="Seçilen ülkelerin değerleri"></ol>
             <p id="vk-alt"></p><p id="vk-eksik"></p>
             <button id="vk-indir" type="button" class="btn">Veri ve sonucu indir (JSON)</button>
-            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=8266e493" download>Hesap kodunu indir</a></p>
+            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=fbbaf29f" download>Hesap kodunu indir</a></p>
           </div>
           <details><summary>Yöntem ve yeniden üretim</summary>
             <p>İlk tabloda göstergenin son ortak dönemi kullanılır. Dönem karşılaştırması açıkken indirme ayrıca seçilen aralığı ve ortak ülke grubunu, ülke değişimlerini ve çeyrekleri içerir. Türkiye, ülke grupları ve eksik gözlemler emsal hesabının dışındadır. Her ülkenin ağırlığı eşittir. Medyan sıralı dizinin ortası, çift sayıda gözlemde ortadaki iki değerin ortalamasıdır. En az iki emsal kalmalıdır.</p>
@@ -859,6 +859,19 @@
                   <option value="sen">Theil–Sen · düz</option>
                 </select>
                 <p id="vk-eksen"></p>
+                <h4>Durağanlık ve sahte regresyon</h4>
+                <p id="vk-duraganlik-not" role="status"></p>
+                <table>
+                  <caption>Modeldeki seriler · %5 anlamlılık düzeyi</caption>
+                  <thead><tr><th scope="col">Seri</th><th scope="col">ADF</th><th scope="col">KPSS</th><th scope="col">Yorum</th></tr></thead>
+                  <tbody id="vk-birim-kok"></tbody>
+                </table>
+                <details>
+                  <summary>İki test nasıl birlikte okunur?</summary>
+                  <p>ADF istatistiği MacKinnon (2010) sınırının altındaysa birim kök hipotezi reddedilir. KPSS 0,463’ü aşarsa sabit ortalama etrafında durağanlık reddedilir. İkisi de reddedilirse sonuç çelişkili, hiçbiri reddedilmezse belirsizdir. Çizgi, istatistiğin hesaplanamadığını gösterir.</p>
+                  <p>İki test de sabit terimli ve trendsizdir. ADF bir gecikmeli fark içerir. KPSS için Bartlett bandı 4 × (n / 100)^(2/9) değerinin aşağı yuvarlanmasıyla bulunur. K1–K3 seçilen kontrollerdir. Tüm seriler modeldeki gecikme, dönüşüm ve ortak dönemlerle sınanır.</p>
+                  <p>Birlikte yükselen iki seri ilişkisiz olsa da yüksek R² verebilir. Uyarı bir ön taramadır. Eşbütünleşme, deterministik trend ve yapısal kırılmalar ayrıca incelenmelidir.</p>
+                </details>
                 <svg id="vk-sacilim" width="100%" viewBox="0 0 420 248" role="img" aria-labelledby="vk-eksen vk-istatistik"></svg>
                 <label for="vk-gozlem">Noktaya dokunun veya dönemi sürgüyle seçin</label>
                 <input id="vk-gozlem" type="range" min="0" step="1">
@@ -964,7 +977,7 @@
                   <p>VIF = 1 / (1 − R²). Bu R², ilgili açıklayıcının diğer açıklayıcılarla kurulan modeline aittir. VIF 1 ise doğrusal örtüşme yoktur. Yüksek değerler eğim tahminlerinin belirsizliğini artırabilir. Göstergeler otomatik çıkarılmaz. İlişki nedensellik göstermez.</p>
                 </details>
                 <button type="button" class="btn" id="vk-model-indir">Analizi indir (JSON)</button>
-                <a href="katalog.js?v=8266e493" download>Hesap kodu</a>
+                <a href="katalog.js?v=fbbaf29f" download>Hesap kodu</a>
               </div>
               <p><a id="vk-x-kaynak">X kaynağı</a> · <a id="vk-y-kaynak">Y kaynağı</a></p>
             </div>
@@ -1091,7 +1104,7 @@
       </ul>
     </div>
   </footer>
-<script src="katalog.js?v=8266e493" defer></script>
+<script src="katalog.js?v=fbbaf29f" defer></script>
 <script src="yontem.js?v=56a53e84" defer></script>
 <script src="../script.js?v=7899f926" defer></script>
 </body>
