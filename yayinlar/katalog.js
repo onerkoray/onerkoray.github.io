@@ -260,6 +260,43 @@ function dwOlasilik(dw,n,baz) {
   return Math.min(1,(1+Math.min(sol,sag))/1000);
 }
 
+// w, (X'X)⁻¹X' matrisinin bir satırı. Bartlett ağırlıklarıyla
+// her bant için köşegen varyansı aynı gecikmeli çarpımlardan üret.
+function neweyWest(e,agirlik,df) {
+  const n=e.length, ust=Math.min(n-1,24);
+  const bantlar=Array.from({length:ust+1},()=>[]);
+  for (const w of agirlik) {
+    const z=w.map((v,i)=>v*e[i]);
+    const sifir=z.reduce((s,v)=>s+v*v,0);
+    let toplam=0, agirlikli=0;
+    for (let l=0;l<=ust;l++) {
+      if (l>0) {
+        let c=0;
+        for (let i=l;i<n;i++) c+=z[i]*z[i-l];
+        toplam+=c;
+        agirlikli+=l*c;
+      }
+      const varyans=sifir+2*(toplam-agirlikli/(l+1));
+      bantlar[l].push(Math.sqrt(Math.max(0,varyans)*n/df));
+    }
+  }
+  return {otomatik:Math.min(ust,Math.floor(4*(n/100)**(2/9))),bantlar};
+}
+
+function etkiler(e,h,agirlik,mse) {
+  const k=agirlik.length;
+  return e.map((v,i)=>{
+    const kalan=1-h[i];
+    if (kalan<=1e-10 || !mse) return null;
+    const silme=v/kalan;
+    return {
+      cook:silme**2*h[i]/(k*mse),
+      standart:v/Math.sqrt(mse*kalan),
+      degisim:agirlik.map(w=>-w[i]*silme)
+    };
+  });
+}
+
 function tanilar(ortak,hata,olcek,baz,agirlik) {
   const n=hata.length, p=baz.length, df=n-p-1;
   const kareler=v=>v.reduce((s,x)=>s+x*x,0);
@@ -285,7 +322,9 @@ function tanilar(ortak,hata,olcek,baz,agirlik) {
     const olasilik=x=>Number(kiKare(x,p).toPrecision(12));
     bp={lm,p:olasilik(lm),koenker,koenkerP:olasilik(koenker),df:p};
   }
-  return {df,tam,kesinti,gozlemler,hatalar,dw,dwP,bp};
+  const hac=tam || kesinti ? null : neweyWest(e,agirlik,df);
+  const etki=etkiler(e,h,agirlik,sse/df);
+  return {df,tam,kesinti,gozlemler,hatalar,dw,dwP,bp,hac,etki};
 }
 
 // Frisch–Waugh–Lovell: her açıklayıcıyı ve Y'yi diğer sütunlardan arındır.
@@ -362,7 +401,7 @@ if (typeof module !== "undefined" && module.exports) {
   hesapla.dagilim = dagilim;
   if (require.main === module) {
     const veri = JSON.parse(require("node:fs").readFileSync(process.argv[2], "utf8"));
-    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5"].includes(veri.yontem)) {
+    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6"].includes(veri.yontem)) {
       const yeni=veri.yontem!=="ols-1";
       const [x,y]=veri.cifti;
       const assert=require("node:assert/strict");
@@ -376,13 +415,24 @@ if (typeof module !== "undefined" && module.exports) {
       const sonuc=yeni ? zamanModeli(secim,veri.fark,veri.pencere) : regresyon(secim,veri.fark);
       assert(!sonuc.hata);
       if (veri.yontem.startsWith("iliski-")) sonuc.saglam=saglam(sonuc.dizi,veri.esik);
-      if (["iliski-4","iliski-5"].includes(veri.yontem)) {
+      if (["iliski-4","iliski-5","iliski-6"].includes(veri.yontem)) {
         const tum=[x,y,...veri.kontroller];
         assert.equal(new Set(tum.map(s=>s.id)).size,tum.length);
         assert(tum.every(s=>s.siklik===x.siklik));
         sonuc.coklu=coklu(sonuc.dizi,veri.kontroller,veri.gecikme,veri.fark);
         assert(!sonuc.coklu.hata);
         if (veri.yontem==="iliski-4") delete sonuc.coklu.tani;
+        if (veri.yontem==="iliski-5") {
+          delete sonuc.coklu.tani.hac;
+          delete sonuc.coklu.tani.etki;
+        }
+        if (veri.yontem==="iliski-6") {
+          const {hac}=sonuc.coklu.tani;
+          if (hac) {
+            assert(Number.isInteger(veri.hacBant) && veri.hacBant>=0 && veri.hacBant<hac.bantlar.length);
+            assert.deepEqual(hac.bantlar[veri.hacBant],veri.hacHatalar);
+          } else assert(veri.hacBant===null && veri.hacHatalar===null);
+        }
       }
       assert.deepEqual(sonuc,veri.sonuc);
       console.log(sonuc);
@@ -977,6 +1027,86 @@ if (typeof module !== "undefined" && module.exports) {
       kutu.append(label,menu);
     }
   }
+  function hacGoster({hac,kesinti}) {
+    const sec=bul("hac"), once=sec.value;
+    sec.disabled=!hac;
+    sec.replaceChildren(new Option(hac?"Otomatik · "+hac.otomatik:"Hesaplanamadı","auto"));
+    if(hac) {
+      hac.bantlar.forEach((_,i)=>sec.add(new Option(String(i),String(i))));
+      if(once && hac.bantlar[once]) sec.value=once;
+    }
+    sec.onchange=()=>{
+      const l=hac?(sec.value==="auto"?hac.otomatik:+sec.value):null;
+      rapor.hacBant=l;
+      rapor.hacHatalar=hac?hac.bantlar[l]:null;
+      Array.from(bul("sh").rows).forEach((tr,i)=>{
+        tr.cells[3].textContent=hac?sayi(rapor.hacHatalar[i]):"—";
+      });
+      bul("hac-not").textContent=hac?
+        "HAC · "+l+" gecikme. "+(l?"Bartlett ağırlıklarıyla değişen varyans ve seri bağımlılığı hesaba katılır.":"Sıfır gecikme HC1’e eşdeğerdir.")+" Katsayılar değişmez.":
+        kesinti?"HAC için kesintisiz dönemler seçin.":"Tam uyumda HAC gösterilmez.";
+    };
+    sec.onchange();
+  }
+  function etkiGoster(m,secici) {
+    const {gozlemler:r,etki}=m.tani, esik=4/m.n;
+    const g=bul("cook"), liste=bul("etki-sec");
+    const d=i=>etki[i]?.cook??-1;
+    const sirali=r.map((_,i)=>i).sort((a,b)=>d(b)-d(a));
+    const say=sirali.filter(i=>d(i)>esik).length;
+    const yok=d(sirali[0])<0;
+    bul("etki-panel").hidden=yok;
+    bul("cook-ozet").textContent=yok?"Bu modelde Cook uzaklığı tanımsız.":
+      say+" gözlem inceleme eşiğini ("+sayi(esik)+") aşıyor. En yüksek değer "+r[sirali[0]][0]+" döneminde.";
+    g.replaceChildren();
+    liste.replaceChildren();
+    if(yok) return ()=>{};
+    secici.value=sirali[0];
+    for(const i of sirali) liste.add(new Option(r[i][0]+" · "+(etki[i]?sayi(d(i)):"Tanımsız"),String(i)));
+    const bas=sira(r[0][0]), ust=Math.max(esik,d(sirali[0]));
+    const x=i=>76+300*(sira(r[i][0])-bas)/(sira(r.at(-1)[0])-bas);
+    const y=v=>131-107*v/ust;
+    function ekle(tag,attrs) {
+      const el=document.createElementNS(g.namespaceURI,tag);
+      for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+      g.append(el);
+      return el;
+    }
+    for(const v of [0,ust]) ekle("text",{x:68,y:y(v)+5,"text-anchor":"end",fill:"currentColor","font-size":13}).textContent=+v.toPrecision(3);
+    for(const i of [0,r.length-1]) ekle("text",{x:x(i),y:154,"text-anchor":"middle",fill:"currentColor","font-size":14}).textContent=r[i][0];
+    ekle("path",{d:"M76 131H376",stroke:"currentColor",opacity:.4});
+    etki.forEach((a,i)=>{
+      if(!a) return;
+      const renk=a.cook>esik?"currentColor":"var(--accent, #5685c2)";
+      ekle("line",{x1:x(i),x2:x(i),y1:131,y2:y(a.cook),stroke:renk,"stroke-width":2});
+      ekle("circle",{cx:x(i),cy:y(a.cook),r:3,fill:renk});
+    });
+    ekle("path",{d:"M76 "+y(esik)+"H376",stroke:"currentColor","stroke-dasharray":"4 4"});
+    const halka=ekle("circle",{r:7,fill:"none",stroke:"currentColor","stroke-width":2});
+    liste.onchange=()=>{secici.value=liste.value;secici.oninput();};
+    g.onclick=e=>{
+      const px=new DOMPoint(e.clientX,e.clientY).matrixTransform(g.getScreenCTM().inverse()).x;
+      liste.value=sirali.reduce((a,b)=>Math.abs(x(a)-px)<Math.abs(x(b)-px)?a:b);
+      liste.onchange();
+    };
+    const beta=[m.sabit,...m.katsayilar.map(k=>k.egim)];
+    return i=>{
+      liste.value=i;
+      const a=etki[i];
+      halka.setAttribute("cx",x(i));
+      halka.setAttribute("cy",a?y(a.cook):-20);
+      bul("etki-oku").textContent=r[i][0]+(a?" · Cook D "+sayi(a.cook)+" · Standartlaştırılmış artık "+sayi(a.standart)+
+        " · Kaldıraç "+sayi(r[i][3])+(a.cook>esik?" · Eşik üzerinde.":" · Eşik aşılmadı."):" · Kaldıraç 1’e çok yakın. Gözlem çıkarıldığında model tekil.");
+      bul("silme").replaceChildren(...beta.map((b,j)=>{
+        const tr=document.createElement("tr"), th=document.createElement("th");
+        th.scope="row";
+        th.textContent=bul("sh").rows[j].cells[0].textContent;
+        tr.append(th);
+        for(const v of [b,a?b+a.degisim[j]:null,a?a.degisim[j]:null]) tr.insertCell().textContent=v===null?"—":sayi(+v.toPrecision(4));
+        return tr;
+      }));
+    };
+  }
   function taniGoster(m) {
     const {df,tam,kesinti,gozlemler,hatalar,dw,dwP,bp}=m.tani;
     const yaz=x=>x===null?"—":sayi(x);
@@ -995,6 +1125,7 @@ if (typeof module !== "undefined" && module.exports) {
       tr.append(th);
       tr.insertCell().textContent=yaz(v.klasik);
       tr.insertCell().textContent=yaz(v.hc3);
+      tr.insertCell();
       return tr;
     }));
     bul("sh-not").textContent="Artık serbestlik derecesi "+df+". "+
@@ -1003,7 +1134,8 @@ if (typeof module !== "undefined" && module.exports) {
       "HC3 değişen varyansa karşı düzeltme yapar. Zaman bağımlılığını gidermez.");
     const g=bul("artik"), mod=bul("artik-tip"), secici=bul("artik-sec");
     secici.max=gozlemler.length-1;
-    secici.value=secici.max;
+    hacGoster(m.tani);
+    const etkiSec=etkiGoster(m,secici);
     function ciz() {
       g.replaceChildren();
       const zaman=mod.value==="zaman";
@@ -1044,6 +1176,7 @@ if (typeof module !== "undefined" && module.exports) {
         secici.setAttribute("aria-valuetext",r[0]);
         halka.setAttribute("cx",X(r));
         halka.setAttribute("cy",Y(r));
+        etkiSec(i);
         bul("artik-oku").textContent=r[0]+" · Gözlem "+sayi(r[1]+r[2])+" · Tahmin "+sayi(r[1])+
           " · Artık "+sayi(r[2])+" · Kaldıraç "+sayi(r[3]);
       }
@@ -1107,6 +1240,8 @@ if (typeof module !== "undefined" && module.exports) {
     if (!rapor) return;
     rapor.yontem="iliski-3";
     delete rapor.kontroller;
+    delete rapor.hacBant;
+    delete rapor.hacHatalar;
     delete rapor.sonuc.coklu;
     indirBtn.disabled=false;
     indirBtn.textContent="İki göstergeli analizi indir (JSON)";
@@ -1133,7 +1268,7 @@ if (typeof module !== "undefined" && module.exports) {
       }
       durum.textContent+=m.donemler[0]+" – "+m.donemler.at(-1);
       karsilastirma(m,kontroller);
-      rapor.yontem="iliski-5";
+      rapor.yontem="iliski-6";
       rapor.kontroller=kontroller;
       rapor.sonuc.coklu=m;
       indirBtn.textContent="İki modeli indir (JSON)";
