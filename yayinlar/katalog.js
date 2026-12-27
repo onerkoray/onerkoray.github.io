@@ -380,6 +380,71 @@ function duraganlik(dizi) {
   return {n,kritik,bant,seriler,risk:risk(seriler[1]) && seriler.some((s,i)=>i!==1 && risk(s))};
 }
 
+// İki aşamada da sütunları diğer açıklayıcılara dikleştir.
+function kisaModel(y,xs) {
+  const carp=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+  const norm=a=>Math.sqrt(carp(a,a));
+  const boy=xs.map(norm);
+  if(boy.some(v=>!v)) return null;
+  const x=xs.map((a,j)=>a.map(v=>v/boy[j]));
+  function ayir(v,baz) {
+    const u=v.slice();
+    for(let tur=0;tur<2;tur++) for(const q of baz) {
+      const b=carp(u,q);
+      for(let i=0;i<u.length;i++) u[i]-=b*q[i];
+    }
+    return u;
+  }
+  const beta=[], olcek=[];
+  for(let j=0;j<x.length;j++) {
+    const baz=[];
+    for(let k=0;k<x.length;k++) if(k!==j) {
+      const u=ayir(x[k],baz), a=norm(u);
+      if(a<1e-9) return null;
+      baz.push(u.map(v=>v/a));
+    }
+    const u=ayir(x[j],baz), a=norm(u);
+    if(a<1e-9) return null;
+    beta.push(carp(u,y)/(a*a*boy[j]));
+    olcek.push(1/(a*boy[j]));
+  }
+  const e=y.map((v,i)=>beta.reduce((s,b,j)=>s-b*xs[j][i],v));
+  const sigma=norm(e)/Math.sqrt(y.length-xs.length);
+  if(sigma<=1e-12*norm(y)) return null;
+  return {beta,sh:olcek.map(v=>v*sigma)};
+}
+
+function ikiliDenge(d,fark) {
+  return esbutunlesme(d.dizi,fark,d.dizi.map(([,x,y])=>y-d.sabit-d.egim*x),d.duraganlik);
+}
+
+function esbutunlesme(dizi,fark,e,d) {
+  if(fark) return {hata:"Eşbütünleşmeyi incelemek için düzeyleri seçin."};
+  if(d.hata) return {hata:d.hata};
+  const n=dizi.length, m=n-1;
+  if(n<20) return {hata:"Ön inceleme için en az 20 kesintisiz ortak dönem seçin."};
+  const y=dizi.map(r=>r[2]), ort=y.reduce((s,v)=>s+v,0)/n;
+  if(e.reduce((s,v)=>s+v*v,0)<=1e-12*y.reduce((s,v)=>s+(v-ort)**2,0))
+    return {hata:"Düzey modeli neredeyse tam uyumlu. Artık testi güvenilir değil."};
+  const delta=v=>v.slice(1).map((a,i)=>a-v[i]);
+  const de=delta(e);
+  const adf=kisaModel(de.slice(1),[e.slice(1,-1),de.slice(0,-1)]);
+  if(!adf) return {hata:"Artıkların gecikmeli modeli hesaplanamadı."};
+  // MacKinnon (2010), tablo II, sabit terimli uzun dönem modeli, %5.
+  const [a,b,c,h]=[
+    [-3.33613,-6.1101,-6.823,0],[-3.74066,-8.5632,-10.852,27.982],
+    [-4.096,-11.2349,-11.175,0],[-4.41519,-14.0405,-12.575,0]
+  ][dizi[0].length-3];
+  const kritik=a+b/m+c/m**2+h/m**3, tau=adf.beta[0]/adf.sh[0];
+  const degisim=dizi.slice(1).map((r,i)=>r.map((v,j)=>j?v-dizi[i][j]:v));
+  const ilk=duraganlik(degisim);
+  const i1=d.seriler.every((s,j)=>s.durum==="Durağanlık aleyhine" &&
+    ilk.seriler[j].durum==="Durağanlık destekleniyor");
+  const dx=[1,...dizi[0].slice(3).map((_,i)=>i+3)].map(j=>degisim.map(r=>r[j]));
+  const ecm=tau<kritik?kisaModel(delta(y),[Array(m).fill(1),e.slice(0,-1),...dx]):null;
+  return {n,tau,kritik,i1,ilk,ecm};
+}
+
 function coklu(dizi,kontroller,gecikme,fark) {
   if (!kontroller.length || kontroller.length>3) throw Error("Kontrol sayısı geçersiz");
   const seriler=kontroller.map(s=>new Map(s.veri.map(([t,v])=>[sira(t)+gecikme,v])));
@@ -441,18 +506,20 @@ function coklu(dizi,kontroller,gecikme,fark) {
   const basit=regresyon(ortak.map(r=>r.slice(0,3)),false);
   const w0=y.map((_,i)=>agirlik.reduce((s,w,j)=>s-ort[j+1]*w[i],1/n));
   const tani=tanilar(ortak,hata,olcek[0],taban,[w0,...agirlik]);
-  return {n,duraganlik:duraganlik(ortak),donemler:ortak.map(r=>r[0]),sabit,katsayilar,r2,tani,duzeltilmis:1-(1-r2)*(n-1)/(n-p-1),
+  const test=duraganlik(ortak);
+  const denge=esbutunlesme(ortak,fark,tani.gozlemler.map(r=>r[2]),test);
+  return {n,duraganlik:test,denge,donemler:ortak.map(r=>r[0]),sabit,katsayilar,r2,tani,duzeltilmis:1-(1-r2)*(n-1)/(n-p-1),
     basit:{egim:basit.egim,r:basit.r,r2:basit.r2}};
 }
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = hesapla;
-  Object.assign(hesapla,{eslestir,regresyon,zamanModeli,kritik,saglam,coklu,kiKare,duraganlik});
+  Object.assign(hesapla,{eslestir,regresyon,zamanModeli,kritik,saglam,coklu,kiKare,duraganlik,esbutunlesme});
   hesapla.karsilastir = karsilastir;
   hesapla.dagilim = dagilim;
   if (require.main === module) {
     const veri = JSON.parse(require("node:fs").readFileSync(process.argv[2], "utf8"));
-    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7"].includes(veri.yontem)) {
+    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7","iliski-8"].includes(veri.yontem)) {
       const yeni=veri.yontem!=="ols-1";
       const [x,y]=veri.cifti;
       const assert=require("node:assert/strict");
@@ -466,8 +533,10 @@ if (typeof module !== "undefined" && module.exports) {
       const sonuc=yeni ? zamanModeli(secim,veri.fark,veri.pencere) : regresyon(secim,veri.fark);
       assert(!sonuc.hata);
       if (veri.yontem.startsWith("iliski-")) sonuc.saglam=saglam(sonuc.dizi,veri.esik);
-      const son=veri.yontem==="iliski-7";
+      const yeniTest=veri.yontem==="iliski-8";
+      const son=yeniTest || veri.yontem==="iliski-7";
       if(son) sonuc.duraganlik=duraganlik(sonuc.dizi);
+      if(yeniTest) sonuc.denge=ikiliDenge(sonuc,veri.fark);
       if (["iliski-4","iliski-5","iliski-6"].includes(veri.yontem) || (son && veri.kontroller)) {
         const tum=[x,y,...veri.kontroller];
         assert.equal(new Set(tum.map(s=>s.id)).size,tum.length);
@@ -480,6 +549,7 @@ if (typeof module !== "undefined" && module.exports) {
           delete sonuc.coklu.tani.etki;
         }
         if(!son) delete sonuc.coklu.duraganlik;
+        if(!yeniTest) delete sonuc.coklu.denge;
         if (son || veri.yontem==="iliski-6") {
           const {hac}=sonuc.coklu.tani;
           if (hac) {
@@ -987,7 +1057,8 @@ if (typeof module !== "undefined" && module.exports) {
       sayi(t.r)+" · En küçük kareler eğimi = "+sayi(t.egim)+"." :
       "İşaretli dönemler olmadan yeniden hesaplamak için yeterli değişken gözlem yok.";
     d.duraganlik=duraganlik(d.dizi);
-    rapor={yontem:"iliski-7",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
+    d.denge=ikiliDenge(d,fark);
+    rapor={yontem:"iliski-8",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
       ilk:ortak[i][0],son:ortak[j][0],fark,sonuc:d};
     const etiket = s => (fark?"Δ ":"")+s.baslik+" ("+
       (fark && ["yuzde","yuzde-gsyh"].includes(s.birim)?"yüzde puan":birim[s.birim]||s.birim)+")";
@@ -1081,6 +1152,39 @@ if (typeof module !== "undefined" && module.exports) {
       };
       kutu.append(label,menu);
     }
+  }
+  function dengeGoster(t) {
+    const tablo=bul("ecm"), not=bul("denge-not"), yorum=bul("ecm-yorum");
+    tablo.replaceChildren();
+    tablo.closest("table").hidden=!t.ecm;
+    yorum.textContent="";
+    if(t.hata) {
+      not.textContent=t.hata;
+      return;
+    }
+    const ret=t.tau<t.kritik;
+    not.textContent=t.n+" dönem · Engle–Granger τ = "+sayi(t.tau)+" · %5 sınırı "+sayi(t.kritik)+". "+
+      (ret?"Eşbütünleşme yokluğu reddedildi. ":"Eşbütünleşme yokluğu reddedilemedi. ECM gösterilmedi. ")+
+      (t.i1?"Düzey ve ilk fark testleri I(1) varsayımını destekliyor.":
+        "I(1) varsayımı tüm seriler için doğrulanamadı. Sonuçlar keşif amaçlıdır.");
+    if(!t.ecm) {
+      if(ret) yorum.textContent="Kısa dönem modeli tekil veya tam uyumlu. Katsayılar gösterilemiyor.";
+      return;
+    }
+    const hiz=t.ecm.beta[1];
+    yorum.textContent=(t.n-1)+" değişim · "+(hiz<0 && hiz>=-1?
+      "Diğer değişimler sabitken önceki sapmanın %"+sayi(-100*hiz)+" kadarı bir dönemde düzeliyor.":
+      hiz< -1 && hiz> -2?"Düzeltme dengeyi aşarak ters yöne geçiyor.":
+      "Düzeltme katsayısı dengeye dönüş aralığının dışında.");
+    tablo.replaceChildren(...t.ecm.beta.map((v,j)=>{
+      const tr=document.createElement("tr"), th=document.createElement("th");
+      th.scope="row";
+      th.textContent=["Sabit","Artık (t−1)","ΔX","ΔK1","ΔK2","ΔK3"][j];
+      tr.append(th);
+      tr.insertCell().textContent=sayi(v);
+      tr.insertCell().textContent=sayi(t.ecm.sh[j]);
+      return tr;
+    }));
   }
   function duraganlikGoster(d) {
     const tablo=bul("birim-kok"), not=bul("duraganlik-not");
@@ -1319,6 +1423,7 @@ if (typeof module !== "undefined" && module.exports) {
     bul("coklu").hidden=bul("model-tekrar").hidden=true;
     if (!rapor) return;
     duraganlikGoster(rapor.sonuc.duraganlik);
+    dengeGoster(rapor.sonuc.denge);
     delete rapor.kontroller;
     delete rapor.hacBant;
     delete rapor.hacHatalar;
@@ -1349,6 +1454,7 @@ if (typeof module !== "undefined" && module.exports) {
       durum.textContent+=m.donemler[0]+" – "+m.donemler.at(-1);
       karsilastirma(m,kontroller);
       duraganlikGoster(m.duraganlik);
+      dengeGoster(m.denge);
       rapor.kontroller=kontroller;
       rapor.sonuc.coklu=m;
       indirBtn.textContent="İki modeli indir (JSON)";
