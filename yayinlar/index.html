@@ -817,15 +817,15 @@
             <ol id="vk-grafik" aria-label="Seçilen ülkelerin değerleri"></ol>
             <p id="vk-alt"></p><p id="vk-eksik"></p>
             <button id="vk-indir" type="button" class="btn">Veri ve sonucu indir (JSON)</button>
-            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=683e0404" download>Hesap kodunu indir</a></p>
+            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=96052304" download>Hesap kodunu indir</a></p>
           </div>
           <details><summary>Yöntem ve yeniden üretim</summary>
             <p>İlk tabloda göstergenin son ortak dönemi kullanılır. Dönem karşılaştırması açıkken indirme ayrıca seçilen aralığı ve ortak ülke grubunu, ülke değişimlerini ve çeyrekleri içerir. Türkiye, ülke grupları ve eksik gözlemler emsal hesabının dışındadır. Her ülkenin ağırlığı eşittir. Medyan sıralı dizinin ortası, çift sayıda gözlemde ortadaki iki değerin ortalamasıdır. En az iki emsal kalmalıdır.</p>
             <p>Fark, Türkiye değerinden emsal medyanının çıkarılmasıyla bulunur. Yüzdelerde fark yüzde puandır. Tabloda en çok üç ondalık gösterilir. Bu kesit ülkeler arasındaki farkın nedenini açıklamaz.</p>
             <p>JSON dosyası kullanılan ülke değerlerini, dönemi, hariç tutulan ülkeyi, lisansı, kaynak dosyanın SHA-256 özetini ve yuvarlanmamış sonuçları içerir. Dosyayı <code>veri.json</code> adıyla hesap kodunun yanına kaydedin. Node.js ile <code>node katalog.js veri.json</code> komutu çevrimdışı tüm hesapları yeniden üretir ve kayıtlı sonuçla uyuşmazsa hata verir. Bu işlem kaynağın doğruluğunu sınamaz.</p>
           </details>
-          <h3 id="iliski">Türkiye’de iki gösterge nasıl birlikte değişiyor?</h3>
-          <p>Örneğin büyümenin yüksek olduğu yıllarda işsizlik nasıl seyrediyor? İki seri seçin. Bir göstergenin diğerinden önce değişip değişmediğini gecikme ekleyerek inceleyin. Aykırı dönemleri inceleyin ve sağlam regresyonla eğimin ne kadar değiştiğine bakın.</p>
+          <h3 id="iliski">Türkiye’de ekonomik göstergeler nasıl birlikte değişiyor?</h3>
+          <p>Örneğin büyümenin yüksek olduğu yıllarda işsizlik nasıl seyrediyor? İki seri seçin. Bir göstergenin diğerinden önce değişip değişmediğini gecikme ekleyerek inceleyin. Aykırı dönemleri inceleyin veya çoklu regresyonda başka göstergeleri kontrol edin.</p>
           <button id="vk-model" class="btn" type="button" aria-controls="vk-analiz" hidden>Korelasyon ve regresyonu incele</button>
           <div id="vk-analiz" hidden>
             <label for="vk-x">X · Açıklayıcı gösterge</label><select id="vk-x"></select>
@@ -890,8 +890,32 @@
                   <input type="range" id="vk-pencere-sec" min="0" step="1">
                   <output id="vk-pencere-oku" for="vk-pencere-sec"></output>
                 </div>
+                <h4 id="coklu-regresyon">Diğer göstergeleri hesaba katınca ilişki değişiyor mu?</h4>
+                <p>Örneğin büyüme ile işsizlik arasındaki ilişkiyi enflasyonu da hesaba katarak inceleyin. X’e aynı sıklıkta en fazla üç gösterge ekleyebilirsiniz. Seçtiğiniz gecikme ve fark ayarı tüm açıklayıcılara uygulanır.</p>
+                <div id="vk-kontroller"></div>
+                <p id="vk-model-durum" role="status"></p>
+                <button type="button" class="btn" id="vk-model-tekrar" hidden>Kontrolleri yeniden yükle</button>
+                <div id="vk-coklu" hidden>
+                  <table>
+                    <caption>Aynı dönemlerde model karşılaştırması</caption>
+                    <thead><tr><th scope="col">Ölçü</th><th scope="col">Yalnız X</th><th scope="col">Çoklu</th></tr></thead>
+                    <tbody id="vk-kiyas"></tbody>
+                  </table>
+                  <p id="vk-uyum-ozet"></p>
+                  <h5>Kısmi korelasyon ve çoklu bağlantı</h5>
+                  <p>Her çubuk, diğer açıklayıcılar sabit tutulduğunda Y ile kalan doğrusal ilişkiyi gösterir. Orta çizgi sıfırdır. Sol uç −1, sağ uç +1’dir.</p>
+                  <div id="vk-etkiler"></div>
+                  <p id="vk-vif"></p>
+                </div>
+                <details>
+                  <summary>Çoklu model nasıl okunur?</summary>
+                  <p>Model, sabit terimli en küçük kareler yöntemiyle yalnızca tüm serilerin bulunduğu dönemlerde kurulur. Üstteki iki göstergeli grafik kendi örneklemini korur. Buradaki basit model çoklu modelle aynı dönemlere indirgenir.</p>
+                  <p>Eğim, diğer açıklayıcılar sabitken ilgili göstergedeki bir birimlik artışla birlikte Y tahmininin ne kadar değiştiğini gösterir. Standartlaştırılmış β her iki değişkeni standart sapma birimleriyle ifade eder. Düzeltilmiş R² ek değişken sayısını hesaba katar ve negatif olabilir.</p>
+                  <p>Kısmi r, Y ve ilgili göstergeyi diğer açıklayıcılarla ayrı ayrı modelledikten sonra kalan artıkların korelasyonudur. Y’nin artık değişkenliği sıfırsa tanımsızdır.</p>
+                  <p>VIF = 1 / (1 − R²). Bu R², ilgili açıklayıcının diğer açıklayıcılarla kurulan modeline aittir. VIF 1 ise doğrusal örtüşme yoktur. Yüksek değerler eğim tahminlerinin belirsizliğini artırabilir. Göstergeler otomatik çıkarılmaz. İlişki nedensellik göstermez.</p>
+                </details>
                 <button type="button" class="btn" id="vk-model-indir">Analizi indir (JSON)</button>
-                <a href="katalog.js?v=683e0404" download>Hesap kodu</a>
+                <a href="katalog.js?v=96052304" download>Hesap kodu</a>
               </div>
               <p><a id="vk-x-kaynak">X kaynağı</a> · <a id="vk-y-kaynak">Y kaynağı</a></p>
             </div>
@@ -905,7 +929,7 @@
               <p>Hareketli r yalnızca kesintisiz, her iki değişkenin de değiştiği pencerelerde hesaplanır. Her pencerenin tarihi son Y gözlemidir. Fark modunda beş değişim için altı ardışık değer gerekir.</p>
               <p>Güven aralıkları yalnızca Pearson r ve en küçük kareler eğimi içindir. İki taraflı %95 güven aralıklarında Pearson r için Fisher z dönüşümü (en az dört çift, iki değişkenli normal dağılım), eğim için Student t (n − 2 serbestlik derecesi, bağımsız, sabit varyanslı normal hatalar) kullanılır. Tam doğrusal uyumda aralık gösterilmez. Aralıklar tek tek hesaplanır, çoklu denemeleri veya örtüşen pencereleri düzeltmez.</p>
               <p>Ortak eğilimler, uç değerler ve dönemler arası bağımlılık yüksek korelasyon üretebilir. Sonuç nedensellik göstermez. Az gözlemle katsayılar kararsız olabilir. Dönemi değiştirip sonuçları karşılaştırın.</p>
-              <p>JSON dosyasını <code>veri.json</code> adıyla hesap kodunun yanına kaydedin. <code>node katalog.js veri.json</code> seçilen iki seriyi çevrimdışı eşleştirir ve katsayıları yeniden hesaplar.</p>
+              <p>JSON dosyasını <code>veri.json</code> adıyla hesap kodunun yanına kaydedin. <code>node katalog.js veri.json</code> seçilen serileri çevrimdışı eşleştirir ve katsayıları yeniden hesaplar.</p>
             </details>
           </div>
           <p><a href="../grafikler/emsaller/">Türkiye ve emsalleri</a> · <a href="https://veri.korayoner.dev/api/v1/karsilastirma.json">Karşılaştırma verisi</a></p>
@@ -1018,7 +1042,7 @@
       </ul>
     </div>
   </footer>
-<script src="katalog.js?v=683e0404" defer></script>
+<script src="katalog.js?v=96052304" defer></script>
 <script src="yontem.js?v=56a53e84" defer></script>
 <script src="../script.js?v=7899f926" defer></script>
 </body>

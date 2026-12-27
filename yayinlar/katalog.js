@@ -198,14 +198,77 @@ function saglam(dizi,esik) {
   return {spearman,kendall,egim,sabit,alt,ust,aykiri,duyarlilik};
 }
 
+// Frisch–Waugh–Lovell: her açıklayıcıyı ve Y'yi diğer sütunlardan arındır.
+// Merkezlenmiş birim vektörler ve iki geçişli Gram–Schmidt kullanılır.
+function coklu(dizi,kontroller,gecikme,fark) {
+  if (!kontroller.length || kontroller.length>3) throw Error("Kontrol sayısı geçersiz");
+  const seriler=kontroller.map(s=>new Map(s.veri.map(([t,v])=>[sira(t)+gecikme,v])));
+  const ortak=[];
+  for (const [t,x,y] of dizi) {
+    const k=sira(t);
+    const degerler=seriler.map(m=>{
+      if (!Number.isFinite(m.get(k))) return null;
+      if (!fark) return m.get(k);
+      return Number.isFinite(m.get(k-1)) ? m.get(k)-m.get(k-1) : null;
+    });
+    if (degerler.every(Number.isFinite)) ortak.push([t,x,y,...degerler]);
+  }
+  const n=ortak.length, p=kontroller.length+1;
+  if (n<=p+1) return {n,hata:"En az "+(p+2)+" ortak gözlem gerekir. Dönemi genişletin veya kontrol sayısını azaltın."};
+  const carp=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+  const norm=a=>Math.sqrt(carp(a,a));
+  const ort=[], olcek=[], sutun=[];
+  for (const k of [2,1,...kontroller.map((_,i)=>i+3)]) {
+    const v=ortak.map(r=>r[k]);
+    if (v.every(x=>x===v[0])) return {n,hata:"Ortak dönemde sabit gösterge var. Dönemi veya göstergeleri değiştirin."};
+    const m=v.reduce((s,x)=>s+x,0)/n;
+    const c=v.map(x=>x-m), boy=norm(c);
+    ort.push(m);
+    olcek.push(boy);
+    sutun.push(c.map(x=>x/boy));
+  }
+  const [y,...xs]=sutun;
+  function artik(v,baz) {
+    const u=v.slice();
+    for (let tur=0;tur<2;tur++) for (const q of baz) {
+      const b=carp(u,q);
+      for (let i=0;i<n;i++) u[i]-=b*q[i];
+    }
+    return u;
+  }
+  const tekil={n,hata:"Açıklayıcılar tam veya tama yakın doğrusal bağlantılı. Katsayılar ve sonlu VIF güvenilir biçimde hesaplanamıyor. Bir göstergeyi çıkarın."};
+  const katsayilar=[];
+  const sinir=v=>Math.max(-1,Math.min(1,v));
+  for (let j=0;j<p;j++) {
+    const baz=[];
+    for (let k=0;k<p;k++) if (k!==j) {
+      const u=artik(xs[k],baz), b=norm(u);
+      if (b<1e-9) return tekil;
+      baz.push(u.map(x=>x/b));
+    }
+    const a=artik(xs[j],baz), b=artik(y,baz);
+    const ax=norm(a), by=norm(b);
+    if (ax<1e-9) return tekil;
+    const beta=carp(a,b)/(ax*ax);
+    katsayilar.push({egim:beta*olcek[0]/olcek[j+1],beta,
+      kismi:by<1e-12 ? null : sinir(carp(a,b)/(ax*by)),vif:Math.max(1,1/(ax*ax))});
+  }
+  const sabit=katsayilar.reduce((s,k,j)=>s-k.egim*ort[j+1],ort[0]);
+  const hata=y.map((v,i)=>katsayilar.reduce((s,k,j)=>s-k.beta*xs[j][i],v));
+  const r2=Math.max(0,1-carp(hata,hata));
+  const basit=regresyon(ortak.map(r=>r.slice(0,3)),false);
+  return {n,donemler:ortak.map(r=>r[0]),sabit,katsayilar,r2,duzeltilmis:1-(1-r2)*(n-1)/(n-p-1),
+    basit:{egim:basit.egim,r:basit.r,r2:basit.r2}};
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = hesapla;
-  Object.assign(hesapla,{eslestir,regresyon,zamanModeli,kritik,saglam});
+  Object.assign(hesapla,{eslestir,regresyon,zamanModeli,kritik,saglam,coklu});
   hesapla.karsilastir = karsilastir;
   hesapla.dagilim = dagilim;
   if (require.main === module) {
     const veri = JSON.parse(require("node:fs").readFileSync(process.argv[2], "utf8"));
-    if (["ols-1","ols-2","iliski-3"].includes(veri.yontem)) {
+    if (["ols-1","ols-2","iliski-3","iliski-4"].includes(veri.yontem)) {
       const yeni=veri.yontem!=="ols-1";
       const [x,y]=veri.cifti;
       const assert=require("node:assert/strict");
@@ -218,7 +281,14 @@ if (typeof module !== "undefined" && module.exports) {
       const secim=ortak.slice(i,j+1);
       const sonuc=yeni ? zamanModeli(secim,veri.fark,veri.pencere) : regresyon(secim,veri.fark);
       assert(!sonuc.hata);
-      if (veri.yontem==="iliski-3") sonuc.saglam=saglam(sonuc.dizi,veri.esik);
+      if (veri.yontem.startsWith("iliski-")) sonuc.saglam=saglam(sonuc.dizi,veri.esik);
+      if (veri.yontem==="iliski-4") {
+        const tum=[x,y,...veri.kontroller];
+        assert.equal(new Set(tum.map(s=>s.id)).size,tum.length);
+        assert(tum.every(s=>s.siklik===x.siklik));
+        sonuc.coklu=coklu(sonuc.dizi,veri.kontroller,veri.gecikme,veri.fark);
+        assert(!sonuc.coklu.hata);
+      }
       assert.deepEqual(sonuc,veri.sonuc);
       console.log(sonuc);
     } else {
@@ -575,7 +645,14 @@ if (typeof module !== "undefined" && module.exports) {
     cifti.reverse();
     donemSec(true);
   };
+  async function seriOku(s,signal) {
+    const d=await donemOku(s.id,signal);
+    const {id,baslik,siklik,kaynak,kaynakKod,lisans,api,birim}=s;
+    return {id,baslik,siklik,kaynak,kaynakKod,lisans,birim,url:new URL(api,dosya.kaynakUrl).href,
+      sha256:d.sha256,veri:d.satirlar.map(r=>r.slice(0,2))};
+  }
   async function esle() {
+    ekIstek?.abort();
     sorgu?.abort();
     const istek=sorgu=new AbortController();
     const sure=setTimeout(()=>istek.abort(),15000);
@@ -583,15 +660,10 @@ if (typeof module !== "undefined" && module.exports) {
     bul("ayar").hidden=bul("yenile").hidden=true;
     bul("durum").textContent="Ortak dönemler aranıyor…";
     try {
-      const veriler=await Promise.all([xSec,ySec].map(async menu=>{
-        const s=secilen(menu);
-        const d=await donemOku(s.id,istek.signal);
-        const {id,baslik,siklik,kaynak,kaynakKod,lisans,api,birim}=s;
-        return {id,baslik,siklik,kaynak,kaynakKod,lisans,birim,url:new URL(api,dosya.kaynakUrl).href,
-          sha256:d.sha256,veri:d.satirlar.map(r=>r.slice(0,2))};
-      }));
+      const veriler=await Promise.all([xSec,ySec].map(menu=>seriOku(secilen(menu),istek.signal)));
       if (sorgu!==istek) return;
       cifti=veriler;
+      kontrolMenuleri();
       const ad={aylik:"ay",ceyreklik:"çeyrek",yillik:"yıl",yariyillik:"yarıyıl"}[cifti[0].siklik];
       lag.replaceChildren(new Option("Aynı dönem",0));
       for (let i=1;i<=12;i++) lag.add(new Option(i+" "+ad+" önce",i));
@@ -721,6 +793,7 @@ if (typeof module !== "undefined" && module.exports) {
       (fark && ["yuzde","yuzde-gsyh"].includes(s.birim)?"yüzde puan":birim[s.birim]||s.birim)+")";
     bul("eksen").textContent="X → "+(+lag.value?lag.selectedOptions[0].text+" · ":"")+etiket(cifti[0])+" · Y ↑ "+etiket(cifti[1]);
     sacilim(d);
+    cokluGoster();
   }
   bul("esik").onchange=modelHesapla;
   function sacilim({dizi,egim,sabit,saglam:s}) {
@@ -783,6 +856,120 @@ if (typeof module !== "undefined" && module.exports) {
     };
     sec(dizi.length-1);
   }
+  const kutu=bul("kontroller"), durum=bul("model-durum"), indirBtn=bul("model-indir");
+  let secimler=[], ekIstek;
+  const depo=new Map();
+  function kontrolMenuleri() {
+    const aday=secenekler.filter(s=>s.siklik===cifti[0].siklik && !cifti.some(t=>t.id===s.id));
+    secimler=secimler.filter(k=>aday.some(s=>s.id===k));
+    kutu.replaceChildren();
+    for (let i=0;i<Math.min(3,aday.length,secimler.length+1);i++) {
+      const label=document.createElement("label"), menu=document.createElement("select");
+      label.htmlFor=menu.id="vk-kontrol-"+i;
+      label.textContent="Kontrol göstergesi "+(i+1);
+      menu.add(new Option(secimler[i]?"Bu kontrolü kaldır":"Gösterge ekle…",""));
+      for (const s of aday) if (!secimler.includes(s.id) || secimler[i]===s.id) {
+        menu.add(new Option(s.baslik+" · "+s.kaynak,s.id));
+      }
+      menu.value=secimler[i]||"";
+      menu.onchange=()=>{
+        if (menu.value) secimler[i]=menu.value;
+        else secimler.splice(i,1);
+        kontrolMenuleri();
+        kutu.querySelectorAll("select")[i].focus();
+        cokluGoster();
+      };
+      kutu.append(label,menu);
+    }
+  }
+  function karsilastirma(m,kontroller) {
+    const x=m.katsayilar[0];
+    const yaz=v=>v===null?"Tanımsız":sayi(v);
+    const satir=(ad,a,b)=>{
+      const tr=document.createElement("tr"), th=document.createElement("th");
+      th.scope="row";
+      th.textContent=ad;
+      tr.append(th);
+      tr.insertCell().textContent=yaz(a);
+      tr.insertCell().textContent=yaz(b);
+      return tr;
+    };
+    bul("kiyas").replaceChildren(satir("X eğimi",m.basit.egim,x.egim),
+      satir("r / kısmi r",m.basit.r,x.kismi),satir("R²",m.basit.r2,m.r2));
+    bul("uyum-ozet").textContent="Düzeltilmiş R² "+yaz(m.duzeltilmis)+" · Sabit terim "+yaz(m.sabit);
+    const seriler=[cifti[0],...kontroller];
+    bul("etkiler").replaceChildren(...m.katsayilar.map((k,i)=>{
+      const sat=document.createElement("div"), ad=document.createElement("a"), p=document.createElement("p");
+      ad.href=seriler[i].url;
+      ad.textContent=(i?"Kontrol "+i:"X")+" · "+seriler[i].baslik+" · "+seriler[i].kaynak;
+      p.textContent="Kısmi r "+yaz(k.kismi)+" · Eğim "+yaz(k.egim)+" · β "+yaz(k.beta)+" · VIF "+yaz(k.vif);
+      const ns="http://www.w3.org/2000/svg", g=document.createElementNS(ns,"svg");
+      g.setAttribute("width","100%");
+      g.setAttribute("height","20");
+      g.setAttribute("aria-hidden","true");
+      function cubuk(x,w,y,h,renk) {
+        const r=document.createElementNS(ns,"rect");
+        for (const [a,v] of Object.entries({x:x+"%",width:w+"%",y,height:h,fill:renk})) r.setAttribute(a,v);
+        g.append(r);
+      }
+      cubuk(0,100,9,2,"var(--dv-grid)");
+      if (k.kismi!==null) cubuk(50+50*Math.min(0,k.kismi),50*Math.abs(k.kismi),5,10,"var(--dv-1)");
+      cubuk(49.8,.4,0,20,"currentColor");
+      sat.append(ad,g,p);
+      return sat;
+    }));
+    const en=m.katsayilar.reduce((a,k,i)=>k.vif>m.katsayilar[a].vif?i:a,0);
+    bul("vif").textContent="En yüksek VIF "+yaz(m.katsayilar[en].vif)+" ("+seriler[en].baslik+"). "+
+      (m.katsayilar[en].vif>=5?"Katsayıların duyarlılığını görmek için bir kontrolü çıkarıp tekrar karşılaştırın.":"");
+    bul("coklu").hidden=false;
+  }
+  async function cokluGoster() {
+    ekIstek?.abort();
+    bul("coklu").hidden=bul("model-tekrar").hidden=true;
+    if (!rapor) return;
+    rapor.yontem="iliski-3";
+    delete rapor.kontroller;
+    delete rapor.sonuc.coklu;
+    indirBtn.disabled=false;
+    indirBtn.textContent="İki göstergeli analizi indir (JSON)";
+    durum.textContent="";
+    if (!secimler.length) return;
+    const istek=ekIstek=new AbortController();
+    const sure=setTimeout(()=>istek.abort(),15000);
+    indirBtn.disabled=true;
+    durum.textContent="Ortak dönemler hesaplanıyor…";
+    try {
+      const kontroller=await Promise.all(secimler.map(async id=>{
+        if (!depo.has(id)) {
+          const seri=await seriOku(secenekler.find(s=>s.id===id),istek.signal);
+          if (!istek.signal.aborted) depo.set(id,seri);
+        }
+        return depo.get(id);
+      }));
+      if (istek!==ekIstek || !rapor) return;
+      const m=coklu(rapor.sonuc.dizi,kontroller,rapor.gecikme,rapor.fark);
+      durum.textContent=m.n+" ortak gözlem · "+(rapor.sonuc.n-m.n)+" eksik dönem dışarıda. ";
+      if (m.hata) {
+        durum.textContent+=m.hata;
+        return;
+      }
+      durum.textContent+=m.donemler[0]+" – "+m.donemler.at(-1);
+      karsilastirma(m,kontroller);
+      rapor.yontem="iliski-4";
+      rapor.kontroller=kontroller;
+      rapor.sonuc.coklu=m;
+      indirBtn.textContent="İki modeli indir (JSON)";
+    } catch {
+      if (istek!==ekIstek) return;
+      istek.abort();
+      durum.textContent="Ek göstergeler doğrulanamadı. İki göstergeli sonuçlar kullanılabilir.";
+      bul("model-tekrar").hidden=false;
+    } finally {
+      clearTimeout(sure);
+      if (istek===ekIstek) indirBtn.disabled=false;
+    }
+  }
+  bul("model-tekrar").onclick=cokluGoster;
   bul("model-indir").onclick=()=>{
     if (rapor) indir(rapor,"iliski-"+rapor.ilk+"_"+rapor.son+".json");
   };
