@@ -46,9 +46,24 @@ function karsilastir({kodlar, satirlar, haric}) {
   return {ortak,dizi,degisim};
 }
 
+// Eşleştirilmiş uç dönemler, eşit ülke ağırlıkları. Doğrusal çeyrekler (tip 7).
+function dagilim({kodlar, satirlar}, ortak) {
+  const degisim = i => satirlar.at(-1)[i] - satirlar[0][i];
+  const ulkeler = ortak.map(kod => ({kod, delta:degisim(kodlar.indexOf(kod)+2)}))
+    .sort((a,b)=>a.delta-b.delta);
+  const kesim = p => {
+    const x = (ulkeler.length-1)*p, i = Math.floor(x);
+    return ulkeler[i].delta + (x-i)*(ulkeler[Math.ceil(x)].delta-ulkeler[i].delta);
+  };
+  const alt = kesim(.25), medyan = kesim(.5), ust = kesim(.75);
+  ulkeler.push({kod:"TUR", delta:degisim(1)});
+  return {alt, medyan, ust, ulkeler:ulkeler.sort((a,b)=>b.delta-a.delta)};
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = hesapla;
   hesapla.karsilastir = karsilastir;
+  hesapla.dagilim = dagilim;
   if (require.main === module) {
     const veri = JSON.parse(require("node:fs").readFileSync(process.argv[2], "utf8"));
     const sonuc = hesapla(veri);
@@ -57,6 +72,11 @@ if (typeof module !== "undefined" && module.exports) {
       require("node:assert/strict").equal(veri.haric,veri.tarihce.haric);
       const k = karsilastir(veri.tarihce);
       require("node:assert/strict").deepEqual(k, veri.karsilastirma);
+      if (veri.yontem === 3) {
+        const d = dagilim(veri.tarihce,k.ortak);
+        require("node:assert/strict").deepEqual(d,veri.dagilim);
+        console.log(d);
+      }
       console.log(k.degisim);
     }
     console.log(sonuc);
@@ -90,10 +110,50 @@ if (typeof module !== "undefined" && module.exports) {
   const ilk = bul("ilk"), bitis = bul("bitis"), imlec = bul("imlec");
   const grafik = bul("seyir"), tarih = bul("tarih");
   let arsiv, istek, nokta;
+  function dagilimGoster() {
+    const {alt,medyan,ust,ulkeler} = paket.dagilim;
+    const {satirlar} = paket.tarihce;
+    const u = paket.seri.birim;
+    const etiket = ["yuzde","yuzde-gsyh"].includes(u) ? "yüzde puan" : birim[u]||u;
+    const goreli = bul("referans").value === "medyan";
+    const merkez = goreli ? medyan : 0;
+    const tur = ulkeler.find(x=>x.kod==="TUR").delta;
+    const sinir = Math.max(...ulkeler.map(x=>Math.abs(x.delta-merkez))) || 1;
+    const imzali = x => (x>0 ? "+" : "") + fmt(x);
+    bul("ozet").textContent = "Türkiye " + imzali(tur) + " · Emsal medyanı " + imzali(medyan) +
+      " · Ortadaki %50 " + fmt(alt) + " ile " + fmt(ust) + " arasında (" + etiket + ").";
+    bul("olcu").textContent = goreli ? "Medyandan fark" : "Değişim";
+    bul("donemler").textContent = satirlar[0][0]+" – "+satirlar.at(-1)[0]+" · "+etiket;
+    bul("cubuklar").replaceChildren(...ulkeler.map(({kod,delta})=>{
+      const tr = document.createElement("tr"), th = document.createElement("th");
+      th.scope = "row";
+      const isim = document.createElement(kod==="TUR" ? "strong" : "span");
+      isim.textContent = ad[kod] || kod;
+      th.append(isim);
+      tr.append(th);
+      const v = delta-merkez, bitis = 50+48*v/sinir;
+      const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("width","100%");
+      svg.setAttribute("height","16");
+      svg.setAttribute("aria-hidden","true");
+      const dikdortgen = (x,y,w,h,renk)=>{
+        const r = document.createElementNS(svg.namespaceURI,"rect");
+        for (const [k,val] of Object.entries({x:x+"%",y,width:w+"%",height:h,fill:renk})) r.setAttribute(k,val);
+        svg.append(r);
+      };
+      dikdortgen(Math.min(50,bitis),4,Math.abs(bitis-50),8,kod==="TUR"?"var(--dv-1)":"var(--text-muted)");
+      dikdortgen(49.5,0,1,16,"currentColor");
+      tr.insertCell().append(svg);
+      tr.insertCell().textContent = imzali(v);
+      return tr;
+    }));
+  }
+  bul("referans").onchange = dagilimGoster;
   function tarihGoster() {
     paket.yontem = 1;
     delete paket.tarihce;
     delete paket.karsilastirma;
+    delete paket.dagilim;
     bul("donem-sonuc").hidden = true;
     bul("uyari").textContent = "";
     if (!arsiv || !tarih.open) return;
@@ -107,7 +167,7 @@ if (typeof module !== "undefined" && module.exports) {
       bul("uyari").textContent = "İki ortak emsal kalmadı. Dönemi veya ülke seçimini değiştirin. İndirme yalnızca son kesiti içerir.";
       return;
     }
-    paket.yontem = 2;
+    paket.yontem = 3;
     paket.tarihce = veri;
     paket.karsilastirma = sonuc;
     const {ortak,dizi,degisim} = sonuc;
@@ -130,6 +190,8 @@ if (typeof module !== "undefined" && module.exports) {
     bul("yorum").textContent = "Türkiye ile medyan arasındaki farkın değişimi " +
       (degisim[3]>0?"+":"") + fmt(degisim[3]) + " " +
       (["yuzde","yuzde-gsyh"].includes(u) ? "yüzde puan" : birim[u]||u) + ".";
+    paket.dagilim = dagilim(veri,ortak);
+    dagilimGoster();
     bul("donem-sonuc").hidden = false;
     const vals = dizi.flatMap(r=>r.slice(1,3)).filter(Number.isFinite);
     const min = Math.min(...vals), max = Math.max(...vals);

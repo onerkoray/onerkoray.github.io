@@ -753,6 +753,7 @@
 
           <h3 id="emsal-deneyi">Bir ülke sonucu ne kadar değiştirir?</h3>
           <p>Türkiye’nin bir göstergedeki konumunu değerlendirirken karşılaştırma grubunun etkisini ölçün. Örneğin kişi başına gelirde en yüksek değeri alan ülkeyi çıkarın. Ortalama ve medyan aynı ölçüde mi değişti?</p>
+          <p><strong>Değişim dağılımı</strong> · “Dönemleri karşılaştır” bölümünde iki tarih seçin. Türkiye’deki değişimi diğer ülkelerin tek tek değişimleriyle karşılaştırın.</p>
           <button type="button" class="btn" id="vk-ac" hidden>Ekonomik göstergeleri incele</button>
           <div id="vk-panel" hidden>
             <label for="vk-kaynak">Kaynak kurum</label><select id="vk-kaynak"></select>
@@ -771,7 +772,7 @@
               </tbody>
             </table></div>
             <details id="vk-tarih">
-              <summary>Dönemleri karşılaştır</summary>
+              <summary>Dönemleri karşılaştır · Ülke değişimlerini incele</summary>
               <p>İki uç dönemde de verisi olan ülkelerle karşılaştırın. Yukarıdaki ülke tercihi burada da geçerlidir. Aşağıdaki ülke sıralaması son kesiti gösterir.</p>
               <p role="status" id="vk-uyari"></p>
               <button type="button" class="btn" id="vk-tekrar" hidden>Yeniden dene</button>
@@ -793,17 +794,35 @@
                 <p id="vk-yorum"></p>
                 <p id="vk-grup"></p>
                 <p>Çizgiye dokunun veya sürgüyü kullanın. Eksik dönemler birleştirilmez. Ortak grupta bir gözlem eksikse o dönemde medyan hesaplanmaz. Yüzde değerlerin değişimi yüzde puandır.</p>
+                <section aria-labelledby="vk-dagilim">
+                  <h4 id="vk-dagilim">Türkiye’deki değişim emsallerin neresinde?</h4>
+                  <p>Yukarıdaki grafikte her tarihin medyanı ayrı hesaplanır. Burada önce her ülkenin başlangıç değerini bitiş değerinden çıkarıyoruz. İki tarihte ortadaki ülkeler değişebildiği için bu iki yöntem farklı sonuç verebilir.</p>
+                  <label for="vk-referans">Grafiğin sıfır noktası</label>
+                  <select id="vk-referans">
+                    <option value="medyan">Emsallerin ortanca değişimi</option>
+                    <option value="sifir">Değişim yok</option>
+                  </select>
+                  <p id="vk-ozet" role="status"></p>
+                  <table class="data-table">
+                    <caption id="vk-donemler"></caption>
+                    <thead><tr><th scope="col">Ülke</th><th scope="col">Dağılım</th><th scope="col" id="vk-olcu"></th></tr></thead>
+                    <tbody id="vk-cubuklar"></tbody>
+                  </table>
+                  <p>Çizginin solu negatif, sağı pozitif değerleri gösterir. Çubuk uzunlukları aynı ölçektedir. Daha yüksek bir değer her göstergede daha iyi bir sonuç anlamına gelmez.</p>
+                  <p><strong>Ortadaki %50 nasıl hesaplanır?</strong></p>
+                    <p>Türkiye hariç ülke değişimlerini küçükten büyüğe sıralayın. İlk konumu sıfır sayarak (ülke sayısı − 1) × 0,25 ve × 0,75 konumlarını bulun. Kesirli konumlarda iki komşu değerin arasında doğrusal hesap yapın. Bu çeyrekler seçilen grubu betimler. Küçük gruplarda tek bir ülke bile sınırları belirgin biçimde değiştirebilir.</p>
+                </section>
               </div>
             </details>
             <ol id="vk-grafik" aria-label="Seçilen ülkelerin değerleri"></ol>
             <p id="vk-alt"></p><p id="vk-eksik"></p>
             <button id="vk-indir" type="button" class="btn">Veri ve sonucu indir (JSON)</button>
-            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=6e837c30" download>Hesap kodunu indir</a></p>
+            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=00eedd3e" download>Hesap kodunu indir</a></p>
           </div>
           <details><summary>Yöntem ve yeniden üretim</summary>
-            <p>İlk tabloda göstergenin son ortak dönemi kullanılır. Dönem karşılaştırması açıkken indirme ayrıca seçilen aralığı ve ortak ülke grubunu içerir. Türkiye, ülke grupları ve eksik gözlemler emsal hesabının dışındadır. Her ülkenin ağırlığı eşittir. Medyan sıralı dizinin ortası, çift sayıda gözlemde ortadaki iki değerin ortalamasıdır. En az iki emsal kalmalıdır.</p>
+            <p>İlk tabloda göstergenin son ortak dönemi kullanılır. Dönem karşılaştırması açıkken indirme ayrıca seçilen aralığı ve ortak ülke grubunu, ülke değişimlerini ve çeyrekleri içerir. Türkiye, ülke grupları ve eksik gözlemler emsal hesabının dışındadır. Her ülkenin ağırlığı eşittir. Medyan sıralı dizinin ortası, çift sayıda gözlemde ortadaki iki değerin ortalamasıdır. En az iki emsal kalmalıdır.</p>
             <p>Fark, Türkiye değerinden emsal medyanının çıkarılmasıyla bulunur. Yüzdelerde fark yüzde puandır. Tabloda en çok üç ondalık gösterilir. Bu kesit ülkeler arasındaki farkın nedenini açıklamaz.</p>
-            <p>JSON dosyası kullanılan ülke değerlerini, dönemi, hariç tutulan ülkeyi, lisansı, kaynak dosyanın SHA-256 özetini ve yuvarlanmamış sonuçları içerir. Dosyayı <code>veri.json</code> adıyla hesap kodunun yanına kaydedin. Node.js ile <code>node katalog.js veri.json</code> komutu çevrimdışı her iki hesabı da yeniden üretir ve kayıtlı sonuçla uyuşmazsa hata verir. Bu işlem kaynağın doğruluğunu sınamaz.</p>
+            <p>JSON dosyası kullanılan ülke değerlerini, dönemi, hariç tutulan ülkeyi, lisansı, kaynak dosyanın SHA-256 özetini ve yuvarlanmamış sonuçları içerir. Dosyayı <code>veri.json</code> adıyla hesap kodunun yanına kaydedin. Node.js ile <code>node katalog.js veri.json</code> komutu çevrimdışı tüm hesapları yeniden üretir ve kayıtlı sonuçla uyuşmazsa hata verir. Bu işlem kaynağın doğruluğunu sınamaz.</p>
           </details>
           <p><a href="../grafikler/emsaller/">Türkiye ve emsalleri</a> · <a href="https://veri.korayoner.dev/api/v1/karsilastirma.json">Karşılaştırma verisi</a></p>
         </section>
@@ -915,7 +934,7 @@
       </ul>
     </div>
   </footer>
-<script src="katalog.js?v=6e837c30" defer></script>
+<script src="katalog.js?v=00eedd3e" defer></script>
 <script src="yontem.js?v=56a53e84" defer></script>
 <script src="../script.js?v=7899f926" defer></script>
 </body>

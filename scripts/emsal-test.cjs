@@ -39,6 +39,16 @@ async function emsal(page, dokunmatik) {
   assert.equal(await bul("seyir").locator("path").count(),2);
   assert.ok(await bul("seyir").locator("path").evaluateAll(ps => ps.every(p=>p.getTotalLength()>0)));
   assert.ok(await bul("tarih").evaluate(e=>e.scrollWidth<=e.clientWidth),"Karşılaştırma taşıyor");
+  const satirlar = bul("cubuklar").locator("tr");
+  assert.ok(await satirlar.count()>2);
+  assert.ok(!(await bul("cubuklar").innerText()).includes("Brezilya"));
+  const tur = bul("cubuklar").locator("tr:has(strong) td:last-child");
+  const goreli = await tur.innerText();
+  await bul("referans").selectOption("sifir");
+  const mutlak = await tur.innerText();
+  assert.notEqual(goreli,mutlak);
+  await bul("referans").selectOption("medyan");
+  assert.equal(await tur.innerText(),goreli);
   await bul("imlec").press("Home");
   assert.match(await bul("okuma").innerText(), /^2010 /);
   const isaret = bul("seyir").locator(".vk-isaret");
@@ -71,6 +81,10 @@ async function emsal(page, dokunmatik) {
     assert.deepEqual(rows.map(r=>r[0]),Array.from({length:11},(_,i)=>String(2010+i)));
     const fmt = n => n.toLocaleString("tr-TR",{maximumFractionDigits:3});
     const fark = [1,2].map(i=>rows.at(-1)[i]-rows[0][i]);
+    const imzali = x => (x>0 ? "+" : "") + fmt(x);
+    assert.equal(mutlak,imzali(fark[0]));
+    assert.equal(goreli,imzali(fark[0]-d.dagilim.medyan));
+    assert.equal(d.dagilim.ulkeler.length,d.karsilastirma.ortak.length+1);
     assert.deepEqual(await bul("farklar").locator("tr:last-child td").allTextContents(),fark.map(fmt));
     // Çalışma dizininde yalnızca indirilen iki dosya var.
     const calistir = () => spawnSync(process.execPath,[
@@ -78,6 +92,11 @@ async function emsal(page, dokunmatik) {
     ],{cwd:dizin,encoding:"utf8",timeout:6000});
     const sonuc = calistir();
     assert.equal(sonuc.status,0,sonuc.stderr);
+    const asil = d.dagilim.medyan;
+    d.dagilim.medyan = null;
+    fs.writeFileSync(veri,JSON.stringify(d));
+    assert.match(calistir().stderr,/AssertionError/);
+    d.dagilim.medyan = asil;
     d.karsilastirma.degisim[0] += 1;
     fs.writeFileSync(veri,JSON.stringify(d));
     const bozuk = calistir();
