@@ -870,7 +870,21 @@
                   <summary>İki test nasıl birlikte okunur?</summary>
                   <p>ADF istatistiği MacKinnon (2010) sınırının altındaysa birim kök hipotezi reddedilir. KPSS 0,463’ü aşarsa sabit ortalama etrafında durağanlık reddedilir. İkisi de reddedilirse sonuç çelişkili, hiçbiri reddedilmezse belirsizdir. Çizgi, istatistiğin hesaplanamadığını gösterir.</p>
                   <p>İki test de sabit terimli ve trendsizdir. ADF bir gecikmeli fark içerir. KPSS için Bartlett bandı 4 × (n / 100)^(2/9) değerinin aşağı yuvarlanmasıyla bulunur. K1–K3 seçilen kontrollerdir. Tüm seriler modeldeki gecikme, dönüşüm ve ortak dönemlerle sınanır.</p>
-                  <p>Birlikte yükselen iki seri ilişkisiz olsa da yüksek R² verebilir. Uyarı bir ön taramadır. Eşbütünleşme, deterministik trend ve yapısal kırılmalar ayrıca incelenmelidir.</p>
+                  <p>Birlikte yükselen iki seri ilişkisiz olsa da yüksek R² verebilir. Uyarı bir ön taramadır. Deterministik trend ve yapısal kırılmalar ayrıca incelenmelidir.</p>
+                </details>
+                <h4>Uzun dönem dengesi ve kısa dönem uyumu</h4>
+                <p id="vk-denge-not" role="status"></p>
+                <p id="vk-ecm-yorum"></p>
+                <table hidden>
+                  <caption>Hata düzeltme modeli (ECM) · Bağımlı değişken ΔY</caption>
+                  <thead><tr><th scope="col">Terim</th><th scope="col">Katsayı</th><th scope="col">Klasik SH</th></tr></thead>
+                  <tbody id="vk-ecm"></tbody>
+                </table>
+                <details>
+                  <summary>Engle–Granger testi neyi sınar?</summary>
+                  <p>İki seri ayrı ayrı sürüklenirken aralarındaki fark sınırlı kalabilir. Test, sabit terimli düzey modelinin artıklarında birim kök arar. Artıklara sabitsiz ADF(1) uygulanır. τ değeri seri sayısı ve örnekleme göre hesaplanan MacKinnon (2010) sınırının altındaysa eşbütünleşme lehine kanıt vardır.</p>
+                  <p>I(1) ön kontrolünde her seri için düzeyde durağanlık aleyhine, ilk farkta durağanlık lehine ADF ve KPSS bulguları aranır. Kısa örneklemlerde test gücü düşüktür. Y seçimi ve gecikmeler sonucu etkiler.</p>
+                  <p>ECM, ΔY’yi sabit, önceki dönemin denge hatası ve açıklayıcıların değişimleriyle modeller. Seçili gecikme X ve kontrollerde korunur. Klasik standart hatalar ilk aşama belirsizliğini ve seri bağımlılığını düzeltmez. Dengeye dönüş yorumu I(1) ve geçerli model varsayımlarına bağlıdır.</p>
                 </details>
                 <svg id="vk-sacilim" width="100%" viewBox="0 0 420 248" role="img" aria-labelledby="vk-eksen vk-istatistik"></svg>
                 <label for="vk-gozlem">Noktaya dokunun veya dönemi sürgüyle seçin</label>

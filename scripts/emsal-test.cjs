@@ -65,6 +65,7 @@ async function emsal(page, dokunmatik) {
 
   await bul("model").click();
   await bul("uyum").waitFor();
+  assert.match(await bul("denge-not").innerText(),/Engle–Granger|kesintisiz|kesintili/);
   const kare=bul("sacilim").locator("rect");
   const adet=await kare.count();
   const katsayi=await bul("katsayi").locator("td").allTextContents();
@@ -129,6 +130,8 @@ async function emsal(page, dokunmatik) {
   assert.match(await bul("dw").innerText(),/Durbin–Watson d =/);
   assert.match(await bul("bp").innerText(),/Koenker LM =/);
   assert.equal(await testler.count(),4);
+  assert.match(await bul("denge-not").innerText(),/düzeyleri seçin/);
+  assert.equal(await bul("ecm").locator("tr").count(),0);
   assert.match(await testler.last().innerText(),/K2/);
   assert.equal(await bul("sh").locator("tr").count(),4);
   const hucre=bul("sh").locator("tr").first().locator("td").last();
@@ -213,7 +216,15 @@ async function emsal(page, dokunmatik) {
     assert.equal(analiz.hacBant,1);
     assert.deepEqual(analiz.hacHatalar,tani.hac.bantlar[1]);
     assert.equal(tani.etki.length,coklu.n);
-    assert.equal(analiz.yontem,"iliski-7");
+    assert.equal(analiz.yontem,"iliski-8");
+    assert.match(coklu.denge.hata,/düzeyleri/);
+    delete coklu.denge;
+    delete analiz.sonuc.denge;
+    fs.writeFileSync(veri,JSON.stringify(analiz));
+    assert.match(calistir().stderr,/AssertionError/);
+    analiz.yontem="iliski-7";
+    fs.writeFileSync(veri,JSON.stringify(analiz));
+    assert.equal(calistir().status,0);
     assert.equal(coklu.duraganlik.seriler.length,4);
     coklu.duraganlik.risk=!coklu.duraganlik.risk;
     fs.writeFileSync(veri,JSON.stringify(analiz));

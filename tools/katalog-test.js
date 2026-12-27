@@ -221,3 +221,35 @@ assert.equal(hesapla.duraganlik(egilim.map(([t,x])=>[t,x,2])).seriler[1].adf,nul
 assert.match(hesapla.duraganlik(egilim.filter((_,i)=>i!==5)).hata,/kesintili/);
 assert.match(hesapla.duraganlik(kisa.slice(1)).hata,/10/);
 console.log("ADF, KPSS ve sahte regresyon uyarısı doğrulandı.");
+
+// Bağımsız en küçük kareler çözümüyle karşılaştırılan sabit örneklem.
+{
+  let seed=41,x=0,z=0,u=0,q=0;
+  const rnd=()=>(seed=seed*16807%2147483647)/2147483647-.5;
+  const veri=Array.from({length:120},(_,i)=>{
+    x+=rnd();z+=rnd();u=.45*u+rnd();q+=rnd();
+    return [String(1900+i),x,3+1.7*x+u,z,3+1.7*x+u-.8*z,q];
+  });
+  function incele(d) {
+    const m=hesapla.regresyon(d,false);
+    return hesapla.esbutunlesme(d,false,d.map(([,a,b])=>b-m.sabit-m.egim*a),hesapla.duraganlik(d));
+  }
+  const iki=incele(veri.map(r=>r.slice(0,3)));
+  yakin(iki.tau,-7.8367612849);
+  yakin(iki.kritik,-3.33613-6.1101/119-6.823/119**2);
+  yakin(iki.ecm.beta[1],-.7559414);
+  yakin(iki.ecm.beta[2],1.72451884);
+  const ek={veri:veri.map(r=>[r[0],r[3]])};
+  const cok=hesapla.coklu(veri.map(r=>[r[0],r[1],r[4]]),[ek],0,false).denge;
+  yakin(cok.tau,-7.8772618572);
+  yakin(cok.ecm.beta[1],-.76001011);
+  yakin(cok.ecm.beta[3],-.79691522);
+  assert.ok(cok.ecm.sh.every(v=>v>0));
+  const bagimsiz=incele(veri.map(r=>[r[0],r[1],r[5]]));
+  yakin(bagimsiz.tau,-1.44941443239);
+  assert.equal(bagimsiz.ecm,null);
+  assert.match(incele(egilim).hata,/uyumlu/);
+  assert.match(incele(kisa).hata,/20/);
+  assert.match(incele(egilim.filter((_,i)=>i!==5)).hata,/kesintili/);
+  console.log("Engle–Granger ve hata düzeltme modeli doğrulandı.");
+}
