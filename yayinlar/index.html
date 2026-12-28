@@ -817,7 +817,7 @@
             <ol id="vk-grafik" aria-label="Seçilen ülkelerin değerleri"></ol>
             <p id="vk-alt"></p><p id="vk-eksik"></p>
             <button id="vk-indir" type="button" class="btn">Veri ve sonucu indir (JSON)</button>
-            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=cebff6ef" download>Hesap kodunu indir</a></p>
+            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=9c1fd79b" download>Hesap kodunu indir</a></p>
           </div>
           <details><summary>Yöntem ve yeniden üretim</summary>
             <p>İlk tabloda göstergenin son ortak dönemi kullanılır. Dönem karşılaştırması açıkken indirme ayrıca seçilen aralığı ve ortak ülke grubunu, ülke değişimlerini ve çeyrekleri içerir. Türkiye, ülke grupları ve eksik gözlemler emsal hesabının dışındadır. Her ülkenin ağırlığı eşittir. Medyan sıralı dizinin ortası, çift sayıda gözlemde ortadaki iki değerin ortalamasıdır. En az iki emsal kalmalıdır.</p>
@@ -905,6 +905,56 @@
                   <p>İki seri ayrı ayrı sürüklenirken aralarındaki fark sınırlı kalabilir. Test, sabit terimli düzey modelinin artıklarında birim kök arar. Artıklara sabitsiz ADF(1) uygulanır. τ değeri seri sayısı ve örnekleme göre hesaplanan MacKinnon (2010) sınırının altındaysa eşbütünleşme lehine kanıt vardır.</p>
                   <p>I(1) ön kontrolünde her seri için düzeyde durağanlık aleyhine, ilk farkta durağanlık lehine ADF ve KPSS bulguları aranır. Kısa örneklemlerde test gücü düşüktür. Y seçimi ve gecikmeler sonucu etkiler.</p>
                   <p>ECM, ΔY’yi sabit, önceki dönemin denge hatası ve açıklayıcıların değişimleriyle modeller. Seçili gecikme X ve kontrollerde korunur. Klasik standart hatalar ilk aşama belirsizliğini ve seri bağımlılığını düzeltmez. Dengeye dönüş yorumu I(1) ve geçerli model varsayımlarına bağlıdır.</p>
+                </details>
+                <details id="vk-var">
+                  <summary>Granger nedenselliği, VAR ve etki-tepki grafikleri</summary>
+                  <p>Bir göstergenin geçmişi, diğerinin kendi geçmişine ek olarak öngörü sağlıyor mu? Bu sınama neden-sonuç ilişkisi kurmaz. İki değişkenli VAR, seçilen dönem ve dönüşümü kullanır. Ek kontroller modele girmez.</p>
+                  <label for="vk-var-p">Her iki seri için gecikme sayısı</label>
+                  <select id="vk-var-p">
+                    <option value="1">1 dönem</option>
+                    <option value="2">2 dönem</option>
+                    <option value="3">3 dönem</option>
+                    <option value="4">4 dönem</option>
+                  </select>
+                  <p id="vk-var-not" role="status"></p>
+                  <div id="vk-var-panel" hidden>
+                    <table>
+                      <caption>Granger F testi · her yön için %5 eşik</caption>
+                      <thead><tr><th scope="col">Yön</th><th scope="col">F</th><th scope="col">p</th><th scope="col">Yorum</th></tr></thead>
+                      <tbody id="vk-granger"></tbody>
+                    </table>
+                    <details>
+                      <summary>İki denklemin katsayıları ve varsayımlar</summary>
+                      <table>
+                        <caption>Sabit terimli VAR</caption>
+                        <thead><tr><th scope="col">Terim</th><th scope="col">X</th><th scope="col">Y</th></tr></thead>
+                        <tbody id="vk-var-beta"></tbody>
+                      </table>
+                      <p>Her denklemde diğer serinin tüm gecikmelerinin katsayıları birlikte sıfıra eşit mi diye sınanır. Klasik F testi durağan seriler ve sabit varyanslı, seri bağımsız hatalar varsayar. Çoklu sınama düzeltmesi yapılmaz. Model kararlılığı karakteristik köklerle denetlenir.</p>
+                    </details>
+                    <div id="vk-var-grafik">
+                      <label for="vk-var-sec">Bir birimlik şok ve tepki veren seri</label>
+                      <select id="vk-var-sec">
+                        <option value="0-1">X şoku → Y tepkisi</option>
+                        <option value="1-0">Y şoku → X tepkisi</option>
+                        <option value="0-0">X şoku → X tepkisi</option>
+                        <option value="1-1">Y şoku → Y tepkisi</option>
+                      </select>
+                      <svg id="vk-var-ciz" width="100%" viewBox="0 0 420 168" role="img" aria-label="Şoktan sonra 12 dönemlik tepki, kesikli çizgi sıfır"></svg>
+                      <label for="vk-var-ufuk">Şoktan sonraki dönem</label>
+                      <input id="vk-var-ufuk" type="range" min="0" max="12" value="1">
+                      <output id="vk-var-oku" for="vk-var-ufuk"></output>
+                      <p>Başlangıçta yalnızca seçili denklemin hatası bir birim artar. Sonraki şoklar sıfırdır. Tepkiler seçili dönüşümün birimindedir. Bu senaryo yapısal bir etkiyi tanımlamaz.</p>
+                      <details>
+                        <summary>Dönemlere göre iki serinin tepkisi</summary>
+                        <table>
+                          <caption>Seçili şokun ardından</caption>
+                          <thead><tr><th scope="col">Dönem</th><th scope="col">X</th><th scope="col">Y</th></tr></thead>
+                          <tbody id="vk-var-yol"></tbody>
+                        </table>
+                      </details>
+                    </div>
+                  </div>
                 </details>
                 <svg id="vk-sacilim" width="100%" viewBox="0 0 420 248" role="img" aria-labelledby="vk-eksen vk-istatistik"></svg>
                 <label for="vk-gozlem">Noktaya dokunun veya dönemi sürgüyle seçin</label>
@@ -1011,7 +1061,7 @@
                   <p>VIF = 1 / (1 − R²). Bu R², ilgili açıklayıcının diğer açıklayıcılarla kurulan modeline aittir. VIF 1 ise doğrusal örtüşme yoktur. Yüksek değerler eğim tahminlerinin belirsizliğini artırabilir. Göstergeler otomatik çıkarılmaz. İlişki nedensellik göstermez.</p>
                 </details>
                 <button type="button" class="btn" id="vk-model-indir">Analizi indir (JSON)</button>
-                <a href="katalog.js?v=cebff6ef" download>Hesap kodu</a>
+                <a href="katalog.js?v=9c1fd79b" download>Hesap kodu</a>
               </div>
               <p><a id="vk-x-kaynak">X kaynağı</a> · <a id="vk-y-kaynak">Y kaynağı</a></p>
             </div>
@@ -1138,7 +1188,7 @@
       </ul>
     </div>
   </footer>
-<script src="katalog.js?v=cebff6ef" defer></script>
+<script src="katalog.js?v=9c1fd79b" defer></script>
 <script src="yontem.js?v=56a53e84" defer></script>
 <script src="../script.js?v=7899f926" defer></script>
 </body>
