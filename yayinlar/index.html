@@ -817,7 +817,7 @@
             <ol id="vk-grafik" aria-label="Seçilen ülkelerin değerleri"></ol>
             <p id="vk-alt"></p><p id="vk-eksik"></p>
             <button id="vk-indir" type="button" class="btn">Veri ve sonucu indir (JSON)</button>
-            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=1da0ff47" download>Hesap kodunu indir</a></p>
+            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=8e293147" download>Hesap kodunu indir</a></p>
           </div>
           <details><summary>Yöntem ve yeniden üretim</summary>
             <p>İlk tabloda göstergenin son ortak dönemi kullanılır. Dönem karşılaştırması açıkken indirme ayrıca seçilen aralığı ve ortak ülke grubunu, ülke değişimlerini ve çeyrekleri içerir. Türkiye, ülke grupları ve eksik gözlemler emsal hesabının dışındadır. Her ülkenin ağırlığı eşittir. Medyan sıralı dizinin ortası, çift sayıda gözlemde ortadaki iki değerin ortalamasıdır. En az iki emsal kalmalıdır.</p>
@@ -943,6 +943,17 @@
                       </table>
                       <p>Her denklemde diğer serinin tüm gecikmelerinin katsayıları birlikte sıfıra eşit mi diye sınanır. Klasik F testi durağan seriler ve sabit varyanslı, seri bağımsız hatalar varsayar. Çoklu sınama düzeltmesi yapılmaz. Model kararlılığı karakteristik köklerle denetlenir.</p>
                     </details>
+                    <details>
+                      <summary>VAR · Artık otokorelasyonu, normallik ve ARCH</summary>
+                      <p id="vk-var-tani" role="status"></p>
+                      <table>
+                        <caption>VAR artık testleri · sd serbestlik derecesidir</caption>
+                        <thead><tr><th scope="col">Test</th><th scope="col">Değer</th><th scope="col">sd</th><th scope="col">p</th></tr></thead>
+                        <tbody id="vk-var-test"></tbody>
+                      </table>
+                      <p>Düzeltilmiş Portmanteau testi iki serinin geçmiş artıklarla ilişkisini birlikte sınar. Jarque–Bera (JB) çarpıklık ve basıklığı normal dağılımla karşılaştırır. Ortak JB hesabında önce X, sonra Y alınır.</p>
+                      <p>Engle ARCH-LM testi, geçmiş hata karelerinin bugünkü hata karesini açıklayıp açıklamadığını her denklemde ayrı sınar. Düşük p değeri sırasıyla otokorelasyon, normallikten sapma veya değişen koşullu varyans belirtisidir. Yüksek p değeri varsayımları kanıtlamaz. Çoklu test düzeltmesi yapılmaz.</p>
+                    </details>
                     <h5>Johansen eşbütünleşme testi</h5>
                     <p id="vk-joh-not" role="status"></p>
                     <table>
@@ -957,7 +968,18 @@
                         <thead><tr><th scope="col">Terim</th><th scope="col">ΔX</th><th scope="col">ΔY</th></tr></thead>
                         <tbody id="vk-vecm"></tbody>
                       </table>
-                      <h5>VECM · Şokun düzeylere etkisi</h5>
+                      <details>
+                      <summary>VECM · Artık otokorelasyonu, normallik ve ARCH</summary>
+                      <p id="vk-vecm-tani" role="status"></p>
+                      <table>
+                        <caption>VECM artık testleri · sd serbestlik derecesidir</caption>
+                        <thead><tr><th scope="col">Test</th><th scope="col">Değer</th><th scope="col">sd</th><th scope="col">p</th></tr></thead>
+                        <tbody id="vk-vecm-test"></tbody>
+                      </table>
+                      <p>Düzeltilmiş Portmanteau testi iki serinin geçmiş artıklarla ilişkisini birlikte sınar. Jarque–Bera (JB) çarpıklık ve basıklığı normal dağılımla karşılaştırır. Ortak JB hesabında önce X, sonra Y alınır.</p>
+                      <p>Engle ARCH-LM testi, geçmiş hata karelerinin bugünkü hata karesini açıklayıp açıklamadığını her denklemde ayrı sınar. Düşük p değeri sırasıyla otokorelasyon, normallikten sapma veya değişen koşullu varyans belirtisidir. Yüksek p değeri varsayımları kanıtlamaz. Çoklu test düzeltmesi yapılmaz.</p>
+                    </details>
+                    <h5>VECM · Şokun düzeylere etkisi</h5>
                       <p id="vk-vecm-bilgi" role="status"></p>
                       <div id="vk-vecm-grafik">
                         <label for="vk-vecm-sec">Genelleştirilmiş etki ve tepki</label>
@@ -1147,7 +1169,7 @@
                   <p>VIF = 1 / (1 − R²). Bu R², ilgili açıklayıcının diğer açıklayıcılarla kurulan modeline aittir. VIF 1 ise doğrusal örtüşme yoktur. Yüksek değerler eğim tahminlerinin belirsizliğini artırabilir. Göstergeler otomatik çıkarılmaz. İlişki nedensellik göstermez.</p>
                 </details>
                 <button type="button" class="btn" id="vk-model-indir">Analizi indir (JSON)</button>
-                <a href="katalog.js?v=1da0ff47" download>Hesap kodu</a>
+                <a href="katalog.js?v=8e293147" download>Hesap kodu</a>
               </div>
               <p><a id="vk-x-kaynak">X kaynağı</a> · <a id="vk-y-kaynak">Y kaynağı</a></p>
             </div>
@@ -1274,7 +1296,7 @@
       </ul>
     </div>
   </footer>
-<script src="katalog.js?v=1da0ff47" defer></script>
+<script src="katalog.js?v=8e293147" defer></script>
 <script src="yontem.js?v=56a53e84" defer></script>
 <script src="../script.js?v=7899f926" defer></script>
 </body>

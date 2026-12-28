@@ -204,6 +204,11 @@ function kiKare(lm,df) {
   const x=lm/2;
   if (df===2) return Math.exp(-x);
   if (df===4) return (1+x)*Math.exp(-x);
+  if (df>4 && df%2===0) {
+    let t=1, s=1;
+    for(let i=1;i<df/2;i++) {t*=x/i;s+=t;}
+    return s*Math.exp(-x);
+  }
   if (df!==3) throw Error("Beklenmeyen serbestlik derecesi");
   const carpan=2*x*Math.sqrt(x/Math.PI)*Math.exp(-x);
   if (x<2.5) {
@@ -722,6 +727,69 @@ function vecmTepki(d,j) {
   return {n,p,sd,B,tepki,genel,genelPay:genelPay(genel)};
 }
 
+// VAR ve derece bir VECM için aynı düzey gösteriminden yenilikleri çıkar.
+function sistemTani(d,p,B,vecm=false) {
+  const n=d.n-p, h=Math.max(p+1,Math.min(12,Math.floor(n/5))), lag=n>=20?4:2;
+  const carp=(x,y)=>x.reduce((s,v,i)=>s+v*y[i],0);
+  const merkez=x=>{
+    const ort=x.reduce((s,v)=>s+v,0)/x.length;
+    return x.map(v=>v-ort);
+  };
+  const olcekle=x=>{
+    const s=Math.sqrt(carp(x,x)/n);
+    return s>0 && Number.isFinite(s)?x.map(v=>v/s):null;
+  };
+  const e=B.map((b,k)=>olcekle(merkez(d.dizi.slice(p).map((r,i)=>{
+    let u=r[k+1]-b[0];
+    for(let l=1;l<=p;l++) {
+      const [,x,y]=d.dizi[i+p-l];
+      u-=b[2*l-1]*x+b[2*l]*y;
+    }
+    return u;
+  }))));
+  if(!e[0] || !e[1]) return {hata:"Artık varyansı hesaplanamadı."};
+  function test(deger,sd) {
+    if(!Number.isFinite(deger)) return null;
+    return {deger,sd,p:+Math.min(1,kiKare(deger,sd)).toPrecision(10)};
+  }
+  function jb(x) {
+    const s=x.reduce((a,v)=>a+v**3,0)/n;
+    const k=x.reduce((a,v)=>a+v**4,0)/n;
+    return n/6*(s*s+(k-3)**2/4);
+  }
+  function arch(x) {
+    const z=x.map(v=>v*v), y=z.slice(lag), m=y.length, u=merkez(y);
+    const toplam=carp(u,u);
+    if(toplam<1e-20*m) return null;
+    const xs=[Array(m).fill(1)];
+    for(let i=1;i<=lag;i++) xs.push(z.slice(lag-i,-i));
+    const model=kisaModel(y,xs);
+    if(!model) return null;
+    const rss=y.reduce((s,v,i)=>s+model.beta.reduce((r,b,j)=>r-b*xs[j][i],v)**2,0);
+    return test(m*Math.max(0,1-rss/toplam),lag);
+  }
+  const sonuc={n,h,lag,normal:e.map(x=>test(jb(x),2)),arch:e.map(arch),q:null,jb:null};
+  // X önce gelecek biçimde artık kovaryansını birim matrise dönüştür.
+  const r=carp(e[0],e[1])/n;
+  if(1-r*r<=1e-12) return sonuc;
+  const z=[e[0],olcekle(e[1].map((v,i)=>v-r*e[0][i]))];
+  sonuc.jb=test(jb(z[0])+jb(z[1]),4);
+  let q=0;
+  for(let l=1;l<=h;l++) for(const x of z) for(const y of z) {
+    let c=0;
+    for(let i=l;i<n;i++) c+=x[i]*y[i-l];
+    q+=c*c/(n-l);
+  }
+  sonuc.q=test(q,4*(h-p)+(vecm?2:0));
+  return sonuc;
+}
+
+function sistemTestleri(d,v) {
+  v.tani=sistemTani(d,v.p,v.B);
+  const j=v.johansen;
+  if(j?.vecm) j.tani=sistemTani(d,v.p,duzeyMatris(j),true);
+}
+
 function ikiliVar(d,p,kayma) {
   const n=d.n-p, sd=n-2*p-1;
   if(!Number.isInteger(p)||p<1||p>4) throw Error("VAR gecikmesi geçersiz");
@@ -847,12 +915,12 @@ function coklu(dizi,kontroller,gecikme,fark) {
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = hesapla;
-  Object.assign(hesapla,{eslestir,regresyon,zamanModeli,kritik,saglam,coklu,kiKare,duraganlik,esbutunlesme,ikiliVar,varSec,varOrnekle,johansen,vecmTepki,fKuyruk,varKararli});
+  Object.assign(hesapla,{eslestir,regresyon,zamanModeli,kritik,saglam,coklu,kiKare,duraganlik,esbutunlesme,ikiliVar,varSec,varOrnekle,johansen,vecmTepki,sistemTani,fKuyruk,varKararli});
   hesapla.karsilastir = karsilastir;
   hesapla.dagilim = dagilim;
   if (require.main === module) {
     const veri = JSON.parse(require("node:fs").readFileSync(process.argv[2], "utf8"));
-    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7","iliski-8","iliski-9","iliski-10","iliski-11","iliski-12","iliski-13","iliski-14"].includes(veri.yontem)) {
+    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7","iliski-8","iliski-9","iliski-10","iliski-11","iliski-12","iliski-13","iliski-14","iliski-15"].includes(veri.yontem)) {
       const yeni=veri.yontem!=="ols-1";
       const [x,y]=veri.cifti;
       const assert=require("node:assert/strict");
@@ -866,7 +934,7 @@ if (typeof module !== "undefined" && module.exports) {
       const sonuc=yeni ? zamanModeli(secim,veri.fark,veri.pencere) : regresyon(secim,veri.fark);
       assert(!sonuc.hata);
       if (veri.yontem.startsWith("iliski-")) sonuc.saglam=saglam(sonuc.dizi,veri.esik);
-      const yeniVECM=veri.yontem==="iliski-14";
+      const yeniVECM=veri.yontem==="iliski-14" || veri.yontem==="iliski-15";
       const genis=yeniVECM || veri.yontem==="iliski-12" || veri.yontem==="iliski-13";
       const varSurum=genis || veri.yontem==="iliski-10" || veri.yontem==="iliski-11";
       const yeniTest=varSurum || veri.yontem==="iliski-8" || veri.yontem==="iliski-9";
@@ -897,6 +965,7 @@ if (typeof module !== "undefined" && module.exports) {
       if(genis || veri.yontem==="iliski-11") {
         const v=sonuc.varModel=varSec(sonuc,veri.varSecim,veri.gecikme,genis);
         if((yeniVECM || veri.yontem==="iliski-13") && !v.hata) v.johansen=johansen(sonuc,v.p,veri.fark);
+        if(veri.yontem==="iliski-15" && !v.hata) sistemTestleri(sonuc,v);
         if(yeniVECM && v.johansen?.vecm) {
           const m=v.johansen.dinamik=vecmTepki(sonuc,v.johansen);
           if(veri.vecmBootstrap) {
@@ -1427,7 +1496,7 @@ if (typeof module !== "undefined" && module.exports) {
       "İşaretli dönemler olmadan yeniden hesaplamak için yeterli değişken gözlem yok.";
     d.duraganlik=duraganlik(d.dizi);
     d.denge=ikiliDenge(d,fark);
-    rapor={yontem:"iliski-14",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
+    rapor={yontem:"iliski-15",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
       ilk:ortak[i][0],son:ortak[j][0],fark,sonuc:d};
     const etiket = s => (fark?"Δ ":"")+s.baslik+" ("+
       (fark && ["yuzde","yuzde-gsyh"].includes(s.birim)?"yüzde puan":birim[s.birim]||s.birim)+")";
@@ -1527,6 +1596,22 @@ if (typeof module !== "undefined" && module.exports) {
   function indirDurum() {
     indirBtn.disabled=varBekliyor || kontrolBekliyor || vecmBekliyor;
   }
+  function sistemGoster(id,t,satir,uygun) {
+    const govde=bul(id+"-test"), not=bul(id+"-tani");
+    govde.replaceChildren();
+    if(t.hata) {not.textContent=t.hata;return;}
+    const ad=id==="vecm"?["ΔX","ΔY"]:["X","Y"];
+    const testler=[["Portmanteau",t.q],["JB · sistem",t.jb],
+      ...t.normal.map((v,i)=>["JB · "+ad[i],v]),...t.arch.map((v,i)=>["ARCH · "+ad[i],v])];
+    const ret=testler.filter(([,v])=>v && v.p<.05).map(([a])=>a);
+    not.textContent=t.n+" artık · Otokorelasyon "+t.h+" gecikme · ARCH "+t.lag+" gecikme. "+
+      (ret.length?"%5 eşiğinin altında kalanlar "+ret.join(", ")+". ":"Hesaplanabilen testlerde %5 eşiğinin altında p değeri yok. ")+
+      (testler.some(([,v])=>!v)?"Çizgi, güvenilir biçimde hesaplanamayan testi gösterir. ":"")+
+      (!uygun || t.n<50?"Sonuçları ön inceleme olarak kullanın. ":"")+
+      (t.q?.p<.05 || t.arch.some(v=>v?.p<.05)?"Bağımsız veya sabit varyanslı artık varsayımı kuşkulu. Güven bantlarını temkinli yorumlayın.":"");
+    for(const [ad,v] of testler) govde.append(satir(ad,v?sayi(+v.deger.toPrecision(4)):"—",v?v.sd:"—",
+      !v?"—":v.p<.0001?"<0,0001":sayi(+v.p.toPrecision(4))));
+  }
   function johansenGoster(j,satir) {
     const not=bul("joh-not"), g=bul("joh-test"), tablo=bul("vecm");
     g.replaceChildren();
@@ -1622,9 +1707,12 @@ if (typeof module !== "undefined" && module.exports) {
       return tr;
     }
     v.johansen=johansen(d,p,rapor.fark);
+    sistemTestleri(d,v);
+    sistemGoster("var",v.tani,satir,v.kararli && uygun);
     johansenGoster(v.johansen,satir);
     if(v.johansen.vecm) {
       v.johansen.dinamik=vecmTepki(d,v.johansen);
+      sistemGoster("vecm",v.johansen.tani,satir,v.johansen.vecm.i1 && !v.johansen.dinamik.hata);
       vecmGoster(d,v,satir);
     }
     bul("var-ortak").textContent=v.ortak+" ortak gözlemde karşılaştırma · seçilen gecikme "+p;
