@@ -817,7 +817,7 @@
             <ol id="vk-grafik" aria-label="Seçilen ülkelerin değerleri"></ol>
             <p id="vk-alt"></p><p id="vk-eksik"></p>
             <button id="vk-indir" type="button" class="btn">Veri ve sonucu indir (JSON)</button>
-            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=ad6acae5" download>Hesap kodunu indir</a></p>
+            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=fac84ca7" download>Hesap kodunu indir</a></p>
           </div>
           <details><summary>Yöntem ve yeniden üretim</summary>
             <p>İlk tabloda göstergenin son ortak dönemi kullanılır. Dönem karşılaştırması açıkken indirme ayrıca seçilen aralığı ve ortak ülke grubunu, ülke değişimlerini ve çeyrekleri içerir. Türkiye, ülke grupları ve eksik gözlemler emsal hesabının dışındadır. Her ülkenin ağırlığı eşittir. Medyan sıralı dizinin ortası, çift sayıda gözlemde ortadaki iki değerin ortalamasıdır. En az iki emsal kalmalıdır.</p>
@@ -951,6 +951,12 @@
                       <div id="vk-ileri-yol">
                         <label for="vk-ileri-model">Tahmin modeli</label>
                         <select id="vk-ileri-model"><option value="var">VAR</option><option value="vecm">VECM</option></select>
+                        <label for="vk-ileri-bant">Tahmin aralığı</label>
+                        <select id="vk-ileri-bant">
+                          <option value="normal">Sabit katsayılar</option>
+                          <option value="boot">Bootstrap · parametre belirsizliği</option>
+                        </select>
+                        <p id="vk-ileri-bilgi" role="status"></p>
                         <svg id="vk-ileri-ciz" width="100%" viewBox="0 0 420 168" role="img" aria-label="Son gözlem ve 12 dönemlik tahmin, gölgeli alan yüzde 95 tahmin aralığı"></svg>
                         <label for="vk-ileri-ufuk">Son gözlemden sonraki dönem</label>
                         <input id="vk-ileri-ufuk" type="range" min="0" max="12" value="1">
@@ -961,7 +967,8 @@
                           <tbody id="vk-ileri-tablo"></tbody>
                         </table>
                       </div>
-                      <p>Katsayılar sabit kabul edilir. Bantlar normal, bağımsız ve sabit kovaryanslı yeniliklerin birikimli etkisini gösterir. Parametre belirsizliği ve veri revizyonları dışarıda kalır. Artık testlerinde sorun varsa aralıklar yanıltıcı olabilir.</p>
+                      <p>Sabit katsayılı aralık yalnız normal yeniliklerin etkisini içerir. Bootstrap, model başına 399 yapay örneklemde katsayıları yeniden kestirir. Her yol son gözlemlerden başlar ve geçmiş artık çiftlerinden yeni şoklar çeker. Nokta tahmini değişmez.</p>
+                      <p>Her dönem için %2,5 ve %97,5 yüzdelikleri alınır. Gecikme ve VECM derecesi sabittir. Veri revizyonları ve model seçimi belirsizliği kapsanmaz. Artıklarda zaman bağımlılığı veya değişen oynaklık varsa iki yöntem de yanıltıcı olabilir.</p>
                       <p id="vk-ileri-kiyas" role="status"></p>
                       <table>
                         <caption>Bir adım ileri · küçük hata daha iyi</caption>
@@ -1197,7 +1204,7 @@
                   <p>VIF = 1 / (1 − R²). Bu R², ilgili açıklayıcının diğer açıklayıcılarla kurulan modeline aittir. VIF 1 ise doğrusal örtüşme yoktur. Yüksek değerler eğim tahminlerinin belirsizliğini artırabilir. Göstergeler otomatik çıkarılmaz. İlişki nedensellik göstermez.</p>
                 </details>
                 <button type="button" class="btn" id="vk-model-indir">Analizi indir (JSON)</button>
-                <a href="katalog.js?v=ad6acae5" download>Hesap kodu</a>
+                <a href="katalog.js?v=fac84ca7" download>Hesap kodu</a>
               </div>
               <p><a id="vk-x-kaynak">X kaynağı</a> · <a id="vk-y-kaynak">Y kaynağı</a></p>
             </div>
@@ -1324,7 +1331,7 @@
       </ul>
     </div>
   </footer>
-<script src="katalog.js?v=ad6acae5" defer></script>
+<script src="katalog.js?v=fac84ca7" defer></script>
 <script src="yontem.js?v=56a53e84" defer></script>
 <script src="../script.js?v=7899f926" defer></script>
 </body>
