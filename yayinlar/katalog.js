@@ -536,7 +536,7 @@ function varYol(B,p) {
 }
 
 // Her adımda eşlenmiş artıklar yeniden çekilir. Tarayıcı adımlar arasında arayüzü işler.
-function* varOrnekle(d,v,vecm=false) {
+function* varOrnekle(d,v,vecm=false,ileri=false) {
   const {n,p,B,sd}=v, veri=d.dizi.map(r=>r.slice(1,3)), tekrar=399;
   let seed=823;
   function tahmin(z,i,j) {
@@ -547,13 +547,16 @@ function* varOrnekle(d,v,vecm=false) {
   const e=veri.slice(p).map((r,i)=>r.map((x,j)=>x-tahmin(veri,i+p,j)));
   const ort=[0,1].map(j=>e.reduce((s,r)=>s+r[j],0)/n);
   for(const r of e) for(let j=0;j<2;j++) r[j]=(r[j]-ort[j])*Math.sqrt(n/sd);
-  const birim=[], genel=[];
+  const birim=[], genel=[], yollar=[];
+  function yenilik() {
+    seed=seed*16807%2147483647;
+    return e[Math.floor(n*seed/2147483647)];
+  }
   for(let tur=0;tur<tekrar;tur++) {
     yield tur;
     const z=veri.slice(0,p);
     for(let i=p;i<d.n;i++) {
-      seed=seed*16807%2147483647;
-      const hata=e[Math.floor(n*seed/2147483647)];
+      const hata=yenilik();
       z.push(hata.map((x,j)=>tahmin(z,i,j)+x));
     }
     const ornek={n:d.n,dizi:z.map(r=>[null,...r]),duraganlik:{}};
@@ -568,6 +571,17 @@ function* varOrnekle(d,v,vecm=false) {
       b=[0,1].map(j=>kisaModel(z.slice(p).map(r=>r[j]),xs)?.beta);
       if(!b.every(Boolean)) continue;
     }
+    if(ileri) {
+      // Yapay örneklem katsayıları değiştirir. Her tahmin gerçek son p gözlemden başlar.
+      const son=veri.slice(-p);
+      for(let h=0;h<12;h++) {
+        const hata=yenilik();
+        son.push(ileriAdim(son,b).map((x,k)=>x+hata[k]));
+      }
+      const yol=son.slice(p);
+      if(yol.every(r=>r.every(Number.isFinite))) yollar.push(yol);
+      continue;
+    }
     const kov=varKov(ornek,p,p,b);
     if(!kov) continue;
     const t=varYol(b,p), g=genelTepki(t,kov,sd);
@@ -575,15 +589,19 @@ function* varOrnekle(d,v,vecm=false) {
     if(!vecm) birim.push(t);
     genel.push(g);
   }
-  const bant=ornek=>[0,1].map(j=>v.tepki[j].map((_,h)=>[0,1].map(k=>{
-    const a=ornek.map(t=>t[j][h][k]).sort((x,y)=>x-y);
+  function aralik(a) {
+    a.sort((x,y)=>x-y);
     return [.025,.975].map(q=>{
       const i=q*(a.length-1), l=Math.floor(i);
       return a[l]+(i-l)*(a[Math.ceil(i)]-a[l]);
     });
-  })));
-  const adet=genel.length;
+  }
+  const bant=ornek=>[0,1].map(j=>v.tepki[j].map((_,h)=>[0,1].map(k=>
+    aralik(ornek.map(t=>t[j][h][k])))));
+  const adet=ileri?yollar.length:genel.length;
   if(adet<380) return {tekrar,adet,hata:"Geçerli tekrar sayısı yetersiz. Başka bir dönem veya gecikme seçin."};
+  if(ileri) return {tekrar,adet,bant:Array.from({length:12},(_,h)=>
+    [0,1].map(k=>aralik(yollar.map(t=>t[h][k]))))};
   if(vecm) return {tekrar,adet,genel:bant(genel)};
   return {tekrar,adet,birim:bant(birim),genel:bant(genel)};
 }
@@ -840,6 +858,13 @@ function ileriSinama(d,secim,fark) {
   return {kayit,ortak:ortak.length,tum:puan(kayit,2),es:puan(ortak,3)};
 }
 
+function* ileriOrnekle(d,v) {
+  const sonuc={};
+  if(v.ileri.var) sonuc.var=yield* varOrnekle(d,v,false,true);
+  if(v.ileri.vecm) sonuc.vecm=yield* varOrnekle(d,v.johansen.dinamik,true,true);
+  return sonuc;
+}
+
 function ileriModel(d,v,secim,fark) {
   const m=v.johansen.dinamik;
   return {var:ileriYol(d,v),vecm:m && !m.hata?ileriYol(d,m):null,sinama:ileriSinama(d,secim,fark)};
@@ -981,7 +1006,7 @@ if (typeof module !== "undefined" && module.exports) {
   hesapla.dagilim = dagilim;
   if (require.main === module) {
     const veri = JSON.parse(require("node:fs").readFileSync(process.argv[2], "utf8"));
-    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7","iliski-8","iliski-9","iliski-10","iliski-11","iliski-12","iliski-13","iliski-14","iliski-15","iliski-16"].includes(veri.yontem)) {
+    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7","iliski-8","iliski-9","iliski-10","iliski-11","iliski-12","iliski-13","iliski-14","iliski-15","iliski-16","iliski-17"].includes(veri.yontem)) {
       const yeni=veri.yontem!=="ols-1";
       const [x,y]=veri.cifti;
       const assert=require("node:assert/strict");
@@ -995,7 +1020,7 @@ if (typeof module !== "undefined" && module.exports) {
       const sonuc=yeni ? zamanModeli(secim,veri.fark,veri.pencere) : regresyon(secim,veri.fark);
       assert(!sonuc.hata);
       if (veri.yontem.startsWith("iliski-")) sonuc.saglam=saglam(sonuc.dizi,veri.esik);
-      const ileri=veri.yontem==="iliski-16";
+      const ileri=veri.yontem==="iliski-16" || veri.yontem==="iliski-17";
       const yeniVECM=ileri || veri.yontem==="iliski-14" || veri.yontem==="iliski-15";
       const genis=yeniVECM || veri.yontem==="iliski-12" || veri.yontem==="iliski-13";
       const varSurum=genis || veri.yontem==="iliski-10" || veri.yontem==="iliski-11";
@@ -1039,6 +1064,12 @@ if (typeof module !== "undefined" && module.exports) {
           }
         } else if(yeniVECM) assert(!veri.vecmBootstrap);
         if(ileri && !v.hata) v.ileri=ileriModel(sonuc,v,veri.varSecim,veri.fark);
+        if(veri.yontem==="iliski-17" && veri.ileriBootstrap) {
+          const it=ileriOrnekle(sonuc,v);
+          let adim;
+          do {adim=it.next();} while(!adim.done);
+          v.ileri.bootstrap=adim.value;
+        }
         if(genis && veri.bootstrap) {
           assert(v.tepki);
           const it=varOrnekle(sonuc,v);
@@ -1559,7 +1590,7 @@ if (typeof module !== "undefined" && module.exports) {
       "İşaretli dönemler olmadan yeniden hesaplamak için yeterli değişken gözlem yok.";
     d.duraganlik=duraganlik(d.dizi);
     d.denge=ikiliDenge(d,fark);
-    rapor={yontem:"iliski-16",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
+    rapor={yontem:"iliski-17",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
       ilk:ortak[i][0],son:ortak[j][0],fark,sonuc:d};
     const etiket = s => (fark?"Δ ":"")+s.baslik+" ("+
       (fark && ["yuzde","yuzde-gsyh"].includes(s.birim)?"yüzde puan":birim[s.birim]||s.birim)+")";
@@ -1655,9 +1686,9 @@ if (typeof module !== "undefined" && module.exports) {
       kutu.append(label,menu);
     }
   }
-  let varBekliyor=false, kontrolBekliyor=false, vecmBekliyor=false;
+  let ileriBekliyor=false, varBekliyor=false, kontrolBekliyor=false, vecmBekliyor=false;
   function indirDurum() {
-    indirBtn.disabled=varBekliyor || kontrolBekliyor || vecmBekliyor;
+    indirBtn.disabled=ileriBekliyor || varBekliyor || kontrolBekliyor || vecmBekliyor;
   }
   function sistemGoster(id,t,satir,uygun) {
     const govde=bul(id+"-test"), not=bul(id+"-tani");
@@ -1746,6 +1777,7 @@ if (typeof module !== "undefined" && module.exports) {
     sec.onchange();
   }
   function varGoster() {
+    ileriBekliyor=rapor.ileriBootstrap=false;
     varBekliyor=vecmBekliyor=rapor.vecmBootstrap=false;
     indirDurum();
     const d=rapor.sonuc;
@@ -1846,6 +1878,38 @@ if (typeof module !== "undefined" && module.exports) {
   function ileriGoster(d,v,satir) {
     const f=v.ileri, s=f.sinama, son=d.dizi.at(-1);
     const seri=bul("ileri-seri"), model=bul("ileri-model");
+    const yontem=bul("ileri-bant"), bilgi=bul("ileri-bilgi");
+    yontem.value="normal";
+    yontem.disabled=false;
+    yontem.onchange=async()=>{
+      if(yontem.value==="normal" || f.bootstrap) return goster();
+      yontem.disabled=ileriBekliyor=true;
+      indirDurum();
+      try {
+        const it=ileriOrnekle(d,v);
+        let adim, adet=0;
+        do {
+          const bas=performance.now();
+          do {
+            adim=it.next();
+            if(!adim.done) adet++;
+          } while(!adim.done && performance.now()-bas<16);
+          if(!adim.done) {
+            bilgi.textContent="Bootstrap · "+adet+" / "+(f.var && f.vecm?798:399);
+            await new Promise(r=>setTimeout(r,0));
+            if(rapor?.sonuc?.varModel!==v) return;
+          }
+        } while(!adim.done);
+        f.bootstrap=adim.value;
+        rapor.ileriBootstrap=true;
+      } finally {
+        if(rapor?.sonuc?.varModel===v) {
+          yontem.disabled=ileriBekliyor=false;
+          indirDurum();
+          goster();
+        }
+      }
+    };
     model.options[0].disabled=!f.var;
     model.options[1].disabled=!f.vecm;
     if(!f[model.value]) model.value=f.var?"var":"vecm";
@@ -1857,7 +1921,10 @@ if (typeof module !== "undefined" && module.exports) {
         (!f.vecm?"Geçerli bir derece bir VECM yok. ":!v.johansen.vecm.i1?"I(1) desteği sınırlı. VECM keşif amaçlıdır. ":"")+
         (!f.var?"VAR tahmini hesaplanamadı.":"");
       if(yol) {
-        const r=[[ilk,ilk,ilk],...yol.map(a=>a[k])];
+        const b=yontem.value==="boot" && f.bootstrap?.[model.value];
+        if(!ileriBekliyor) bilgi.textContent=b?(b.hata?b.hata+" Sabit katsayılı aralık gösteriliyor.":
+          "Bootstrap · "+b.adet+" geçerli tekrar · Noktasal %95 tahmin aralığı"):"Sabit katsayılar · Normal yenilikler";
+        const r=[[ilk,ilk,ilk],...yol.map((a,h)=>b?.bant?[a[k][0],...b.bant[h][k]]:a[k])];
         donusCiz(r.map(a=>a[0]),"ileri",r.map(a=>a.slice(1)),son[0]);
         bul("ileri-tablo").replaceChildren(...r.slice(1).map((a,i)=>satir(ileriDonem(son[0],i+1),...a.map(sayi))));
       }
