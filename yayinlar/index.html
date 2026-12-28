@@ -957,12 +957,39 @@
                         <thead><tr><th scope="col">Terim</th><th scope="col">ΔX</th><th scope="col">ΔY</th></tr></thead>
                         <tbody id="vk-vecm"></tbody>
                       </table>
+                      <h5>VECM · Şokun düzeylere etkisi</h5>
+                      <p id="vk-vecm-bilgi" role="status"></p>
+                      <div id="vk-vecm-grafik">
+                        <label for="vk-vecm-sec">Genelleştirilmiş etki ve tepki</label>
+                        <select id="vk-vecm-sec">
+                          <option value="0-1">X şoku → Y tepkisi</option>
+                          <option value="1-0">Y şoku → X tepkisi</option>
+                          <option value="0-0">X şoku → X tepkisi</option>
+                          <option value="1-1">Y şoku → Y tepkisi</option>
+                        </select>
+                        <button type="button" class="btn" id="vk-vecm-boot">%95 bootstrap aralığını hesapla</button>
+                        <svg id="vk-vecm-ciz" width="100%" viewBox="0 0 420 168" role="img" aria-label="VECM düzey tepkisi, başlangıçtan 12. döneme kadar"></svg>
+                        <label for="vk-vecm-ufuk">Şoktan sonraki dönem</label>
+                        <input id="vk-vecm-ufuk" type="range" min="0" max="12" value="1">
+                        <output id="vk-vecm-oku" for="vk-vecm-ufuk"></output>
+                        <p>Denge hatası küçülse bile ortak eğilim nedeniyle düzeylerde kalıcı bir fark oluşabilir. Kesikli çizgi sıfır etkiyi gösterir.</p>
+                        <details>
+                          <summary>VECM varyans ayrıştırması ve yöntem</summary>
+                          <table>
+                            <caption id="vk-vecm-baslik"></caption>
+                            <thead><tr><th scope="col">Ufuk</th><th scope="col">X şoku</th><th scope="col">Y şoku</th></tr></thead>
+                            <tbody id="vk-vecm-pay"></tbody>
+                          </table>
+                          <p>Tepkiler VECM’nin düzey gösteriminden hesaplanır. Genelleştirilmiş varyans payları şok sırasından bağımsızdır ve her ufukta %100’e ölçeklenir. Satırlar seçilen tepki serisini izler.</p>
+                          <p>Bootstrap, merkezlenmiş artık çiftlerini birlikte örnekler. Gecikme ve eşbütünleşme derecesi sabit tutulur. Denge vektörü ve katsayılar 399 tekrarda yeniden tahmin edilir. En az 380 geçerli tekrarla her dönem için %2,5 ve %97,5 yüzdelikleri gösterilir. Derece seçimi belirsizliği kapsanmaz.</p>
+                        </details>
+                      </div>
                     </div>
                     <details>
                       <summary>Uzun dönem ilişkisi ve uyum katsayıları nasıl okunur?</summary>
                       <p>İz ve maksimum özdeğer testleri önce denge ilişkisi bulunmadığını (r = 0), reddedilirse en fazla bir ilişki bulunduğunu (r ≤ 1) sınar. İlk ret olmayan adım dereceyi belirler. Sabit terim denge vektörünün dışında, doğrusal trend yoktur. Kritik değerler asimptotiktir.</p>
                       <p>Her iki test de tek ilişki bulursa VECM kurulur. VAR için p gecikme seçildiğinde model p − 1 gecikmeli fark içerir. Denge hatası satırı, önceki sapma bir birim arttığında iki serinin değişimindeki koşullu karşılığı gösterir. İşaretler yazılan denge denklemine bağlıdır.</p>
-                      <p>Test düzeylerde ve eşzamanlı iki seride yapılır. Etki-tepki grafikleri ve varyans payları ayrı tahmin edilen VAR modeline aittir.</p>
+                      <p>Test düzeylerde ve eşzamanlı iki seride yapılır. VECM uzun dönem ilişkisini korur. Aşağıdaki VAR grafikleri bu kısıt olmadan hesaplanır.</p>
                     </details>
                     <div id="vk-var-grafik">
                       <label for="vk-var-tur">Şok tanımı ve %95 güven aralığı</label>
