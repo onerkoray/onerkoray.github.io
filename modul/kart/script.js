@@ -118,7 +118,8 @@
       uyarilar(a);
       el('sonuc-ozet').textContent = tl(a.parametreler.borc) + ' borç için aylık ' + tl(a.parametreler.butce) +
         ' ayırırsanız: ' + durumYaz(a.butcePlan) + '. İlk ay kullanılan akdi faiz ' +
-        yuzde.format(a.ilkOran) + (a.parametreler.ozelOran === null ? ' (TCMB azami bant varsayımı).' : ' (girdiğiniz banka oranı).');
+        yuzde.format(a.ilkOran) + (a.parametreler.ozelOran === null ? ' (TCMB azami bant varsayımı).' : ' (girdiğiniz banka oranı).') +
+        ' Tarife başlangıcı: ' + a.oranTarihi.split('-').reverse().join('.') + '. ';
     } catch (e) {
       sonAnaliz = null;
       el('sonuc').hidden = true;

@@ -10,7 +10,7 @@
  * ---------------
  * Aylık azami akdi ve gecikme faizi oranlarını TCMB belirliyor ve bunlar
  * dönem borcunun büyüklüğüne göre üç banda ayrılıyor. Buradaki değerler
- * 1 Aralık 2026'dan geçerli olan tablodan alındı. Bankalar bu oranları
+ * 1 Aralık 2026 ve 1 Ocak 2027 tarifelerinden alındı. Bankalar bu oranları
  * AŞAMAZ ama altında kalabilir; dolayısıyla buradaki hesap "en kötü hâl".
  *
  * Asgari ödeme oranını BDDK belirliyor. Yönetmelik (Banka Kartları ve Kredi
@@ -44,14 +44,33 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  /* TCMB — 1 Aralık 2026'dan geçerli aylık azami oranlar (1 Eylül–30 Kasım:
-     3,25/3,55 · 3,75/4,05 · 4,25/4,55; referans oran 3,11 → 2,94). */
-  var ORAN_TARIHI = "2026-12-01";
-  var BANTLAR = [
-    { ad: "30.000 TL'ye kadar", ust: 30000, akdi: 0.0308, gecikme: 0.0338 },
-    { ad: "30.000 – 180.000 TL", ust: 180000, akdi: 0.0358, gecikme: 0.0388 },
-    { ad: "180.000 TL üzeri", ust: Infinity, akdi: 0.0408, gecikme: 0.0438 }
+  /* TCMB — dönem borcu: alt sınır hariç, orta bandın üst sınırı dahil.
+     RG 18.12.2026, 2026/14: yeni eşikler 1 Ocak 2027'de yürürlükte.
+     Statik yazı Aralık örneklerini korur; etkileşimli araç tarife(an)
+     ile hesap başında Türkiye saatine göre tek tarife seçer. */
+  var TARIFELER = [
+    { tarih: "2026-12-01", bantlar: [
+      { ad: "30.000 TL altı", ust: 30000, akdi: 0.0308, gecikme: 0.0338 },
+      { ad: "30.000 – 180.000 TL (dahil)", ust: 180000, akdi: 0.0358, gecikme: 0.0388 },
+      { ad: "180.000 TL üzeri", ust: Infinity, akdi: 0.0408, gecikme: 0.0438 }
+    ] },
+    { tarih: "2027-01-01", bantlar: [
+      { ad: "40.000 TL altı", ust: 40000, akdi: 0.0308, gecikme: 0.0338 },
+      { ad: "40.000 – 200.000 TL (dahil)", ust: 200000, akdi: 0.0358, gecikme: 0.0388 },
+      { ad: "200.000 TL üzeri", ust: Infinity, akdi: 0.0408, gecikme: 0.0438 }
+    ] }
   ];
+  var MAKALE_TARIFESI = TARIFELER[0];
+  var ORAN_TARIHI = MAKALE_TARIFESI.tarih;
+  var BANTLAR = MAKALE_TARIFESI.bantlar;
+  function tarife(an) {
+    var zaman = an === undefined ? Date.now() : Number(new Date(an));
+    if (!Number.isFinite(zaman)) throw new Error("Geçersiz tarife tarihi.");
+    for (var i = TARIFELER.length - 1; i > 0; i--) {
+      if (zaman >= Date.parse(TARIFELER[i].tarih + "T00:00:00+03:00")) return TARIFELER[i];
+    }
+    return TARIFELER[0];
+  }
   /* Nakit çekim, dönem borcu ne olursa olsun en üst banttan işler. */
   var NAKIT_CEKIM = { akdi: 0.0408, gecikme: 0.0438 };
 
@@ -71,11 +90,12 @@
   /* Faizin vergiyle birlikte aylık gerçek oranı. */
   function vergiliOran(akdi) { return akdi * vergiCarpani(); }
 
-  function bant(donemBorcu) {
-    for (var i = 0; i < BANTLAR.length; i++) {
-      if (donemBorcu <= BANTLAR[i].ust) return BANTLAR[i];
+  function bant(donemBorcu, seciliTarife) {
+    var bantlar = (seciliTarife || MAKALE_TARIFESI).bantlar;
+    for (var i = 0; i < bantlar.length; i++) {
+      if (i === 0 ? donemBorcu < bantlar[i].ust : donemBorcu <= bantlar[i].ust) return bantlar[i];
     }
-    return BANTLAR[BANTLAR.length - 1];
+    return bantlar[bantlar.length - 1];
   }
 
   function asgariOrani(limit) {
@@ -174,6 +194,8 @@
 
   return {
     ORAN_TARIHI: ORAN_TARIHI,
+    MAKALE_TARIFESI: MAKALE_TARIFESI,
+    tarife: tarife,
     BANTLAR: BANTLAR,
     NAKIT_CEKIM: NAKIT_CEKIM,
     KKDF: KKDF,
