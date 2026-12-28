@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 100 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 19:17:35 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 20:18:31 GMT</lastBuildDate>
+    <item>
+      <title>Mali Takvim 2027: Zam, Vergi ve Veri Tarihleri</title>
+      <link>https://korayoner.dev/mali-takvim/</link>
+      <guid>https://korayoner.dev/mali-takvim/</guid>
+      <pubDate>Fri, 06 Nov 2026 02:59:45 GMT</pubDate>
+      <dcterms:modified>2026-12-28T23:18:31+03:00</dcterms:modified>
+      <category>Vergi &amp; Belge</category>
+      <description>Enflasyon açıklamaları, Ocak ve Temmuz zamları, MTV, emlak ve gelir vergisi son günleri. Hangi tarihin hangi hesabı değiştirdiği, takvime eklenebilir.</description>
+    </item>
     <item>
       <title>Asgari Ödersem Borcum Ne Zaman Biter?</title>
       <link>https://korayoner.dev/makaleler/kredi-karti-asgari-odeme/</link>
@@ -213,15 +222,6 @@
       <dcterms:modified>2026-12-22T23:15:58+03:00</dcterms:modified>
       <category>Vergi &amp; Belge</category>
       <description>Dilimler asgari ücretten her 10 puan geride kalınca ikinci eşiği aşan yılda 2.800 TL, üçüncüyü aşan 14.800 TL fazla vergi öder. Asgari ücretli etkilenmez.</description>
-    </item>
-    <item>
-      <title>Mali Takvim 2027: Zam, Vergi ve Veri Tarihleri</title>
-      <link>https://korayoner.dev/mali-takvim/</link>
-      <guid>https://korayoner.dev/mali-takvim/</guid>
-      <pubDate>Fri, 06 Nov 2026 02:59:45 GMT</pubDate>
-      <dcterms:modified>2026-12-22T23:15:58+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>Enflasyon açıklamaları, Ocak ve Temmuz zamları, MTV, emlak ve gelir vergisi son günleri. Hangi tarihin hangi hesabı değiştirdiği, takvime eklenebilir.</description>
     </item>
     <item>
       <title>Emekliye İlave İyileştirme: Ocak 2027 Hesabı</title>
