@@ -944,7 +944,15 @@
                       <p>Her denklemde diğer serinin tüm gecikmelerinin katsayıları birlikte sıfıra eşit mi diye sınanır. Klasik F testi durağan seriler ve sabit varyanslı, seri bağımsız hatalar varsayar. Çoklu sınama düzeltmesi yapılmaz. Model kararlılığı karakteristik köklerle denetlenir.</p>
                     </details>
                     <div id="vk-var-grafik">
-                      <label for="vk-var-sec">Bir birimlik şok ve tepki veren seri</label>
+                      <label for="vk-var-tur">Şok tanımı ve %95 güven aralığı</label>
+                      <select id="vk-var-tur">
+                        <option value="delta">Birim şok · Delta</option>
+                        <option value="birim">Birim şok · Bootstrap</option>
+                        <option value="genel">Genelleştirilmiş şok · Bootstrap</option>
+                      </select>
+                      <p id="vk-var-bilgi" role="status"></p>
+                      <div id="vk-var-sonuclar">
+                      <label for="vk-var-sec">Şok ve tepki veren seri</label>
                       <select id="vk-var-sec">
                         <option value="0-1">X şoku → Y tepkisi</option>
                         <option value="1-0">Y şoku → X tepkisi</option>
@@ -955,8 +963,12 @@
                       <label for="vk-var-ufuk">Şoktan sonraki dönem</label>
                       <input id="vk-var-ufuk" type="range" min="0" max="12" value="1">
                       <output id="vk-var-oku" for="vk-var-ufuk"></output>
-                      <p>Gölgeli alan her dönem için yaklaşık %95 güven aralığıdır. Delta yöntemi, sabit hata kovaryansı ve seri bağımsızlığı varsayar. Gecikme seçimi belirsizliği dahil değildir. Kısa örneklemlerde temkinli yorumlayın.</p>
-                      <p>Başlangıçta yalnızca seçili denklemin hatası bir birim artar. Sonraki şoklar sıfırdır. Tepkiler seçili dönüşümün birimindedir. Bu senaryo yapısal bir etkiyi tanımlamaz.</p>
+                      <details>
+                        <summary>Şok ve güven bandı nasıl okunur?</summary>
+                        <p>Gölgeli alan her dönem için ayrı hesaplanır. Pesaran–Shin tepkileri, diğer serinin eşzamanlı hareketini kovaryans üzerinden hesaba katar ve sıralamaya bağlı değildir. Bu senaryolar yapısal nedensellik göstermez.</p>
+                        <p>Delta yöntemi yaklaşık standart hataları kullanır. Bootstrap, merkezlenmiş ve serbestlik derecesine göre düzeltilmiş artık çiftlerini sabit başlangıçla 399 kez yeniden örnekler. Her tekrarda katsayılar ve kovaryans yeniden tahmin edilir. %2,5 ve %97,5 yüzdelikleri için en az 380 geçerli tekrar gerekir.</p>
+                        <p>Her iki yöntem de seri bağımsızlığı ve sabit hata kovaryansı varsayar. Gecikme seçiminin belirsizliği dahil değildir. Kısa serilerde sonuçları temkinli yorumlayın. Dönem veya model değiştiğinde yeniden hesaplama için bootstrap seçeneğini tekrar seçin.</p>
+                      </details>
                       <details>
                         <summary>Dönemlere göre iki serinin tepkisi</summary>
                         <table>
@@ -966,17 +978,19 @@
                         </table>
                       </details>
                       <h5>Tahmin hatası varyans ayrıştırması</h5>
-                      <label for="vk-var-sira">Eşzamanlı şokların sırası</label>
+                      <label for="vk-var-sira">Varyans ayrıştırma yöntemi</label>
                       <select id="vk-var-sira">
+                        <option value="genel">Genelleştirilmiş · sıralamadan bağımsız</option>
                         <option value="0">Önce X, sonra Y</option>
                         <option value="1">Önce Y, sonra X</option>
                       </select>
-                      <p>Tablo grafikte tepki veren seriyi izler. Cholesky ayrıştırması iki şoku birbirinden ayırır. İlk sıradaki şok aynı dönemde iki seriyi de etkileyebilir. Sıralamayı değiştirerek payların bu varsayıma duyarlılığını inceleyin. Grafikteki birim şoklar sıralamadan etkilenmez.</p>
+                      <p>Tablo grafikte tepki veren seriyi izler. Genelleştirilmiş paylar, her ufukta toplam %100 olacak şekilde normalize edilir. Sıralı seçeneklerde Cholesky ayrıştırması iki şoku birbirinden ayırır. İlk sıradaki şok aynı dönemde iki seriyi de etkileyebilir. Sıralamayı değiştirerek payların bu varsayıma duyarlılığını inceleyin. Grafikteki birim şoklar sıralamadan etkilenmez.</p>
                       <table>
                         <caption id="vk-pay-baslik"></caption>
                         <thead><tr><th scope="col">Ufuk</th><th scope="col">X şoku</th><th scope="col">Y şoku</th></tr></thead>
                         <tbody id="vk-var-pay"></tbody>
                       </table>
+                      </div>
                     </div>
                   </div>
                 </details>

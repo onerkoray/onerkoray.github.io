@@ -282,6 +282,20 @@ console.log("ADF, KPSS ve sahte regresyon uyarısı doğrulandı.");
   const sabit=hesapla.varSec(d,"2",0);
   yakin(sabit.bant[0][4][1][1],.37532359080455+.2692709805224);
   yakin(sabit.bant[0][4][1][0],.37532359080455-.2692709805224);
+  yakin(sabit.genel[0][4][1],.11576636268);
+  yakin(sabit.genelPay[11][1],.58361836);
+  const ters=hesapla.varSec({...d,dizi:dizi.map(([t,x,y])=>[t,y,x])},"2",0);
+  for(let k=0;k<2;k++) {
+    for(let h=0;h<12;h++) yakin(sabit.genelPay[h][k],1-ters.genelPay[h][1-k]);
+    for(let j=0;j<2;j++) for(let h=0;h<=12;h++)
+      yakin(sabit.genel[j][h][k],ters.genel[1-j][h][1-k]);
+  }
+  const it=hesapla.varOrnekle(d,sabit);
+  let adim;
+  do {adim=it.next();} while(!adim.done);
+  assert.equal(adim.value.adet,399);
+  yakin(adim.value.genel[0][4][1][0],.02722007);
+  yakin(adim.value.genel[0][4][1][1],.17832934);
   yakin(sabit.pay[0][11][1],.58441141);
   yakin(sabit.pay[1][11][1],.58305257);
   yakin(sabit.pay[0][0][0],1);

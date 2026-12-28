@@ -79,6 +79,10 @@ async function emsal(page, dokunmatik) {
     assert.match(await bul("var-oku").innerText(),/^12[.] dönem/);
     assert.match(await bul("var-oku").innerText(),/%95 aralık/);
     assert.equal(await bul("var-ciz").locator("polygon").count(),1);
+    assert.equal(await bul("var-sira").inputValue(),"genel");
+    await bul("var-tur").selectOption("genel");
+    await bul("var-sonuclar").waitFor();
+    assert.match(await bul("var-bilgi").innerText(),/geçerli tekrarla/);
     await bul("var-sira").selectOption("1");
     assert.equal(await bul("var-pay").locator("tr").count(),12);
     assert.equal(await bul("var-yol").locator("tr").count(),13);
@@ -234,7 +238,11 @@ async function emsal(page, dokunmatik) {
     assert.equal(analiz.hacBant,1);
     assert.deepEqual(analiz.hacHatalar,tani.hac.bantlar[1]);
     assert.equal(tani.etki.length,coklu.n);
-    assert.equal(analiz.yontem,"iliski-11");
+    assert.equal(analiz.yontem,"iliski-12");
+    assert.equal(analiz.bootstrap,false);
+    analiz.yontem="iliski-11";
+    fs.writeFileSync(veri,JSON.stringify(analiz));
+    assert.equal(calistir().status,0);
     assert.equal(analiz.varSecim,"2");
     delete analiz.sonuc.varModel.puan;
     analiz.yontem="iliski-10";
