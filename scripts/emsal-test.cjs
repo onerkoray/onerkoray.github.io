@@ -76,6 +76,13 @@ async function emsal(page, dokunmatik) {
   assert.match(await bul("joh-not").innerText(),/İz derecesi/);
   assert.equal(await bul("var-beta").locator("tr").count(),5);
   assert.equal(await bul("var-test").locator("tr").count(),6);
+  await bul("ileri").locator("summary").click();
+  await bul("ileri-seri").selectOption("0");
+  await bul("ileri-ufuk").press("End");
+  assert.match(await bul("ileri-oku").innerText(),/%95 aralık/);
+  assert.equal(await bul("ileri-tablo").locator("tr").count(),12);
+  assert.equal(await bul("ileri-ciz").locator("polygon").count(),1);
+  await bul("ileri").locator("summary").click();
   if(await bul("var-grafik").isVisible()) {
     await bul("var-sec").selectOption("1-0");
     await bul("var-ufuk").press("End");
@@ -241,7 +248,10 @@ async function emsal(page, dokunmatik) {
     assert.equal(analiz.hacBant,1);
     assert.deepEqual(analiz.hacHatalar,tani.hac.bantlar[1]);
     assert.equal(tani.etki.length,coklu.n);
-    assert.equal(analiz.yontem,"iliski-15");
+    assert.equal(analiz.yontem,"iliski-16");
+    analiz.yontem="iliski-15";
+    fs.writeFileSync(veri,JSON.stringify(analiz));
+    assert.equal(calistir().status,0);
     analiz.yontem="iliski-14";
     fs.writeFileSync(veri,JSON.stringify(analiz));
     assert.equal(calistir().status,0);
