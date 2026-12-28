@@ -288,6 +288,17 @@ console.log("ADF, KPSS ve sahte regresyon uyarısı doğrulandı.");
     const boot=tahminBandi();
     assert.equal(boot.adet,399);
     assert.deepEqual(boot,tahminBandi());
+    if(i) {
+      const it=hesapla.varOrnekle(ver,model,true,true,null,true);
+      let adim;
+      do {adim=it.next();} while(!adim.done);
+      const r=adim.value;
+      assert.deepEqual(r.sabitBant,boot.bant);
+      assert.equal(r.dereceler.reduce((a,b)=>a+b,0),r.adet);
+      assert.ok(r.dereceler[1]>0 && r.dereceler[2]>0);
+      assert.notDeepEqual(r.bant,r.sabitBant);
+      assert.ok(r.ayrisan>=0 && r.ayrisan<=r.adet);
+    }
     assert.equal(boot.bant.length,12);
     assert.ok(boot.bant.every(r=>r.length===2 && r.every(([a,b])=>Number.isFinite(a+b) && a<b)));
     assert.notDeepEqual(boot.bant[0][0],yol[0][0].slice(1));

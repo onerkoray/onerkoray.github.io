@@ -536,7 +536,7 @@ function varYol(B,p) {
 }
 
 // Her adımda eşlenmiş artıklar yeniden çekilir. Tarayıcı adımlar arasında arayüzü işler.
-function* varOrnekle(d,v,vecm=false,ileri=false,olcut=null) {
+function* varOrnekle(d,v,vecm=false,ileri=false,olcut=null,yeniden=false) {
   const {n,p,B,sd}=v, veri=d.dizi.map(r=>r.slice(1,3)), tekrar=399;
   let seed=823;
   function tahmin(z,i,j) {
@@ -549,7 +549,8 @@ function* varOrnekle(d,v,vecm=false,ileri=false,olcut=null) {
   for(const r of e) for(let j=0;j<2;j++) r[j]=(r[j]-ort[j])*Math.sqrt(n/sd);
   const birim=[], genel=[], yollar=[];
   const gecikmeler=[0,0,0,0];
-  let destek=0;
+  const dereceler=[0,0,0], sabitYollar=[];
+  let destek=0, ayrisan=0;
   function yenilik() {
     seed=seed*16807%2147483647;
     return e[Math.floor(n*seed/2147483647)];
@@ -565,12 +566,20 @@ function* varOrnekle(d,v,vecm=false,ileri=false,olcut=null) {
     const secilen=olcut?varSec(ornek,olcut,0,false,true):null;
     if(secilen?.hata) continue;
     const lag=secilen?.p??p;
-    let b, bir=false;
+    let b, bir=false, sabit, derece, ayrik;
     if(vecm) {
-      const j=johansen(ornek,lag,false,true);
+      const j=johansen(ornek,lag,false,true,yeniden);
       bir=j.izR===1 && j.maxR===1;
       if(!j.vecm) continue;
       b=duzeyMatris(j);
+      if(yeniden) {
+        sabit=b;
+        derece=j.izR;
+        ayrik=j.izR!==j.maxR;
+        if(derece===0) b=j.farkMatris;
+        if(derece===2) b=(secilen??ikiliVar(ornek,lag,0)).B;
+        if(!b) continue;
+      }
     } else if(secilen) {
       b=secilen.B;
     } else {
@@ -581,13 +590,20 @@ function* varOrnekle(d,v,vecm=false,ileri=false,olcut=null) {
     }
     if(ileri) {
       // Yapay örneklem katsayıları değiştirir. Her tahmin gerçek son p gözlemden başlar.
-      const son=veri.slice(-lag);
+      // İki bant aynı şoklarla karşılaştırılır.
+      const son=veri.slice(-lag), temel=sabit && son.slice();
       for(let h=0;h<12;h++) {
         const hata=yenilik();
         son.push(ileriAdim(son,b).map((x,k)=>x+hata[k]));
+        if(temel) temel.push(ileriAdim(temel,sabit).map((x,k)=>x+hata[k]));
       }
       const yol=son.slice(lag);
-      if(yol.every(r=>r.every(Number.isFinite))) {
+      if(yol.every(r=>r.every(Number.isFinite)) && (!temel || temel.every(r=>r.every(Number.isFinite)))) {
+        if(temel) {
+          sabitYollar.push(temel.slice(lag));
+          dereceler[derece]++;
+          if(ayrik) ayrisan++;
+        }
         yollar.push(yol);
         gecikmeler[lag-1]++;
         if(bir) destek++;
@@ -612,8 +628,12 @@ function* varOrnekle(d,v,vecm=false,ileri=false,olcut=null) {
     aralik(ornek.map(t=>t[j][h][k])))));
   const adet=ileri?yollar.length:genel.length;
   if(adet<380) return {tekrar,adet,hata:"Geçerli tekrar sayısı yetersiz. Başka bir dönem veya gecikme seçin."};
-  if(ileri) return {tekrar,adet,...(olcut?{olcut,gecikmeler,...(vecm?{destek}:{})}:{}),bant:Array.from({length:12},(_,h)=>
-    [0,1].map(k=>aralik(yollar.map(t=>t[h][k]))))};
+  if(ileri) {
+    const sinirlar=a=>Array.from({length:12},(_,h)=>[0,1].map(k=>aralik(a.map(t=>t[h][k]))));
+    const sonuc={tekrar,adet,...(olcut?{olcut,gecikmeler,...(vecm?{destek}:{})}:{}),bant:sinirlar(yollar)};
+    if(sabitYollar.length) Object.assign(sonuc,{dereceler,ayrisan,sabitBant:sinirlar(sabitYollar)});
+    return sonuc;
+  }
   if(vecm) return {tekrar,adet,genel:bant(genel)};
   return {tekrar,adet,birim:bant(birim),genel:bant(genel)};
 }
@@ -673,7 +693,7 @@ function varSec(d,secim,kayma,genis=true,sinama=false) {
 
 // Sabit VECM dışında kısıtlanmaz. Gecikmeli düzey ve fark artıklarını
 // ayrı ayrı QR ile beyazlat, kanonik korelasyonları 2×2 sistemde çöz.
-function johansen(d,p,fark,sabitDerece=false) {
+function johansen(d,p,fark,sabitDerece=false,yeniden=false) {
   if(fark) return {hata:"Johansen testi için yayımlanan düzeyleri seçin."};
   if(d.duraganlik.hata) return {hata:d.duraganlik.hata};
   const n=d.n-p, dot=(x,y)=>x.reduce((s,v,i)=>s+v*y[i],0);
@@ -711,6 +731,13 @@ function johansen(d,p,fark,sabitDerece=false) {
   const derece=(s,k)=>s[0]<=k[0]?0:s[1]<=k[1]?1:2;
   const sonuc={n,p,l1,l2,iz,lm,izK,maxK,izR:derece(iz,izK),maxR:derece(lm,maxK)};
   if(!sabitDerece && (sonuc.izR!==1 || sonuc.maxR!==1)) return sonuc;
+  if(yeniden && sonuc.izR===0) {
+    // Derece sıfırda hata düzeltme terimi yok. p=1 için yalnız sabit kalır.
+    const farklar=dy.map(r=>kisaModel(r,w));
+    if(farklar.every(Boolean)) sonuc.farkMatris=duzeyMatris({p,vecm:{
+      beta:[0,0],katsayi:farklar.map(m=>({beta:[0,...m.beta]}))
+    }});
+  }
   // Üst üçgen R üzerinden uzun dönem vektörünü özgün birimlere döndür.
   const [u,v]=A>=D?[l1-D,C]:[C,l1-A];
   const by=v/yy.r, bx=(u-yy.son*by)/xx.r;
@@ -870,10 +897,10 @@ function ileriSinama(d,secim,fark) {
   return {kayit,ortak:ortak.length,tum:puan(kayit,2),es:puan(ortak,3)};
 }
 
-function* ileriOrnekle(d,v,olcut=null) {
+function* ileriOrnekle(d,v,olcut=null,yeniden=true) {
   const sonuc={};
   if(v.ileri.var) sonuc.var=yield* varOrnekle(d,v,false,true,olcut);
-  if(v.ileri.vecm) sonuc.vecm=yield* varOrnekle(d,v.johansen.dinamik,true,true,olcut);
+  if(v.ileri.vecm) sonuc.vecm=yield* varOrnekle(d,v.johansen.dinamik,true,true,olcut,yeniden);
   return sonuc;
 }
 
@@ -1018,7 +1045,7 @@ if (typeof module !== "undefined" && module.exports) {
   hesapla.dagilim = dagilim;
   if (require.main === module) {
     const veri = JSON.parse(require("node:fs").readFileSync(process.argv[2], "utf8"));
-    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7","iliski-8","iliski-9","iliski-10","iliski-11","iliski-12","iliski-13","iliski-14","iliski-15","iliski-16","iliski-17","iliski-18"].includes(veri.yontem)) {
+    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7","iliski-8","iliski-9","iliski-10","iliski-11","iliski-12","iliski-13","iliski-14","iliski-15","iliski-16","iliski-17","iliski-18","iliski-19"].includes(veri.yontem)) {
       const yeni=veri.yontem!=="ols-1";
       const [x,y]=veri.cifti;
       const assert=require("node:assert/strict");
@@ -1032,7 +1059,7 @@ if (typeof module !== "undefined" && module.exports) {
       const sonuc=yeni ? zamanModeli(secim,veri.fark,veri.pencere) : regresyon(secim,veri.fark);
       assert(!sonuc.hata);
       if (veri.yontem.startsWith("iliski-")) sonuc.saglam=saglam(sonuc.dizi,veri.esik);
-      const yeniBant=veri.yontem==="iliski-18";
+      const yeniBant=veri.yontem==="iliski-18" || veri.yontem==="iliski-19";
       const ileri=yeniBant || veri.yontem==="iliski-16" || veri.yontem==="iliski-17";
       const yeniVECM=ileri || veri.yontem==="iliski-14" || veri.yontem==="iliski-15";
       const genis=yeniVECM || veri.yontem==="iliski-12" || veri.yontem==="iliski-13";
@@ -1081,7 +1108,7 @@ if (typeof module !== "undefined" && module.exports) {
         assert(Array.isArray(secimler) && secimler.length<=3);
         for(const tur of secimler) {
           assert(["boot","aic","bic"].includes(tur));
-          const it=ileriOrnekle(sonuc,v,tur==="boot"?null:tur);
+          const it=ileriOrnekle(sonuc,v,tur==="boot"?null:tur,veri.yontem==="iliski-19");
           let adim;
           do {adim=it.next();} while(!adim.done);
           v.ileri[tur==="boot"?"bootstrap":tur]=adim.value;
@@ -1606,7 +1633,7 @@ if (typeof module !== "undefined" && module.exports) {
       "İşaretli dönemler olmadan yeniden hesaplamak için yeterli değişken gözlem yok.";
     d.duraganlik=duraganlik(d.dizi);
     d.denge=ikiliDenge(d,fark);
-    rapor={yontem:"iliski-18",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
+    rapor={yontem:"iliski-19",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
       ilk:ortak[i][0],son:ortak[j][0],fark,sonuc:d};
     const etiket = s => (fark?"Δ ":"")+s.baslik+" ("+
       (fark && ["yuzde","yuzde-gsyh"].includes(s.birim)?"yüzde puan":birim[s.birim]||s.birim)+")";
@@ -1896,11 +1923,16 @@ if (typeof module !== "undefined" && module.exports) {
     const f=v.ileri, s=f.sinama, son=d.dizi.at(-1);
     const seri=bul("ileri-seri"), model=bul("ileri-model");
     const yontem=bul("ileri-bant"), bilgi=bul("ileri-bilgi");
+    const derece=bul("ileri-derece"), ozet=bul("ileri-derece-not");
+    derece.value="iz";
+    derece.onchange=goster;
     yontem.value="normal";
     yontem.disabled=false;
     yontem.onchange=async()=>{
       const tur=yontem.value;
       if(tur==="normal" || rapor.ileriSecimler.includes(tur)) return goster();
+      bul("ileri-derece-alan").hidden=true;
+      bul("ileri-dagilim").hidden=true;
       yontem.disabled=ileriBekliyor=true;
       indirDurum();
       try {
@@ -1940,6 +1972,11 @@ if (typeof module !== "undefined" && module.exports) {
         (!f.var?"VAR tahmini hesaplanamadı.":"");
       if(yol) {
         const b=f[yontem.value==="boot"?"bootstrap":yontem.value]?.[model.value];
+        bul("ileri-derece-alan").hidden=!b?.dereceler;
+        const sabit=b?.dereceler && derece.value==="sabit";
+        const bant=sabit?b.sabitBant:b?.bant;
+        ozet.textContent=b?.dereceler?"Johansen iz testi · "+b.dereceler.map((x,i)=>"r = "+i+" → "+x).join(" · ")+
+          ". İz ve maksimum özdeğer testleri "+b.adet+" tekrarın "+b.ayrisan+" tanesinde ayrıştı.":"";
         const dagilim=bul("ileri-dagilim");
         dagilim.hidden=!b?.gecikmeler;
         dagilim.textContent=b?.gecikmeler?b.olcut.toUpperCase()+" · Gecikme seçimi · "+
@@ -1947,7 +1984,7 @@ if (typeof module !== "undefined" && module.exports) {
           (b.destek===undefined?"":". İki Johansen testi "+b.adet+" tekrarın "+b.destek+" tanesinde derece biri birlikte destekledi."):"";
         if(!ileriBekliyor) bilgi.textContent=b?(b.hata?b.hata+" Sabit katsayılı aralık gösteriliyor.":
           "Bootstrap · "+b.adet+" geçerli tekrar · Noktasal %95 tahmin aralığı"):"Sabit katsayılar · Normal yenilikler";
-        const r=[[ilk,ilk,ilk],...yol.map((a,h)=>b?.bant?[a[k][0],...b.bant[h][k]]:a[k])];
+        const r=[[ilk,ilk,ilk],...yol.map((a,h)=>bant?[a[k][0],...bant[h][k]]:a[k])];
         donusCiz(r.map(a=>a[0]),"ileri",r.map(a=>a.slice(1)),son[0]);
         bul("ileri-tablo").replaceChildren(...r.slice(1).map((a,i)=>satir(ileriDonem(son[0],i+1),...a.map(sayi))));
       }
