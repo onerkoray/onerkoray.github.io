@@ -88,6 +88,9 @@ async function emsal(page, dokunmatik) {
   await bul("ileri-bilgi").filter({hasText:"geçerli tekrar"}).waitFor();
   assert.equal(await nokta.innerText(),once);
   assert.notEqual(await bul("ileri-oku").innerText(),bant);
+  await bul("ileri-bant").selectOption("bic");
+  await bul("ileri-dagilim").filter({hasText:"BIC"}).waitFor();
+  assert.equal(await nokta.innerText(),once);
   await bul("ileri-bant").selectOption("normal");
   assert.equal(await bul("ileri-oku").innerText(),bant);
   await bul("ileri").locator("summary").click();
@@ -256,7 +259,10 @@ async function emsal(page, dokunmatik) {
     assert.equal(analiz.hacBant,1);
     assert.deepEqual(analiz.hacHatalar,tani.hac.bantlar[1]);
     assert.equal(tani.etki.length,coklu.n);
-    assert.equal(analiz.yontem,"iliski-17");
+    assert.equal(analiz.yontem,"iliski-18");
+    analiz.yontem="iliski-17";
+    fs.writeFileSync(veri,JSON.stringify(analiz));
+    assert.equal(calistir().status,0);
     analiz.yontem="iliski-16";
     fs.writeFileSync(veri,JSON.stringify(analiz));
     assert.equal(calistir().status,0);

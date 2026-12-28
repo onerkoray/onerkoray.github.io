@@ -536,7 +536,7 @@ function varYol(B,p) {
 }
 
 // Her adımda eşlenmiş artıklar yeniden çekilir. Tarayıcı adımlar arasında arayüzü işler.
-function* varOrnekle(d,v,vecm=false,ileri=false) {
+function* varOrnekle(d,v,vecm=false,ileri=false,olcut=null) {
   const {n,p,B,sd}=v, veri=d.dizi.map(r=>r.slice(1,3)), tekrar=399;
   let seed=823;
   function tahmin(z,i,j) {
@@ -548,6 +548,8 @@ function* varOrnekle(d,v,vecm=false,ileri=false) {
   const ort=[0,1].map(j=>e.reduce((s,r)=>s+r[j],0)/n);
   for(const r of e) for(let j=0;j<2;j++) r[j]=(r[j]-ort[j])*Math.sqrt(n/sd);
   const birim=[], genel=[], yollar=[];
+  const gecikmeler=[0,0,0,0];
+  let destek=0;
   function yenilik() {
     seed=seed*16807%2147483647;
     return e[Math.floor(n*seed/2147483647)];
@@ -560,11 +562,17 @@ function* varOrnekle(d,v,vecm=false,ileri=false) {
       z.push(hata.map((x,j)=>tahmin(z,i,j)+x));
     }
     const ornek={n:d.n,dizi:z.map(r=>[null,...r]),duraganlik:{}};
-    let b;
+    const secilen=olcut?varSec(ornek,olcut,0,false,true):null;
+    if(secilen?.hata) continue;
+    const lag=secilen?.p??p;
+    let b, bir=false;
     if(vecm) {
-      const j=johansen(ornek,p,false,true);
+      const j=johansen(ornek,lag,false,true);
+      bir=j.izR===1 && j.maxR===1;
       if(!j.vecm) continue;
       b=duzeyMatris(j);
+    } else if(secilen) {
+      b=secilen.B;
     } else {
       const xs=[Array(n).fill(1)];
       for(let l=1;l<=p;l++) for(const j of [0,1]) xs.push(z.slice(p-l,d.n-l).map(r=>r[j]));
@@ -573,13 +581,17 @@ function* varOrnekle(d,v,vecm=false,ileri=false) {
     }
     if(ileri) {
       // Yapay örneklem katsayıları değiştirir. Her tahmin gerçek son p gözlemden başlar.
-      const son=veri.slice(-p);
+      const son=veri.slice(-lag);
       for(let h=0;h<12;h++) {
         const hata=yenilik();
         son.push(ileriAdim(son,b).map((x,k)=>x+hata[k]));
       }
-      const yol=son.slice(p);
-      if(yol.every(r=>r.every(Number.isFinite))) yollar.push(yol);
+      const yol=son.slice(lag);
+      if(yol.every(r=>r.every(Number.isFinite))) {
+        yollar.push(yol);
+        gecikmeler[lag-1]++;
+        if(bir) destek++;
+      }
       continue;
     }
     const kov=varKov(ornek,p,p,b);
@@ -600,7 +612,7 @@ function* varOrnekle(d,v,vecm=false,ileri=false) {
     aralik(ornek.map(t=>t[j][h][k])))));
   const adet=ileri?yollar.length:genel.length;
   if(adet<380) return {tekrar,adet,hata:"Geçerli tekrar sayısı yetersiz. Başka bir dönem veya gecikme seçin."};
-  if(ileri) return {tekrar,adet,bant:Array.from({length:12},(_,h)=>
+  if(ileri) return {tekrar,adet,...(olcut?{olcut,gecikmeler,...(vecm?{destek}:{})}:{}),bant:Array.from({length:12},(_,h)=>
     [0,1].map(k=>aralik(yollar.map(t=>t[h][k]))))};
   if(vecm) return {tekrar,adet,genel:bant(genel)};
   return {tekrar,adet,birim:bant(birim),genel:bant(genel)};
@@ -858,10 +870,10 @@ function ileriSinama(d,secim,fark) {
   return {kayit,ortak:ortak.length,tum:puan(kayit,2),es:puan(ortak,3)};
 }
 
-function* ileriOrnekle(d,v) {
+function* ileriOrnekle(d,v,olcut=null) {
   const sonuc={};
-  if(v.ileri.var) sonuc.var=yield* varOrnekle(d,v,false,true);
-  if(v.ileri.vecm) sonuc.vecm=yield* varOrnekle(d,v.johansen.dinamik,true,true);
+  if(v.ileri.var) sonuc.var=yield* varOrnekle(d,v,false,true,olcut);
+  if(v.ileri.vecm) sonuc.vecm=yield* varOrnekle(d,v.johansen.dinamik,true,true,olcut);
   return sonuc;
 }
 
@@ -1006,7 +1018,7 @@ if (typeof module !== "undefined" && module.exports) {
   hesapla.dagilim = dagilim;
   if (require.main === module) {
     const veri = JSON.parse(require("node:fs").readFileSync(process.argv[2], "utf8"));
-    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7","iliski-8","iliski-9","iliski-10","iliski-11","iliski-12","iliski-13","iliski-14","iliski-15","iliski-16","iliski-17"].includes(veri.yontem)) {
+    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7","iliski-8","iliski-9","iliski-10","iliski-11","iliski-12","iliski-13","iliski-14","iliski-15","iliski-16","iliski-17","iliski-18"].includes(veri.yontem)) {
       const yeni=veri.yontem!=="ols-1";
       const [x,y]=veri.cifti;
       const assert=require("node:assert/strict");
@@ -1020,7 +1032,8 @@ if (typeof module !== "undefined" && module.exports) {
       const sonuc=yeni ? zamanModeli(secim,veri.fark,veri.pencere) : regresyon(secim,veri.fark);
       assert(!sonuc.hata);
       if (veri.yontem.startsWith("iliski-")) sonuc.saglam=saglam(sonuc.dizi,veri.esik);
-      const ileri=veri.yontem==="iliski-16" || veri.yontem==="iliski-17";
+      const yeniBant=veri.yontem==="iliski-18";
+      const ileri=yeniBant || veri.yontem==="iliski-16" || veri.yontem==="iliski-17";
       const yeniVECM=ileri || veri.yontem==="iliski-14" || veri.yontem==="iliski-15";
       const genis=yeniVECM || veri.yontem==="iliski-12" || veri.yontem==="iliski-13";
       const varSurum=genis || veri.yontem==="iliski-10" || veri.yontem==="iliski-11";
@@ -1064,11 +1077,14 @@ if (typeof module !== "undefined" && module.exports) {
           }
         } else if(yeniVECM) assert(!veri.vecmBootstrap);
         if(ileri && !v.hata) v.ileri=ileriModel(sonuc,v,veri.varSecim,veri.fark);
-        if(veri.yontem==="iliski-17" && veri.ileriBootstrap) {
-          const it=ileriOrnekle(sonuc,v);
+        const secimler=yeniBant?veri.ileriSecimler:veri.yontem==="iliski-17" && veri.ileriBootstrap?["boot"]:[];
+        assert(Array.isArray(secimler) && secimler.length<=3);
+        for(const tur of secimler) {
+          assert(["boot","aic","bic"].includes(tur));
+          const it=ileriOrnekle(sonuc,v,tur==="boot"?null:tur);
           let adim;
           do {adim=it.next();} while(!adim.done);
-          v.ileri.bootstrap=adim.value;
+          v.ileri[tur==="boot"?"bootstrap":tur]=adim.value;
         }
         if(genis && veri.bootstrap) {
           assert(v.tepki);
@@ -1590,7 +1606,7 @@ if (typeof module !== "undefined" && module.exports) {
       "İşaretli dönemler olmadan yeniden hesaplamak için yeterli değişken gözlem yok.";
     d.duraganlik=duraganlik(d.dizi);
     d.denge=ikiliDenge(d,fark);
-    rapor={yontem:"iliski-17",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
+    rapor={yontem:"iliski-18",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
       ilk:ortak[i][0],son:ortak[j][0],fark,sonuc:d};
     const etiket = s => (fark?"Δ ":"")+s.baslik+" ("+
       (fark && ["yuzde","yuzde-gsyh"].includes(s.birim)?"yüzde puan":birim[s.birim]||s.birim)+")";
@@ -1777,7 +1793,8 @@ if (typeof module !== "undefined" && module.exports) {
     sec.onchange();
   }
   function varGoster() {
-    ileriBekliyor=rapor.ileriBootstrap=false;
+    ileriBekliyor=false;
+    rapor.ileriSecimler=[];
     varBekliyor=vecmBekliyor=rapor.vecmBootstrap=false;
     indirDurum();
     const d=rapor.sonuc;
@@ -1882,11 +1899,12 @@ if (typeof module !== "undefined" && module.exports) {
     yontem.value="normal";
     yontem.disabled=false;
     yontem.onchange=async()=>{
-      if(yontem.value==="normal" || f.bootstrap) return goster();
+      const tur=yontem.value;
+      if(tur==="normal" || rapor.ileriSecimler.includes(tur)) return goster();
       yontem.disabled=ileriBekliyor=true;
       indirDurum();
       try {
-        const it=ileriOrnekle(d,v);
+        const it=ileriOrnekle(d,v,tur==="boot"?null:tur);
         let adim, adet=0;
         do {
           const bas=performance.now();
@@ -1900,8 +1918,8 @@ if (typeof module !== "undefined" && module.exports) {
             if(rapor?.sonuc?.varModel!==v) return;
           }
         } while(!adim.done);
-        f.bootstrap=adim.value;
-        rapor.ileriBootstrap=true;
+        f[tur==="boot"?"bootstrap":tur]=adim.value;
+        rapor.ileriSecimler.push(tur);
       } finally {
         if(rapor?.sonuc?.varModel===v) {
           yontem.disabled=ileriBekliyor=false;
@@ -1921,7 +1939,12 @@ if (typeof module !== "undefined" && module.exports) {
         (!f.vecm?"Geçerli bir derece bir VECM yok. ":!v.johansen.vecm.i1?"I(1) desteği sınırlı. VECM keşif amaçlıdır. ":"")+
         (!f.var?"VAR tahmini hesaplanamadı.":"");
       if(yol) {
-        const b=yontem.value==="boot" && f.bootstrap?.[model.value];
+        const b=f[yontem.value==="boot"?"bootstrap":yontem.value]?.[model.value];
+        const dagilim=bul("ileri-dagilim");
+        dagilim.hidden=!b?.gecikmeler;
+        dagilim.textContent=b?.gecikmeler?b.olcut.toUpperCase()+" · Gecikme seçimi · "+
+          b.gecikmeler.map((adet,i)=>(i+1)+" dönem (%"+sayi(100*adet/b.adet)+")").join(" · ")+
+          (b.destek===undefined?"":". İki Johansen testi "+b.adet+" tekrarın "+b.destek+" tanesinde derece biri birlikte destekledi."):"";
         if(!ileriBekliyor) bilgi.textContent=b?(b.hata?b.hata+" Sabit katsayılı aralık gösteriliyor.":
           "Bootstrap · "+b.adet+" geçerli tekrar · Noktasal %95 tahmin aralığı"):"Sabit katsayılar · Normal yenilikler";
         const r=[[ilk,ilk,ilk],...yol.map((a,h)=>b?.bant?[a[k][0],...b.bant[h][k]]:a[k])];

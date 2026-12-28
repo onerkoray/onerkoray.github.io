@@ -955,8 +955,11 @@
                         <select id="vk-ileri-bant">
                           <option value="normal">Sabit katsayılar</option>
                           <option value="boot">Bootstrap · parametre belirsizliği</option>
+                          <option value="aic">Bootstrap · AIC ile yeniden seç</option>
+                          <option value="bic">Bootstrap · BIC ile yeniden seç</option>
                         </select>
                         <p id="vk-ileri-bilgi" role="status"></p>
+                        <p id="vk-ileri-dagilim" hidden></p>
                         <svg id="vk-ileri-ciz" width="100%" viewBox="0 0 420 168" role="img" aria-label="Son gözlem ve 12 dönemlik tahmin, gölgeli alan yüzde 95 tahmin aralığı"></svg>
                         <label for="vk-ileri-ufuk">Son gözlemden sonraki dönem</label>
                         <input id="vk-ileri-ufuk" type="range" min="0" max="12" value="1">
@@ -968,7 +971,8 @@
                         </table>
                       </div>
                       <p>Sabit katsayılı aralık yalnız normal yeniliklerin etkisini içerir. Bootstrap, model başına 399 yapay örneklemde katsayıları yeniden kestirir. Her yol son gözlemlerden başlar ve geçmiş artık çiftlerinden yeni şoklar çeker. Nokta tahmini değişmez.</p>
-                      <p>Her dönem için %2,5 ve %97,5 yüzdelikleri alınır. Gecikme ve VECM derecesi sabittir. Veri revizyonları ve model seçimi belirsizliği kapsanmaz. Artıklarda zaman bağımlılığı veya değişen oynaklık varsa iki yöntem de yanıltıcı olabilir.</p>
+                      <p>Her dönem için %2,5 ve %97,5 yüzdelikleri alınır. Standart bootstrap gecikmeyi sabit tutar. AIC veya BIC seçilirse her tekrarda düzey VAR gecikmesi yeniden seçilir. Yüzdeler geçerli tekrarlardaki seçim sıklığıdır.</p>
+                      <p>VECM tahmini her zaman derece bire koşulludur. Johansen desteği bir duyarlılık ölçüsüdür, olasılık değildir. Derece seçimi ve veri revizyonları aralığa dahil edilmez. Artıklarda zaman bağımlılığı veya değişen oynaklık varsa iki yöntem de yanıltıcı olabilir.</p>
                       <p id="vk-ileri-kiyas" role="status"></p>
                       <table>
                         <caption>Bir adım ileri · küçük hata daha iyi</caption>

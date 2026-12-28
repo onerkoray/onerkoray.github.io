@@ -274,6 +274,17 @@ console.log("ADF, KPSS ve sahte regresyon uyarısı doğrulandı.");
       do {adim=it.next();} while(!adim.done);
       return adim.value;
     }
+    for(const olcut of ["aic","bic"]) {
+      const it=hesapla.varOrnekle(ver,model,i===1,true,olcut);
+      let adim;
+      do {adim=it.next();} while(!adim.done);
+      const r=adim.value;
+      assert.equal(r.olcut,olcut);
+      assert.equal(r.gecikmeler.reduce((a,b)=>a+b,0),r.adet);
+      assert.ok(r.gecikmeler.filter(Boolean).length>1);
+      assert.ok(r.bant.every(h=>h.every(([a,b])=>a<b)));
+      if(i) assert.ok(r.destek>=0 && r.destek<=r.adet);
+    }
     const boot=tahminBandi();
     assert.equal(boot.adet,399);
     assert.deepEqual(boot,tahminBandi());
