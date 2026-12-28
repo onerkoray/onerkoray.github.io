@@ -29,6 +29,8 @@ var KOK = path.join(__dirname, "..");
 var KLASOR = path.join(KOK, "makaleler", "kredi-karti-asgari-odeme");
 var SAYFA = path.join(KLASOR, "index.html");
 var K = require(path.join(KLASOR, "kart.js"));
+/* Yazının Aralık 2026 örnekleri sabit tarifeden türer; derleme saati etkilemez. */
+if (K.ORAN_TARIHI !== "2026-12-01") throw new Error("Yazı dönemi değişti; metin ve örnekleri birlikte güncelleyin.");
 
 /* Örnek borç/limit çiftleri.
    Limit seçimi keyfi değil: asgari oran limite bağlı olduğu için üç

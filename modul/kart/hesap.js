@@ -27,7 +27,7 @@
     if (p.ozelOran !== null && (!Number.isFinite(p.ozelOran) || p.ozelOran < 0 || p.ozelOran > 0.20)) {
       throw new Error('Bankanın aylık faiz oranı %0–20 arasında olmalı.');
     }
-    if (p.ozelOran !== null && p.ozelOran > kart.bant(p.borc).akdi) {
+    if (p.ozelOran !== null && p.ozelOran > kart.bant(p.borc, p.tarife).akdi) {
       throw new Error('Bankanızın oranı, bu borç bandındaki TCMB azami akdi faizi aşamaz.');
     }
     if (p.harcama > 0 && p.harcamaAy >= p.hedefAy) {
@@ -36,7 +36,7 @@
   }
 
   function oran(p, donemBorcu) {
-    var azami = kart.bant(donemBorcu).akdi;
+    var azami = kart.bant(donemBorcu, p.tarife).akdi;
     return p.ozelOran === null ? azami : Math.min(p.ozelOran, azami);
   }
 
@@ -93,8 +93,9 @@
     return son.durum === 'bitti' ? { butce: alt / 100, plan: son } : null;
   }
 
-  function analiz(girdi) {
+  function analiz(girdi, an) {
     var p = {
+      tarife: kart.tarife(an),
       borc: Number(girdi.borc), limit: Number(girdi.limit), butce: Number(girdi.butce),
       harcama: Number(girdi.harcama), harcamaAy: Number(girdi.harcamaAy), hedefAy: Number(girdi.hedefAy),
       ozelOran: girdi.ozelOran === null || girdi.ozelOran === '' || girdi.ozelOran === undefined
@@ -105,7 +106,7 @@
     var ilkFaiz = kurus(kurus(p.borc - ilkAsgari) * oran(p, p.borc));
     var ilkYuk = kurus(ilkFaiz + kurus(ilkFaiz * kart.KKDF) + kurus(ilkFaiz * kart.BSMV));
     return {
-      parametreler: p, oranTarihi: kart.ORAN_TARIHI,
+      parametreler: p, oranTarihi: p.tarife.tarih,
       ilkAsgari: ilkAsgari, asgariOran: kart.asgariOrani(p.limit),
       ilkOran: oran(p, p.borc),
       asgariyleDengeHarcama: kurus(ilkAsgari - ilkYuk),

@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "6af999bfaed84557",
+  "version": "0d080b9a746288e0",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -30,11 +30,11 @@ self.offlineRelease = {
     "/paneller.css?v=01c657f3",
     "/logo.svg?v=434f8565",
     "/images/koray-oner-portre-360.webp",
+    "/images/makale/kredi-karti-asgari-odeme-kart.svg",
     "/images/makale/genel-tatil-ucreti-bordro-kart.svg",
     "/images/makale/egitim-saglik-gideri-indirimi-kart.svg",
     "/images/makale/kismi-calismada-prim-gunu-kart.svg",
     "/images/makale/kismi-emeklilik-prim-gunu-kart.svg",
-    "/images/makale/maas-gunu-nakit-acigi-kart.svg",
     "/paneller.js?v=44eb5fe0",
     "/images/koray-oner-portre.jpg",
     "/script.js?v=7899f926",

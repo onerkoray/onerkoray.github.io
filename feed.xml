@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 100 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Sat, 26 Dec 2026 16:17:59 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 19:17:35 GMT</lastBuildDate>
+    <item>
+      <title>Asgari Ödersem Borcum Ne Zaman Biter?</title>
+      <link>https://korayoner.dev/makaleler/kredi-karti-asgari-odeme/</link>
+      <guid>https://korayoner.dev/makaleler/kredi-karti-asgari-odeme/</guid>
+      <pubDate>Wed, 16 Sep 2026 19:45:09 GMT</pubDate>
+      <dcterms:modified>2026-12-28T22:17:35+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Asgari ödersem kart borcum hiç bitmez mi? Türkiye'de bitiyor: asgari oran, borcun büyüme eşiğinin üç katından fazla. Faturası ise anaparanın beşte biri.</description>
+    </item>
     <item>
       <title>Eğitim ve Sağlık Gideri İndiriminde %10 Sınırı</title>
       <link>https://korayoner.dev/makaleler/egitim-saglik-gideri-indirimi/</link>
@@ -474,15 +483,6 @@
       <dcterms:modified>2026-12-04T06:47:32+00:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>Ocak 2027 memur ve memur emeklisi zammı en az %7,44. Temmuz–Kasım 2026 enflasyonu %9,49; senaryolar, enflasyon farkı eşiği ve maaşınızın yeni tutarı.</description>
-    </item>
-    <item>
-      <title>Asgari Ödersem Borcum Ne Zaman Biter?</title>
-      <link>https://korayoner.dev/makaleler/kredi-karti-asgari-odeme/</link>
-      <guid>https://korayoner.dev/makaleler/kredi-karti-asgari-odeme/</guid>
-      <pubDate>Wed, 16 Sep 2026 19:45:09 GMT</pubDate>
-      <dcterms:modified>2026-12-01T05:12:33+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Asgari ödersem kart borcum hiç bitmez mi? Türkiye'de bitiyor: asgari oran, borcun büyüme eşiğinin üç katından fazla. Faturası ise anaparanın beşte biri.</description>
     </item>
     <item>
       <title>TMS 29 Borç Oranını Nasıl Değiştirir?</title>
