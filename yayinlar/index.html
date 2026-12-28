@@ -943,6 +943,34 @@
                       </table>
                       <p>Her denklemde diğer serinin tüm gecikmelerinin katsayıları birlikte sıfıra eşit mi diye sınanır. Klasik F testi durağan seriler ve sabit varyanslı, seri bağımsız hatalar varsayar. Çoklu sınama düzeltmesi yapılmaz. Model kararlılığı karakteristik köklerle denetlenir.</p>
                     </details>
+                    <details id="vk-ileri">
+                      <summary>İleriye dönük tahminler ve örneklem dışı başarı</summary>
+                      <p id="vk-ileri-not"></p>
+                      <label for="vk-ileri-seri">Tahmin edilen seri</label>
+                      <select id="vk-ileri-seri"><option value="1">Y</option><option value="0">X</option></select>
+                      <div id="vk-ileri-yol">
+                        <label for="vk-ileri-model">Tahmin modeli</label>
+                        <select id="vk-ileri-model"><option value="var">VAR</option><option value="vecm">VECM</option></select>
+                        <svg id="vk-ileri-ciz" width="100%" viewBox="0 0 420 168" role="img" aria-label="Son gözlem ve 12 dönemlik tahmin, gölgeli alan yüzde 95 tahmin aralığı"></svg>
+                        <label for="vk-ileri-ufuk">Son gözlemden sonraki dönem</label>
+                        <input id="vk-ileri-ufuk" type="range" min="0" max="12" value="1">
+                        <output id="vk-ileri-oku" for="vk-ileri-ufuk"></output>
+                        <table>
+                          <caption>Nokta tahmini ve %95 tahmin aralığı</caption>
+                          <thead><tr><th scope="col">Dönem</th><th scope="col">Tahmin</th><th scope="col">Alt</th><th scope="col">Üst</th></tr></thead>
+                          <tbody id="vk-ileri-tablo"></tbody>
+                        </table>
+                      </div>
+                      <p>Katsayılar sabit kabul edilir. Bantlar normal, bağımsız ve sabit kovaryanslı yeniliklerin birikimli etkisini gösterir. Parametre belirsizliği ve veri revizyonları dışarıda kalır. Artık testlerinde sorun varsa aralıklar yanıltıcı olabilir.</p>
+                      <p id="vk-ileri-kiyas" role="status"></p>
+                      <table>
+                        <caption>Bir adım ileri · küçük hata daha iyi</caption>
+                        <thead><tr><th scope="col">Model</th><th scope="col">N</th><th scope="col">MAE</th><th scope="col">RMSE</th></tr></thead>
+                        <tbody id="vk-ileri-puan"></tbody>
+                      </table>
+                      <p>Son 12 döneme kadar, her adımda yalnız önceki gözlemlerle yeniden kestirim yapılır. Otomatik gecikme ve Johansen derecesi her adımda yeniden seçilir. İlk grup tüm geçerli VAR tahminlerini, ikinci grup yalnız iki modelin ortak tarihlerini kapsar. Son değer, önceki gözlemi taşır.</p>
+                      <p>MAE mutlak hataların ortalaması, RMSE kareli hataların ortalamasının kareköküdür. Yalnız aynı gruptaki değerleri kıyaslayın. Az gözlemle başarı sıralaması değişebilir.</p>
+                    </details>
                     <details>
                       <summary>VAR · Artık otokorelasyonu, normallik ve ARCH</summary>
                       <p id="vk-var-tani" role="status"></p>

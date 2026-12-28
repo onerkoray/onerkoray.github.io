@@ -254,6 +254,25 @@ console.log("ADF, KPSS ve sahte regresyon uyarısı doğrulandı.");
   const m=hesapla.vecmTepki(ver,j);
   // Bağımsız NumPy hesabı, aynı 118 artık çifti.
   const modelVar=hesapla.ikiliVar({...ver,duraganlik:hesapla.duraganlik(ornek)},2,0);
+  assert.equal(hesapla.ileriDonem("2024-Q4",1),"2025-Q1");
+  assert.equal(hesapla.ileriDonem("2024-12",2),"2025-02");
+  assert.equal(hesapla.ileriDonem("2024-S1",4),"2026-S1");
+  // Rastgele yürüyüşte nokta tahmini sabit, bant genişliği ufkun kareköküyle artar.
+  const rw=hesapla.ileriYol(ver,{p:1,B:[[0,1,0],[0,0,1]],sd:119});
+  yakin(rw[11][0][0],ornek.at(-1)[1]);
+  yakin(rw[11][0][2]-rw[11][0][1],Math.sqrt(12)*(rw[0][0][2]-rw[0][0][1]));
+  const geri=hesapla.ileriSinama(ver,"2",false);
+  assert.equal(geri.ortak,12);
+  const degisen=ornek.map(r=>r.slice());
+  degisen.at(-1)[1]+=100;
+  assert.deepEqual(hesapla.ileriSinama({...ver,dizi:degisen},"2",false).kayit.at(-1).tahmin,geri.kayit.at(-1).tahmin);
+  for(const [i,model] of [modelVar,m].entries()) {
+    const yol=hesapla.ileriYol(ver,model);
+    assert.equal(yol.length,12);
+    const hata=geri.kayit.map(r=>r.gercek[1]-r.tahmin[i+1][1]);
+    yakin(geri.es[i+1][1][1],Math.sqrt(hata.reduce((s,x)=>s+x*x,0)/12));
+    assert.ok(yol.every(r=>r.every(([v,a,b])=>a<v && v<b)));
+  }
   yakin(hesapla.kiKare(55.75847927888702,40),.05);
   for(const [B,sd,q,jb,nx,ny,ax,ay] of [
     [modelVar.B,40,44.30514604442692,12.528067127286196,6.67625848,4.75849803,3.1451145431931065,1.6222532866892037],
