@@ -252,6 +252,22 @@ console.log("ADF, KPSS ve sahte regresyon uyarısı doğrulandı.");
   assert.ok(hesapla.johansen({n:120},2,true).hata);
   const ver={dizi:ornek,n:ornek.length};
   const m=hesapla.vecmTepki(ver,j);
+  // Bağımsız NumPy hesabı, aynı 118 artık çifti.
+  const modelVar=hesapla.ikiliVar({...ver,duraganlik:hesapla.duraganlik(ornek)},2,0);
+  yakin(hesapla.kiKare(55.75847927888702,40),.05);
+  for(const [B,sd,q,jb,nx,ny,ax,ay] of [
+    [modelVar.B,40,44.30514604442692,12.528067127286196,6.67625848,4.75849803,3.1451145431931065,1.6222532866892037],
+    [m.B,42,44.01551748725081,12.799935748517731,6.95032449,5.14468152,2.083194849646617,1.5603137376984242]
+  ]) {
+    const t=hesapla.sistemTani(ver,2,B,sd===42);
+    assert.equal(t.q.sd,sd);
+    yakin(t.q.deger,q);
+    yakin(t.jb.deger,jb);
+    yakin(t.normal[0].deger,nx);
+    yakin(t.normal[1].deger,ny);
+    yakin(t.arch[0].deger,ax);
+    yakin(t.arch[1].deger,ay);
+  }
   yakin(m.genel[0][4][1],.470685402);
   yakin(m.genelPay[11][0],.57467471);
   yakin(m.genelPay[11][1],.55536684);
