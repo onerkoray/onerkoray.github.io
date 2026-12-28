@@ -414,6 +414,35 @@ function kisaModel(y,xs) {
   return {beta,sh:olcek.map(v=>v*sigma)};
 }
 
+// Aynı dönemlerde puanla, her modeli kullanabildiği tüm dönemlerde tahmin et.
+function gecikmeliEcm(dy,xs,temel) {
+  const m=dy.length, ust=Math.min(4,Math.floor((m-xs.length)/3)), n=m-ust;
+  const modeller=[];
+  for(let p=0;p<=ust;p++) {
+    const sutun=xs.slice();
+    for(let j=1;j<=p;j++) sutun.push(Array(j).fill(0).concat(dy.slice(0,-j)));
+    const uyum=k=>kisaModel(dy.slice(k),sutun.map(v=>v.slice(k)));
+    const ortak=uyum(ust), model=p?uyum(p):temel;
+    if(!ortak || !model) continue;
+    let rss=0;
+    for(let i=ust;i<m;i++) rss+=ortak.beta.reduce((s,b,j)=>s-b*sutun[j][i],dy[i])**2;
+    if(!(rss>0)) continue;
+    const k=sutun.length, hata=n*Math.log(rss/n);
+    // Başlangıç sapması 100, geçmiş değişimler sıfır. Aynı X yolu ve sabit birbirini götürür.
+    const yol=[100], degisim=[];
+    for(let i=0;i<12;i++) {
+      let v=model.beta[1]*yol[i];
+      for(let j=1;j<=Math.min(i,p);j++) v+=model.beta[xs.length+j-1]*degisim[i-j];
+      degisim.push(v);
+      yol.push(yol[i]+v);
+    }
+    if(yol.every(Number.isFinite)) modeller.push({p,aic:hata+2*k,bic:hata+k*Math.log(n),...model,yol});
+  }
+  if(!modeller.length) return null;
+  const enAz=alan=>modeller.reduce((a,b)=>b[alan]<a[alan]?b:a).p;
+  return {n,modeller,aic:enAz("aic"),bic:enAz("bic")};
+}
+
 function ikiliDenge(d,fark) {
   return esbutunlesme(d.dizi,fark,d.dizi.map(([,x,y])=>y-d.sabit-d.egim*x),d.duraganlik);
 }
@@ -442,7 +471,8 @@ function esbutunlesme(dizi,fark,e,d) {
     ilk.seriler[j].durum==="Durağanlık destekleniyor");
   const dx=[1,...dizi[0].slice(3).map((_,i)=>i+3)].map(j=>degisim.map(r=>r[j]));
   const ecm=tau<kritik?kisaModel(delta(y),[Array(m).fill(1),e.slice(0,-1),...dx]):null;
-  return {n,tau,kritik,i1,ilk,ecm};
+  const kiyas=ecm?gecikmeliEcm(delta(y),[Array(m).fill(1),e.slice(0,-1),...dx],ecm):null;
+  return {n,tau,kritik,i1,ilk,ecm,kiyas};
 }
 
 function coklu(dizi,kontroller,gecikme,fark) {
@@ -519,7 +549,7 @@ if (typeof module !== "undefined" && module.exports) {
   hesapla.dagilim = dagilim;
   if (require.main === module) {
     const veri = JSON.parse(require("node:fs").readFileSync(process.argv[2], "utf8"));
-    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7","iliski-8"].includes(veri.yontem)) {
+    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7","iliski-8","iliski-9"].includes(veri.yontem)) {
       const yeni=veri.yontem!=="ols-1";
       const [x,y]=veri.cifti;
       const assert=require("node:assert/strict");
@@ -533,7 +563,7 @@ if (typeof module !== "undefined" && module.exports) {
       const sonuc=yeni ? zamanModeli(secim,veri.fark,veri.pencere) : regresyon(secim,veri.fark);
       assert(!sonuc.hata);
       if (veri.yontem.startsWith("iliski-")) sonuc.saglam=saglam(sonuc.dizi,veri.esik);
-      const yeniTest=veri.yontem==="iliski-8";
+      const yeniTest=veri.yontem==="iliski-8" || veri.yontem==="iliski-9";
       const son=yeniTest || veri.yontem==="iliski-7";
       if(son) sonuc.duraganlik=duraganlik(sonuc.dizi);
       if(yeniTest) sonuc.denge=ikiliDenge(sonuc,veri.fark);
@@ -557,6 +587,17 @@ if (typeof module !== "undefined" && module.exports) {
             assert.deepEqual(hac.bantlar[veri.hacBant],veri.hacHatalar);
           } else assert(veri.hacBant===null && veri.hacHatalar===null);
         }
+      }
+      if(veri.yontem==="iliski-9") {
+        const t=(sonuc.coklu||sonuc).denge;
+        const secilen=t.kiyas?t.kiyas.modeller.find(m=>m.p===veri.ecmP):t.ecm;
+        if(t.ecm) {
+          assert(secilen && veri.ecmP===(secilen.p??0));
+          assert.deepEqual(secilen,veri.ecmSecim);
+        } else assert(veri.ecmP===null && veri.ecmSecim===null);
+      } else if(yeniTest) {
+        delete sonuc.denge.kiyas;
+        if(sonuc.coklu) delete sonuc.coklu.denge.kiyas;
       }
       assert.deepEqual(sonuc,veri.sonuc);
       console.log(sonuc);
@@ -1058,7 +1099,7 @@ if (typeof module !== "undefined" && module.exports) {
       "İşaretli dönemler olmadan yeniden hesaplamak için yeterli değişken gözlem yok.";
     d.duraganlik=duraganlik(d.dizi);
     d.denge=ikiliDenge(d,fark);
-    rapor={yontem:"iliski-8",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
+    rapor={yontem:"iliski-9",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
       ilk:ortak[i][0],son:ortak[j][0],fark,sonuc:d};
     const etiket = s => (fark?"Δ ":"")+s.baslik+" ("+
       (fark && ["yuzde","yuzde-gsyh"].includes(s.birim)?"yüzde puan":birim[s.birim]||s.birim)+")";
@@ -1153,7 +1194,42 @@ if (typeof module !== "undefined" && module.exports) {
       kutu.append(label,menu);
     }
   }
+  function donusCiz(yol) {
+    const g=bul("donus"), sec=bul("ufuk");
+    g.replaceChildren();
+    const alt=Math.min(0,...yol), ust=Math.max(...yol);
+    const x=i=>64+27*i, y=v=>133-112*(v-alt)/(ust-alt);
+    function ekle(tag,attrs) {
+      const el=document.createElementNS(g.namespaceURI,tag);
+      for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+      g.append(el);
+      return el;
+    }
+    function etiket(a,b,t,yon="middle") {
+      ekle("text",{x:a,y:b,fill:"currentColor","text-anchor":yon,"font-size":14}).textContent=t;
+    }
+    for(const v of [alt,ust]) etiket(58,y(v)+4,sayi(+v.toPrecision(3)),"end");
+    for(let i=0;i<=12;i+=3) etiket(x(i),157,i);
+    ekle("path",{d:"M64 "+y(0)+"H388",stroke:"currentColor","stroke-dasharray":"4 4"});
+    ekle("polyline",{points:yol.map((v,i)=>x(i)+","+y(v)).join(" "),fill:"none",stroke:"currentColor","stroke-width":2});
+    const nokta=ekle("circle",{r:5,fill:"currentColor"});
+    sec.oninput=()=>{
+      const i=+sec.value;
+      nokta.setAttribute("cx",x(i));
+      nokta.setAttribute("cy",y(yol[i]));
+      bul("donus-oku").textContent=(i?i+". dönem":"Başlangıç")+" · Sapma "+sayi(yol[i])+
+        (yol[i]<0?" · Dengenin diğer tarafında":Math.abs(yol[i])>100?" · Başlangıçtan daha büyük":"");
+    };
+    g.onclick=e=>{
+      const a=new DOMPoint(e.clientX,e.clientY).matrixTransform(g.getScreenCTM().inverse()).x;
+      sec.value=Math.round((a-64)/27);
+      sec.oninput();
+    };
+    sec.oninput();
+  }
   function dengeGoster(t) {
+    rapor.ecmP=rapor.ecmSecim=null;
+    bul("dinamik").hidden=true;
     const tablo=bul("ecm"), not=bul("denge-not"), yorum=bul("ecm-yorum");
     tablo.replaceChildren();
     tablo.closest("table").hidden=!t.ecm;
@@ -1171,20 +1247,37 @@ if (typeof module !== "undefined" && module.exports) {
       if(ret) yorum.textContent="Kısa dönem modeli tekil veya tam uyumlu. Katsayılar gösterilemiyor.";
       return;
     }
-    const hiz=t.ecm.beta[1];
-    yorum.textContent=(t.n-1)+" değişim · "+(hiz<0 && hiz>=-1?
-      "Diğer değişimler sabitken önceki sapmanın %"+sayi(-100*hiz)+" kadarı bir dönemde düzeliyor.":
-      hiz< -1 && hiz> -2?"Düzeltme dengeyi aşarak ters yöne geçiyor.":
-      "Düzeltme katsayısı dengeye dönüş aralığının dışında.");
-    tablo.replaceChildren(...t.ecm.beta.map((v,j)=>{
-      const tr=document.createElement("tr"), th=document.createElement("th");
-      th.scope="row";
-      th.textContent=["Sabit","Artık (t−1)","ΔX","ΔK1","ΔK2","ΔK3"][j];
-      tr.append(th);
-      tr.insertCell().textContent=sayi(v);
-      tr.insertCell().textContent=sayi(t.ecm.sh[j]);
+    const k=t.ecm.beta.length, sec=bul("ecm-p"), aday=t.kiyas;
+    const goster=m=>{
+      const p=m.p||0;
+      rapor.ecmP=p;
+      rapor.ecmSecim=m;
+      yorum.textContent=(t.n-1-p)+" değişim · Düzeltme katsayısı "+sayi(m.beta[1])+
+        ". "+(p?"Dengeye dönüşü gecikmeli değişimler de belirler.":"Gecikmeli ΔY terimi yok.");
+      tablo.replaceChildren(...m.beta.map((v,j)=>{
+        const tr=document.createElement("tr"), th=document.createElement("th");
+        th.scope="row";
+        th.textContent=j>=k?"ΔY (t−"+(j-k+1)+")":["Sabit","Artık (t−1)","ΔX","ΔK1","ΔK2","ΔK3"][j];
+        tr.append(th);
+        tr.insertCell().textContent=sayi(v);
+        tr.insertCell().textContent=sayi(m.sh[j]);
+        return tr;
+      }));
+      if(m.yol) donusCiz(m.yol);
+    };
+    if(!aday) return goster(t.ecm);
+    bul("dinamik").hidden=false;
+    bul("ecm-olcut").textContent=aday.n+" ortak değişimde en düşük BIC için "+aday.bic+
+      ", en düşük AIC için "+aday.aic+" gecikme seçildi.";
+    sec.replaceChildren(...aday.modeller.map(m=>new Option(m.p+" gecikme"+(m.p===aday.bic?" · BIC":"")+(m.p===aday.aic?" · AIC":""),m.p)));
+    sec.value=aday.bic;
+    bul("puanlar").replaceChildren(...aday.modeller.map(m=>{
+      const tr=document.createElement("tr");
+      for(const v of [m.p,m.aic,m.bic]) tr.insertCell().textContent=sayi(v);
       return tr;
     }));
+    sec.onchange=()=>goster(aday.modeller.find(m=>m.p===+sec.value));
+    sec.onchange();
   }
   function duraganlikGoster(d) {
     const tablo=bul("birim-kok"), not=bul("duraganlik-not");

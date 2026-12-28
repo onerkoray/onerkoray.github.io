@@ -216,7 +216,12 @@ async function emsal(page, dokunmatik) {
     assert.equal(analiz.hacBant,1);
     assert.deepEqual(analiz.hacHatalar,tani.hac.bantlar[1]);
     assert.equal(tani.etki.length,coklu.n);
-    assert.equal(analiz.yontem,"iliski-8");
+    assert.equal(analiz.yontem,"iliski-9");
+    assert.equal(analiz.ecmP,null);
+    assert.equal(await bul("dinamik").isVisible(),false);
+    analiz.yontem="iliski-8";
+    fs.writeFileSync(veri,JSON.stringify(analiz));
+    assert.equal(calistir().status,0);
     assert.match(coklu.denge.hata,/düzeyleri/);
     delete coklu.denge;
     delete analiz.sonuc.denge;
