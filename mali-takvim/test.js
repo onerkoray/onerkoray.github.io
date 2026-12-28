@@ -24,7 +24,7 @@ ok("31 Ocak 2027 Pazar → 1 Şubat", M.sonGun(2027, 1) === "2027-02-01", M.sonG
 ok("31 Temmuz 2027 Cumartesi → 2 Ağustos", M.sonGun(2027, 7) === "2027-08-02", M.sonGun(2027, 7));
 ok("30 Kasım 2026 Pazartesi kalır", M.sonGun(2026, 11) === "2026-11-30");
 ok("31 Mart 2027 Çarşamba kalır", M.sonGun(2027, 3) === "2027-03-31");
-ok("beyan son günü kanundaki 25 Mart", M.olaylar().some(function (o) { return o.tarih === "2027-03-25" && /m\.92/.test(o.etki); }));
+ok("beyan son günü genel süre 31 Mart", M.olaylar().some(function (o) { return o.id === "gv-beyan-2026" && o.tarih === "2027-03-31" && /VUK-115\/2019-5/.test(o.etki); }));
 
 console.log("Liste");
 var L = M.olaylar();
@@ -68,6 +68,22 @@ ok("satır sonu CRLF", s.indexOf("\r\n") > 0 && !/[^\r]\n/.test(s));
 ok("olay sayısı", (s.match(/BEGIN:VEVENT/g) || []).length === L.length);
 ok("tüm gün olayı", /DTSTART;VALUE=DATE:20270104\r\nDTEND;VALUE=DATE:20270105/.test(s));
 ok("aynı liste aynı dosya", M.ics(L) === s);
+function uidler(dosya) { return Array.from(dosya.matchAll(/^UID:(.+)\r$/gm), function (m) { return m[1]; }); }
+var tum = uidler(s);
+ok("tüm olay kimlikleri tekil", new Set(tum).size === L.length && L.every(function (o) { return o.id; }));
+ok("süzgeç ve sıra kimliği değiştirmez", M.KIMLER.every(function (k) {
+  var liste = M.filtre(L, k.kod);
+  return uidler(M.ics(liste)).every(function (u, i) { return u === tum[L.indexOf(liste[i])]; });
+}) && uidler(M.ics(L.slice().reverse())).every(function (u, i) { return u === tum[L.length - i - 1]; }));
+ok("tarih veya açıklama değişse de kimlik sabit", uidler(M.ics([Object.assign({}, L[0], { tarih: "2028-01-01", ad: "Yeni başlık" })]))[0] === tum[0]);
+var mart = L.filter(function (o) { return o.tarih === "2027-03-31"; });
+var agustos = L.filter(function (o) { return o.tarih === "2027-08-02"; });
+ok("31 Mart beyan ve ilk taksit ayrı tüm gün olayları", mart.length === 2 && mart.some(function (o) { return o.id === "gv-beyan-2026"; }) && mart.some(function (o) { return o.id === "gv-2026-1"; }) && new Set(uidler(M.ics(mart))).size === 2 && (M.ics(mart).match(/DTEND;VALUE=DATE:20270401/g) || []).length === 2);
+ok("2 Ağustos MTV ve gelir vergisi taksitleri ayrı", agustos.length === 2 && agustos.some(function (o) { return o.id === "mtv-2027-2"; }) && agustos.some(function (o) { return o.id === "gv-2026-2"; }) && new Set(uidler(M.ics(agustos))).size === 2 && (M.ics(agustos).match(/DTEND;VALUE=DATE:20270803/g) || []).length === 2);
+ok("UID kişi veya ağ adresi içermez", tum.every(function (u) { return /^[a-z0-9-]+$/.test(u); }));
+var html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
+var satirTarih = Array.from(html.matchAll(/class="mt-olay" data-tarih="([0-9-]+)"/g), function (m) { return m[1]; });
+ok("statik liste olay sırası ile eşleşir", JSON.stringify(satirTarih) === JSON.stringify(L.map(function (o) { return o.tarih; })));
 ok("virgül kaçırılır", /\\,/.test(s));
 
 console.log("\n" + gecen + " geçti, " + kalan + " kaldı.");

@@ -2,9 +2,9 @@
  * Mali Takvim — okurun karar vereceği tarihler, kuraldan türetilir
  *
  * Tarih elle yazılmaz: TÜFE açıklaması TÜİK takviminden (finans/veri-durumu.js),
- * vergi son günleri kanundaki aydan çıkar. Son gün hafta sonuna denk gelirse
- * izleyen iş gününe kayar (VUK m.18). Resmî tatil ve idarenin süre uzatması
- * burada hesaba katılmaz; sayfa bunu söyler.
+ * vergi son günleri yürürlükteki genel sürelerden çıkar. Son gün hafta sonuna denk gelirse
+ * izleyen iş gününe kayar (VUK m.18). Resmî tatiller ve sonradan ilan edilen
+ * özel süre uzatımları burada hesaba katılmaz; sayfa bunu söyler.
  *
  * Tarihi resmen belli olmayan olaylar tarih uydurulmadan "bekleyenler"de durur.
  *
@@ -48,7 +48,7 @@
   };
 
   function tufeOlayi(veriAy) {
-    var ay = +veriAy.slice(5), o = { tarih: V.aciklamaTarihi(veriAy), tur: "veri", ad: ayAdi(veriAy) + " enflasyonu (TÜİK)",
+    var ay = +veriAy.slice(5), o = { id: "tufe-" + veriAy, tarih: V.aciklamaTarihi(veriAy), tur: "veri", ad: ayAdi(veriAy) + " enflasyonu (TÜİK)",
       etki: "Kira artış oranı ve reel maaş hesapları bu veriyle yenilenir.", araclar: [ARAC.kira, ARAC.enflasyon], kim: ["kira"], veriAy: veriAy };
     if (ay === 12) { o.etki = "Ocak zammının oranı bu veriyle kesinleşir: SSK ve Bağ-Kur aylıkları ile memur enflasyon farkı."; o.araclar = [ARAC.emekli, ARAC.memur]; o.kim = ["emekli", "memur"]; }
     if (ay === 6) { o.etki = "Temmuz zammının oranı bu veriyle kesinleşir: SSK ve Bağ-Kur aylıkları ile memur enflasyon farkı."; o.araclar = [ARAC.emekli, ARAC.memur]; o.kim = ["emekli", "memur"]; }
@@ -63,18 +63,18 @@
       if (o.tarih.slice(0, 7) > SON) break;
       if (o.tarih.slice(0, 7) >= ILK) l.push(o);
     }
-    l.push({ tarih: "2026-11-24", tur: "yururluk", ad: "2026 yeniden değerleme oranı ilan edildi: %27,83", etki: "599 sıra numaralı VUK Genel Tebliği (RG 24.11.2026, 33440). 2027 vergi dilimleri, maktu harçlar ve MTV tutarları bu orana bağlı.", araclar: [ARAC.ydo], kim: ["calisan", "arac", "beyan"] });
-    l.push({ tarih: "2027-01-01", tur: "yururluk", ad: "2027 asgari ücreti", etki: "2027 aylık asgari ücreti brüt 42.966 TL, net 36.521,10 TL.", araclar: [{ ad: "ÇSGB tutarları ve diğer kalemler", yol: "ocak-2027/" }], kim: ["calisan"] });
-    l.push({ tarih: "2027-01-01", tur: "yururluk", ad: "Kıdem tazminatı tavanı (Ocak)", etki: "Tavan yılda iki kez yenilenir; çıkış tarihi hesabı değiştirebilir.", araclar: [ARAC.kidem], kim: ["calisan"] });
-    l.push({ tarih: "2027-07-01", tur: "yururluk", ad: "Kıdem tazminatı tavanı (Temmuz)", etki: "Tavan memur katsayısıyla yenilenir.", araclar: [ARAC.kidem], kim: ["calisan"] });
-    l.push({ tarih: sonGun(2027, 1), tur: "vergi", ad: "MTV 1. taksit son günü", etki: "Motorlu taşıtlar vergisi Ocak ve Temmuz'da iki eşit taksitte ödenir (197 s.K. m.10).", araclar: [], kim: ["arac"] });
-    l.push({ tarih: sonGun(2027, 7), tur: "vergi", ad: "MTV 2. taksit son günü", etki: "Yılın ikinci taksiti (197 s.K. m.10).", araclar: [], kim: ["arac"] });
-    l.push({ tarih: sonGun(2026, 11), tur: "vergi", ad: "Emlak vergisi 2. taksit son günü", etki: "İkinci taksit Kasım içinde ödenir (1319 s.K. m.30).", araclar: [], kim: ["emlak"] });
-    l.push({ tarih: sonGun(2027, 5), tur: "vergi", ad: "Emlak vergisi 1. taksit son günü", etki: "Birinci taksit Mart, Nisan ve Mayıs aylarında ödenir (1319 s.K. m.30).", araclar: [], kim: ["emlak"] });
-    l.push({ tarih: sonGun(2027, 11), tur: "vergi", ad: "Emlak vergisi 2. taksit son günü", etki: "İkinci taksit Kasım içinde ödenir (1319 s.K. m.30).", araclar: [], kim: ["emlak"] });
-    l.push({ tarih: "2027-03-25", tur: "vergi", ad: "Yıllık gelir vergisi beyannamesi", etki: "2026 gelirleri için kanundaki son gün Mart'ın 25'i (GVK m.92). İdare süreyi uzatabilir.", araclar: [ARAC.beyan], kim: ["beyan"] });
-    l.push({ tarih: sonGun(2027, 3), tur: "vergi", ad: "Gelir vergisi 1. taksit son günü", etki: "Yıllık beyanla tahakkuk eden vergi Mart ve Temmuz'da iki eşit taksitte ödenir (GVK m.117).", araclar: [ARAC.beyan], kim: ["beyan"] });
-    l.push({ tarih: sonGun(2027, 7), tur: "vergi", ad: "Gelir vergisi 2. taksit son günü", etki: "Yıllık beyanla tahakkuk eden verginin ikinci taksiti (GVK m.117).", araclar: [ARAC.beyan], kim: ["beyan"] });
+    l.push({ id: "ydo-2026", tarih: "2026-11-24", tur: "yururluk", ad: "2026 yeniden değerleme oranı ilan edildi: %27,83", etki: "599 sıra numaralı VUK Genel Tebliği (RG 24.11.2026, 33440). 2027 vergi dilimleri, maktu harçlar ve MTV tutarları bu orana bağlı.", araclar: [ARAC.ydo], kim: ["calisan", "arac", "beyan"] });
+    l.push({ id: "asgari-2027", tarih: "2027-01-01", tur: "yururluk", ad: "2027 asgari ücreti", etki: "2027 aylık asgari ücreti brüt 42.966 TL, net 36.521,10 TL.", araclar: [{ ad: "ÇSGB tutarları ve diğer kalemler", yol: "ocak-2027/" }], kim: ["calisan"] });
+    l.push({ id: "kidem-2027-01", tarih: "2027-01-01", tur: "yururluk", ad: "Kıdem tazminatı tavanı (Ocak)", etki: "Tavan yılda iki kez yenilenir; çıkış tarihi hesabı değiştirebilir.", araclar: [ARAC.kidem], kim: ["calisan"] });
+    l.push({ id: "kidem-2027-07", tarih: "2027-07-01", tur: "yururluk", ad: "Kıdem tazminatı tavanı (Temmuz)", etki: "Tavan memur katsayısıyla yenilenir.", araclar: [ARAC.kidem], kim: ["calisan"] });
+    l.push({ id: "mtv-2027-1", tarih: sonGun(2027, 1), tur: "vergi", ad: "MTV 1. taksit son günü", etki: "Motorlu taşıtlar vergisi Ocak ve Temmuz'da iki eşit taksitte ödenir (197 s.K. m.10).", araclar: [], kim: ["arac"] });
+    l.push({ id: "mtv-2027-2", tarih: sonGun(2027, 7), tur: "vergi", ad: "MTV 2. taksit son günü", etki: "Yılın ikinci taksiti (197 s.K. m.10).", araclar: [], kim: ["arac"] });
+    l.push({ id: "emlak-2026-2", tarih: sonGun(2026, 11), tur: "vergi", ad: "Emlak vergisi 2. taksit son günü", etki: "İkinci taksit Kasım içinde ödenir (1319 s.K. m.30).", araclar: [], kim: ["emlak"] });
+    l.push({ id: "emlak-2027-1", tarih: sonGun(2027, 5), tur: "vergi", ad: "Emlak vergisi 1. taksit son günü", etki: "Birinci taksit Mart, Nisan ve Mayıs aylarında ödenir (1319 s.K. m.30).", araclar: [], kim: ["emlak"] });
+    l.push({ id: "emlak-2027-2", tarih: sonGun(2027, 11), tur: "vergi", ad: "Emlak vergisi 2. taksit son günü", etki: "İkinci taksit Kasım içinde ödenir (1319 s.K. m.30).", araclar: [], kim: ["emlak"] });
+    l.push({ id: "gv-beyan-2026", tarih: sonGun(2027, 3), tur: "vergi", ad: "Yıllık gelir vergisi beyannamesi", etki: "2026 gelirleri için genel beyan süresi Mart sonunda biter (VUK-115/2019-5). Yeni bir süre uzatımı ilan edilirse GİB duyurusu esas alınır.", araclar: [ARAC.beyan], kim: ["beyan"] });
+    l.push({ id: "gv-2026-1", tarih: sonGun(2027, 3), tur: "vergi", ad: "Gelir vergisi 1. taksit son günü", etki: "Yıllık beyanla tahakkuk eden vergi Mart ve Temmuz'da iki eşit taksitte ödenir (GVK m.117).", araclar: [ARAC.beyan], kim: ["beyan"] });
+    l.push({ id: "gv-2026-2", tarih: sonGun(2027, 7), tur: "vergi", ad: "Gelir vergisi 2. taksit son günü", etki: "Yıllık beyanla tahakkuk eden verginin ikinci taksiti (GVK m.117).", araclar: [ARAC.beyan], kim: ["beyan"] });
     return l.sort(function (x, y) { return x.tarih < y.tarih ? -1 : x.tarih > y.tarih ? 1 : x.ad < y.ad ? -1 : 1; });
   }
 
@@ -127,12 +127,13 @@
 
   function kacis(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,"); }
 
-  /* Tüm gün etkinlikleri. UID ve damga olaydan türer; aynı liste aynı dosyayı verir. */
+  /* Tüm gün etkinlikleri. Kimlik, olayın türü ve dönemine bağlıdır; tarih ve
+   * süzgeç değişse de sabittir. Sabit rastgele önek, kişi ve makine bilgisi içermez. */
   function ics(liste) {
     var s = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//korayoner.dev//Mali Takvim//TR", "CALSCALE:GREGORIAN", "X-WR-CALNAME:Mali Takvim"];
-    liste.forEach(function (o, i) {
+    liste.forEach(function (o) {
       var t = o.tarih.replace(/-/g, ""), son = new Date(Date.parse(o.tarih) + 864e5).toISOString().slice(0, 10).replace(/-/g, "");
-      s.push("BEGIN:VEVENT", "UID:" + t + "-" + i + "@korayoner.dev", "DTSTAMP:" + t + "T000000Z", "DTSTART;VALUE=DATE:" + t,
+      s.push("BEGIN:VEVENT", "UID:6d389170-a68c-4a01-bd53-30f64262d7dc-" + o.id, "DTSTAMP:" + t + "T000000Z", "DTSTART;VALUE=DATE:" + t,
         "DTEND;VALUE=DATE:" + son, "SUMMARY:" + kacis(o.ad), "DESCRIPTION:" + kacis(o.etki), "END:VEVENT");
     });
     s.push("END:VCALENDAR");
