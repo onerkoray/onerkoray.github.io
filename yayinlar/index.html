@@ -943,6 +943,27 @@
                       </table>
                       <p>Her denklemde diğer serinin tüm gecikmelerinin katsayıları birlikte sıfıra eşit mi diye sınanır. Klasik F testi durağan seriler ve sabit varyanslı, seri bağımsız hatalar varsayar. Çoklu sınama düzeltmesi yapılmaz. Model kararlılığı karakteristik köklerle denetlenir.</p>
                     </details>
+                    <h5>Johansen eşbütünleşme testi</h5>
+                    <p id="vk-joh-not" role="status"></p>
+                    <table>
+                      <caption>Sıralı sınama · %5 anlamlılık düzeyi</caption>
+                      <thead><tr><th scope="col">Hipotez</th><th scope="col">Değer</th><th scope="col">Sınır</th><th scope="col">Karar</th></tr></thead>
+                      <tbody id="vk-joh-test"></tbody>
+                    </table>
+                    <div id="vk-vecm-panel" hidden>
+                      <p id="vk-vecm-beta"></p>
+                      <table>
+                        <caption>Vektör hata düzeltme modeli (VECM)</caption>
+                        <thead><tr><th scope="col">Terim</th><th scope="col">ΔX</th><th scope="col">ΔY</th></tr></thead>
+                        <tbody id="vk-vecm"></tbody>
+                      </table>
+                    </div>
+                    <details>
+                      <summary>Uzun dönem ilişkisi ve uyum katsayıları nasıl okunur?</summary>
+                      <p>İz ve maksimum özdeğer testleri önce denge ilişkisi bulunmadığını (r = 0), reddedilirse en fazla bir ilişki bulunduğunu (r ≤ 1) sınar. İlk ret olmayan adım dereceyi belirler. Sabit terim denge vektörünün dışında, doğrusal trend yoktur. Kritik değerler asimptotiktir.</p>
+                      <p>Her iki test de tek ilişki bulursa VECM kurulur. VAR için p gecikme seçildiğinde model p − 1 gecikmeli fark içerir. Denge hatası satırı, önceki sapma bir birim arttığında iki serinin değişimindeki koşullu karşılığı gösterir. İşaretler yazılan denge denklemine bağlıdır.</p>
+                      <p>Test düzeylerde ve eşzamanlı iki seride yapılır. Etki-tepki grafikleri ve varyans payları ayrı tahmin edilen VAR modeline aittir.</p>
+                    </details>
                     <div id="vk-var-grafik">
                       <label for="vk-var-tur">Şok tanımı ve %95 güven aralığı</label>
                       <select id="vk-var-tur">
