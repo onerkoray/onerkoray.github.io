@@ -263,3 +263,27 @@ console.log("ADF, KPSS ve sahte regresyon uyarısı doğrulandı.");
   assert.match(incele(egilim.filter((_,i)=>i!==5)).hata,/kesintili/);
   console.log("Engle–Granger ve hata düzeltme modeli doğrulandı.");
 }
+
+{
+  let seed=41,x=0,y=0;
+  const rnd=()=>(seed=seed*16807%2147483647)/2147483647-.5;
+  const dizi=Array.from({length:120},(_,i)=>{
+    y=.55*y+.8*x+rnd();
+    x=.4*x+rnd();
+    return [String(1900+i),x,y];
+  });
+  const d={n:120,dizi,duraganlik:hesapla.duraganlik(dizi)};
+  const v=hesapla.ikiliVar(d,1,0);
+  yakin(v.test[0].f,.74880637267);
+  yakin(v.test[1].f,80.22615471089);
+  yakin(v.tepki[0][1][1],.8211760919);
+  yakin(v.tepki[0][2][1],v.B[1][1]*(v.B[0][1]+v.B[1][2]));
+  assert.ok(v.test[1].olasilik<1e-12 && v.test[0].olasilik>.3);
+  yakin(hesapla.ikiliVar(d,4,0).test[1].f,19.29121466889);
+  for(const p of [1,2,3,4]) yakin(hesapla.fKuyruk(1,p,p),.5);
+  yakin(hesapla.fKuyruk(3.8414588,1,100000),.05000278);
+  assert.equal(hesapla.varKararli([[0,1.1,0],[0,0,.3]],1),false);
+  assert.equal(hesapla.varKararli([[0,0,0,1,0],[0,0,0,0,.5]],2),false);
+  assert.ok(hesapla.ikiliVar(d,1,1).hata);
+  console.log("VAR, Granger ve etki-tepki doğrulandı.");
+}

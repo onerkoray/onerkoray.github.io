@@ -906,6 +906,56 @@
                   <p>I(1) ön kontrolünde her seri için düzeyde durağanlık aleyhine, ilk farkta durağanlık lehine ADF ve KPSS bulguları aranır. Kısa örneklemlerde test gücü düşüktür. Y seçimi ve gecikmeler sonucu etkiler.</p>
                   <p>ECM, ΔY’yi sabit, önceki dönemin denge hatası ve açıklayıcıların değişimleriyle modeller. Seçili gecikme X ve kontrollerde korunur. Klasik standart hatalar ilk aşama belirsizliğini ve seri bağımlılığını düzeltmez. Dengeye dönüş yorumu I(1) ve geçerli model varsayımlarına bağlıdır.</p>
                 </details>
+                <details id="vk-var">
+                  <summary>Granger nedenselliği, VAR ve etki-tepki grafikleri</summary>
+                  <p>Bir göstergenin geçmişi, diğerinin kendi geçmişine ek olarak öngörü sağlıyor mu? Bu sınama neden-sonuç ilişkisi kurmaz. İki değişkenli VAR, seçilen dönem ve dönüşümü kullanır. Ek kontroller modele girmez.</p>
+                  <label for="vk-var-p">Her iki seri için gecikme sayısı</label>
+                  <select id="vk-var-p">
+                    <option value="1">1 dönem</option>
+                    <option value="2">2 dönem</option>
+                    <option value="3">3 dönem</option>
+                    <option value="4">4 dönem</option>
+                  </select>
+                  <p id="vk-var-not" role="status"></p>
+                  <div id="vk-var-panel" hidden>
+                    <table>
+                      <caption>Granger F testi · her yön için %5 eşik</caption>
+                      <thead><tr><th scope="col">Yön</th><th scope="col">F</th><th scope="col">p</th><th scope="col">Yorum</th></tr></thead>
+                      <tbody id="vk-granger"></tbody>
+                    </table>
+                    <details>
+                      <summary>İki denklemin katsayıları ve varsayımlar</summary>
+                      <table>
+                        <caption>Sabit terimli VAR</caption>
+                        <thead><tr><th scope="col">Terim</th><th scope="col">X</th><th scope="col">Y</th></tr></thead>
+                        <tbody id="vk-var-beta"></tbody>
+                      </table>
+                      <p>Her denklemde diğer serinin tüm gecikmelerinin katsayıları birlikte sıfıra eşit mi diye sınanır. Klasik F testi durağan seriler ve sabit varyanslı, seri bağımsız hatalar varsayar. Çoklu sınama düzeltmesi yapılmaz. Model kararlılığı karakteristik köklerle denetlenir.</p>
+                    </details>
+                    <div id="vk-var-grafik">
+                      <label for="vk-var-sec">Bir birimlik şok ve tepki veren seri</label>
+                      <select id="vk-var-sec">
+                        <option value="0-1">X şoku → Y tepkisi</option>
+                        <option value="1-0">Y şoku → X tepkisi</option>
+                        <option value="0-0">X şoku → X tepkisi</option>
+                        <option value="1-1">Y şoku → Y tepkisi</option>
+                      </select>
+                      <svg id="vk-var-ciz" width="100%" viewBox="0 0 420 168" role="img" aria-label="Şoktan sonra 12 dönemlik tepki, kesikli çizgi sıfır"></svg>
+                      <label for="vk-var-ufuk">Şoktan sonraki dönem</label>
+                      <input id="vk-var-ufuk" type="range" min="0" max="12" value="1">
+                      <output id="vk-var-oku" for="vk-var-ufuk"></output>
+                      <p>Başlangıçta yalnızca seçili denklemin hatası bir birim artar. Sonraki şoklar sıfırdır. Tepkiler seçili dönüşümün birimindedir. Bu senaryo yapısal bir etkiyi tanımlamaz.</p>
+                      <details>
+                        <summary>Dönemlere göre iki serinin tepkisi</summary>
+                        <table>
+                          <caption>Seçili şokun ardından</caption>
+                          <thead><tr><th scope="col">Dönem</th><th scope="col">X</th><th scope="col">Y</th></tr></thead>
+                          <tbody id="vk-var-yol"></tbody>
+                        </table>
+                      </details>
+                    </div>
+                  </div>
+                </details>
                 <svg id="vk-sacilim" width="100%" viewBox="0 0 420 248" role="img" aria-labelledby="vk-eksen vk-istatistik"></svg>
                 <label for="vk-gozlem">Noktaya dokunun veya dönemi sürgüyle seçin</label>
                 <input id="vk-gozlem" type="range" min="0" step="1">
