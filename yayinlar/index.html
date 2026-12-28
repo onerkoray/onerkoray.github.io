@@ -911,6 +911,8 @@
                   <p>Bir göstergenin geçmişi, diğerinin kendi geçmişine ek olarak öngörü sağlıyor mu? Bu sınama neden-sonuç ilişkisi kurmaz. İki değişkenli VAR, seçilen dönem ve dönüşümü kullanır. Ek kontroller modele girmez.</p>
                   <label for="vk-var-p">Her iki seri için gecikme sayısı</label>
                   <select id="vk-var-p">
+                    <option value="bic">Otomatik · BIC</option>
+                    <option value="aic">Otomatik · AIC</option>
                     <option value="1">1 dönem</option>
                     <option value="2">2 dönem</option>
                     <option value="3">3 dönem</option>
@@ -918,6 +920,15 @@
                   </select>
                   <p id="vk-var-not" role="status"></p>
                   <div id="vk-var-panel" hidden>
+                    <details>
+                      <summary id="vk-var-ortak">Gecikmeleri karşılaştır</summary>
+                      <table>
+                        <caption>VAR bilgi ölçütleri · düşük değer tercih edilir</caption>
+                        <thead><tr><th scope="col">Gecikme</th><th scope="col">AIC</th><th scope="col">BIC</th></tr></thead>
+                        <tbody id="vk-var-puan"></tbody>
+                      </table>
+                      <p>1–4 gecikme aynı dönemlerde karşılaştırılır. Her denklemde en az 10 serbestlik derecesi aranır. Tekil modeller atlanır. Artık kovaryansının log determinantına AIC için 2k/n, BIC için k ln(n)/n eklenir. k iki denklemin toplam katsayı sayısıdır. Seçilen model tüm kullanılabilir dönemlerde yeniden kurulur.</p>
+                    </details>
                     <table>
                       <caption>Granger F testi · her yön için %5 eşik</caption>
                       <thead><tr><th scope="col">Yön</th><th scope="col">F</th><th scope="col">p</th><th scope="col">Yorum</th></tr></thead>
@@ -944,6 +955,7 @@
                       <label for="vk-var-ufuk">Şoktan sonraki dönem</label>
                       <input id="vk-var-ufuk" type="range" min="0" max="12" value="1">
                       <output id="vk-var-oku" for="vk-var-ufuk"></output>
+                      <p>Gölgeli alan her dönem için yaklaşık %95 güven aralığıdır. Delta yöntemi, sabit hata kovaryansı ve seri bağımsızlığı varsayar. Gecikme seçimi belirsizliği dahil değildir. Kısa örneklemlerde temkinli yorumlayın.</p>
                       <p>Başlangıçta yalnızca seçili denklemin hatası bir birim artar. Sonraki şoklar sıfırdır. Tepkiler seçili dönüşümün birimindedir. Bu senaryo yapısal bir etkiyi tanımlamaz.</p>
                       <details>
                         <summary>Dönemlere göre iki serinin tepkisi</summary>
@@ -953,6 +965,18 @@
                           <tbody id="vk-var-yol"></tbody>
                         </table>
                       </details>
+                      <h5>Tahmin hatası varyans ayrıştırması</h5>
+                      <label for="vk-var-sira">Eşzamanlı şokların sırası</label>
+                      <select id="vk-var-sira">
+                        <option value="0">Önce X, sonra Y</option>
+                        <option value="1">Önce Y, sonra X</option>
+                      </select>
+                      <p>Tablo grafikte tepki veren seriyi izler. Cholesky ayrıştırması iki şoku birbirinden ayırır. İlk sıradaki şok aynı dönemde iki seriyi de etkileyebilir. Sıralamayı değiştirerek payların bu varsayıma duyarlılığını inceleyin. Grafikteki birim şoklar sıralamadan etkilenmez.</p>
+                      <table>
+                        <caption id="vk-pay-baslik"></caption>
+                        <thead><tr><th scope="col">Ufuk</th><th scope="col">X şoku</th><th scope="col">Y şoku</th></tr></thead>
+                        <tbody id="vk-var-pay"></tbody>
+                      </table>
                     </div>
                   </div>
                 </details>
