@@ -259,7 +259,10 @@ async function emsal(page, dokunmatik) {
     assert.equal(analiz.hacBant,1);
     assert.deepEqual(analiz.hacHatalar,tani.hac.bantlar[1]);
     assert.equal(tani.etki.length,coklu.n);
-    assert.equal(analiz.yontem,"iliski-18");
+    assert.equal(analiz.yontem,"iliski-19");
+    analiz.yontem="iliski-18";
+    fs.writeFileSync(veri,JSON.stringify(analiz));
+    assert.equal(calistir().status,0);
     analiz.yontem="iliski-17";
     fs.writeFileSync(veri,JSON.stringify(analiz));
     assert.equal(calistir().status,0);

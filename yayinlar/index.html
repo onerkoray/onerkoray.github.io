@@ -817,7 +817,7 @@
             <ol id="vk-grafik" aria-label="Seçilen ülkelerin değerleri"></ol>
             <p id="vk-alt"></p><p id="vk-eksik"></p>
             <button id="vk-indir" type="button" class="btn">Veri ve sonucu indir (JSON)</button>
-            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=9fdb4553" download>Hesap kodunu indir</a></p>
+            <p><a id="vk-api">Kaynak seriyi aç</a> · <a href="katalog.js?v=4ab6af8d" download>Hesap kodunu indir</a></p>
           </div>
           <details><summary>Yöntem ve yeniden üretim</summary>
             <p>İlk tabloda göstergenin son ortak dönemi kullanılır. Dönem karşılaştırması açıkken indirme ayrıca seçilen aralığı ve ortak ülke grubunu, ülke değişimlerini ve çeyrekleri içerir. Türkiye, ülke grupları ve eksik gözlemler emsal hesabının dışındadır. Her ülkenin ağırlığı eşittir. Medyan sıralı dizinin ortası, çift sayıda gözlemde ortadaki iki değerin ortalamasıdır. En az iki emsal kalmalıdır.</p>
@@ -960,6 +960,14 @@
                         </select>
                         <p id="vk-ileri-bilgi" role="status"></p>
                         <p id="vk-ileri-dagilim" hidden></p>
+                        <div id="vk-ileri-derece-alan" hidden>
+                          <label for="vk-ileri-derece">Eşbütünleşme derecesi</label>
+                          <select id="vk-ileri-derece">
+                            <option value="iz">Her tekrarda Johansen iz testi</option>
+                            <option value="sabit">Sabit derece · r = 1</option>
+                          </select>
+                          <p id="vk-ileri-derece-not" role="status"></p>
+                        </div>
                         <svg id="vk-ileri-ciz" width="100%" viewBox="0 0 420 168" role="img" aria-label="Son gözlem ve 12 dönemlik tahmin, gölgeli alan yüzde 95 tahmin aralığı"></svg>
                         <label for="vk-ileri-ufuk">Son gözlemden sonraki dönem</label>
                         <input id="vk-ileri-ufuk" type="range" min="0" max="12" value="1">
@@ -972,7 +980,8 @@
                       </div>
                       <p>Sabit katsayılı aralık yalnız normal yeniliklerin etkisini içerir. Bootstrap, model başına 399 yapay örneklemde katsayıları yeniden kestirir. Her yol son gözlemlerden başlar ve geçmiş artık çiftlerinden yeni şoklar çeker. Nokta tahmini değişmez.</p>
                       <p>Her dönem için %2,5 ve %97,5 yüzdelikleri alınır. Standart bootstrap gecikmeyi sabit tutar. AIC veya BIC seçilirse her tekrarda düzey VAR gecikmesi yeniden seçilir. Yüzdeler geçerli tekrarlardaki seçim sıklığıdır.</p>
-                      <p>VECM tahmini her zaman derece bire koşulludur. Johansen desteği bir duyarlılık ölçüsüdür, olasılık değildir. Derece seçimi ve veri revizyonları aralığa dahil edilmez. Artıklarda zaman bağımlılığı veya değişen oynaklık varsa iki yöntem de yanıltıcı olabilir.</p>
+                      <p>VECM bootstrap örnekleri derece bir modelinden üretilir. Her tekrarda %5 düzeyinde Johansen iz testi modeli seçer. Derece 0 için farklarda VAR, 1 için VECM, 2 için düzeylerde VAR kullanılır. Testler ayrıştığında iz testi esas alınır. Sayılar seçim sıklığıdır, olasılık değildir.</p>
+                      <p>Sabit derece seçeneği aynı şoklarla karşılaştırma sağlar. Veri revizyonları aralığa dahil edilmez. Artıklarda zaman bağımlılığı veya değişen oynaklık varsa iki yöntem de yanıltıcı olabilir.</p>
                       <p id="vk-ileri-kiyas" role="status"></p>
                       <table>
                         <caption>Bir adım ileri · küçük hata daha iyi</caption>
@@ -1208,7 +1217,7 @@
                   <p>VIF = 1 / (1 − R²). Bu R², ilgili açıklayıcının diğer açıklayıcılarla kurulan modeline aittir. VIF 1 ise doğrusal örtüşme yoktur. Yüksek değerler eğim tahminlerinin belirsizliğini artırabilir. Göstergeler otomatik çıkarılmaz. İlişki nedensellik göstermez.</p>
                 </details>
                 <button type="button" class="btn" id="vk-model-indir">Analizi indir (JSON)</button>
-                <a href="katalog.js?v=9fdb4553" download>Hesap kodu</a>
+                <a href="katalog.js?v=4ab6af8d" download>Hesap kodu</a>
               </div>
               <p><a id="vk-x-kaynak">X kaynağı</a> · <a id="vk-y-kaynak">Y kaynağı</a></p>
             </div>
@@ -1335,7 +1344,7 @@
       </ul>
     </div>
   </footer>
-<script src="katalog.js?v=9fdb4553" defer></script>
+<script src="katalog.js?v=4ab6af8d" defer></script>
 <script src="yontem.js?v=56a53e84" defer></script>
 <script src="../script.js?v=7899f926" defer></script>
 </body>
