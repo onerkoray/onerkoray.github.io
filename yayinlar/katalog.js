@@ -507,7 +507,69 @@ function varKov(d,p,ilk,B,agirlik) {
   return det>1e-12*a*c?{a,b,c,det}:null;
 }
 
-function varSec(d,secim,kayma) {
+// Pesaran–Shin. Bir standart sapmalık şok ve satır toplamı bire ölçeklenen paylar.
+function genelTepki(T,{a,b,c},sd) {
+  return [[a,b],[b,c]].map(([x,y],j)=>T[j].map((_,h)=>[0,1].map(k=>
+    (x*T[0][h][k]+y*T[1][h][k])/Math.sqrt(sd*(j?c:a)))));
+}
+
+function varYol(B,p) {
+  return [0,1].map(j=>{
+    const yol=[[1-j,j]];
+    for(let t=1;t<=12;t++) yol.push(B.map(b=>{
+      let v=0;
+      for(let l=1;l<=Math.min(t,p);l++) v+=b[2*l-1]*yol[t-l][0]+b[2*l]*yol[t-l][1];
+      return v;
+    }));
+    return yol;
+  });
+}
+
+// Her adımda eşlenmiş artıklar yeniden çekilir. Tarayıcı adımlar arasında arayüzü işler.
+function* varOrnekle(d,v) {
+  const {n,p,B,sd}=v, veri=d.dizi.map(r=>r.slice(1,3)), tekrar=399;
+  let seed=823;
+  function tahmin(z,i,j) {
+    let y=B[j][0];
+    for(let l=1;l<=p;l++) y+=B[j][2*l-1]*z[i-l][0]+B[j][2*l]*z[i-l][1];
+    return y;
+  }
+  const e=veri.slice(p).map((r,i)=>r.map((x,j)=>x-tahmin(veri,i+p,j)));
+  const ort=[0,1].map(j=>e.reduce((s,r)=>s+r[j],0)/n);
+  for(const r of e) for(let j=0;j<2;j++) r[j]=(r[j]-ort[j])*Math.sqrt(n/sd);
+  const birim=[], genel=[];
+  for(let tur=0;tur<tekrar;tur++) {
+    yield tur;
+    const z=veri.slice(0,p);
+    for(let i=p;i<d.n;i++) {
+      seed=seed*16807%2147483647;
+      const hata=e[Math.floor(n*seed/2147483647)];
+      z.push(hata.map((x,j)=>tahmin(z,i,j)+x));
+    }
+    const xs=[Array(n).fill(1)];
+    for(let l=1;l<=p;l++) for(const j of [0,1]) xs.push(z.slice(p-l,d.n-l).map(r=>r[j]));
+    const b=[0,1].map(j=>kisaModel(z.slice(p).map(r=>r[j]),xs)?.beta);
+    if(!b.every(Boolean)) continue;
+    const kov=varKov({n:d.n,dizi:z.map(r=>[null,...r])},p,p,b);
+    if(!kov) continue;
+    const t=varYol(b,p), g=genelTepki(t,kov,sd);
+    if(!t.flat(2).every(Number.isFinite) || !g.flat(2).every(Number.isFinite)) continue;
+    birim.push(t);
+    genel.push(g);
+  }
+  const bant=ornek=>[0,1].map(j=>v.tepki[j].map((_,h)=>[0,1].map(k=>{
+    const a=ornek.map(t=>t[j][h][k]).sort((x,y)=>x-y);
+    return [.025,.975].map(q=>{
+      const i=q*(a.length-1), l=Math.floor(i);
+      return a[l]+(i-l)*(a[Math.ceil(i)]-a[l]);
+    });
+  })));
+  const adet=birim.length;
+  if(adet<380) return {tekrar,adet,hata:"Geçerli tekrar sayısı yetersiz. Başka bir dönem veya gecikme seçin."};
+  return {tekrar,adet,birim:bant(birim),genel:bant(genel)};
+}
+
+function varSec(d,secim,kayma,genis=true) {
   if(!["bic","aic","1","2","3","4"].includes(secim)) throw Error("VAR seçimi geçersiz");
   const ust=Math.min(4,Math.floor((d.n-11)/3)), n=d.n-ust;
   const puan=[];
@@ -538,6 +600,15 @@ function varSec(d,secim,kayma) {
       return s[0]/(s[0]+s[1]);
     }));
   });
+  if(genis) {
+    v.genel=genelTepki(T,kov,v.sd);
+    const toplam=[[0,0],[0,0]];
+    v.genelPay=Array.from({length:12},(_,h)=>[0,1].map(k=>{
+      const s=toplam[k];
+      for(let j=0;j<2;j++) s[j]+=v.genel[j][h][k]**2;
+      return s[0]/(s[0]+s[1]);
+    }));
+  }
   // Delta yöntemi. Her gecikme matrisi için türev, iki tepkinin evrişimidir.
   const G=w.map(u=>w.map(z=>u.reduce((s,x,i)=>s+x*z[i],0)));
   const carp=(u,z)=>u.reduce((s,x,i)=>s+x*G[i].reduce((r,y,j)=>r+y*z[j],0),0);
@@ -576,15 +647,7 @@ function ikiliVar(d,p,kayma) {
     test.push({f,olasilik:fKuyruk(f,p,sd)});
   }
   const kararli=varKararli(B,p);
-  const tepki=kararli?[0,1].map(j=>{
-    const yol=[[1-j,j]];
-    for(let t=1;t<=12;t++) yol.push(B.map(b=>{
-      let v=0;
-      for(let l=1;l<=Math.min(t,p);l++) v+=b[2*l-1]*yol[t-l][0]+b[2*l]*yol[t-l][1];
-      return v;
-    }));
-    return yol;
-  }):null;
+  const tepki=kararli?varYol(B,p):null;
   return {n,sd,p,B,test,kararli,tepki};
 }
 
@@ -689,12 +752,12 @@ function coklu(dizi,kontroller,gecikme,fark) {
 
 if (typeof module !== "undefined" && module.exports) {
   module.exports = hesapla;
-  Object.assign(hesapla,{eslestir,regresyon,zamanModeli,kritik,saglam,coklu,kiKare,duraganlik,esbutunlesme,ikiliVar,varSec,fKuyruk,varKararli});
+  Object.assign(hesapla,{eslestir,regresyon,zamanModeli,kritik,saglam,coklu,kiKare,duraganlik,esbutunlesme,ikiliVar,varSec,varOrnekle,fKuyruk,varKararli});
   hesapla.karsilastir = karsilastir;
   hesapla.dagilim = dagilim;
   if (require.main === module) {
     const veri = JSON.parse(require("node:fs").readFileSync(process.argv[2], "utf8"));
-    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7","iliski-8","iliski-9","iliski-10","iliski-11"].includes(veri.yontem)) {
+    if (["ols-1","ols-2","iliski-3","iliski-4","iliski-5","iliski-6","iliski-7","iliski-8","iliski-9","iliski-10","iliski-11","iliski-12"].includes(veri.yontem)) {
       const yeni=veri.yontem!=="ols-1";
       const [x,y]=veri.cifti;
       const assert=require("node:assert/strict");
@@ -708,7 +771,8 @@ if (typeof module !== "undefined" && module.exports) {
       const sonuc=yeni ? zamanModeli(secim,veri.fark,veri.pencere) : regresyon(secim,veri.fark);
       assert(!sonuc.hata);
       if (veri.yontem.startsWith("iliski-")) sonuc.saglam=saglam(sonuc.dizi,veri.esik);
-      const varSurum=veri.yontem==="iliski-10" || veri.yontem==="iliski-11";
+      const genis=veri.yontem==="iliski-12";
+      const varSurum=genis || veri.yontem==="iliski-10" || veri.yontem==="iliski-11";
       const yeniTest=varSurum || veri.yontem==="iliski-8" || veri.yontem==="iliski-9";
       const son=yeniTest || veri.yontem==="iliski-7";
       if(son) sonuc.duraganlik=duraganlik(sonuc.dizi);
@@ -734,8 +798,15 @@ if (typeof module !== "undefined" && module.exports) {
           } else assert(veri.hacBant===null && veri.hacHatalar===null);
         }
       }
-      if(veri.yontem==="iliski-11") {
-        sonuc.varModel=varSec(sonuc,veri.varSecim,veri.gecikme);
+      if(genis || veri.yontem==="iliski-11") {
+        const v=sonuc.varModel=varSec(sonuc,veri.varSecim,veri.gecikme,genis);
+        if(genis && veri.bootstrap) {
+          assert(v.tepki);
+          const it=varOrnekle(sonuc,v);
+          let adim;
+          do {adim=it.next();} while(!adim.done);
+          v.bootstrap=adim.value;
+        }
         assert.equal(veri.varP,sonuc.varModel.p??null);
       } else if(varSurum) sonuc.varModel=ikiliVar(sonuc,veri.varP,veri.gecikme);
       if(varSurum || veri.yontem==="iliski-9") {
@@ -1249,7 +1320,7 @@ if (typeof module !== "undefined" && module.exports) {
       "İşaretli dönemler olmadan yeniden hesaplamak için yeterli değişken gözlem yok.";
     d.duraganlik=duraganlik(d.dizi);
     d.denge=ikiliDenge(d,fark);
-    rapor={yontem:"iliski-11",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
+    rapor={yontem:"iliski-12",esik,gecikme:+lag.value,pencere:+pencere.value,kaynak:dosya.kaynakUrl,surum:dosya.sha256,cifti,
       ilk:ortak[i][0],son:ortak[j][0],fark,sonuc:d};
     const etiket = s => (fark?"Δ ":"")+s.baslik+" ("+
       (fark && ["yuzde","yuzde-gsyh"].includes(s.birim)?"yüzde puan":birim[s.birim]||s.birim)+")";
@@ -1345,8 +1416,15 @@ if (typeof module !== "undefined" && module.exports) {
       kutu.append(label,menu);
     }
   }
+  let varBekliyor=false, kontrolBekliyor=false;
+  function indirDurum() {
+    indirBtn.disabled=varBekliyor || kontrolBekliyor;
+  }
   function varGoster() {
+    varBekliyor=false;
+    indirDurum();
     const d=rapor.sonuc;
+    rapor.bootstrap=false;
     rapor.varSecim=bul("var-p").value;
     const v=d.varModel=varSec(d,rapor.varSecim,rapor.gecikme);
     const p=rapor.varP=v.p??null;
@@ -1376,21 +1454,55 @@ if (typeof module !== "undefined" && module.exports) {
     bul("var-beta").replaceChildren(...v.B[0].map((b,i)=>satir(i?(i%2?"X":"Y")+" (t−"+Math.ceil(i/2)+")":"Sabit",sayi(b),sayi(v.B[1][i]))));
     bul("var-grafik").hidden=!v.tepki;
     if(!v.tepki) return;
-    const sec=bul("var-sec");
+    const sec=bul("var-sec"), tur=bul("var-tur"), bilgi=bul("var-bilgi"), sira=bul("var-sira");
+    tur.value="delta";
+    tur.disabled=false;
+    sira.value="genel";
+    bul("var-sonuclar").hidden=false;
+    tur.onchange=async()=>{
+      if(tur.value!=="delta" && !v.bootstrap) {
+        tur.disabled=varBekliyor=true;
+        indirDurum();
+        bul("var-sonuclar").hidden=true;
+        const it=varOrnekle(d,v);
+        let adim;
+        do {
+          const bas=performance.now();
+          do {adim=it.next();} while(!adim.done && performance.now()-bas<20);
+          if(!adim.done) {
+            bilgi.textContent="Bootstrap hesaplanıyor · "+(adim.value+1)+" / 399";
+            await new Promise(r=>setTimeout(r,0));
+            if(rapor?.sonuc?.varModel!==v) return;
+          }
+        } while(!adim.done);
+        v.bootstrap=adim.value;
+        rapor.bootstrap=true;
+        tur.disabled=varBekliyor=false;
+        indirDurum();
+        bul("var-sonuclar").hidden=false;
+        if(v.bootstrap.hata) tur.value="delta";
+      }
+      sira.value=tur.value==="genel"?"genel":sira.value;
+      sec.onchange();
+    };
     sec.onchange=()=>{
       const [j,k]=sec.value.split("-").map(Number);
-      const yol=v.tepki[j].map(r=>r[k]);
-      donusCiz(yol,true,v.bant[j].map(r=>r[k]));
-      const sira=bul("var-sira");
+      const genel=tur.value==="genel", boot=tur.value!=="delta";
+      const tepkiler=genel?v.genel:v.tepki;
+      const bant=boot?v.bootstrap[tur.value]:v.bant;
+      bilgi.textContent=(genel?"Bir standart sapmalık şok, eşzamanlı hata ilişkisini içerir. ":"Birim şokta diğer denklem hatası sıfırdır. ")+
+        (boot?v.bootstrap.adet+" geçerli tekrarla %95 bootstrap aralığı. ":"%95 delta aralığı. ")+(v.bootstrap?.hata||"");
+      donusCiz(tepkiler[j].map(r=>r[k]),true,bant[j].map(r=>r[k]));
       sira.onchange=()=>{
         bul("pay-baslik").textContent=(k?"Y":"X")+" tahmin hatası varyansının kaynakları (%)";
-        bul("var-pay").replaceChildren(...v.pay[+sira.value].map((r,h)=>{
+        const pay=sira.value==="genel"?v.genelPay:v.pay[+sira.value];
+        bul("var-pay").replaceChildren(...pay.map((r,h)=>{
           const x=Math.round(10000*r[k])/100;
           return satir(h+1,sayi(x),sayi(100-x));
         }));
       };
       sira.onchange();
-      bul("var-yol").replaceChildren(...v.tepki[j].map(([x,y],i)=>satir(i,sayi(x),sayi(y))));
+      bul("var-yol").replaceChildren(...tepkiler[j].map(([x,y],i)=>satir(i,sayi(x),sayi(y))));
     };
     sec.onchange();
   }
@@ -1730,13 +1842,15 @@ if (typeof module !== "undefined" && module.exports) {
     delete rapor.hacBant;
     delete rapor.hacHatalar;
     delete rapor.sonuc.coklu;
-    indirBtn.disabled=false;
+    kontrolBekliyor=false;
+    indirDurum();
     indirBtn.textContent="İki göstergeli analizi indir (JSON)";
     durum.textContent="";
     if (!secimler.length) return;
     const istek=ekIstek=new AbortController();
     const sure=setTimeout(()=>istek.abort(),15000);
-    indirBtn.disabled=true;
+    kontrolBekliyor=true;
+    indirDurum();
     durum.textContent="Ortak dönemler hesaplanıyor…";
     try {
       const kontroller=await Promise.all(secimler.map(async id=>{
@@ -1767,7 +1881,7 @@ if (typeof module !== "undefined" && module.exports) {
       bul("model-tekrar").hidden=false;
     } finally {
       clearTimeout(sure);
-      if (istek===ekIstek) indirBtn.disabled=false;
+      if (istek===ekIstek) {kontrolBekliyor=false;indirDurum();}
     }
   }
   bul("model-tekrar").onclick=cokluGoster;
