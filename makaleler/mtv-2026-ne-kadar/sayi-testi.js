@@ -120,13 +120,21 @@ if (tM) {
   var govdeM = tM.slice(1);
   gecer("motosiklet tablosunda 4 satır var", govdeM.length === 4,
     govdeM.length + " satır bulundu");
-  T.MOTO_KW_ETIKET.forEach(function (etiket, i) {
+  var baslikM = ["Motor hacmi"].concat(T.YAS_ETIKET);
+  gecer("moto başlığında motor hacmi ve beş yaş sütunu var",
+    tM[0].length === baslikM.length, tM[0].length + " sütun bulundu");
+  baslikM.forEach(function (etiket, j) {
+    gecer("moto başlık " + j, tM[0][j] === etiket, tM[0][j] + " ≠ " + etiket);
+  });
+  T.MOTO_ETIKET.forEach(function (etiket, i) {
     var s = govdeM[i];
     if (!s) { gecer("moto satır " + i, false, "satır yok"); return; }
     gecer("moto satır " + i + " etiketi", s[0] === etiket, s[0] + " ≠ " + etiket);
-    T.MOTO_ETIKET.forEach(function (_y, j) {
+    gecer("moto satır " + i + " hücre sayısı", s.length === baslikM.length,
+      s.length + " hücre bulundu");
+    T.YAS_ETIKET.forEach(function (yas, j) {
       var beklenen = tl(T.TARIFE_MOTO[i][j]);
-      gecer("moto " + etiket + " / sütun " + j,
+      gecer("moto " + etiket + " / " + yas,
         s[j + 1] === beklenen, s[j + 1] + " ≠ " + beklenen);
     });
   });
@@ -147,6 +155,9 @@ if (tK) {
     (tK[0] || [])[1] + " ≠ " + tl(yeni.tarifeTutari) + " TL");
   gecer("(I/A) örnek tutarı", tK[1] && tK[1][1] === tl(eski.tarifeTutari) + " TL",
     (tK[1] || [])[1] + " ≠ " + tl(eski.tarifeTutari) + " TL");
+  var farkOrani = ((yeni.tarifeTutari - eski.tarifeTutari) / eski.tarifeTutari * 100)
+    .toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  gecsin("örnekte yaklaşık fark oranı", "%" + farkOrani);
   gecer("fark satırı", tK[2] &&
     tK[2][1] === tl(yeni.tarifeTutari - eski.tarifeTutari) + " TL",
     (tK[2] || [])[1]);
@@ -154,7 +165,7 @@ if (tK) {
 
 /* ------------------------------------------------------------------ 5 */
 /* İki tarifenin ilişkisi: yazının ana iddiası.
-   İddia "1600'e kadar aynı, sonra tam %10" — bunu yazıdan değil MODÜLDEN
+   İddia "1600'e kadar aynı, sonra yaklaşık %10" — bunu yazıdan değil MODÜLDEN
    doğruluyoruz. Kanun değişip oran kayarsa test burada patlar ve yazıdaki
    cümle düzeltilmeden geçemez. */
 var ayniOlanlar = 0, ondaBirOlanlar = 0;
@@ -174,7 +185,7 @@ T.HACIM_ETIKET.forEach(function (_e, i) {
 });
 gecer("ilk iki satır iki tarifede aynı", ayniOlanlar === 2 * T.YAS_ETIKET.length,
   ayniOlanlar + " hücre aynı, beklenen " + (2 * T.YAS_ETIKET.length));
-gecer("kalan satırlarda fark tam %10",
+gecer("kalan satırlarda fark yaklaşık %10",
   ondaBirOlanlar === 7 * T.YAS_ETIKET.length,
   ondaBirOlanlar + " hücre %10, beklenen " + (7 * T.YAS_ETIKET.length));
 
@@ -214,7 +225,10 @@ gecsin("2001–2500 eşiği", tl(T.TARIFE_I[4].esik[0]) + " TL");
 /* Kasko oranları: yazı ikisini AYRI anlatıyor ve ayrımı korumak şart. */
 gecer("(I/A) kasko oranı %5", T.IA_KASKO_ORANI === 0.05, String(T.IA_KASKO_ORANI));
 gecer("(I) kasko oranı %10", T.I_KASKO_ORANI === 0.10, String(T.I_KASKO_ORANI));
-gecsin("motosiklet alt sınırı", T.MOTO_KW_ALT + " kW");
+gecsin("motosiklet alt sınırı dahil değil", T.MOTO_KW_ALT + " kW ve altı");
+gecsin("motorlu elektrikli motosiklet payı", "%" + T.EV_ORANI * 100);
+gecer("yazı tam %10 fark iddiası taşımıyor", !HTML.includes("tam %10"));
+gecsin("resmî MTV hesaplama bağlantısı", "https://dijital.gib.gov.tr/hesaplamalar/MTVHesaplama");
 
 /* ------------------------------------------------------------------ 8 */
 /* Yapısal: geçerlilik bildirimi ve tarife yılı. */

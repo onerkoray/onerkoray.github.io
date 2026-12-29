@@ -438,7 +438,7 @@ function sutunIssizlikTavani() {
 
 /* MTV iki tarife farki — "mtv-2026-ne-kadar" kapagi.
    Yazinin argumani tek bir cumle: iki tarife 1600 cm3'e kadar AYNI, 1601'den
-   itibaren (I) tam %10 yukarida. Bunu gostermenin en durust yolu tutarlari
+   itibaren (I) en dusuk deger kademesinde yaklasik %10 yukarida. Bunu gostermenin en durust yolu tutarlari
    yan yana koymak degil -- 5.750 ile 251.554 arasinda 44 kat var, yan yana
    cizimde kucuk satirlar goze gorunmez olurdu. Bu yuzden cizilen sey FARKIN
    KENDISI: ilk iki satirda sifir, sonra sabit oranla buyuyen bir seri.
@@ -478,13 +478,13 @@ function farkMtv() {
      ayrildigi yere. */
   var ay = y0 + 2 * adim - 6;
   return '<svg viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H +
-    '" role="img" aria-label="Motor hacmine gore iki MTV tarifesi arasindaki fark; 1600 santimetrekupe kadar fark yok, sonra yuzde on">' +
+    '" role="img" aria-label="Motor hacmine gore iki MTV tarifesi arasindaki fark; 1600 santimetrekupe kadar fark yok, sonra en dusuk deger kademesinde yaklasik yuzde on">' +
     '<text x="' + P + '" y="' + (P + 2) + '" font-size="15" fill="' + R.ikincil +
-    '">2018 sonrası tescil, aynı araç için ne kadar fazla? · 2026, 1–3 yaş</text>' +
+    '">En düşük değer kademesi · 2026, 1–3 yaş</text>' +
     '<line x1="' + P + '" y1="' + ay + '" x2="' + (W - P) + '" y2="' + ay +
     '" stroke="' + R.s2 + '" stroke-width="1.5" stroke-dasharray="4 4"/>' +
     '<text x="' + (W - P) + '" y="' + (ay - 7) + '" text-anchor="end" font-size="12" fill="' +
-    R.s2 + '">buradan sonra her satırda tam %10</text>' +
+    R.s2 + '">buradan sonra yaklaşık %10</text>' +
     ic +
     '<text x="' + P + '" y="' + (H - 18) + '" font-size="14" fill="' + R.ikincil +
     '">1600 cm³ ve altında iki tarife birebir aynıdır.</text>' +
