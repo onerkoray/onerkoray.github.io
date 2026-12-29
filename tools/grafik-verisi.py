@@ -78,6 +78,7 @@ import calendar
 import datetime as dt
 import io
 import json
+import math
 import os
 import re
 import subprocess
@@ -346,17 +347,75 @@ def repo_dogrula(kararlar, eski):
 
 
 # ------------------------------------------------------------------ 3) Dünya Bankası
-def wb_cek():
+def wb_csv(gosterge, ilk):
+    """Aynı WDI göstergesinin toplu dağıtımını bellekte oku."""
+    import csv
+    import zipfile
+
+    url = "https://api.worldbank.org/v2/en/indicator/%s?downloadformat=csv" % gosterge
+    with zipfile.ZipFile(io.BytesIO(al(url, 20))) as paket:
+        dosya, = [f for f in paket.infolist()
+                  if f.filename.startswith("API_%s_DS2_" % gosterge)
+                  and f.filename.endswith(".csv") and f.file_size <= 8_000_000]
+        with paket.open(dosya) as veri:
+            satirlar = (r for r in csv.reader(io.TextIOWrapper(veri, encoding="utf-8-sig")) if r)
+            kaynak, tarih, baslik = next(satirlar), next(satirlar), next(satirlar)
+            if (kaynak[:2] != ["Data Source", "World Development Indicators"]
+                    or tarih[0] != "Last Updated Date"
+                    or baslik[:4] != ["Country Name", "Country Code", "Indicator Name", "Indicator Code"]):
+                raise ValueError("WDI toplu dosyasının biçimi değişti")
+            seri = {k: {} for k, _ in ULKELER}
+            gorulen = set()
+            for r in satirlar:
+                kod = r[1]
+                if kod not in seri:
+                    continue
+                if kod in gorulen or r[3] != gosterge or len(r) != len(baslik):
+                    raise ValueError("Geçersiz WDI satırı: " + kod)
+                gorulen.add(kod)
+                for yil, v in zip(baslik[4:], r[4:]):
+                    if v and yil.isdecimal() and ilk <= int(yil) <= dt.date.today().year:
+                        seri[kod][yil] = round(float(v), 2)
+    return seri, tarih[1]
+
+
+def wb_seri(gosterge, ilk, onceki=None, en_erken=""):
     kodlar = ";".join(k for k, _ in ULKELER)
-    url = ("https://api.worldbank.org/v2/country/%s/indicator/%s?format=json&date=%d:%d&per_page=2000"
-           % (kodlar, WB_GOSTERGE, WB_ILK, dt.date.today().year))
-    ust, satirlar = json.loads(al(url, 60))
-    dunya = {k: {} for k, _ in ULKELER}
-    for r in satirlar:
-        k = r["countryiso3code"]
-        if k in dunya and r["value"] is not None:
-            dunya[k][r["date"]] = round(r["value"], 2)
-    return dunya, ust.get("lastupdated", "")
+    url = ("https://api.worldbank.org/v2/country/%s/indicator/%s?format=json&date=%d:%d&per_page=%d"
+           % (kodlar, gosterge, ilk, dt.date.today().year, 2000 if gosterge == WB_GOSTERGE else 4000))
+    try:
+        ust, satirlar = json.loads(al(url, 15))
+    except (urllib.error.URLError, TimeoutError, ConnectionError, IncompleteRead) as hata:
+        # HTTP 429, Retry-After ve kalıcı hatalarda ikinci istek yoluna geçme.
+        if not isinstance(getattr(hata, "reason", hata), (TimeoutError, ConnectionError, IncompleteRead)):
+            raise
+        print("WDI %s: JSON erişilemedi, resmî CSV deneniyor." % gosterge)
+        seri, tarih = wb_csv(gosterge, ilk)
+    else:
+        if str(ust["sourceid"]) != "2" or ust["pages"] != 1 or len(satirlar) != ust["total"]:
+            raise ValueError("WDI yanıtı eksik veya kaynak farklı: " + gosterge)
+        tarih = ust["lastupdated"]
+        seri = {k: {} for k, _ in ULKELER}
+        for r in satirlar:
+            k = r["countryiso3code"]
+            if r["indicator"]["id"] != gosterge:
+                raise ValueError("Farklı WDI göstergesi")
+            if k in seri and r["value"] is not None:
+                seri[k][r["date"]] = round(r["value"], 2)
+    if not en_erken <= dt.date.fromisoformat(tarih).isoformat() <= dt.date.today().isoformat():
+        raise ValueError("WDI tarihi geçersiz veya geriledi: " + tarih)
+    for k, yillar in seri.items():
+        # WDI, euro bölgesi cari dengesi için değer yayımlamıyor.
+        bos_olabilir = (gosterge, k) == ("BN.CAB.XOKA.GD.ZS", "EMU")
+        if ((not yillar and not bos_olabilir) or not set((onceki or {}).get(k, {})).issubset(yillar)
+                or not all(math.isfinite(x) for x in yillar.values())):
+            raise ValueError("Eksik veya geçersiz WDI serisi: %s %s" % (gosterge, k))
+    return seri, tarih
+
+
+def wb_cek(eski=None):
+    eski = eski or {}
+    return wb_seri(WB_GOSTERGE, WB_ILK, eski.get("dunya"), eski.get("kaynaklar", {}).get("dunyaGuncelleme", ""))
 
 
 def tufe_yillik_ortalama():
@@ -593,17 +652,10 @@ def altin_dogrula(altin, eski):
 
 
 # ------------------------------------------------------------------ 6) büyüme ve gelir
-def makro_cek():
-    kodlar = ";".join(k for k, _ in ULKELER)
+def makro_cek(eski, tarih):
     cikti = {}
     for ad, gosterge, _alt, _ust in MAKRO:
-        url = ("https://api.worldbank.org/v2/country/%s/indicator/%s?format=json&date=%d:%d&per_page=4000"
-               % (kodlar, gosterge, MAKRO_ILK, dt.date.today().year))
-        _u, satirlar = json.loads(al(url, 90))
-        seri = {k: {} for k, _ in ULKELER}
-        for r in satirlar:
-            if r["countryiso3code"] in seri and r["value"] is not None:
-                seri[r["countryiso3code"]][r["date"]] = round(r["value"], 2)
+        seri, _ = wb_seri(gosterge, MAKRO_ILK, eski.get("makro", {}).get(ad), tarih)
         cikti[ad] = {k: dict(sorted(v.items())) for k, v in seri.items()}
     return cikti
 
@@ -908,13 +960,13 @@ def main():
     h1, eslesen = kur_dogrula(kur, eski.get("kur"))
     kararlar = repo_cek()
     h2 = repo_dogrula(kararlar, eski.get("politikaFaizi"))
-    dunya, wb_tarih = wb_cek()
+    dunya, wb_tarih = wb_cek(eski)
     h3, sinanan = wb_dogrula(dunya)
     bis = bis_cek()
     h4, bf, bt = bis_dogrula(bis, kararlar)
     altin = altin_cek()
     h5 = altin_dogrula(altin, eski.get("altin"))
-    makro = makro_cek()
+    makro = makro_cek(eski, wb_tarih)
     h6 = makro_dogrula(makro)
     endeks = kira_endeks_cek()
     tufe = kira_tufe()
