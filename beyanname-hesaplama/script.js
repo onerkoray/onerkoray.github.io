@@ -191,8 +191,11 @@
     var sonuc = r.odenecek > 0
       ? card("Ödenecek gelir vergisi", fmt(r.odenecek) + " TL",
           "mart ve temmuzda iki taksit", true)
-      : card("İade alacağınız tutar", fmt(r.iade) + " TL",
-          "kesilen vergi hesaplanandan fazla", true);
+      : r.iade > 0
+        ? card("Hesaplanan iade farkı", fmt(r.iade) + " TL",
+            "ek ödeme yok; iade koşulları ayrıca değerlendirilir", true)
+        : card("Ödenecek gelir vergisi", fmt(0) + " TL",
+            "ek ödeme veya iade farkı yok", true);
 
     var taksit = "";
     if (r.taksitler.length) {
