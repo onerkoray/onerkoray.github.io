@@ -131,10 +131,10 @@
       satir("Ticari kazanç", r.ticariKazanc, true, "her hâlde beyan (m.85)");
     }
     if (!s.length) return "";
-    return '<table class="payroll bey-kalem"><caption>Gelirlerin beyanname karşısındaki durumu</caption>' +
+    return '<div class="table-scroll" tabindex="0" role="region" aria-label="Gelirlerin beyanname karşısındaki durumu"><table class="payroll bey-kalem"><caption>Gelirlerin beyanname karşısındaki durumu</caption>' +
       '<thead><tr><th scope="col">Gelir</th><th scope="col">Tutar</th>' +
       '<th scope="col">Durum</th><th scope="col">Gerekçe</th></tr></thead><tbody>' +
-      s.join("") + "</tbody></table>";
+      s.join("") + "</tbody></table></div>";
   }
 
   function indirimTablosu(i) {
@@ -148,10 +148,10 @@
     sat("Bağış ve yardım", i.bagis);
     sat("Şahıs sigortası", i.sahisSigorta);
     if (!r.length) return "";
-    return '<table class="payroll"><caption>İndirimler (GVK m.89)</caption>' +
+    return '<div class="table-scroll" tabindex="0" role="region" aria-label="İndirimler"><table class="payroll"><caption>İndirimler (GVK m.89)</caption>' +
       '<thead><tr><th scope="col">İndirim</th><th scope="col">Talep</th>' +
       '<th scope="col">Sınır</th><th scope="col">İndirilen</th></tr></thead><tbody>' +
-      r.join("") + "</tbody></table>";
+      r.join("") + "</tbody></table></div>";
   }
 
   function ciz() {
