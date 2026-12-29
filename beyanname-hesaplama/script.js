@@ -108,7 +108,7 @@
       if (r.kira.isyeri > 0) {
         satir("İşyeri kirası (brüt)", r.kira.isyeri, r.kira.isyeriBeyanaGirer,
           r.kira.isyeriBeyanaGirer
-            ? "gelir toplamı sınırı aştı" : "gelir toplamı sınırın altında");
+            ? "gelir toplamı sınırı aştı" : "gelir toplamı sınırı aşmadı");
       }
       if (sec) s.push('<tr class="bey-alt"><th scope="row">— safi irat (' +
         esc(sec.ad.toLowerCase()) + ")</th><td>" + fmt(sec.safiIrat) +
@@ -131,10 +131,10 @@
       satir("Ticari kazanç", r.ticariKazanc, true, "her hâlde beyan (m.85)");
     }
     if (!s.length) return "";
-    return '<table class="payroll bey-kalem"><caption>Gelirlerin beyanname karşısındaki durumu</caption>' +
+    return '<div class="table-scroll" tabindex="0" role="region" aria-label="Gelirlerin beyanname karşısındaki durumu"><table class="payroll bey-kalem"><caption>Gelirlerin beyanname karşısındaki durumu</caption>' +
       '<thead><tr><th scope="col">Gelir</th><th scope="col">Tutar</th>' +
       '<th scope="col">Durum</th><th scope="col">Gerekçe</th></tr></thead><tbody>' +
-      s.join("") + "</tbody></table>";
+      s.join("") + "</tbody></table></div>";
   }
 
   function indirimTablosu(i) {
@@ -148,10 +148,10 @@
     sat("Bağış ve yardım", i.bagis);
     sat("Şahıs sigortası", i.sahisSigorta);
     if (!r.length) return "";
-    return '<table class="payroll"><caption>İndirimler (GVK m.89)</caption>' +
+    return '<div class="table-scroll" tabindex="0" role="region" aria-label="İndirimler"><table class="payroll"><caption>İndirimler (GVK m.89)</caption>' +
       '<thead><tr><th scope="col">İndirim</th><th scope="col">Talep</th>' +
       '<th scope="col">Sınır</th><th scope="col">İndirilen</th></tr></thead><tbody>' +
-      r.join("") + "</tbody></table>";
+      r.join("") + "</tbody></table></div>";
   }
 
   function ciz() {
@@ -191,18 +191,21 @@
     var sonuc = r.odenecek > 0
       ? card("Ödenecek gelir vergisi", fmt(r.odenecek) + " TL",
           "mart ve temmuzda iki taksit", true)
-      : card("İade alacağınız tutar", fmt(r.iade) + " TL",
-          "kesilen vergi hesaplanandan fazla", true);
+      : r.iade > 0
+        ? card("Hesaplanan iade farkı", fmt(r.iade) + " TL",
+            "ek ödeme yok; iade koşulları ayrıca değerlendirilir", true)
+        : card("Ödenecek gelir vergisi", fmt(0) + " TL",
+            "ek ödeme veya iade farkı yok", true);
 
     var taksit = "";
     if (r.taksitler.length) {
-      taksit = '<table class="payroll"><caption>Ödeme takvimi (GVK m.117)</caption>' +
+      taksit = '<div class="table-scroll" tabindex="0" role="region" aria-label="Ödeme takvimi"><table class="payroll"><caption>Ödeme takvimi (GVK m.117)</caption>' +
         '<thead><tr><th scope="col">Taksit</th><th scope="col">Ay</th>' +
         '<th scope="col">Tutar</th></tr></thead><tbody>' +
         r.taksitler.map(function (t, i) {
           return "<tr><th scope=\"row\">" + (i + 1) + ". taksit</th><td>" +
             AYLAR[t.ay] + "</td><td>" + fmt(t.tutar) + " TL</td></tr>";
-        }).join("") + "</tbody></table>";
+        }).join("") + "</tbody></table></div>";
     }
 
     kutu.innerHTML =

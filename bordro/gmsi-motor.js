@@ -120,7 +120,7 @@
     var konutKalan = Math.max(0, konut - istisna);
 
     /* --- işyeri kirası beyan sınırı -------------------------------------
-       Tevkifata tabi işyeri kirası, beyan sınırının altındaysa beyan
+       Tevkifata tabi işyeri kirası, beyan sınırı aşılmıyorsa beyan
        edilmez ve kesilen stopaj nihai vergi olur. Sınır aşılırsa TAMAMI
        beyana girer; sınır bir muafiyet değil, eşiktir.
 
@@ -157,17 +157,28 @@
        Ücret tarafı da başka çalışır: maddenin parantezi çok işverenli ücret
        için ayrı bir ölçüt koyuyor (birinciden sonrakilerin toplamı), o da
        makaleler/iki-isten-maas-beyanname-siniri/beyan.js içinde. */
-    var vergiyeTabiToplam = isyeri + diger;
+    /* Konut ve işyeri birlikteyse GİB, uygulanabilen mesken istisnasından
+       sonraki konut tutarını da bu ölçüte dahil eder. Giderler henüz
+       düşülmez. Diğer gelir, bu iki kira dışında kalan vergiye tâbi
+       gelirdir. Kuruşu koru; tam eşik beyan sebebi değildir.
+       https://gib.gov.tr/vergi-konulari/1_bireysel/9_kira_geliri/9 */
+    var vergiyeTabiToplam = yuvarla(konutKalan + isyeri + diger);
     var isyeriBeyanaGirer = isyeri > 0 && vergiyeTabiToplam > isyeriBeyanSiniri;
     var isyeriMatrah = isyeriBeyanaGirer ? isyeri : 0;
     var isyeriStopaj = isyeriBeyanaGirer ? isyeri * K.isyeriStopaji : 0;
 
-    if (isyeri > 0 && !isyeriBeyanaGirer) {
-      notlar.push("İşyeri kiranız ve diğer vergiye tâbi gelirlerinizin toplamı (" +
-        Math.round(vergiyeTabiToplam).toLocaleString("tr-TR") + " TL) " +
-        isyeriBeyanSiniri.toLocaleString("tr-TR") + " TL beyan sınırının altında; " +
-        "işyeri kirası beyan edilmez, kesilen stopaj nihai vergidir " +
-        "(GVK m.86/1-c).");
+    if (isyeri > 0) {
+      var tl = function (n) {
+        return n.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " TL";
+      };
+      notlar.push("İşyeri kirası beyan ölçütü: istisna sonrası konut (" +
+        tl(konutKalan) + ") + brüt işyeri (" + tl(isyeri) +
+        ") + diğer vergiye tâbi gelir (" + tl(diger) + ") = " +
+        tl(vergiyeTabiToplam) + ". " + tl(isyeriBeyanSiniri) +
+        (isyeriBeyanaGirer
+          ? " beyan sınırını aşıyor; işyeri kirasının tamamı beyana girer ve stopaj mahsup edilir."
+          : " beyan sınırını aşmıyor; işyeri kirası beyan edilmez, kesilen stopaj nihai vergidir.") +
+        " (GVK m.86/1-c).");
     }
 
     /* --- iki gider yöntemi ---------------------------------------------- */

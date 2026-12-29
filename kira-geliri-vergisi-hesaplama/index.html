@@ -53,7 +53,7 @@
     "@graph": [
       {
         "@type": "WebApplication",
-        "dateModified": "2026-09-19",
+        "dateModified": "2026-12-29",
         "@id": "https://korayoner.dev/kira-geliri-vergisi-hesaplama/#app",
         "name": "Kira Geliri Vergisi Hesaplama Aracı",
         "url": "https://korayoner.dev/kira-geliri-vergisi-hesaplama/",
@@ -144,7 +144,7 @@
             "name": "İşyeri kira gelirinde beyan sınırı nedir?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Üzerinden %20 stopaj yapılan işyeri kira gelirlerinde 2026 beyan sınırı 400.000 TL'dir. Bu sınırın altında kalırsanız beyan etmezsiniz ve kesilen stopaj nihai vergi olur. Sınır aşılırsa gelirin tamamı beyan edilir; kesilen stopaj hesaplanan vergiden mahsup edilir. Sınır yalnızca kiraya değil, vergiye tâbi gelir toplamına bakılır: kiranız haddin altında olsa da diğer gelirlerinizle birlikte toplam haddi aşıyorsa işyeri kirası beyana girer."
+              "text": "2026 için 400.000 TL. Uygulanabilen istisna sonrası konut kirası, brüt tevkifatlı işyeri kirası ve diğer beyana tâbi gelirler kira giderleri düşülmeden toplanır. Toplam sınırı aşmıyorsa işyeri kirası beyan edilmez; aşıyorsa tamamı beyan edilir ve stopaj mahsup edilir."
             }
           },
           {
@@ -280,7 +280,7 @@
 
     <article class="content">
       <div class="wrap prose">
-        <p class="byline muted">Hazırlayan <a href="../hakkimda/" rel="author">Koray Öner</a> · Güncelleme: <time datetime="2026-09-19">19 Eylül 2026</time> · 2026 hadleri (mesken istisnası 58.000 TL) esas alınmıştır</p>
+        <p class="byline muted">Hazırlayan <a href="../hakkimda/" rel="author">Koray Öner</a> · Güncelleme: <time datetime="2026-12-29">29 Aralık 2026</time> · 2026 hadleri (mesken istisnası 58.000 TL) esas alınmıştır</p>
 
         <h2 id="yontem">Götürü mü, gerçek gider mi?</h2>
         <p>
@@ -330,8 +330,8 @@
         <h2 id="isyeri">İşyeri kirasında beyan sınırı bir eşiktir</h2>
         <p>
           İşyeri kira ödemelerinde kiracı <strong>%20 stopaj</strong> keser. 2026 için
-          beyan sınırı <strong>400.000 TL</strong>'dir. Bu sınırın altında kalırsanız
-          beyan etmezsiniz ve kesilen stopaj nihai vergi olur.
+          beyan sınırı <strong>400.000 TL</strong>'dir. Vergiye tâbi gelir toplamı
+          bu sınırı aşmıyorsa tevkifatlı işyeri kirası beyan edilmez ve kesilen stopaj nihai vergidir.
         </p>
         <p>
           Sık yapılan hata şu: sınır bir <em>muafiyet</em> değil, bir <strong>eşiktir</strong>.
@@ -348,8 +348,15 @@
           yanında 2.000.000 TL başka gelir varsa gerektirir — hatta 60.000 TL
           başka gelir bile toplamı 410.000 TL'ye çıkararak yeter. Kira bu
           toplama <strong>brüt</strong> tutarıyla girer; gider düşülüp
-          kalan tutar değil. Hesaplayıcıdaki <em>diğer gelir</em> alanı bu
-          yüzden kararı değiştirir.
+          kalan tutar değil. Burada brüt işyeri kirası kastediliyor. Konut
+          kirası da varsa, <a href="https://gib.gov.tr/vergi-konulari/1_bireysel/9_kira_geliri/9" rel="noopener">GİB'in kira geliri açıklamasına</a> göre
+          uygulanabilen mesken istisnasından sonraki konut tutarı da gider
+          düşülmeden toplama eklenir. Örneğin 2026'da 120.000 TL konut ve
+          350.000 TL brüt tevkifatlı işyeri kirası, başka gelir ve istisnayı
+          engelleyen durum yoksa 120.000 − 58.000 + 350.000 =
+          <strong>412.000 TL</strong> eder; işyeri kirasının tamamı beyana girer.
+          108.000 TL konut kirasıyla toplam tam 400.000 TL olur, işyeri
+          kirası beyana girmez. Bir kuruşluk aşım ise kararı değiştirir.
         </p>
 
         <h2 id="kumulatif">Kira, diğer gelirinizin üzerine biner</h2>
@@ -414,7 +421,7 @@
         <div class="faq-list">
           <details><summary>2026'da kira geliri istisnası ne kadar?</summary><p>Konut kira geliri istisnası 58.000 TL'dir. Yıllık konut kira geliriniz bu tutarın altındaysa beyanname vermeniz gerekmez. İstisna işyeri kirasına uygulanmaz.</p></details>
           <details><summary>Götürü gider mi, gerçek gider mi avantajlı?</summary><p>Belgelenebilir giderleriniz, istisna sonrası kalan tutarın %15'inden fazlaysa gerçek gider avantajlıdır. Araç iki yöntemi de hesaplayıp farkı gösterir. Götürüyü seçen iki yıl geçmeden gerçeğe dönemez.</p></details>
-          <details><summary>İşyeri kirasında beyan sınırı nedir?</summary><p>2026 için 400.000 TL. Altında kalırsanız beyan etmezsiniz, kesilen %20 stopaj nihai vergidir. Aşarsanız gelirin tamamı beyana girer ve stopaj mahsup edilir. Had yalnızca kiraya değil vergiye tâbi gelir toplamına bakılır; diğer gelirleriniz varsa kiranız haddin altında olsa bile beyana girebilir.</p></details>
+          <details><summary>İşyeri kirasında beyan sınırı nedir?</summary><p>2026 için 400.000 TL. Uygulanabilen istisna sonrası konut kirası, brüt tevkifatlı işyeri kirası ve diğer beyana tâbi gelirler kira giderleri düşülmeden toplanır. Toplam sınırı aşmıyorsa işyeri kirası beyan edilmez; aşıyorsa tamamı beyan edilir ve stopaj mahsup edilir.</p></details>
           <details><summary>Mesken istisnasından kimler yararlanamaz?</summary><p>Üç grup. <strong>Bir:</strong> ticari, zirai veya mesleki kazancı nedeniyle yıllık beyanname vermek mecburiyetinde olanlar — burada gelirin tutarına bakılmaz. <strong>İki:</strong> hasılatı istisna haddini (58.000 TL) aşanlardan, ücret, menkul ve gayrimenkul sermaye iradı ile diğer kazanç ve iratlarının gayri safi toplamı <strong>1.500.000 TL</strong>'yi aşanlar. Bu toplam, beyan edilmesi gerekmeyen ücreti de içerir. <strong>Üç:</strong> kira gelirini süresinde beyan etmeyenler ya da eksik beyan edenler.</p></details>
           <details><summary>Konut kredisi faizini gider yazabilir miyim?</summary><p>Hayır. Bu indirim 7566 sayılı Kanun ile kaldırıldı. Mesken istisnası ise devam ediyor.</p></details>
           <details><summary>Vergi ne zaman ödenir?</summary><p>Beyanname izleyen yılın Mart ayında verilir; vergi iki eşit taksitte, Mart ve Temmuz sonuna kadar ödenir.</p></details>
@@ -500,7 +507,7 @@
 
   <script src="../bordro/parametreler.js?v=c65ed265" defer></script>
   <script src="../bordro/motor.js?v=2de19617" defer></script>
-  <script src="../bordro/gmsi-motor.js?v=9b16e42a" defer></script>
+  <script src="../bordro/gmsi-motor.js?v=32daee7b" defer></script>
   <script src="script.js?v=4f855910" defer></script>
   <script src="../script.js?v=7899f926" defer></script>
 </body>

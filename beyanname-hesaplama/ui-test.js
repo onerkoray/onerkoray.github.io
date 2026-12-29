@@ -246,6 +246,23 @@ var GENEL_CSS = fs.readFileSync(path.join(KOK, "style.css"), "utf8");
   var iratli = calistir({ "in-ucret1": "115000", "in-konut": "120000",
                         "in-tevkifatsiz": "1", "in-tevkifatsiz-brut": "1" });
   dogru("brut tevkifatsiz irat UI aktarimi", iratli.includes("15.300,00 TL"));
+  var karmaKira = calistir({ "in-konut": "120000", "in-isyeri": "350000" });
+  dogru("karma kira UI: kaydirilabilir ve odaklanabilir gelir tablosu", karmaKira.includes('<div class="table-scroll" tabindex="0" role="region" aria-label="Gelirlerin beyanname karşısındaki durumu"><table'));
+  var kiraTam = calistir({ "in-konut": "108000", "in-isyeri": "350000" });
+  var kiraArti = calistir({ "in-konut": "108000,01", "in-isyeri": "350000" });
+  dogru("karma kira UI: odaklanabilir odeme takvimi", kiraTam.includes('<div class="table-scroll" tabindex="0" role="region" aria-label="Ödeme takvimi"><table'));
+  var indirimliKira = calistir({ "in-konut": "120000", "in-isyeri": "350000", "in-egitim": "1000" });
+  dogru("karma kira UI: odaklanabilir indirim tablosu", indirimliKira.includes('<div class="table-scroll" tabindex="0" role="region" aria-label="İndirimler"><table'));
+  function isyeriSatiri(html) {
+    return (html.match(/<tr[^>]*><th scope="row">İşyeri kirası \(brüt\)<\/th>.*?<\/tr>/) || [""])[0];
+  }
+  dogru("karma kira UI: isyerinin tamami beyana girer", isyeriSatiri(karmaKira).includes("beyana girer"));
+  dogru("karma kira UI: 412.000,00 olcut ve 70.000,00 mahsup", karmaKira.includes("412.000,00 TL") && karmaKira.includes("70.000,00 TL"));
+  dogru("karma kira UI: 60.540,00 tarife ve 350.200,00 matrah", karmaKira.includes("60.540,00 TL") && karmaKira.includes("350.200,00 TL"));
+  dogru("karma kira UI: fark iade garantisi degil", karmaKira.includes("Hesaplanan iade farkı") && karmaKira.includes("9.460,00 TL") && karmaKira.includes("ek ödeme yok; iade koşulları ayrıca değerlendirilir"));
+  dogru("sifir fark UI: iade vaadi yok", tekYuksek.includes("ek ödeme veya iade farkı yok"));
+  dogru("karma kira UI: tam hadde isyeri girmez", isyeriSatiri(kiraTam).includes("girmez") && kiraTam.includes("400.000,00 TL"));
+  dogru("karma kira UI: bir kurus asinca isyeri girer", isyeriSatiri(kiraArti).includes("beyana girer") && kiraArti.includes("400.000,01 TL"));
   var karma = calistir({ "in-ucret1": "200000", "in-ucret2": "100000",
                         "in-ticari": "500000" });
   dogru("karma gelirde tarife farki sonuc aciklamasinda gorunuyor",

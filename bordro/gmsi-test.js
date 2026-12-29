@@ -92,7 +92,7 @@ esit("beyana girmeyince vergi yok", d.goturu.odenecek, 0);
    yok sayiyordu: 350.000 TL isyeri kirasi + 5.000.000 TL diger gelirde
    motor "beyan edilmez" diyordu. Hata guvensiz yondeydi.
 
-   Kural: (brut isyeri kirasi + diger vergiye tabi gelir) > had.
+   Kural: (istisna sonrasi konut + brut isyeri + diger vergiye tabi gelir) > had.
    Kira toplama BRUT tutariyla giriyor -- GIB rehberi ve yerlesik
    uygulama beyan sinirini brut kira uzerinden olcuyor. */
 console.log("\nBeyan olcutu — vergiye tabi gelir toplami");
@@ -142,23 +142,40 @@ dogru("haddi bir lira asmak yetiyor",
   esit("olmayan kiranin stopaji sifir", r.isyeriStopaj, 0);
 })();
 
-/* KONUT KIRASI BU OLCUTE GIRMIYOR. Tevkifatli isyeri kirasi m.86/1-c,
-   tevkifatsiz konut kirasi m.86/1-d kapsaminda ve ikisi AYRI AYRI
-   degerlendiriliyor. Konut kirasinin kendi esigi mesken istisnasidir
-   (m.21) ve yukarida ayrica uygulaniyor.
-
-   Test bunu cakiyor cunku davranis sessizce kayabilir: konut kirasi
-   toplama eklenirse, istisnayi asan bir konut kirasi olan herkesin
-   isyeri kirasi da beyana girmeye baslar. */
+/* GİB: konutun uygulanabilir istisnadan sonraki kısmı + brüt
+   tevkifatlı işyeri kirası + diğer vergiye tabi gelir. Gider öncesi.
+   https://gib.gov.tr/vergi-konulari/1_bireysel/9_kira_geliri/9 */
 (function () {
-  var r = M.hesapla({ yil: 2026, konutKira: 900000, isyeriKira: 350000 });
-  esit("olcut yalnizca isyeri kirasini sayiyor", r.vergiyeTabiToplam, 350000);
-  dogru("buyuk konut kirasi isyeri kirasini beyana sokmuyor",
-    r.isyeriBeyanaGirer === false);
-  /* KONTROL: konut kirasi gercekten islenmis olmali, yoksa yukaridaki
-     iddia "konut girdisi hic okunmuyor" demekten ibaret kalir. */
-  dogru("konut kirasi yine de vergilendiriliyor", r.goturu.kiraVergisi > 0);
-  esit("mesken istisnasi uygulanmis", r.istisna, 58000);
+  var r = M.hesapla({ yil: 2026, konutKira: 120000, isyeriKira: 350000 });
+  esit("karma kira: konut istisnasi 58.000", r.istisna, 58000);
+  esit("karma kira: had olcutu 412.000", r.vergiyeTabiToplam, 412000);
+  dogru("karma kira: isyerinin tamami beyana girer", r.isyeriBeyanaGirer);
+  esit("karma kira: safi irat 350.200", r.goturu.safiIrat, 350200);
+  esit("karma kira: tarife 60.540", r.goturu.vergiToplam, 60540);
+  esit("karma kira: mahsup 70.000", r.goturu.mahsup, 70000);
+  esit("karma kira: ek odeme yok", r.goturu.odenecek, 0);
+  var tam = M.hesapla({ yil: 2026, konutKira: 108000, isyeriKira: 350000 });
+  esit("karma kira: tam had 400.000", tam.vergiyeTabiToplam, 400000);
+  dogru("karma kira: tam hadde isyeri girmez", !tam.isyeriBeyanaGirer);
+  esit("karma kira: tam hadde isyeri stopaji yok", tam.isyeriStopaj, 0);
+  var arti = M.hesapla({ yil: 2026, konutKira: 108000.01, isyeriKira: 350000 });
+  esit("karma kira: had arti bir kurus", arti.vergiyeTabiToplam, 400000.01);
+  dogru("karma kira: bir kurus asinca isyeri girer", arti.isyeriBeyanaGirer);
+  esit("karma kira: asimda tam mahsup", arti.isyeriStopaj, 70000);
+  var alt = M.hesapla({ yil: 2026, konutKira: 57000, isyeriKira: 350000 });
+  esit("istisna altindaki konut haddi artirmiyor", alt.vergiyeTabiToplam, 350000);
+  dogru("istisna altindaki konutta isyeri girmez", !alt.isyeriBeyanaGirer);
+  var hak = M.hesapla({ yil: 2026, konutKira: 60000, isyeriKira: 350000 });
+  var yok = M.hesapla({ yil: 2026, konutKira: 60000, isyeriKira: 350000, ticariBeyan: true });
+  esit("istisnali durumda had 352.000", hak.vergiyeTabiToplam, 352000);
+  esit("istisnasiz durumda had 410.000", yok.vergiyeTabiToplam, 410000);
+  dogru("istisna uygulanmazsa konutun tamami olcutte", !hak.isyeriBeyanaGirer && yok.isyeriBeyanaGirer);
+  var gider = M.hesapla({ yil: 2026, konutKira: 120000, isyeriKira: 350000, gercekGider: 100000 });
+  esit("karma kira: gider haddi degistirmez", gider.vergiyeTabiToplam, 412000);
+  dogru("karma kira: gercek gider beyan kararini degistirmez", gider.isyeriBeyanaGirer);
+  var diger = M.hesapla({ yil: 2026, konutKira: 100000, isyeriKira: 350000, digerGelir: 8000.01 });
+  esit("uc bilesen birlikte, had arti bir kurus", diger.vergiyeTabiToplam, 400000.01);
+  dogru("uc bilesenin toplami esigi asiyor", diger.isyeriBeyanaGirer);
 })();
 
 /* Had tarifeden turedigi icin yila bagli; 2026'da ikinci dilim 400.000. */
@@ -203,7 +220,7 @@ esit("olcutun haddi tarifenin ikinci dilimi", P[2026].dilimler[1][0], 400000);
 })();
 
 /* --- Karar gider yontemine BAGLI DEGIL ---------------------------------
-   Olcut brut kira + diger gelir oldugu icin, hangi gider yontemi
+   Olcut istisna sonrasi konut + brut isyeri + diger gelir oldugu icin, hangi gider yontemi
    secilirse secilsin beyan karari ayni cikiyor. Bir ara safi okumasi
    denendiginde karar yonteme bagliydi ve iki yontem ayrisabiliyordu;
    kaynak brutu soyleyince bu belirsizlik ortadan kalkti. Test bunu
