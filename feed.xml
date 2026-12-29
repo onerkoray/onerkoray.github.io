@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 100 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 29 Dec 2026 03:33:01 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 11:18:10 GMT</lastBuildDate>
+    <item>
+      <title>Yıllık Gelir Vergisi Beyannamesi Hesaplama 2026</title>
+      <link>https://korayoner.dev/beyanname-hesaplama/</link>
+      <guid>https://korayoner.dev/beyanname-hesaplama/</guid>
+      <pubDate>Sat, 19 Sep 2026 02:19:49 GMT</pubDate>
+      <dcterms:modified>2026-12-29T14:18:10+03:00</dcterms:modified>
+      <category>Vergi &amp; Belge</category>
+      <description>Beyanname vermem gerekir mi? Ücret, kira, menkul sermaye iradı ve serbest meslek gelirini birlikte değerlendirir, GVK m.86 sınırını uygular.</description>
+    </item>
     <item>
       <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
       <link>https://korayoner.dev/grafikler/emsaller/</link>
@@ -1113,15 +1122,6 @@
       <dcterms:modified>2026-09-23T17:26:12+03:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>İki iş teklifini yıllık toplam net üzerinden karşılaştırın. Ocakta önde görünen teklif yılda geride kalabilir; araç bunu ölçüp söyler.</description>
-    </item>
-    <item>
-      <title>Yıllık Gelir Vergisi Beyannamesi Hesaplama 2026</title>
-      <link>https://korayoner.dev/beyanname-hesaplama/</link>
-      <guid>https://korayoner.dev/beyanname-hesaplama/</guid>
-      <pubDate>Sat, 19 Sep 2026 02:19:49 GMT</pubDate>
-      <dcterms:modified>2026-09-21T19:42:57+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>Beyanname vermem gerekir mi? Ücret, kira, menkul sermaye iradı ve serbest meslek gelirini birlikte değerlendirir, GVK m.86 sınırını uygular.</description>
     </item>
     <item>
       <title>BES ve Birikim Hesaplama — Reel Getiri</title>

@@ -422,6 +422,49 @@ baslik("Motor kirlenmemeli");
   dogru("tarife yerinde", P[YIL].dilimler === dilim);
 })();
 
+baslik("Mesken istisnasi m.21: brut ucret, m.86: safi ucret");
+(function () {
+  var G = require("./gmsi-motor.js");
+  var ustSinir = P[YIL].dilimler[2][0];
+  var konut = 120000, aylik = (ustSinir - konut) / 12;
+  var tam = M.hesapla({ yil: YIL, ucretler: [{ aylikBrut: aylik }], konutKira: konut });
+  var ust = M.hesapla({ yil: YIL, ucretler: [{ aylikBrut: aylik + 0.01 }], konutKira: konut });
+  var yuksek = M.hesapla({ yil: YIL, ucretler: [{ aylikBrut: 120000 }], konutKira: konut });
+  esit("brut ucret + kira tam m.21 siniri", tam.ucret.brutToplam + konut, ustSinir);
+  esit("tam sinirda mesken istisnasi korunur", tam.kira.istisna, P[YIL].gmsi.meskenIstisnasi);
+  esit("aylik bir kurus artinca brut toplam", ust.ucret.brutToplam + konut, ustSinir + 0.12);
+  esit("sinir asildiginda mesken istisnasi sifir", ust.kira.istisna, 0);
+  esit("120 bin aylik brut yillik 1.440.000", yuksek.ucret.brutToplam, 1440000);
+  esit("safi taban 1.224.000 olarak kalir", yuksek.ucret.safiToplam, 1224000);
+  dogru("m.86 safi ucret karari degismez", !tam.ucret.beyanaGirer && !ust.ucret.beyanaGirer && !yuksek.ucret.beyanaGirer);
+  esit("beyan disi ucret stopaji mahsup edilmez", yuksek.mahsup, 0);
+  esit("kirada goturu gider sonrasi matrah", yuksek.matrah, 102000);
+  esit("kurgu 2026 vergi", yuksek.odenecek, 15300);
+  esit("ayrica girilen brut ile GMSI motoru ayni", yuksek.odenecek,
+    G.hesapla({ yil: YIL, konutKira: konut, brutGelirToplami: 1440000 }).goturu.odenecek);
+  var bordro = M.hesapla({ yil: YIL, ucretler: [{ safi: 1224000, kesilen: 0, yillikBrut: 1440000 }], konutKira: konut });
+  esit("bordrodan acik brut girdisi de ayni vergi", bordro.odenecek, yuksek.odenecek);
+  var birKurusUst = M.hesapla({ yil: YIL, ucretler: [
+    { safi: 1173000, kesilen: 0, yillikBrut: ustSinir - konut + 0.01 }], konutKira: konut });
+  esit("yillik brut toplam bir kurus ustte", birKurusUst.kira.istisna, 0);
+  var eksik = M.hesapla({ yil: YIL, ucretler: [{ safi: 1224000, kesilen: 0 }], konutKira: konut });
+  dogru("eksik brut: kesin tutar uretilmez", Boolean(eksik.hata) && eksik.odenecek === undefined);
+  var kesinUst = M.hesapla({ yil: YIL, ucretler: [{ safi: 1400000, kesilen: 0 }], konutKira: konut });
+  esit("eksik brut ama alt sinir zaten ustte", kesinUst.kira.istisna, 0);
+  var tevkifatsiz = M.hesapla({ yil: YIL, ucretler: [{ aylikBrut: aylik }], konutKira: konut,
+    tevkifatsizIrat: 1, tevkifatsizBrut: 1 });
+  esit("beyan disi tevkifatsiz irat da brut teste dahil", tevkifatsiz.kira.istisna, 0);
+  dogru("ayri m.86/1-d haddi degismez", !tevkifatsiz.tevkifatsizIrat.beyanaGirer);
+  var iratEksik = M.hesapla({ yil: YIL, konutKira: konut, tevkifatsizIrat: 1000 });
+  dogru("tevkifatsiz iradin brutu eksikse kesin vergi yok", Boolean(iratEksik.hata) && iratEksik.odenecek === undefined);
+  var iratTam = M.hesapla({ yil: YIL, konutKira: konut, tevkifatsizIrat: 1000, tevkifatsizBrut: 1000 });
+  esit("brutu bilinen dusuk iratta istisna", iratTam.kira.istisna, P[YIL].gmsi.meskenIstisnasi);
+  var iki = M.hesapla({ yil: YIL, ucretler: [{ aylikBrut: 100000 }, { aylikBrut: 20000 }], konutKira: konut });
+  esit("iki isverenin brutleri toplanir", iki.ucret.brutToplam, 1440000);
+  esit("iki isveren toplamiyla m.21 istisna yok", iki.kira.istisna, 0);
+  dogru("iki isveren m.86 esigi yine safi", !iki.ucret.beyanaGirer);
+})();
+
 baslik("Gecersiz ve bos girdi");
 (function () {
   var bos = M.hesapla({ yil: YIL });

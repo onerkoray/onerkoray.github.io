@@ -60,6 +60,7 @@
       msiTevkifatli: num("in-msi"),
       msiStopaj: num("in-msi-stopaj"),
       tevkifatsizIrat: num("in-tevkifatsiz"),
+      tevkifatsizBrut: num("in-tevkifatsiz-brut"),
       serbestMeslek: num("in-serbest"),
       serbestStopaj: num("in-serbest-stopaj"),
       ticariKazanc: num("in-ticari"),

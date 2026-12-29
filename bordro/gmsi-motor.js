@@ -99,7 +99,7 @@
     var brutToplam = (g.brutGelirToplami === undefined || g.brutGelirToplami === null)
       ? diger
       : Math.max(0, Number(g.brutGelirToplami) || 0);
-    var istisnaTabani = konut + isyeri + brutToplam;
+    var istisnaTabani = yuvarla(konut + isyeri + brutToplam);
 
     var ticariBeyan = g.ticariBeyan === true;
     var sinirAsildi = konut > K.meskenIstisnasi && istisnaTabani > istisnaUstSinir;

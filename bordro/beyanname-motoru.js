@@ -82,21 +82,24 @@
   /* --- ücret tarafı (m.86/1-b) ---------------------------------------
      Girdi iki biçimden biri olabilir:
        { aylikBrut: 60000 }            -> bordro motoruyla benzetilir
-       { safi: 700000, kesilen: 90000 } -> bordronuzdan okunan tutarlar
+       { safi: 700000, kesilen: 90000, yillikBrut: 824000 } -> bordronuzdan okunan tutarlar
+       yillikBrut, m.21 mesken istisnası için gerektiğinde ayrıca verilir.
      İlk işveren istisnayı alır; sonrakiler almaz (GVK m.23/18 tek
      işverende uygulanır). */
   function ucretDegerlendir(ucretler, yil) {
     var liste = (ucretler || []).map(function (u) { return u; })
       .filter(function (u) { return u && (sayi(u.aylikBrut) > 0 || sayi(u.safi) > 0); });
     if (!liste.length) {
-      return { var: false, safiToplam: 0, kesilen: 0, beyanaGirer: false,
+      return { var: false, safiToplam: 0, brutToplam: 0, brutAltSinir: 0, brutEksik: false, kesilen: 0, beyanaGirer: false,
                sonrakilerToplami: 0, isverenSayisi: 0 };
     }
 
     /* Büyükten küçüğe: en yüksek ücret "birinci işveren" sayılır. */
     var cozulmus = liste.map(function (u, i) {
       if (sayi(u.safi) > 0) {
-        return { safi: sayi(u.safi), kesilen: sayi(u.kesilen), benzetim: false };
+        var safi = sayi(u.safi), brut = sayi(u.yillikBrut);
+        return { safi: safi, kesilen: sayi(u.kesilen), benzetim: false,
+                 yillikBrut: brut >= safi ? brut : null };
       }
       return { aylikBrut: sayi(u.aylikBrut), benzetim: true };
     });
@@ -111,13 +114,15 @@
     cozulmus.forEach(function (u, i) {
       if (!u.benzetim) return;
       var r = B.hesaplaYil(u.aylikBrut, yil, { istisnasiz: i > 0 });
-      var safi = 0, kesilen = 0, istisna = 0;
+      var safi = 0, brut = 0, kesilen = 0, istisna = 0;
       r.aylar.forEach(function (a) {
         safi += a.matrah;
+        brut += a.brut;
         kesilen += a.gelirVergisi;
         istisna += a.istisna;
       });
       u.safi = safi;
+      u.yillikBrut = yuvarla(brut);
       u.kesilen = kesilen;
       /* ASGARI UCRET ISTISNASI MATRAHTAN DEGIL VERGIDEN DUSULUYOR.
          Motorda matrah TAM tutardir; gelirVergisi = vergiTarife - istisna.
@@ -125,9 +130,15 @@
       u.istisna = istisna;
     });
 
-    var safiToplam = 0, kesilen = 0, istisnaToplam = 0;
+    var safiToplam = 0, brutToplam = 0, brutEksik = false, kesilen = 0, istisnaToplam = 0;
     cozulmus.forEach(function (u) {
       safiToplam += u.safi;
+      if (u.yillikBrut === null) {
+        brutEksik = true;
+        brutToplam += u.safi; // Alt sınır; bilinen brüt gibi kullanılmaz.
+      } else {
+        brutToplam += u.yillikBrut;
+      }
       kesilen += u.kesilen;
       istisnaToplam += (u.istisna || 0);
     });
@@ -141,6 +152,9 @@
       var: true,
       isverenSayisi: cozulmus.length,
       safiToplam: safiToplam,
+      brutToplam: brutEksik ? null : yuvarla(brutToplam),
+      brutAltSinir: yuvarla(brutToplam),
+      brutEksik: brutEksik,
       kesilen: kesilen,
       /* Vergiden dusulecek istisna. Dogrudan {safi, kesilen} girilen
          isverenler icin bilinemez ve sifir kalir; o durumda kullanici
@@ -189,8 +203,8 @@
           " TL'yi aştığı için ücretlerinizin TAMAMI beyana giriyor (GVK m.86/1-b).");
     } else if (ucret.var) {
       notlar.push("Ücret geliriniz beyana girmiyor; kesilen gelir vergisi nihai " +
-        "vergidir (GVK m.86/1-b). Bu ücret, diğer gelirlerin beyan sınırı " +
-        "testine de dahil edilmez.");
+        "vergidir (GVK m.86/1-b). Bu ücret, m.86/1-c beyan sınırı " +
+        "testine dahil edilmez; m.21 mesken istisnası gelir toplamına brüt tutarıyla girer.");
     }
 
     /* 3) Kira gelirleri — mevcut GMSİ motoru kullanılıyor.
@@ -199,6 +213,21 @@
     var kira = null, kiraSafi = 0, kiraStopaj = 0;
     var konut = sayi(g.konutKira), isyeri = sayi(g.isyeriKira);
     if (konut + isyeri > 0) {
+      /* m.21, m.86'dan farklı bir brüt gelir testidir. Safi ücret veya
+         tevkifatsız irat varsa ve brütü bilinmiyorsa, alt sınır tek
+         başına yeterli olmadıkça kesin istisna/vergiyi hesaplama. */
+      var tevkifatsizSafi = sayi(g.tevkifatsizIrat);
+      var tevkifatsizBrut = sayi(g.tevkifatsizBrut);
+      var tevkifatsizBrutEksik = tevkifatsizSafi > tevkifatsizBrut;
+      var digerBrutAltSinir = yuvarla(ucret.brutAltSinir + herHalde +
+        sayi(g.msiTevkifatli) + Math.max(tevkifatsizSafi, tevkifatsizBrut));
+      if (P.gmsi && konut > P.gmsi.meskenIstisnasi && herHalde === 0 &&
+          yuvarla(konut + isyeri + digerBrutAltSinir) <= P.dilimler[2][0] &&
+          (ucret.brutEksik || tevkifatsizBrutEksik)) {
+        return { hata: "Mesken istisnası (GVK m.21) için " +
+          (ucret.brutEksik ? "yıllık brüt ücret" : "tevkifatsız iradın brüt tutarı") +
+          " gerekli; safi tutarla kesin vergi hesaplanamaz." };
+      }
       kira = G.hesapla({
         yil: yil,
         konutKira: konut,
@@ -207,7 +236,7 @@
         ticariBeyan: herHalde > 0,
         /* m.21 üst sınır testi GAYRİ SAFİ toplam ister; ücretin beyana
            girip girmediğine bakılmaz. */
-        brutGelirToplami: ucret.safiToplam + herHalde + sayi(g.msiTevkifatli),
+        brutGelirToplami: digerBrutAltSinir,
         /* m.86/1-c ölçütüne giren "diğer vergiye tâbi gelir". */
         digerGelir: ucretMatrah + herHalde + sayi(g.msiTevkifatli)
       });

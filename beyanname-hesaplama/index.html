@@ -53,7 +53,7 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "dateModified": "2026-09-21",
+      "dateModified": "2026-12-29",
       "@id": "https://korayoner.dev/beyanname-hesaplama/#app",
       "name": "Yıllık Gelir Vergisi Beyannamesi Hesaplama",
       "url": "https://korayoner.dev/beyanname-hesaplama/",
@@ -198,7 +198,7 @@
               <p class="panel-q">
                 <label for="in-msi">Tevkifatlı menkul sermaye iradı</label>
                 <input type="text" id="in-msi" inputmode="decimal" value="0"> TL
-                <span class="muted-note">Kâr payı, repo, bazı faiz gelirleri.</span>
+                <span class="muted-note">Stopaj öncesi brüt tutar; model kapsamındaki menkul sermaye iratları.</span>
               </p>
               <p class="panel-q">
                 <label for="in-msi-stopaj">Bu iratlardan kesilen stopaj</label>
@@ -208,6 +208,11 @@
                 <label for="in-tevkifatsiz">Tevkifatsız menkul/gayrimenkul iradı (safi)</label>
                 <input type="text" id="in-tevkifatsiz" inputmode="decimal" value="0"> TL
                 <span class="muted-note">Stopaj kesilmeyen iratlar. Ayrı ve daha düşük bir hadde tabidir (GVK m.86/1-d); tevkifatlı gelirlerin sınırıyla birleştirilmez.</span>
+              </p>
+              <p class="panel-q">
+                <label for="in-tevkifatsiz-brut">Tevkifatsız iradın yıllık brüt tutarı</label>
+                <input type="text" id="in-tevkifatsiz-brut" inputmode="decimal" value="0"> TL
+                <span class="muted-note">Konut kirasıyla birlikte GVK m.21 istisna testi için; kira alanlarına yazdığınız tutarları tekrar eklemeyin.</span>
               </p>
               <p class="panel-q">
                 <label for="in-serbest">Serbest meslek kazancı (safi)</label>
@@ -337,6 +342,7 @@
 
         <h2 id="sss">Sık sorulan sorular</h2>
         <details><summary>Beyanname vermem gerekir mi?</summary><p>Aracın kapsadığı ticari veya serbest meslek kazançları tutarına bakılmaksızın beyan edilir. Tek işverenden alınan ve tamamı stopajla vergilendirilen ücrette ise yıllık safi ücret tutarı tarifenin dördüncü gelir dilimini (2026 gelirleri için 5.300.000 TL) aşarsa beyan gerekir; aşmıyorsa bu ücret beyan edilmez. Kira veya menkul sermaye iradında gelir türü ve ilgili beyan sınırları ayrıca değerlendirilir.</p></details>
+        <p>Mesken istisnasının üst sınırı (GVK m.21), beyan edilip edilmediğine bakılmaksızın brüt ücret ve diğer ilgili gelirlerin toplamıyla değerlendirilir. Bu test, ücretin safi tutarına uygulanan m.86 beyan sınırlarından ayrıdır. <a href="https://gib.gov.tr/vergi-konulari/1/9_kira_geliri/9/59/237" rel="noopener">GİB kira geliri açıklaması</a>.</p>
         <details><summary>Kiram sınırın altında, neden beyan çıkıyor?</summary><p>Sınır kiranın kendisine değil, vergiye tâbi gelir toplamınıza bakıyor (GVK m.86/1-c). Başka geliriniz toplamı sınırın üstüne taşıyorsa kira da beyana girer.</p></details>
         <details><summary>İki işverenden ücret aldım.</summary><p>Birinci işveren dışındaki ücretlerinizin toplamı tarifenin ikinci gelir dilimini aşıyorsa ücretlerinizin tamamı beyana girer. Ayrıca ücret toplamınız dördüncü gelir dilimini aşarsa tek işveren olsa bile beyan edilir.</p></details>
         <details><summary>Beyan edersem iade alabilir miyim?</summary><p>Beyana giren gelirlerden kesilen stopaj hesaplanan vergiden yüksekse evet. Beyana girmeyen gelirin stopajı ise iade doğurmaz.</p></details>
@@ -406,9 +412,9 @@
 
   <script src="../bordro/parametreler.js?v=c65ed265" defer></script>
   <script src="../bordro/motor.js?v=2de19617" defer></script>
-  <script src="../bordro/gmsi-motor.js?v=0c4d4846" defer></script>
-  <script src="../bordro/beyanname-motoru.js?v=197dbdf6" defer></script>
-  <script src="script.js?v=ac9fa6bf" defer></script>
+  <script src="../bordro/gmsi-motor.js?v=9b16e42a" defer></script>
+  <script src="../bordro/beyanname-motoru.js?v=359d258d" defer></script>
+  <script src="script.js?v=b97ba1b4" defer></script>
 <script src="../script.js?v=7899f926" defer></script>
 </body>
 </html>
