@@ -82,12 +82,16 @@
     try {
       t = I.takvim({ program: program, baslangic: $("i-bas").value, haftalikGun: +$("i-gun").value, oncekiGun: sayi($("i-once")) });
       var yil = +$("i-bas").value.slice(0, 4), ay = +$("i-bas").value.slice(5, 7);
-      h = I.haneUygun(program, sayi($("i-hane")), yil, ay, $("i-yurt").value === "evet");
+      h = I.haneUygun(program, $("i-hane").value, yil, ay, $("i-yurt").value === "evet");
     } catch (e) { hata.textContent = e.message; kutu.classList.add("ig-bayat"); return; }
     hata.textContent = ""; kutu.classList.remove("ig-bayat");
 
     var rozet = $("o-rozet");
-    if (h.uygun === false) { rozet.textContent = "Hane geliri sınırı aşılıyor"; rozet.className = "ig-rozet ig-kotu"; }
+    $("i-hane").setAttribute("aria-invalid", String(h.neden === "gelir"));
+    if (h.uygun === null) {
+      rozet.textContent = h.neden === "gelir" ? "Geçerli hane geliri girin" : "Hane geliri sınırı bilinmiyor";
+      rozet.className = "ig-rozet ig-belirsiz";
+    } else if (h.uygun === false) { rozet.textContent = "Hane geliri sınırı aşılıyor"; rozet.className = "ig-rozet ig-kotu"; }
     else { rozet.textContent = h.toplu ? "Hane şartı aranmaz" : "Hane şartı sağlanıyor"; rozet.className = "ig-rozet ig-iyi"; }
 
     $("o-toplam").textContent = tl(t.toplam);
