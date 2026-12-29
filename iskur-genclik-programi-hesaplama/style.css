@@ -44,6 +44,7 @@
 .ig-rozet:empty { display: none; }
 .ig-iyi { color: var(--dv-gain-ink); background: color-mix(in srgb, var(--dv-gain) 16%, transparent); }
 .ig-kotu { color: var(--dv-loss-ink); background: color-mix(in srgb, var(--dv-loss) 14%, transparent); }
+.ig-belirsiz { color: var(--text); background: var(--surface); border: 1px solid var(--border); }
 .ig-cevap { margin: .3rem 0 0; font: 800 clamp(2.1rem, 1.6rem + 2.2vw, 3rem)/1.05 var(--font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--text); }
 .ig-alt { margin: .45rem 0 0; color: var(--text-muted); font-size: .95rem; font-variant-numeric: tabular-nums; }
 

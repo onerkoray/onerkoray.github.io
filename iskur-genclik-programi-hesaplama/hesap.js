@@ -69,9 +69,28 @@
   function netAsgari(yil, ay) {
     try { return B.donem(B.parametre(yil), ay || 1).asgariNet; } catch (e) { return null; }
   }
+  /* TL girdi: boş/geçersiz değer sıfır değildir. Türkçe binlik ve ondalık
+     ayracı veya düz sayıyı tam olarak doğrula; kıyaslama kuruşla yapılır. */
+  function haneKurusu(gelir) {
+    if (typeof gelir === "number") {
+      if (!Number.isFinite(gelir) || gelir < 0) return null;
+      var k = gelir * 100, yuvarlak = Math.round(k);
+      return Number.isSafeInteger(yuvarlak) && Math.abs(k - yuvarlak) <= 0.000001 ? yuvarlak : null;
+    }
+    if (typeof gelir !== "string") return null;
+    var s = gelir.trim();
+    if (/^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s)) s = s.replace(/\./g, "");
+    else if (/^\d{1,3}([ \u00a0\u202f]\d{3})+(,\d{1,2})?$/.test(s)) s = s.replace(/[ \u00a0\u202f]/g, "");
+    else if (!/^\d+([,.]\d{1,2})?$/.test(s)) return null;
+    var p = s.replace(",", ".").split(".");
+    var tutar = Number(p[0] + ((p[1] || "") + "00").slice(0, 2));
+    return Number.isSafeInteger(tutar) ? tutar : null;
+  }
   function haneSiniri(program, yil, ay) {
-    var n = netAsgari(yil, ay);
-    return n === null ? null : n * PROGRAMLAR[program].haneKat;
+    var n = haneKurusu(netAsgari(yil, ay)), p = PROGRAMLAR[program];
+    if (n === null || !p) return null;
+    var sinir = n * p.haneKat;
+    return Number.isSafeInteger(sinir) ? sinir / 100 : null;
   }
 
   /* ---------------------------------------------------------------- *
@@ -134,9 +153,11 @@
   /* Hane geliri: aynı adresteki herkesin aylık toplam kazancı. */
   function haneUygun(program, haneGeliri, yil, ay, toplu) {
     if (toplu) return { uygun: true, toplu: true, sinir: haneSiniri(program, yil, ay) };
-    var s = haneSiniri(program, yil, ay);
-    if (s === null) return { uygun: null, sinir: null };
-    return { uygun: +haneGeliri <= s, sinir: s, fark: s - (+haneGeliri) };
+    var s = haneSiniri(program, yil, ay), gelir = haneKurusu(haneGeliri);
+    if (s === null) return { uygun: null, sinir: null, neden: "sinir" };
+    if (gelir === null) return { uygun: null, sinir: s, neden: "gelir" };
+    var sinirKurusu = Math.round(s * 100);
+    return { uygun: gelir <= sinirKurusu, sinir: s, fark: (sinirKurusu - gelir) / 100 };
   }
 
   /* Karşılaştırma: aylık en çok tutar ve saatlik, net asgari ücretle. */

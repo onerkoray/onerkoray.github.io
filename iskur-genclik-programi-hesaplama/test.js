@@ -40,6 +40,40 @@ ok("İUP: 2 × net", yakin(I.haneSiniri("iup", 2026, 10), 2 * net));
 ok("İUP sınırında uygun, 1 TL üstünde değil", I.haneUygun("iup", 2 * net, 2026, 10).uygun === true && I.haneUygun("iup", 2 * net + 1, 2026, 10).uygun === false);
 ok("yurtta kalan için sınır aranmaz", I.haneUygun("genclik", 999999, 2026, 10, true).uygun === true);
 
+
+/* Gerçek form girdileri: boş veya bozuk gelir sıfır değildir. */
+["", " ", null, undefined, -1, "-1", "45.000x", "abc", "1e3", "4.5.000",
+  "84.226,501", 84226.501, NaN, Infinity, "90071992547409,92"].forEach(function (girdi) {
+  var h = I.haneUygun("genclik", girdi, 2026, 11, false);
+  ok("belirsiz/geçersiz gelir: " + String(girdi), h.uygun === null && h.neden === "gelir");
+});
+[0, "0", "45.000", "45 000", "45000", "84226.50", "84.226,50", 84226.50].forEach(function (girdi) {
+  ok("geçerli gelir: " + String(girdi), I.haneUygun("genclik", girdi, 2026, 11, false).uygun === true);
+});
+ok("Gençlik tam sınır, bir kuruş üstü", I.haneUygun("genclik", "84.226,50", 2026, 11).fark === 0 &&
+  I.haneUygun("genclik", "84.226,51", 2026, 11).uygun === false &&
+  I.haneUygun("genclik", "84.226,51", 2026, 11).fark === -0.01);
+ok("İUP tam sınır, bir kuruş üstü", I.haneUygun("iup", "56.151,00", 2026, 11).uygun === true &&
+  I.haneUygun("iup", "56.151,01", 2026, 11).uygun === false);
+ok("Yurt muafiyeti gelir bilinmese de korunur", I.haneUygun("genclik", "", 2026, 11, true).uygun === true &&
+  I.haneUygun("genclik", "", 2026, 11, true).toplu === true);
+ok("Bilinmeyen sınır kesin uygunluk değil", I.haneUygun("genclik", 0, 2099, 1, false).uygun === null &&
+  I.haneUygun("genclik", 0, 2099, 1, false).neden === "sinir");
+/* Kuruş eşitliği regresyonu: yalnız test için 2027 net ücretini taklit et,
+   yayımlanmamış günlük ödeme/tam bordro yılı ekleme. */
+(function () {
+  var vm = require("node:vm"), source = require("node:fs").readFileSync(require("node:path").join(__dirname, "hesap.js"), "utf8");
+  var moduleStub = { exports: {} };
+  vm.runInNewContext(source, { module: moduleStub, require: function () {
+    return { parametre: function (y) { return y; }, donem: function () { return { asgariNet: 36521.10 }; } };
+  } });
+  var T = moduleStub.exports;
+  ok("2027 örnek net ücret: kuruş eşitliği", T.haneSiniri("genclik", 2027, 1) === 109563.30 &&
+    T.haneUygun("genclik", "109.563,30", 2027, 1).uygun === true &&
+    T.haneUygun("genclik", "109.563,31", 2027, 1).uygun === false &&
+    T.gunluk(2027) === null);
+})();
+
 /* Bağımsız sayım: başlangıçtan 10 ay boyunca, haftanın ilk k iş günü. */
 function elle(bas, haftaGunuSayisi, ilkHafta, ilkGun, hak) {
   var p = bas.split("-").map(Number), t0 = Date.UTC(p[0], p[1] - 1, p[2]);
@@ -106,6 +140,54 @@ baslik("Sayfa başlığındaki tutar motordan");
     ok(gun + " günlük katılım örneği", html.includes(gun + " gün katılırsanız " + tutar), tutar);
   });
   ok("<title> günlük tutarı GUNLUK'tan", tt.indexOf("Günde " + I.gunluk(2026).toLocaleString("tr-TR") + " TL") >= 0, tt);
+})();
+
+baslik("Form katmanı: gerçek sayfa kodunda hane şartı");
+(function () {
+  var vm = require("node:vm"), fs = require("node:fs"), path = require("node:path");
+  var nodes = {};
+  function node(id) {
+    if (!nodes[id]) {
+      nodes[id] = { value: "", textContent: "", className: "", hidden: false, listeners: {}, attrs: {},
+        classList: { add: function () {}, remove: function () {} },
+        setAttribute: function (a, v) { this.attrs[a] = v; },
+        addEventListener: function (a, f) { this.listeners[a] = f; } };
+    }
+    return nodes[id];
+  }
+  node("ig-fiili").valueAsNumber = 12;
+  node("i-bas").value = "2026-11-02"; node("i-gun").value = "3";
+  node("i-once").value = "0"; node("i-hane").value = "45.000"; node("i-yurt").value = "hayir";
+  var engine = Object.assign({}, I), doc = {
+    getElementById: node, querySelector: function () { return { textContent: "2026" }; },
+    querySelectorAll: function () { return []; }
+  };
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "script.js"), "utf8"), {
+    window: { IskurGuc: engine, addEventListener: function () {} }, document: doc, Intl: Intl,
+    setTimeout: function (fn) { fn(); return 1; }, clearTimeout: function () {}
+  });
+  function gir(gelir, yurt) {
+    node("i-hane").value = gelir; node("i-yurt").value = yurt || "hayir";
+    node("ig-form").listeners.change();
+    return node("o-rozet");
+  }
+  var belirsiz = ["", " ", "-1", "45.000x", "abc"].every(function (g) {
+    var r = gir(g);
+    return r.textContent === "Geçerli hane geliri girin" && r.className === "ig-rozet ig-belirsiz" &&
+      node("i-hane").attrs["aria-invalid"] === "true" && node("o-toplam").textContent === "181.500 TL" &&
+      node("o-not").textContent.indexOf("2027 günleri") >= 0;
+  });
+  ok("Boş/geçersiz form, nötr sonuç ve ayrı ödeme tahmini", belirsiz);
+  ok("Açık 0 geçerli; alan hata durumu kalkar", gir("0").className === "ig-rozet ig-iyi" &&
+    node("i-hane").attrs["aria-invalid"] === "false");
+  ok("Formda bir kuruş aşımı gerçek ret", gir("84.226,50").className === "ig-rozet ig-iyi" &&
+    gir("84.226,51").className === "ig-rozet ig-kotu");
+  ok("Yurt muafiyeti boş gelirle bağımsız", gir("", "evet").textContent === "Hane şartı aranmaz" &&
+    node("i-hane").attrs["aria-invalid"] === "false");
+  engine.haneUygun = function () { return { uygun: null, sinir: null, neden: "sinir" }; };
+  var r = gir("0");
+  ok("Bilinmeyen tarife formda yeşil değil", r.className === "ig-rozet ig-belirsiz" &&
+    r.textContent === "Hane geliri sınırı bilinmiyor" && node("i-hane").attrs["aria-invalid"] === "false");
 })();
 
 console.log("\n" + gecen + " geçti, " + kalan + " kaldı.");
