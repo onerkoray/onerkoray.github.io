@@ -6,7 +6,25 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 100 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 29 Dec 2026 14:25:04 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 18:33:11 GMT</lastBuildDate>
+    <item>
+      <title>Yıllık Gelir Vergisi Beyannamesi Hesaplama 2026</title>
+      <link>https://korayoner.dev/beyanname-hesaplama/</link>
+      <guid>https://korayoner.dev/beyanname-hesaplama/</guid>
+      <pubDate>Sat, 19 Sep 2026 02:19:49 GMT</pubDate>
+      <dcterms:modified>2026-12-29T21:33:11+03:00</dcterms:modified>
+      <category>Vergi &amp; Belge</category>
+      <description>Beyanname vermem gerekir mi? Ücret, kira, menkul sermaye iradı ve serbest meslek gelirini birlikte değerlendirir, GVK m.86 sınırını uygular.</description>
+    </item>
+    <item>
+      <title>Kira Geliri Vergisi Hesaplama 2026</title>
+      <link>https://korayoner.dev/kira-geliri-vergisi-hesaplama/</link>
+      <guid>https://korayoner.dev/kira-geliri-vergisi-hesaplama/</guid>
+      <pubDate>Sat, 12 Sep 2026 12:28:16 GMT</pubDate>
+      <dcterms:modified>2026-12-29T21:27:45+03:00</dcterms:modified>
+      <category>Vergi &amp; Belge</category>
+      <description>Kira geliri vergisi hesaplama: mesken istisnası, götürü ve gerçek gider karşılaştırması, işyeri stopaj mahsubu ve ödenecek vergi tek ekranda.</description>
+    </item>
     <item>
       <title>İŞKUR Gençlik Programı 2026 · Günde 1.375 TL</title>
       <link>https://korayoner.dev/iskur-genclik-programi-hesaplama/</link>
@@ -33,15 +51,6 @@
       <dcterms:modified>2026-12-29T15:40:57+03:00</dcterms:modified>
       <category>Vergi &amp; Belge</category>
       <description>2026 otomobil ve motosiklet MTV: motor hacmi ve yaş tabloları. 1601 cm³ ve üzerinde (I) en düşük değer kademesi yaklaşık %10 yüksek.</description>
-    </item>
-    <item>
-      <title>Yıllık Gelir Vergisi Beyannamesi Hesaplama 2026</title>
-      <link>https://korayoner.dev/beyanname-hesaplama/</link>
-      <guid>https://korayoner.dev/beyanname-hesaplama/</guid>
-      <pubDate>Sat, 19 Sep 2026 02:19:49 GMT</pubDate>
-      <dcterms:modified>2026-12-29T14:18:10+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>Beyanname vermem gerekir mi? Ücret, kira, menkul sermaye iradı ve serbest meslek gelirini birlikte değerlendirir, GVK m.86 sınırını uygular.</description>
     </item>
     <item>
       <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
@@ -1149,15 +1158,6 @@
       <dcterms:modified>2026-09-21T07:45:28+03:00</dcterms:modified>
       <category>Vergi &amp; Belge</category>
       <description>Vergi kaması nasıl ölçüldü? OECD tanımı, marjinal oranın kapalı formdan türetilmesi, SGK tavanı zirvesi ve 39 test.</description>
-    </item>
-    <item>
-      <title>Kira Geliri Vergisi Hesaplama 2026</title>
-      <link>https://korayoner.dev/kira-geliri-vergisi-hesaplama/</link>
-      <guid>https://korayoner.dev/kira-geliri-vergisi-hesaplama/</guid>
-      <pubDate>Sat, 12 Sep 2026 12:28:16 GMT</pubDate>
-      <dcterms:modified>2026-09-19T00:10:03+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>Kira geliri vergisi hesaplama: mesken istisnası, götürü ve gerçek gider karşılaştırması, işyeri stopaj mahsubu ve ödenecek vergi tek ekranda.</description>
     </item>
     <item>
       <title>Ev Almak mı Kiralamak mı? Hesaplama</title>
