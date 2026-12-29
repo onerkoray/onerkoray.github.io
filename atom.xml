@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/atom.xml</id>
-  <updated>2026-12-29T15:40:57+03:00</updated>
+  <updated>2026-12-29T17:25:04+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -94,7 +94,7 @@
     <link href="https://korayoner.dev/makaleler/iskur-genclik-hane-geliri/"/>
     <id>https://korayoner.dev/makaleler/iskur-genclik-hane-geliri/</id>
     <published>2026-12-23T14:34:53+03:00</published>
-    <updated>2026-12-23T14:34:53+03:00</updated>
+    <updated>2026-12-29T17:25:04+03:00</updated>
     <category term="emeklilik-sosyal-guvenlik" label="Emeklilik &amp; Sosyal Güvenlik"/>
     <summary>2026 İŞKUR Gençlik Programı hane geliri sınırı 84.226,50 TL. Kimlerin kazancı toplanır, hangi ay esas alınır? Üç örnekle sınır ve yurt istisnası.</summary>
   </entry>
@@ -464,7 +464,7 @@
     <link href="https://korayoner.dev/iskur-genclik-programi-hesaplama/"/>
     <id>https://korayoner.dev/iskur-genclik-programi-hesaplama/</id>
     <published>2026-10-06T07:05:16+03:00</published>
-    <updated>2026-12-23T14:34:53+03:00</updated>
+    <updated>2026-12-29T17:25:04+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>İŞKUR Gençlik Programı 2026 ödemesi günlük 1.375 TL. Haftada 3 gün katılımla ne kadar alırsınız? Gün sayısını girin, ay ay tutarı ve hane sınırını görün.</summary>
   </entry>
