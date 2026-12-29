@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 100 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 29 Dec 2026 11:18:10 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 12:26:04 GMT</lastBuildDate>
+    <item>
+      <title>2026 MTV Tablosu: Otomobil ve Motosiklet</title>
+      <link>https://korayoner.dev/makaleler/mtv-2026-ne-kadar/</link>
+      <guid>https://korayoner.dev/makaleler/mtv-2026-ne-kadar/</guid>
+      <pubDate>Mon, 14 Sep 2026 09:25:16 GMT</pubDate>
+      <dcterms:modified>2026-12-29T15:26:04+03:00</dcterms:modified>
+      <category>Vergi &amp; Belge</category>
+      <description>2026 otomobil ve motosiklet MTV tutarları: motor hacmi ve yaş tabloları. 2018 sonrası otomobillerde en düşük değer kademesi, büyük motorlarda yaklaşık %10 daha yüksek.</description>
+    </item>
     <item>
       <title>Yıllık Gelir Vergisi Beyannamesi Hesaplama 2026</title>
       <link>https://korayoner.dev/beyanname-hesaplama/</link>
@@ -1014,15 +1023,6 @@
       <dcterms:modified>2026-09-23T21:30:49+03:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Mevduatın reel getirisi nasıl hesaplanır? 100.000 TL ve 32 gün örneğinde net faiz, stopaj, enflasyon karşılaştırması ve satın alma gücü hesabını inceleyin.</description>
-    </item>
-    <item>
-      <title>2026 MTV Ne Kadar? Tam Tarife Tablosu</title>
-      <link>https://korayoner.dev/makaleler/mtv-2026-ne-kadar/</link>
-      <guid>https://korayoner.dev/makaleler/mtv-2026-ne-kadar/</guid>
-      <pubDate>Mon, 14 Sep 2026 09:25:16 GMT</pubDate>
-      <dcterms:modified>2026-09-23T21:30:49+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>2026 MTV tutarları: motor hacmi ve yaşa göre tam tablo. Aynı araca tescil tarihine göre iki farklı tarife uygulanıyor — 1601 cm³ üstünde fark tam %10.</description>
     </item>
     <item>
       <title>ÖTV'nin Basamak Etkisi</title>
