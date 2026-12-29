@@ -1,5 +1,6 @@
 """Grafik kaynaklarını ağ bağlantısı olmadan sına."""
 import io
+import zipfile
 import runpy
 import unittest
 from http.client import IncompleteRead
@@ -21,11 +22,43 @@ class YavasYanit(io.BytesIO):
 class GrafikAgTest(unittest.TestCase):
     def test_okuma_zaman_asimi(self, ac, bekle):
         ilk = YavasYanit()
-        ac.side_effect = [ilk, io.BytesIO(b'[{"lastupdated":"2026-12-01"},[]]')]
-        self.assertEqual(grafik["wb_cek"]()[1], "2026-12-01")
+        ac.side_effect = [ilk, io.BytesIO(b"ok")]
+        self.assertEqual(grafik["al"](URL), b"ok")
         self.assertTrue(ilk.closed)
         bekle.assert_called_once_with(2)
         self.assertEqual(ac.call_args_list[0], ac.call_args_list[1])
+
+    def test_wdi_csv(self, ac, bekle):
+        veri = io.BytesIO()
+        with zipfile.ZipFile(veri, "w") as z:
+            z.writestr("API_FP.CPI.TOTL.ZG_DS2_en_csv_v2_1.csv", """Data Source,World Development Indicators,
+
+Last Updated Date,2024-12-01,
+
+Country Name,Country Code,Indicator Name,Indicator Code,1999,2022,2023,
+Turkey,TUR,Inflation,FP.CPI.TOTL.ZG,50,,12.3456,
+""")
+        with patch.dict(grafik["wb_cek"].__globals__, ULKELER=[("TUR", "Türkiye")]):
+            for eski in [{}, {"dunya":{"TUR":{"2022":1}}}, {"kaynaklar":{"dunyaGuncelleme":"2025-01-01"}}]:
+                ac.side_effect = [YavasYanit() for _ in range(3)] + [io.BytesIO(veri.getvalue())]
+                if eski:
+                    with self.assertRaises(ValueError):
+                        grafik["wb_cek"](eski)
+                else:
+                    self.assertEqual(grafik["wb_cek"](), ({"TUR":{"2023":12.35}}, "2024-12-01"))
+                self.assertIn("downloadformat=csv", ac.call_args.args[0].full_url)
+
+    def test_wdi_iki_yol_da_kapali(self, ac, bekle):
+        ac.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            grafik["wb_cek"]()
+        self.assertEqual(ac.call_count, 6)
+
+    def test_wdi_hiz_siniri(self, ac, bekle):
+        ac.side_effect = HTTPError(URL, 429, "", {"Retry-After":"120"}, None)
+        with self.assertRaises(HTTPError):
+            grafik["wb_cek"]()
+        self.assertEqual(ac.call_count, 1)
 
     def test_sinir(self, ac, bekle):
         ac.side_effect = [URLError(TimeoutError()), IncompleteRead(b"x"), TimeoutError()]
