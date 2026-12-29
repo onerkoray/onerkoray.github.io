@@ -250,6 +250,9 @@ var GENEL_CSS = fs.readFileSync(path.join(KOK, "style.css"), "utf8");
   dogru("karma kira UI: kaydirilabilir ve odaklanabilir gelir tablosu", karmaKira.includes('<div class="table-scroll" tabindex="0" role="region" aria-label="Gelirlerin beyanname karşısındaki durumu"><table'));
   var kiraTam = calistir({ "in-konut": "108000", "in-isyeri": "350000" });
   var kiraArti = calistir({ "in-konut": "108000,01", "in-isyeri": "350000" });
+  dogru("karma kira UI: odaklanabilir odeme takvimi", kiraTam.includes('<div class="table-scroll" tabindex="0" role="region" aria-label="Ödeme takvimi"><table'));
+  var indirimliKira = calistir({ "in-konut": "120000", "in-isyeri": "350000", "in-egitim": "1000" });
+  dogru("karma kira UI: odaklanabilir indirim tablosu", indirimliKira.includes('<div class="table-scroll" tabindex="0" role="region" aria-label="İndirimler"><table'));
   function isyeriSatiri(html) {
     return (html.match(/<tr[^>]*><th scope="row">İşyeri kirası \(brüt\)<\/th>.*?<\/tr>/) || [""])[0];
   }

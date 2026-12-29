@@ -199,13 +199,13 @@
 
     var taksit = "";
     if (r.taksitler.length) {
-      taksit = '<table class="payroll"><caption>Ödeme takvimi (GVK m.117)</caption>' +
+      taksit = '<div class="table-scroll" tabindex="0" role="region" aria-label="Ödeme takvimi"><table class="payroll"><caption>Ödeme takvimi (GVK m.117)</caption>' +
         '<thead><tr><th scope="col">Taksit</th><th scope="col">Ay</th>' +
         '<th scope="col">Tutar</th></tr></thead><tbody>' +
         r.taksitler.map(function (t, i) {
           return "<tr><th scope=\"row\">" + (i + 1) + ". taksit</th><td>" +
             AYLAR[t.ay] + "</td><td>" + fmt(t.tutar) + " TL</td></tr>";
-        }).join("") + "</tbody></table>";
+        }).join("") + "</tbody></table></div>";
     }
 
     kutu.innerHTML =
