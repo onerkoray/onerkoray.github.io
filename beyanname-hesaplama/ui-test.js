@@ -80,7 +80,7 @@ dogru("Bordro.parametreler erisilebilir",
   });
   /* KONTROL: yukaridaki iddia, HIC id okunmasa da gecerdi (bos dongu).
      Beklenen alan sayisi ayrica cakiliyor. */
-  esit("okunan alan sayisi", idler.length, 16);
+  esit("okunan alan sayisi", idler.length, 17);
   /* Ucret alanlarinin ucu de okunuyor olmali. */
   ["in-ucret1", "in-ucret2", "in-ucret3"].forEach(function (id) {
     dogru(id + " script.js tarafindan okunuyor", idler.indexOf(id) >= 0);
@@ -186,7 +186,7 @@ var GENEL_CSS = fs.readFileSync(path.join(KOK, "style.css"), "utf8");
     return { document: d, kutular: kutular };
   }
 
-  function calistir(degerler) {
+  function calistir(degerler, mesajIste) {
     var s = sahteDom(degerler);
     var ctx = { console: { log: function () {}, error: function () {} } };
     ctx.self = ctx; ctx.window = ctx; ctx.globalThis = ctx;
@@ -199,6 +199,7 @@ var GENEL_CSS = fs.readFileSync(path.join(KOK, "style.css"), "utf8");
         { filename: f });
     });
     vm.runInContext(SCRIPT, ctx, { filename: "script.js" });
+    if (mesajIste) return s.kutular.msg && !s.kutular.msg.hidden ? s.kutular.msg.textContent : "";
     return s.kutular.results ? s.kutular.results.innerHTML : "";
   }
 
@@ -232,6 +233,19 @@ var GENEL_CSS = fs.readFileSync(path.join(KOK, "style.css"), "utf8");
   dogru("tek isverenli yuksek ucrette odenecek 0,00",
     tekYuksek.indexOf("0,00 TL") >= 0, tekYuksek.slice(0, 200));
 
+  var meskenTam = calistir({ "in-ucret1": "115000", "in-konut": "120000" });
+  var meskenUst = calistir({ "in-ucret1": "115000,01", "in-konut": "120000" });
+  var meskenYuksek = calistir({ "in-ucret1": "120000", "in-konut": "120000" });
+  dogru("m.21 tam esikte 7.905,00 TL", meskenTam.includes("7.905,00 TL"));
+  dogru("m.21 esigi asinca 15.300,00 TL", meskenUst.includes("15.300,00 TL"));
+  dogru("m.21 yuksek brut 15.300,00 TL", meskenYuksek.includes("15.300,00 TL"));
+  dogru("m.21 ucret m.86 kararini degistirmez", meskenYuksek.includes("tek/sınır altı"));
+  var eksikIrat = { "in-konut": "120000", "in-tevkifatsiz": "1000" };
+  dogru("eksik brutte vergi sonucunu gizler", calistir(eksikIrat) === "");
+  dogru("eksik brutte aciklama gorunur", calistir(eksikIrat, true).includes("brüt tutarı gerekli"));
+  var iratli = calistir({ "in-ucret1": "115000", "in-konut": "120000",
+                        "in-tevkifatsiz": "1", "in-tevkifatsiz-brut": "1" });
+  dogru("brut tevkifatsiz irat UI aktarimi", iratli.includes("15.300,00 TL"));
   var karma = calistir({ "in-ucret1": "200000", "in-ucret2": "100000",
                         "in-ticari": "500000" });
   dogru("karma gelirde tarife farki sonuc aciklamasinda gorunuyor",
