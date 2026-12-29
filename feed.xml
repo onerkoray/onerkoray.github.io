@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 100 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Mon, 28 Dec 2026 20:18:31 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 03:33:01 GMT</lastBuildDate>
+    <item>
+      <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
+      <link>https://korayoner.dev/grafikler/emsaller/</link>
+      <guid>https://korayoner.dev/grafikler/emsaller/</guid>
+      <pubDate>Thu, 17 Dec 2026 12:13:27 GMT</pubDate>
+      <dcterms:modified>2026-12-29T03:33:01+00:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Türkiye; enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede Brezilya, Meksika, Polonya, Güney Afrika ve diğer emsallerin arasında nerede? Açık veriyle.</description>
+    </item>
     <item>
       <title>Mali Takvim 2027: Zam, Vergi ve Veri Tarihleri</title>
       <link>https://korayoner.dev/mali-takvim/</link>
@@ -96,15 +105,6 @@
       <dcterms:modified>2026-12-26T05:28:00+00:00</dcterms:modified>
       <category>Kredi &amp; Finans</category>
       <description>Türkiye'de fiyatlar, enflasyon, faiz, kur, altın, asgari ücret ve büyüme 2005'ten bugüne, G20 ile. TCMB, TÜİK, BIS ve Dünya Bankası verisi.</description>
-    </item>
-    <item>
-      <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
-      <link>https://korayoner.dev/grafikler/emsaller/</link>
-      <guid>https://korayoner.dev/grafikler/emsaller/</guid>
-      <pubDate>Thu, 17 Dec 2026 12:13:27 GMT</pubDate>
-      <dcterms:modified>2026-12-26T05:28:00+00:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Türkiye; enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede Brezilya, Meksika, Polonya, Güney Afrika ve diğer emsallerin arasında nerede? Açık veriyle.</description>
     </item>
     <item>
       <title>Finansal Özgürlük Hesaplama · Birikim Hedefi</title>

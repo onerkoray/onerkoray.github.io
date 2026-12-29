@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://korayoner.dev/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/koray-oner-kapak.png</image:loc>
       <image:title>Koray Öner — Bordro, Sosyal Güvenlik ve Ekonomik Analiz</image:title>
@@ -391,7 +391,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/grafikler/emsaller/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/emsaller-koray-oner.png</image:loc>
       <image:title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması — Koray Öner</image:title>
