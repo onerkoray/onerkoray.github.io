@@ -108,7 +108,7 @@
       if (r.kira.isyeri > 0) {
         satir("İşyeri kirası (brüt)", r.kira.isyeri, r.kira.isyeriBeyanaGirer,
           r.kira.isyeriBeyanaGirer
-            ? "gelir toplamı sınırı aştı" : "gelir toplamı sınırın altında");
+            ? "gelir toplamı sınırı aştı" : "gelir toplamı sınırı aşmadı");
       }
       if (sec) s.push('<tr class="bey-alt"><th scope="row">— safi irat (' +
         esc(sec.ad.toLowerCase()) + ")</th><td>" + fmt(sec.safiIrat) +

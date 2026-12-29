@@ -82,7 +82,7 @@
       "@id": "https://korayoner.dev/beyanname-hesaplama/#faq",
       "mainEntity": [
         { "@type": "Question", "name": "Beyanname vermem gerekir mi?", "acceptedAnswer": { "@type": "Answer", "text": "Aracın kapsadığı ticari veya serbest meslek kazançları tutarına bakılmaksızın beyan edilir. Tek işverenden alınan ve tamamı stopajla vergilendirilen ücrette ise yıllık safi ücret tutarı tarifenin dördüncü gelir dilimini (2026 gelirleri için 5.300.000 TL) aşarsa beyan gerekir; aşmıyorsa bu ücret beyan edilmez. Kira veya menkul sermaye iradında gelir türü ve ilgili beyan sınırları ayrıca değerlendirilir." } },
-        { "@type": "Question", "name": "Kira gelirim sınırın altında, yine de beyan eder miyim?", "acceptedAnswer": { "@type": "Answer", "text": "Edebilirsiniz. GVK m.86/1-c sınırı kiranın kendisine değil vergiye tâbi gelir toplamınıza koyuyor. 350.000 TL işyeri kirası tek başına beyan gerektirmez; yanında 2.000.000 TL serbest meslek kazancı varsa gerektirir. Bu, en sık yapılan hatadır." } },
+        { "@type": "Question", "name": "Kira gelirim sınırın altında, yine de beyan eder miyim?", "acceptedAnswer": { "@type": "Answer", "text": "GVK m.86/1-c sınırı vergiye tâbi gelir toplamına uygulanır. Brüt tevkifatlı işyeri kirası, uygulanabilen istisna sonrası konut kirası ve diğer beyana tâbi gelirler kira giderleri düşülmeden toplanır. 2026'da toplam 400.000 TL'yi aşarsa işyeri kirasının tamamı beyana girer; tam eşik aşım değildir." } },
         { "@type": "Question", "name": "İki işverenden ücret aldım, beyanname verecek miyim?", "acceptedAnswer": { "@type": "Answer", "text": "Birinci işveren dışındaki ücretlerinizin toplamı tarifenin ikinci gelir dilimini aşıyorsa ücretlerinizin tamamı beyana girer. Ayrıca ücret toplamınız dördüncü gelir dilimini aşarsa tek işveren olsa bile beyan edilir." } },
         { "@type": "Question", "name": "Beyanname ne zaman verilir, vergi ne zaman ödenir?", "acceptedAnswer": { "@type": "Answer", "text": "Beyanname izleyen yılın mart ayında verilir. Hesaplanan vergi iki eşit taksitte, mart ve temmuz aylarında ödenir." } },
         { "@type": "Question", "name": "Beyan etmediğim gelirin stopajını mahsup edebilir miyim?", "acceptedAnswer": { "@type": "Answer", "text": "Hayır. Beyannameye girmeyen gelirin stopajı nihai vergidir; iade veya mahsup doğurmaz. Bu araç mahsubu yalnızca beyana giren gelirler için uygular." } }
@@ -295,9 +295,16 @@
         <p>350.000 TL işyeri kirası tek başına beyanname gerektirmez. Yanında 2.000.000 TL
           serbest meslek kazancınız varsa <strong>gerektirir</strong> — kira değişmedi,
           toplam değişti. Bu araç gelir türlerini bu yüzden tek formda topluyor.</p>
-        <p>Bu sitenin kira hesaplayıcısı da uzun süre aynı hatayı yapıyordu; 19 Eylül
-          2026'da düzeltildi. Hatanın yönü tehlikeliydi: beyan etmesi gerekene
-          “etme” diyordu.</p>
+        <p>Konut ve işyeri kirası birlikteyse, <a href="https://gib.gov.tr/vergi-konulari/1_bireysel/9_kira_geliri/9" rel="noopener">GİB'in açıklamasına</a>
+          göre uygulanabilen mesken istisnasından sonraki konut tutarı ile
+          brüt tevkifatlı işyeri kirası gider düşülmeden birlikte ölçülür.
+          Başka gelir ve istisnayı engelleyen durum yoksa 2026'da 120.000 TL
+          konut ve 350.000 TL işyeri kirası, 58.000 TL mesken istisnası sonrası
+          412.000 TL eder; işyeri kirasının tamamı beyana girer. 400.000 TL'ye
+          eşit toplam ise sınırı aşmış sayılmaz.</p>
+        <p>19 Eylül 2026'da diğer gelirlerin, 29 Aralık 2026'da ise istisna
+          sonrası konut tutarının beyan ölçütüne katılması düzeltildi.
+          Bu iki düzenleme mesken istisnasının ayrı üst sınırını değiştirmez.</p>
 
         <h2 id="mahsup">Beyan edilmeyenin stopajı geri gelmez</h2>
         <p>Beyannameye girmeyen gelirden kesilen vergi <strong>nihai vergidir</strong>;
@@ -343,7 +350,7 @@
         <h2 id="sss">Sık sorulan sorular</h2>
         <details><summary>Beyanname vermem gerekir mi?</summary><p>Aracın kapsadığı ticari veya serbest meslek kazançları tutarına bakılmaksızın beyan edilir. Tek işverenden alınan ve tamamı stopajla vergilendirilen ücrette ise yıllık safi ücret tutarı tarifenin dördüncü gelir dilimini (2026 gelirleri için 5.300.000 TL) aşarsa beyan gerekir; aşmıyorsa bu ücret beyan edilmez. Kira veya menkul sermaye iradında gelir türü ve ilgili beyan sınırları ayrıca değerlendirilir.</p></details>
         <p>Mesken istisnasının üst sınırı (GVK m.21), beyan edilip edilmediğine bakılmaksızın brüt ücret ve diğer ilgili gelirlerin toplamıyla değerlendirilir. Bu test, ücretin safi tutarına uygulanan m.86 beyan sınırlarından ayrıdır. <a href="https://gib.gov.tr/vergi-konulari/1/9_kira_geliri/9/59/237" rel="noopener">GİB kira geliri açıklaması</a>.</p>
-        <details><summary>Kiram sınırın altında, neden beyan çıkıyor?</summary><p>Sınır kiranın kendisine değil, vergiye tâbi gelir toplamınıza bakıyor (GVK m.86/1-c). Başka geliriniz toplamı sınırın üstüne taşıyorsa kira da beyana girer.</p></details>
+        <details><summary>Kiram sınırın altında, neden beyan çıkıyor?</summary><p>GVK m.86/1-c sınırı vergiye tâbi gelir toplamına uygulanır. Brüt tevkifatlı işyeri kirası, uygulanabilen istisna sonrası konut kirası ve diğer beyana tâbi gelirler kira giderleri düşülmeden toplanır. 2026'da toplam 400.000 TL'yi aşarsa işyeri kirasının tamamı beyana girer; tam eşik aşım değildir.</p></details>
         <details><summary>İki işverenden ücret aldım.</summary><p>Birinci işveren dışındaki ücretlerinizin toplamı tarifenin ikinci gelir dilimini aşıyorsa ücretlerinizin tamamı beyana girer. Ayrıca ücret toplamınız dördüncü gelir dilimini aşarsa tek işveren olsa bile beyan edilir.</p></details>
         <details><summary>Beyan edersem iade alabilir miyim?</summary><p>Beyana giren gelirlerden kesilen stopaj hesaplanan vergiden yüksekse evet. Beyana girmeyen gelirin stopajı ise iade doğurmaz.</p></details>
         <details><summary>Ne zaman öderim?</summary><p>Mart ve temmuz aylarında iki eşit taksitte.</p></details>

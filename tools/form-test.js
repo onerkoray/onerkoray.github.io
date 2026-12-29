@@ -150,6 +150,29 @@ async function main() {
     ok("motor hata vermiyor", !yilB.hata, yilB.hata);
     ok("kira 500.000 olarak okundu", ekranB.indexOf("500.000") >= 0, ekranB);
 
+    // 2026 karma kira eşiği: gerçek iki formda aynı karar, ayrı m.21 testi.
+    // Gelir yılı seçimi eklendiğinde bu örnekler 2026 seçilerek çalıştırılmalı.
+    await js("__y('in-ucret1','0');__y('in-konut','120000');__y('in-isyeri','350000')");
+    const byKarma = await js("__m('results')");
+    const byIsyeri = () => js("Array.from(document.querySelectorAll('#results tr')).find(r=>r.textContent.includes('İşyeri kirası (brüt)'))?.textContent || ''");
+    ok("karma beyan: 350.000 tamamı girer", (await byIsyeri()).includes("beyana girer"));
+    ok("karma beyan: 412.000 had ve 70.000 mahsup", byKarma.includes("412.000,00 TL") && byKarma.includes("70.000,00 TL"));
+    await js("__y('in-konut','108000')");
+    ok("karma beyan: tam hatte girmez", (await byIsyeri()).includes("girmez") && (await js("__m('results')")).includes("400.000,00 TL"));
+    await js("__y('in-konut','108000,01')");
+    ok("karma beyan: bir kuruş üstünde girer", (await byIsyeri()).includes("beyana girer") && (await js("__m('results')")).includes("400.000,01 TL"));
+
+    console.log("Kira geliri");
+    await ac("kira-geliri-vergisi-hesaplama/");
+    await js("__y('in-konut','120000');__y('in-isyeri','350000')");
+    const kgKarma = await js("__m('results')");
+    ok("karma kira: 412.000 had, tam beyan, 70.000 mahsup", kgKarma.includes("412.000,00 TL") && kgKarma.includes("işyeri kirasının tamamı beyana girer") && kgKarma.includes("70.000,00 TL"));
+    ok("karma kira: 60.540 tarife, 350.200 matrah", kgKarma.includes("60.540,00 TL") && kgKarma.includes("350.200,00 TL"));
+    await js("__y('in-konut','108000')");
+    ok("karma kira: tam hadde işyeri hariç", (await js("__m('results')")).includes("400.000,00 TL beyan sınırını aşmıyor"));
+    await js("__y('in-konut','108000,01')");
+    ok("karma kira: bir kuruş üstünde işyeri dahil", (await js("__m('results')")).includes("400.000,01 TL") && (await js("__m('results')")).includes("işyeri kirasının tamamı beyana girer"));
+
     console.log("Kredi ve Gerçek Maliyet");
     await ac("kredi-hesaplama/");
     await js("__y('in-anapara','1.000.000');__y('in-faiz','3,5');__y('in-vade','24')");

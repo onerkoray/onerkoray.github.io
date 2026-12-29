@@ -160,6 +160,26 @@ baslik("O2 — tevkifatli gelirde olcut TOPLAM (m.86/1-c)");
   dogru("farki yaratan yalnizca diger gelir",
     yalniz.kira.isyeriBeyanaGirer !== yanli.kira.isyeriBeyanaGirer);
 
+  /* Konutun istisna sonrası tutarı ile brüt tevkifatlı işyeri birlikte. */
+  var karmaKira = M.hesapla({ yil: YIL, konutKira: 120000, isyeriKira: 350000 });
+  esit("karma kira: had toplami 412.000", karmaKira.kira.vergiyeTabiToplam, 412000);
+  dogru("karma kira: isyeri beyana giriyor", karmaKira.kira.isyeriBeyanaGirer);
+  esit("karma kira: beyan geliri 350.200", karmaKira.beyanGeliri, 350200);
+  esit("karma kira: tarife 60.540", karmaKira.tarifeVergisi, 60540);
+  esit("karma kira: mahsup 70.000", karmaKira.mahsup, 70000);
+  esit("karma kira: ek vergi yok", karmaKira.odenecek, 0);
+  var karmaTam = M.hesapla({ yil: YIL, konutKira: 108000, isyeriKira: 350000 });
+  var karmaArti = M.hesapla({ yil: YIL, konutKira: 108000.01, isyeriKira: 350000 });
+  esit("karma kira: tam had", karmaTam.kira.vergiyeTabiToplam, 400000);
+  dogru("karma kira: tam hadde isyeri girmez", !karmaTam.kira.isyeriBeyanaGirer);
+  esit("karma kira: tam hadde mahsup yok", karmaTam.mahsup, 0);
+  esit("karma kira: had arti bir kurus", karmaArti.kira.vergiyeTabiToplam, 400000.01);
+  dogru("karma kira: bir kurusla isyeri girer", karmaArti.kira.isyeriBeyanaGirer);
+  esit("karma kira: bir kurusla tam mahsup", karmaArti.mahsup, 70000);
+  var karmaIstisnasiz = M.hesapla({ yil: YIL, konutKira: 60000, isyeriKira: 350000, ticariKazanc: 1 });
+  esit("karma kira: ticari beyan konut istisnasini kaldirir", karmaIstisnasiz.kira.istisna, 0);
+  dogru("karma kira: istisnasiz konut tam olcute girer", karmaIstisnasiz.kira.isyeriBeyanaGirer);
+
   /* MSI tarafi ayni kuralla. */
   var msiYalniz = M.hesapla({ yil: YIL, msiTevkifatli: 350000, msiStopaj: 52500 });
   dogru("350.000 MSI tek basina beyana girmiyor", msiYalniz.msi.beyanaGirer === false);
