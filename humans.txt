@@ -2,7 +2,7 @@
   Ad: Koray Öner
   Rol: Yazılım Geliştirici, Açık Kaynak Geliştirici
   GitHub: https://github.com/onerkoray
-  LinkedIn: https://www.linkedin.com/in/korayoner/
+  LinkedIn: https://www.linkedin.com/in/koray-oner-software/
   Site: https://korayoner.dev
 
 /* SITE */
