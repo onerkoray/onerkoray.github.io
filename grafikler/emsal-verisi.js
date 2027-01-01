@@ -16,7 +16,7 @@
   return /*VERI*/{
  "kaynak": "Türkiye Veri Araştırmaları, açık API",
  "kaynakUrl": "https://veri.korayoner.dev/api/v1/karsilastirma.json",
- "sha256": "65e41cd3d83640fdad8b5c6f52a15ea824caa18fa5393839ef00d797dc8deba1",
+ "sha256": "88d99e5293cee7a9032f1952163bfc072c03d674fde2a6f7ddaded44beb6c15b",
  "kural": {
   "kapsama_orani": "0.6",
   "en_az_emsal": 2,
@@ -3015,7 +3015,7 @@
      {"kod": "TUR", "deger": 2.186140373},
      {"kod": "HUN", "deger": 1.447561364},
      {"kod": "ZAF", "deger": 1.246728842},
-     {"kod": "BRA", "deger": 1.102669319},
+     {"kod": "BRA", "deger": 1.102669323},
      {"kod": "COL", "deger": 0.490283694},
      {"kod": "CHL", "deger": -2.147977358}
     ],
