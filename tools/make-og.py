@@ -148,9 +148,9 @@ SPEC = {
    "Güncel vergi dilimleri, SGK tavanı ve damga vergisiyle ay ay 12 aylık bordro.",
    ["12 aylık bordro", "Netten brüte"], "bordro"),
 
- "maas-brut-net-tablosu": ("maas-hesaplama/brut-net-tablosu", "2026 Brüt-Net", "Maaş Tablosu",
-   "35.000 TL'den 500.000 TL'ye kadar brütlerin Ocak, Aralık ve ortalama net karşılığı — tek tabloda.",
-   ["20 tutar", "Ay ay döküm"], "bordro"),
+ "maas-brut-net-tablosu": ("maas-hesaplama/brut-net-tablosu", "2027 Brüt-Net", "Maaş Tablosu",
+   "45.000 TL'den 500.000 TL'ye kadar brütlerin Ocak, Aralık ve ortalama net karşılığı — tek tabloda.",
+   ["26 tutar", "Ay ay döküm"], "bordro"),
 
  "calisma-bicimi-karsilastirma": ("calisma-bicimi-karsilastirma", "Şahıs mı, Limited mi,", "Maaşlı mı?",
    "Aynı maliyet dört çalışma biçiminde ne kadarını size bırakıyor? Vergi, prim ve gider dahil.",

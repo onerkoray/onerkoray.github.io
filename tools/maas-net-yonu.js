@@ -28,6 +28,11 @@
  * yazar, böylece tarife ya da asgari ücret değiştiğinde yeniden
  * koşularak güncellenebilir.
  *
+ * Yıl tools/maas-yili.js'ten gelir: parametrelerdeki en yeni yıl; asgari
+ * ücretin altında kalan tutarda, tutarın asgari ücretin üstünde kaldığı son
+ * yıl. Cümleler tools/maas-sayfalari.js'e de buradan gider; iki betik aynı
+ * metni yazar, bu betik onun sayfada durduğunu bağımsız olarak denetler.
+ *
  * Kullanım:
  *   node tools/maas-net-yonu.js           yazar
  *   node tools/maas-net-yonu.js --kontrol yazmaz, fark varsa 1 döner
@@ -39,8 +44,7 @@ var path = require("path");
 
 var KOK = path.join(__dirname, "..");
 var B = require(path.join(KOK, "bordro", "motor.js"));
-
-var YIL = 2026;
+var MY = require("./maas-yili.js");
 /* "…nisanda", "…aralıkta" — bulunma hâli, metinde küçük harfle geçiyor. */
 var AY_DE = ["ocakta", "şubatta", "martta", "nisanda", "mayısta", "haziranda",
   "temmuzda", "ağustosta", "eylülde", "ekimde", "kasımda", "aralıkta"];
@@ -50,8 +54,8 @@ function fm(n) {
 }
 
 /* Bir tutar için yılın şeklini motordan çıkarır. */
-function sekil(brut) {
-  var aylar = B.hesaplaYil(brut, YIL).aylar;
+function sekil(brut, yil) {
+  var aylar = B.hesaplaYil(brut, yil).aylar;
   var net = aylar.map(function (a) { return a.net; });
 
   var dipAy = 0;
@@ -129,7 +133,11 @@ function jsonKacis(t) {
 
 /* ---------- uygulama ---------- */
 
+module.exports = { sekil: sekil, govdeCumlesi: govdeCumlesi, sssCevabi: sssCevabi, jsonKacis: jsonKacis };
+if (require.main !== module) return;
+
 var kontrol = process.argv.indexOf("--kontrol") > 0;
+var YIL = MY.enYeniYil();
 
 /* Aynı cümle sayfada ÜÇ yerde geçiyor ve ikisi aynı sözlerle başlıyor.
    İlk sürümde SSS kalıbı çapasızdı: belgenin başındaki JSON-LD geçişinden
@@ -157,7 +165,7 @@ dizinler.forEach(function (d) {
   var brut = parseInt(d, 10);
   var p = path.join(KOK, "maas-hesaplama", d, "index.html");
   var eski = fs.readFileSync(p, "utf8");
-  var s = sekil(brut);
+  var s = sekil(brut, MY.sayfaYili(brut, YIL));
 
   var yeni = eski;
   var sayac = 0;
