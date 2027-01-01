@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "c25424db2cff0c50",
+  "version": "5849d49263f825e8",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -44,7 +44,7 @@ self.offlineRelease = {
     "/offline.js?v=f19a7333",
     "/home.js?v=e2dacfaa",
     "/maas-hesaplama/",
-    "/maas-hesaplama/favicon.svg?v=3a70d32f",
+    "/maas-hesaplama/favicon.svg?v=2ee0a090",
     "/arac-bilesenleri.css?v=77c62c38",
     "/senaryo.css?v=54d3cf50",
     "/modlar.js?v=0264a079",
