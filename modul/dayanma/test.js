@@ -47,6 +47,10 @@ var c = C.hesapla({ iseGiris: TEMEL.iseGiris, cikis: TEMEL.cikis, fesihTuru: "is
 ok("kıdem net", yakin(s.kalemler.kidem, c.kidem.net));
 ok("ihbar net", yakin(s.kalemler.ihbar, c.ihbar.net));
 ok("izin ve son ay", yakin(s.kalemler.izin + s.kalemler.sonAy, c.izin.net + c.sonAy.net));
+var izinEksik = false;
+try { D.hesapla(g({ciplakBrut: 10000, kullanilmayanIzinGunu: 5})); } catch (e) { izinEksik = e.message.includes("İzin neti"); }
+ok("İzin neti eksikse dayanma kasası tam tutar gibi hesaplanmaz", izinEksik);
+
 ok("ödenek aylık net", yakin(s.odenek.aylik, c.issizlik.aylikNet));
 ok("çıkış kasası = birikim + kalemler", yakin(s.baslangicNakit, 250000 + c.kidem.net + c.ihbar.net + c.izin.net + c.sonAy.net));
 

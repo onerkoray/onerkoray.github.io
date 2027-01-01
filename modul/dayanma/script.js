@@ -148,7 +148,7 @@
       ["Birikim (nakit + yatırım)", tl(c.birikim)],
       ["Kıdem tazminatı, net", c.kidem ? tl(c.kidem) : "doğmuyor"],
       ["İhbar tazminatı, net", c.ihbar ? tl(c.ihbar) : "doğmuyor"],
-      ["İzin ücreti ve son ay ücreti", tl(c.izin + c.sonAy)],
+      ["İzin ücreti ve son ay ücreti (tahmini)", tl(c.izin + c.sonAy)],
       ["İşsizlik ödeneği", o.ay ? tl(o.aylik) + " × " + o.ay + " ay" : "bağlanmıyor"]
     ];
     if (c.kararCikisi) satir.push(["Karar: peşinat ve masraf", "−" + tl(c.kararCikisi)]);
@@ -224,10 +224,12 @@
       var s = D.hesapla(g);
       $("d-hata").textContent = "";
       $("dy-sonuc").classList.remove("dy-bayat");
+      $("dy-sonuc").hidden = false;
       cevap(s); kalemler(s); grafik(s); duyarlilik(g); karar(g); aylar(s);
       sonGirdi = g;
     } catch (e) {
       $("d-hata").textContent = e.message.replace(/^Dayanma: /, "");
+      if (e.message.indexOf("İzin neti için") !== -1) $("dy-sonuc").hidden = true;
       $("dy-sonuc").classList.add("dy-bayat");
     }
   }

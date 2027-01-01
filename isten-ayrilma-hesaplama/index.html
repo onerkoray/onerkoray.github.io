@@ -148,7 +148,7 @@
             "@type": "HowToStep",
             "position": 4,
             "name": "İhbar ve izin alacaklarını ekleyin",
-            "text": "İhbar tazminatı kıdeme göre 2 ila 8 haftalık ücrettir. Kullanılmayan yıllık izin ücreti çıplak ücret üzerinden hesaplanır. Her ikisinden de gelir vergisi ve damga vergisi kesilir."
+            "text": "İhbar tazminatı kıdeme göre 2 ila 8 haftalık ücrettir. Kullanılmayan yıllık izin ücreti çıplak ücret üzerinden hesaplanır. Her ikisinden de gelir ve damga vergisi kesilir; kullanılmayan izin ücreti ayrıca fesih ayının prime esas kazancına girer."
           },
           {
             "@type": "HowToStep",
@@ -214,7 +214,7 @@
             "name": "Kullanılmayan yıllık izin ücretinden SGK primi kesilir mi?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Hayır. İş sözleşmesinin sona ermesi üzerine ödenen kullanılmayan yıllık izin ücreti prime esas kazanca dahil edilmez; SGK primi kesilmez. Ancak ücret sayıldığı için gelir vergisi ve damga vergisi kesintisi yapılır."
+              "text": "Evet. Kullanılmayan izin ücreti fesih ayının prime esas kazancına dahil edilir. SGK ve işsizlik sigortası işçi primleri, o aya ait prim tavanının boş kalan kısmıyla sınırlıdır. Gelir vergisi matrahından işçi primleri düşülür; damga vergisi de uygulanır."
             }
           },
           {
@@ -337,7 +337,8 @@
             </p>
             <p class="field">
               <label for="in-izin">Kullanılmayan yıllık izin (gün)</label>
-              <input type="text" id="in-izin" inputmode="numeric" value="14">
+              <input type="text" id="in-izin" inputmode="numeric" value="14" aria-describedby="in-izin-not">
+              <span class="field-note" id="in-izin-not">Net izin ücreti tahminidir: normal 4/a çalışma, tarihlerden prim günü ve başka prime tabi ödeme olmadığı varsayılır. Askıdaki çalışma için gerçek bordronuz gerekir.</span>
             </p>
           </fieldset>
 
@@ -398,7 +399,7 @@
             <tbody>
               <tr><th scope="row">Kıdem tazminatı</th><td>Giydirilmiş brüt (tavanla sınırlı)</td><td>Yok (istisna)</td><td>Var</td><td>Yok</td></tr>
               <tr><th scope="row">İhbar tazminatı</th><td>Giydirilmiş brüt</td><td>Var</td><td>Var</td><td>Yok</td></tr>
-              <tr><th scope="row">Yıllık izin ücreti</th><td>Çıplak brüt</td><td>Var</td><td>Var</td><td>Yok</td></tr>
+              <tr><th scope="row">Yıllık izin ücreti</th><td>Çıplak brüt</td><td>Var</td><td>Var</td><td>Var (prim tavanına kadar)</td></tr>
               <tr><th scope="row">Son ay ücreti</th><td>Çıplak brüt</td><td>Var</td><td>Var</td><td>Var</td></tr>
               <tr><th scope="row">İşsizlik ödeneği</th><td>Son 4 ay PEK ortalaması</td><td>Yok</td><td>Var</td><td>Yok</td></tr>
             </tbody>
@@ -493,6 +494,7 @@
           </p>
           <ul>
             <li>4857 sayılı <strong>İş Kanunu</strong> m.17 (ihbar), m.18 (geçerli neden), m.24 ve m.25 (haklı nedenle fesih), m.59 (yıllık izin ücreti) — <a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4857.pdf" rel="noopener">Mevzuat Bilgi Sistemi</a></li>
+            <li>5510 sayılı Kanun m.80 ve 82 — kullanılmayan izin ücretinin fesih ayındaki prime esas kazanca dahil edilmesi ve prim tavanı: <a href="https://www.sgk.gov.tr/Content/Post/2e0c9e1a-2cfe-4456-af10-49d3de0c58ba/Prime-Esas-Kazanc-Miktarlari-2026-01-14-10-35-39" rel="noopener">SGK prime esas kazanç açıklaması</a> ve <a href="https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatNo=13973&amp;MevzuatTertip=5&amp;MevzuatTur=7" rel="noopener">Sosyal Sigorta İşlemleri Yönetmeliği m.97/10</a> (1 Ocak 2027 kontrolü).</li>
             <li>1475 sayılı <strong>eski İş Kanunu</strong> m.14 — kıdem tazminatı ve kıdem tavanı — <a href="https://www.mevzuat.gov.tr/MevzuatMetin/1.5.1475.pdf" rel="noopener">Mevzuat Bilgi Sistemi</a></li>
             <li>4447 sayılı <strong>İşsizlik Sigortası Kanunu</strong> m.48-51 — ödenek oranı, tavanı, süresi ve başvuru süresi — <a href="https://www.iskur.gov.tr/" rel="noopener">İŞKUR</a></li>
             <li>488 sayılı <strong>Damga Vergisi Kanunu</strong> ekli (1) sayılı tablo — <a href="https://www.gib.gov.tr/" rel="noopener">Gelir İdaresi Başkanlığı</a></li>
@@ -513,6 +515,7 @@
           <li>Bu araç <strong>bilgilendirme amaçlıdır</strong>, hukuki görüş değildir. Uyuşmazlık hâlinde bir iş hukuku avukatına ve mali müşavirinize danışın.</li>
           <li><strong>Kapsam dışı:</strong> fazla mesai ve UBGT alacakları, kötüniyet tazminatı, işe iade davası sonuçları, sendikal tazminat, ikale sözleşmesinde kararlaştırılan ek ödemeler, iş kazası ve meslek hastalığı tazminatları.</li>
           <li>İhbar tazminatı ve izin ücretinin gelir vergisi, çıkış ayındaki <strong>kümülatif matraha karşılık gelen marjinal dilim</strong> ile hesaplanır. Gerçek bordroda tutar dilim sınırını aşarsa kesinti kısmen üst dilimden yapılabilir.</li>
+          <li>İzin primi, fesih ayının diğer prime tabi kazançlarından sonra kalan gün oranlı tavan üzerinden tahmin edilir. Ek menfaatlerin hangilerinin prime tabi olduğunu araç bilmez; normal 4/a çalışma ve yalnız çıplak ücretin PEK olduğu varsayılır. Gerçek prim günü, askıda çalışma, ek prime tabi ödemeler ve kullanılmamış ücret istisnası için bordro gerekir.</li>
           <li>Kıdem tavanı verisi <strong>2020–2026</strong> fesihleri için tanımlıdır; tutarlar Hazine ve Maliye Bakanlığı’nın altı aylık Mali ve Sosyal Haklar Genelgelerinden gelir. Daha eski bir çıkış tarihi girilirse araç tutar üretmez, gerekçesini söyler.</li>
           <li>İşsizlik ödeneğinin kesin tutarı ve süresi <strong>İŞKUR</strong> tarafından belirlenir; ödeme tarihleri yaklaşıktır.</li>
         </ul>
@@ -529,7 +532,7 @@
           <details><summary>İşsizlik maaşı ne zaman yatmaya başlar?</summary><p>Fesihten itibaren 30 gün içinde İŞKUR'a başvurmanız gerekir. Başvuru izleyen ayın sonuna kadar sonuçlandırılır ve ödemeler her ayın 5'inde yapılır; uygulamada ilk ödeme genellikle başvuru ayını izleyen ayın 5'inde yatar.</p></details>
           <details><summary>Giydirilmiş brüt ücret nedir?</summary><p>Çıplak brüt ücrete; yol, yemek, yakacak, ikramiye ve düzenli primler gibi süreklilik arz eden ek menfaatlerin aylığa düşen tutarının eklenmesiyle bulunan ücrettir. Kıdem ve ihbar bu ücret üzerinden, yıllık izin ücreti ise çıplak ücret üzerinden hesaplanır.</p></details>
           <details><summary>İhbar süresi çalışırsam ihbar tazminatı alır mıyım?</summary><p>Hayır. İhbar tazminatı, ihbar süresine uyulmadan yapılan fesihlerde bu sürenin ücretinin peşin ödenmesidir. Süreyi çalışarak geçirdiyseniz süre fiilen kullanılmış olur.</p></details>
-          <details><summary>Yıllık izin ücretinden SGK primi kesilir mi?</summary><p>Hayır. Sözleşmenin sona ermesi üzerine ödenen kullanılmayan yıllık izin ücreti prime esas kazanca dahil edilmez. Ancak gelir vergisi ve damga vergisi kesilir.</p></details>
+          <details><summary>Yıllık izin ücretinden SGK primi kesilir mi?</summary><p>Evet. Kullanılmayan izin ücreti fesih ayının prime esas kazancına dahil edilir. SGK ve işsizlik sigortası işçi primleri, o aya ait prim tavanının boş kalan kısmıyla sınırlıdır. Gelir vergisi matrahından işçi primleri düşülür; damga vergisi de uygulanır.</p></details>
           <details><summary>Emekli olursam işsizlik maaşı alabilir miyim?</summary><p>Hayır. İşsizlik ödeneği yalnızca kendi istek ve kusuru dışında işsiz kalanlara bağlanır. Emeklilik, askerlik ve evlilik nedeniyle ayrılmada kıdem doğar ama ödenek bağlanmaz.</p></details>
         </div>
       </div>

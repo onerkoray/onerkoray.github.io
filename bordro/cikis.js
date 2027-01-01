@@ -310,14 +310,56 @@
     }
 
     /* --- kullanılmayan yıllık izin ücreti ---
-       Ücret sayılır: gelir ve damga vergisine tabidir, SGK primi kesilmez. */
+       4857 m.59, 5510 m.80/82: fesih ayının PEK'ine dahil ücret.
+       Tavanın diğer kazançlardan arta kalan kısmı prime tabidir. Gerçek
+       prim günü ve izin dışı PEK birlikte verilirse onları kullan; aksi
+       halde normal kesintisiz 4/a çalışması ve yalnız çıplak ücretin PEK'e
+       girdiği açık bir tahmin kur. Giydirme eklerinin PEK niteliği bilinmez.
+       Askıda/çalışmasız son ayda son bildirilen ay gerekir; uydurma.
+       GV mevcut marjinal dilim tahminidir; istisnaların kullanıldığı varsayılır. */
     var izinGun = Number(g.kullanilmayanIzinGunu) || 0;
-    var izin = { gun: izinGun, brut: 0, gelirVergisi: 0, damga: 0, net: 0 };
+    var izin = { gun: izinGun, brut: 0, primEsas: 0, sgk: 0, issizlik: 0,
+      gelirVergisi: 0, damga: 0, net: 0, tahmini: false, gerekce: "" };
     if (izinGun > 0) {
       izin.brut = (ciplak / 30) * izinGun;
-      izin.gelirVergisi = izin.brut * oran;
-      izin.damga = izin.brut * oranlar.damga;
-      izin.net = izin.brut - izin.gelirVergisi - izin.damga;
+      var ay = cikisD.getMonth() + 1;
+      var dIzin = B.donem(P, ay), oIzin = B.oranlarAy(P, ay);
+      var bilinen = g.izinPrimGunu != null || g.izinHaricPek != null;
+      var primGun, digerPek;
+      if (bilinen) {
+        primGun = g.izinPrimGunu;
+        digerPek = g.izinHaricPek;
+      } else {
+        var girisD = tarih(g.iseGiris);
+        var ilk = girisD.getFullYear() === yil && girisD.getMonth() === cikisD.getMonth() ? girisD.getDate() : 1;
+        var son = cikisD.getDate();
+        var aySonu = new Date(yil, ay, 0).getDate();
+        primGun = g.sonAyCalisilanGun === undefined
+          ? (ilk === 1 && son === aySonu ? 30 : Math.min(30, son - ilk + 1))
+          : Number(g.sonAyCalisilanGun);
+        digerPek = ciplak >= dIzin.asgariBrut ? ciplak * primGun / 30 : null;
+      }
+      if (!Number.isInteger(primGun) || primGun < 1 || primGun > 30 ||
+          !Number.isFinite(digerPek) || digerPek < 0 || !Number.isFinite(dIzin.sgkTavan)) {
+        izin.primEsas = izin.sgk = izin.issizlik = izin.gelirVergisi = izin.damga = izin.net = null;
+        izin.gerekce = "İzin ücretinin neti için prim günü ve izin dışı prime esas kazanç gerekir. Çalışmasız/askıdaki ayda son bildirilen ayın bordrosu esas alınır. Çıkış toplamı hesaplanamadı.";
+        uyarilar.push(izin.gerekce);
+      } else {
+        izin.tahmini = true;
+        izin.primGun = primGun;
+        izin.izinHaricPek = digerPek;
+        izin.primTavan = dIzin.sgkTavan * primGun / 30;
+        izin.primEsas = Math.min(izin.brut, Math.max(0, izin.primTavan - digerPek));
+        izin.sgk = izin.primEsas * oIzin.sgkIsci;
+        izin.issizlik = izin.primEsas * oIzin.issizlikIsci;
+        izin.gelirVergisi = (izin.brut - izin.sgk - izin.issizlik) * oran;
+        izin.damga = izin.brut * oranlar.damga;
+        izin.net = izin.brut - izin.sgk - izin.issizlik - izin.gelirVergisi - izin.damga;
+        izin.gerekce = (bilinen ? "Girilen prim günü ve izin dışı PEK kullanıldı. " :
+          "İzin primi tahmini: normal kesintisiz 4/a çalışması, tarihlerden prim günü ve yalnız çıplak ücretin PEK'e girdiği varsayıldı. ") +
+          "Gerçek prim günü, ek prime tabi kazanç ve ücret istisnası kalan tutarı sonucu değiştirebilir; GV tek marjinal dilim tahminidir. Askıdaki çalışma bu tahmine dahil değildir.";
+        uyarilar.push(izin.gerekce);
+      }
     }
 
     /* --- son ay ücreti (çalışılan gün kadar) --- */
@@ -362,11 +404,12 @@
     }
 
     /* --- takvim --- */
-    var cikisOdemesi = kidem.net + ihbar.net + izin.net + sonAy.net;
+    var cikisOdemesi = izin.net === null ? null : kidem.net + ihbar.net + izin.net + sonAy.net;
     var takvim = [{
       tarih: isoTarih(cikisD),
       olay: "İş sözleşmesi sona erer",
-      detay: "Kıdem, ihbar, izin ücreti ve son ay ücreti bu tarihte muaccel olur.",
+      detay: "Kıdem, ihbar, izin ücreti ve son ay ücreti bu tarihte muaccel olur." +
+        (izin.net === null ? " İzin neti eksik olduğundan toplam hesaplanamadı." : izin.tahmini ? " Tutar tahminidir." : ""),
       tutar: cikisOdemesi
     }];
 
@@ -425,7 +468,7 @@
       toplam: {
         cikisOdemesi: cikisOdemesi,
         issizlikToplam: issizlik.toplam,
-        genelToplam: cikisOdemesi + issizlik.toplam
+        genelToplam: cikisOdemesi === null ? null : cikisOdemesi + issizlik.toplam
       }
     };
   }
