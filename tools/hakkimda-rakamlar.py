@@ -125,7 +125,9 @@ def dil_dagilimi():
             continue
         for ad, uzantilar in DILLER:
             if yol.endswith(uzantilar):
-                bayt[ad] += os.path.getsize(tam)
+                # Windows ve Linux aynı kaynak için aynı bayt sayısını kullanır.
+                with open(tam, "rb") as kaynak:
+                    bayt[ad] += len(kaynak.read().replace(b"\r\n", b"\n"))
     toplam = sum(bayt.values()) or 1
     ham = [(ad, 100.0 * bayt[ad] / toplam) for ad, _ in DILLER]
     yuzde = dict((ad, int(x)) for ad, x in ham)
