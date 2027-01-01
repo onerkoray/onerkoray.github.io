@@ -188,11 +188,11 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Bordro motorundaki son doğrulanmış yıl
 
-Bordro yılı: 2026. Her satır ilgili ayda yürürlüğe giren dönemi gösterir.
+Bordro yılı: 2027. Her satır ilgili ayda yürürlüğe giren dönemi gösterir.
 
 | Dönem başlangıcı | Aylık brüt asgari ücret | Aylık net asgari ücret | Aylık SGK tavanı |
 | --- | ---: | ---: | ---: |
-| Ocak | ₺33.030,00 | ₺28.075,50 | ₺297.270,00 |
+| Ocak | ₺42.966,00 | ₺36.521,10 | ₺386.694,00 |
 
 - [Bordro motoru ve resmi dayanaklar](https://korayoner.dev/bordro/)
 - [Vergi dilimleri](https://korayoner.dev/bordro/#bm-parametreler)

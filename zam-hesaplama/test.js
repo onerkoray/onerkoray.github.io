@@ -112,7 +112,7 @@ baslik("Primin ayı gelir vergisini değiştirmiyor — mitin sınavı");
 
   /* Farklı maaş ve prim seviyelerinde de aynı olmalı. */
   var bozuk = 0;
-  [[50000, 50000], [150000, 300000], [40000, 20000]].forEach(function (c) {
+  [[50000, 50000], [150000, 300000], [45000, 20000]].forEach(function (c) {
     var q = Z.prim({ brut: c[0], primBrut: c[1], yil: YIL });
     if (q.ayFarkEdiyorMu) bozuk++;
   });

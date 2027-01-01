@@ -77,7 +77,8 @@ function satirlar() { return els["ornek-kalemler"].children.length; }
 
 // ---- varsayılan ------------------------------------------------------------
 assert.strictEqual(els["bordro-ornek"].hidden, false);
-assert.strictEqual(els["ornek-net"].textContent, nf.format(58080.27));
+// Varsayılan örnek son yılın ocak bordrosu (2026: 58.080,27; 2027: 59.422,53).
+assert.strictEqual(els["ornek-net"].textContent, nf.format(59422.53));
 assert.strictEqual(satirlar(), 17, "3 grup başlığı + 14 kalem");
 assert.strictEqual(els["ornek-aylar"].children.length, 12, "on iki ay");
 

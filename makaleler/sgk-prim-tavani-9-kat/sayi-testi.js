@@ -53,7 +53,12 @@ var B = require(path.join(KOK, "bordro", "motor.js"));
 var T = require(path.join(__dirname, "tavan.js"));
 var HTML = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 
-var YIL = B.sonYil();
+/* Yazının konusu katsayının 7,5'ten 9'a çıktığı yıl (2026). Son yılı
+   almak 2027 girilince etkiyi sıfırlıyordu (iki yıl da 9 kat); bu yüzden
+   katsayının en son değiştiği yıl seçilir. */
+var YIL = B.yillar().filter(function (y) {
+  try { return B.parametre(y).tavanKatsayisi !== B.parametre(y - 1).tavanKatsayisi; } catch (e) { return false; }
+}).sort(function (a, b) { return b - a; })[0];
 
 var gecen = 0, kalan = 0;
 function gecer(ad, kosul, detay) {
@@ -292,11 +297,12 @@ tamKez("kalkan formülü bir kez", "net kayıp = ek prim × (1 − marjinal verg
   gecer("değişim tablosu okunabildi", s && s.length === B.yillar().length,
     s ? "satır: " + s.length : "tablo yok");
   if (!s) return;
-  var sonSatir = s[s.length - 1];
-  gecer("son satır son yıl", sonSatir[0] === String(YIL), sonSatir[0]);
-  gecer("son satırda tavan doğru", sonSatir[3] === tam(t.tavan) + " TL", sonSatir[3]);
-  gecer("son satır katsayı değişimini işaretliyor",
-    sonSatir[4].indexOf("katsayı değişti") >= 0, sonSatir[4]);
+  gecer("son satır son yıl", s[s.length - 1][0] === String(B.sonYil()), s[s.length - 1][0]);
+  /* Yazının yılı (katsayının değiştiği yıl) satırı işaretli ve tavanı doğru. */
+  var sonSatir = s.filter(function (r) { return r[0] === String(YIL); })[0] || [];
+  gecer("yazının yılında tavan doğru", sonSatir[3] === tam(t.tavan) + " TL", sonSatir[3]);
+  gecer("yazının yılı katsayı değişimini işaretliyor",
+    (sonSatir[4] || "").indexOf("katsayı değişti") >= 0, sonSatir[4]);
   /* KONTROL: yalnızca son satır işaretli olmalı — hepsi işaretliyse
      "değişti" bilgisi hiçbir şey söylemiyor demektir. */
   var isaretli = s.filter(function (r) {

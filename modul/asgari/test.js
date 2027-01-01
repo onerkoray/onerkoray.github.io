@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /*
  * Asgari ücret zammı senaryosu — sayfadaki kural ve SSS örnekleri.
- * Senaryo girdileri sabit; baz yıl 2026'ya çivili (2027 parametreleri
- * girildiğinde bu test kırılır ve sayfanın 2028'e çevrilmesi gerekir).
+ * Senaryo girdileri sabit; baz yıl 2027'ye çivili (2028 parametreleri
+ * girildiğinde bu test kırılır ve sayfanın 2029'a çevrilmesi gerekir).
  *
  * Kullanım: node asgari-ucret-zam-senaryosu/test.js
  */
@@ -13,7 +13,7 @@ var S = require("../../tools/makale-sayi.js");
 var A = require(path.join(S.KOK, "bordro", "asgari-senaryo.js"));
 var t = S.yazi(__dirname);
 
-t.dogru("baz yıl 2026", A.bazYil() === 2026, String(A.bazYil()));
+t.dogru("baz yıl 2027", A.bazYil() === 2027, String(A.bazYil()));
 var r = A.hesapla({ asgariArtis: 0.25, tarifeArtis: 0.15, brut: 60000 });
 var E = A.hesapla({ asgariArtis: 0, tarifeArtis: 0 });
 t.gecsin("brüt asgari", S.tam(E.asgari.eski.brut) + " TL'den " + S.tl(r.asgari.yeni.brut) + " TL'ye");
@@ -30,6 +30,6 @@ t.gecsin("kayma kuralı", "kayıp = " + S.tam(D[1][0]) + " TL × (asgari ücret 
   Math.round(D[2][1] * 100) + " − %" + Math.round(D[1][1] * 100) + ")");
 t.dogru("kural örnekle tutarlı", Math.abs(r.ucret.endeksFarki - D[1][0] * 0.10 * (D[2][1] - D[1][1])) < 0.01);
 t.gecsin("tavan katsayısı", "brüt asgari ücretin\n          9 katı".replace(/\s+/g, " "));
-t.dogru("tavan katsayısı parametreden", require(path.join(S.KOK, "bordro", "motor.js")).parametre(2026).tavanKatsayisi === 9);
+t.dogru("tavan katsayısı parametreden", require(path.join(S.KOK, "bordro", "motor.js")).parametre(2027).tavanKatsayisi === 9);
 t.gecsin("net oranı", "net, brütün %85'idir");
 t.bitir();

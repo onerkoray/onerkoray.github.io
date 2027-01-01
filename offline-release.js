@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "a0fd5ec0f735d11e",
+  "version": "c25424db2cff0c50",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -39,7 +39,7 @@ self.offlineRelease = {
     "/images/koray-oner-portre.jpg",
     "/script.js?v=7899f926",
     "/live.js?v=5740cf9e",
-    "/bordro/parametreler.js?v=c65ed265",
+    "/bordro/parametreler.js?v=79657b7c",
     "/bordro/motor.js?v=2de19617",
     "/offline.js?v=f19a7333",
     "/home.js?v=e2dacfaa",

@@ -50,8 +50,11 @@
   }
 
   /* Varsayımsal parametre. parca: hangi kalemler yeni yıla taşınsın. */
-  function parametre(asgariArtis, tarifeArtis, parca) {
-    var P = B.parametre(bazYil()), d = sonDonem(P);
+  /* baz: isteğe bağlı baz yıl. Verilmezse son yıl. Belli bir yılı anlatan
+     yazılar (ör. 2026'da yazılmış 2027 senaryosu) yılı sabitler; araç ise
+     her zaman son yıldan bir sonrakine bakar. */
+  function parametre(asgariArtis, tarifeArtis, parca, baz) {
+    var P = B.parametre(baz || bazYil()), d = sonDonem(P);
     parca = parca || { tarife: true, asgari: true, tavan: true };
     var Q = kopya(P);
     Q.yil = P.yil + 1;
@@ -98,12 +101,16 @@
       o.ucretArtis = g.ucretArtis == null || g.ucretArtis === "" ? o.asgariArtis : Number(g.ucretArtis);
       if (!(o.ucretArtis >= -0.5 && o.ucretArtis <= 3)) throw new Error("Ücret artışı %-50 ile %300 arasında olmalı.");
     }
+    if (g.baz != null) {
+      o.baz = Number(g.baz);
+      if (!B.parametreler[o.baz]) throw new Error(o.baz + " için bordro parametresi yok.");
+    }
     return o;
   }
 
   function hesapla(girdi) {
     var g = dogrula(girdi);
-    var P = B.parametre(bazYil()), Q = parametre(g.asgariArtis, g.tarifeArtis);
+    var P = B.parametre(g.baz || bazYil()), Q = parametre(g.asgariArtis, g.tarifeArtis, null, g.baz);
     var dE = sonDonem(P), dY = Q.donemler[0], o = P.oranlar;
     var isveren = function (brut) { return brut * (1 + o.sgkIsveren + o.issizlikIsveren); };
     var r = {
@@ -121,8 +128,8 @@
     var adimlar = [
       { kod: "baz", ad: P.yil + " ücreti, " + P.yil + " kuralları", s: yil12(g.brut, P) },
       { kod: "ucret", ad: "Zamlı ücret", s: yil12(yeniBrut, P) },
-      { kod: "tarife", ad: "Dilim sınırları", s: yil12(yeniBrut, parametre(g.asgariArtis, g.tarifeArtis, { tarife: true })) },
-      { kod: "asgari", ad: "Asgari ücret istisnası ve tabanı", s: yil12(yeniBrut, parametre(g.asgariArtis, g.tarifeArtis, { tarife: true, asgari: true })) },
+      { kod: "tarife", ad: "Dilim sınırları", s: yil12(yeniBrut, parametre(g.asgariArtis, g.tarifeArtis, { tarife: true }, g.baz)) },
+      { kod: "asgari", ad: "Asgari ücret istisnası ve tabanı", s: yil12(yeniBrut, parametre(g.asgariArtis, g.tarifeArtis, { tarife: true, asgari: true }, g.baz)) },
       { kod: "tavan", ad: "SGK tavanı", s: yil12(yeniBrut, Q) }
     ];
     var etkiler = [];
@@ -131,7 +138,7 @@
     }
     var eski = adimlar[0].s, yeni = adimlar[4].s;
     /* Karşı-olgu: dilimler asgari ücretle aynı oranda artsaydı. */
-    var esit = yil12(yeniBrut, parametre(g.asgariArtis, g.asgariArtis));
+    var esit = yil12(yeniBrut, parametre(g.asgariArtis, g.asgariArtis, null, g.baz));
     r.ucret = {
       eskiBrut: g.brut, yeniBrut: yeniBrut, eski: eski, yeni: yeni, etkiler: etkiler,
       netDegisim: yeni.toplam.net - eski.toplam.net,
@@ -147,7 +154,7 @@
   /* Yıllık netin alım gücünü koruyan brüt zam: hedef yıl neti, baz yıl neti × (1 + enflasyon)
      olacak oran. Net brütle birlikte arttığı için ikiye bölmeyle çözülür. */
   function koruyanZam(girdi, enflasyon) {
-    var g = dogrula(girdi), P = B.parametre(bazYil()), Q = parametre(g.asgariArtis, g.tarifeArtis);
+    var g = dogrula(girdi), P = B.parametre(g.baz || bazYil()), Q = parametre(g.asgariArtis, g.tarifeArtis, null, g.baz);
     var hedef = yil12(g.brut, P).toplam.net * (1 + enflasyon), alt = 0, ust = 5;
     if (yil12(g.brut, Q).toplam.net >= hedef) return { zam: 0, hedefNet: hedef };
     for (var i = 0; i < 60; i++) {

@@ -270,9 +270,13 @@
     };
     if (g.yillikGider > g.yillikMaliyet) g.yillikGider = g.yillikMaliyet;
 
+    /* Varsayılan ortak ücreti brüt asgari ücrettir; ancak şirketin o yılki
+       hasılatından giderler düşüldükten sonra kalanı aşamaz. 2027'de yıllık
+       asgari ücret (515.592 TL) küçük maliyet girdilerini aştığında ücret
+       hasılattan büyük çıkıyor, ortağın eline maliyetten fazla kalıyordu. */
     var ucret = (typeof girdi.ortakUcretBrut === "number" && girdi.ortakUcretBrut > 0)
       ? girdi.ortakUcretBrut
-      : P.donemler[0].asgariBrut;
+      : Math.min(P.donemler[0].asgariBrut, Math.max(0, (g.yillikMaliyet - g.yillikGider) / 12));
 
     var senaryolar = [
       calisan(P, g),

@@ -40,8 +40,14 @@
   var AYLAR = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
                "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 
+  /* Gelir yılı. Beyanname Mart sonuna kadar bir önceki yılın geliri için
+     verilir; Ocak–Mart arasında araç önceki yılın tarifesiyle hesaplar.
+     (Ocak 2027'de 2027 parametreleri girilince araç sessizce 2027'ye
+     geçiyor, Mart 2027'de 2026 geliri için beyan veren okura yanlış
+     tarife ve istisna gösteriyordu.) */
   function aktifYil() {
-    var y = new Date().getFullYear();
+    var d = new Date(), y = d.getFullYear();
+    if (d.getMonth() < 3 && B.parametreler[y - 1]) return y - 1;
     return B.parametreler[y] ? y : B.sonYil();
   }
 

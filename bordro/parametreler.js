@@ -1,5 +1,5 @@
 /*!
- * Türkiye Bordro Parametreleri — 2020-2026
+ * Türkiye Bordro Parametreleri — 2020-2027
  * Kaynak: GVK m.103 / m.23/18 (2022+), m.32 (2020–2021 AGİ, mülga), 5510 sayılı Kanun m.82, 488 sayılı DVK,
  *         Asgari Ücret Tespit Komisyonu kararları (Resmî Gazete).
  *
@@ -108,6 +108,118 @@
   };
 
   return {
+    2027: {
+      yil: 2027,
+      guncelleme: "2027-01-01",
+      istisnaRejimi: "asgari-ucret",   // ücretin asgari ücrete isabet eden kısmı istisna
+      damgaIstisnasi: true,
+      // 7566 s.K. ile 7,5'ten 9'a cikarildi (1 Ocak 2026'dan gecerli).
+      // Motor bu alani OKUMUYOR; sgkTavan ile iliskisini bordro/test.js
+      // bagliyor (tavan = asgariBrut x tavanKatsayisi).
+      tavanKatsayisi: 9,
+      // 7566 s.K.: MYÖ işveren hissesi %11 → %12; m.81/ı imalat dışı 2 puan.
+      // İmalat 5 puan 31.12.2027'ye uzatıldı: 5510 geçici m.108, 12145 sayılı
+      // CB Kararı (RG 24.12.2026, 33470).
+      oranlar: oranlarIle({ sgkIsveren: 0.2175, sgkIsverenIndirim: 0.02, kisaVadeli: 0.0225 }),
+      // 337 Seri No'lu GVGT, RG 31.12.2026 (33477, 5. mük.); YDO %27,83.
+      dilimler: [[240000, 0.15], [500000, 0.20], [1900000, 0.27], [6700000, 0.35], [null, 0.40]],
+      /* GVK m.31 engellilik indirimi: aylık, derece sırasıyla (%80, %60, %40
+         çalışma gücü kaybı). Ücret matrahından tarifeden ÖNCE düşülür (318
+         Seri No'lu GVGT m.6/1). Kaynak: GİB "Engellilik İndirimi Tutarları"
+         tablosu. 2020 tabloda yok; motor o yıl için seçeneği reddeder. */
+      // 337 Seri No'lu GVGT, RG 31.12.2026.
+      engellilik: [15000, 8900, 3800],
+      // Ücret dışı gelirler (serbest meslek, ticari, kira) için ayrı tarife:
+      // üçüncü dilimin üst sınırı ücret tarifesinden farklıdır (1.270.000 / 1.900.000).
+      dilimlerUcretDisi: [[240000, 0.15], [500000, 0.20], [1270000, 0.27], [6700000, 0.35], [null, 0.40]],
+      /* Gayrimenkul sermaye iradi (kira geliri) beyan parametreleri.
+         Dayanak: GVK m.21 (mesken istisnasi), m.74 (giderler), m.86 (beyan
+         sinirlari), m.94 (tevkifat). Tutarlar her yil yeniden degerleme ile
+         guncelleniyor; yeni yil eklerken burayi da tazele. */
+      /* Istisna ust siniri BURADA TANIMLANMAZ. GVK m.21 onu "103 uncu
+         maddede yazili tarifenin ucuncu diliminde UCRET GELIRLERI icin yer
+         alan tutar" olarak tanimlar, yani dilimler[2][0]. Elle yazildiginda
+         bayatladi: 2023'un 1.900.000'i 2026'da da duruyordu ve toplam geliri
+         1.500.000-1.900.000 arasinda olan herkese istisna hakki gosteriyordu.
+         Beyan haddinde de ayni yol izleniyor (asagida, dilimler[1][0]). */
+      gmsi: {
+        meskenIstisnasi: 74000,      // GVK m.21 — konut kira geliri istisnasi (337 GVGT)
+        goturuGiderOrani: 0.15,      // istisna dusuldukten SONRA kalan tutarin %15'i
+        isyeriStopaji: 0.20,         // GVK m.94 — isyeri kira odemelerinde tevkifat
+        tevkifatsizHad: 28000,       // GVK m.86/1-d — tevkifata/istisnaya tabi olmayan MSI-GMSI haddi
+        kredFaiziIndirimi: false     // 7566 s.K.: konut kredisi faizi indirimi kaldirildi
+      },
+      /* Asgari Ücret Tespit Komisyonu 2026/1 sayılı kararı (RG 25.12.2026,
+         33471): günlük brüt 1.432,20 TL, 1.1.2027–31.12.2027. Aylık brüt
+         30 × 1.432,20; net = brüt − %14 SGK − %1 işsizlik (GV ve DV istisna). */
+      donemler: [
+        { ay: 1, asgariBrut: 42966.00, asgariNet: 36521.10, sgkTavan: 386694.00 }
+      ],
+      issizlik: Object.assign({}, ISSIZLIK_VARSAYILAN, { devletPayi: 0.005 }),
+      fazlaMesai: FAZLA_MESAI_VARSAYILAN,
+      /* kidemTavanlari YOK: Ocak 2027 tavanı memur katsayı genelgesiyle
+         belirlenir ve 1 Ocak 2027 itibarıyla yayımlanmadı. Motor bu yıl için
+         tavanı "doğrulanmış veri yok" diye boş döndürür (bordro/cikis.js). */
+      /* Şirketleşme ve bağımsız çalışma parametreleri.
+         Beyan haddi ayrıca tanımlanmaz: GVK m.86 uyarınca tarifenin ikinci
+         diliminin üst sınırıdır, yani dilimler[1][0]. */
+      /* Yillik beyanname indirimleri (GVK m.89) ve beyan esiklerinin
+         hangi dilimden turedigi.
+
+         BURADA TUTAR YOK, ORAN VAR. m.89 indirimleri "beyan edilen
+         gelirin yuzde su kadari" diye tanimli; yeniden degerlemeyle
+         bayatlayacak bir rakam icermiyorlar. Tek istisna sahis sigortasi
+         primindeki asgari ucret tavani -- o da donemler[].asgariBrut'tan
+         TURETILIYOR, buraya yazilmiyor. */
+      beyan: {
+        egitimSaglikOrani: 0.10,     // m.89/2 — beyan edilen gelirin %10'u
+        bagisOrani: 0.05,            // m.89/4 — beyan edilen gelirin %5'i
+        sahisSigortaOrani: 0.15,     // m.89/1 — beyan edilen gelirin %15'i
+                                     // ve yillik asgari ucreti asamaz
+        sponsorlukAmator: 1.00,      // m.89/8 — amator spor dallarinda tamami
+        sponsorlukProfesyonel: 0.50, // m.89/8 — profesyonel dallarda yarisi
+        /* Esikler DILIM SIRASI olarak duruyor, tutar olarak degil:
+           kanun onlari "tarifenin ikinci/dorduncu gelir diliminde yer
+           alan tutar" diye tanimliyor. */
+        sonrakiIsverenDilimi: 1,     // m.86/1-b parantezi
+        ucretToplamiDilimi: 3,       // m.86/1-b, 7194 s.K. ile eklenen sinir
+        tevkifatliDilimi: 1,         // m.86/1-c — MSI, GMSI, cok isverenli ucret
+        taksitAylari: [3, 7],        // Mart ve Temmuz
+        dayanak: "GVK m.85, m.86, m.89, m.92, m.117"
+      },
+
+      sirket: {
+        kurumlarVergisi: 0.25,          // KVK m.32 genel oran
+        karPayiStopaji: 0.15,           // GVK 94/6-b, 9286 sayılı CB Kararı (Ara. 2024)
+        karPayiIstisnaOrani: 0.50,      // GVK m.22 — kâr payının yarısı istisna
+        hizmetIhracatiIndirimi: 0.80,   // GVK m.89/13 — yurt dışına verilen hizmetlerde
+        serbestMeslekStopaji: 0.20,     // GVK m.94/2 — kurum/işletmelere kesilen makbuzda
+        /* 4/b: %21 MYÖ (7566 s.K.) + %12,5 GSS + %2,25 kısa vadeli = %35,75.
+           2027 en düşük prim 42.966 × %35,75 = 15.360,35 TL. */
+        bagkurOrani: 0.3575,
+        bagkurIndirimliOran: 0.3075,    // borcu olmayan düzenli ödeyende 5 puanlık indirim
+        dayanak: "KVK m.32, GVK m.22, m.86, m.89/13, m.94; 5510 m.80-81"
+      },
+      /* Bağımsız ve isteğe bağlı sigortalılık, GSS ve borçlanma (2027).
+         Oranlar kanundan (7566 s.K.), 2026'dan değişmedi; SGK'nın 2027
+         genelgesi 1 Ocak 2027 itibarıyla yayımlanmadı.
+         Tutarlar yazılmaz; alt/üst sınır dönem asgari ücretinden ve
+         tavandan türer. 4/b oranı sirket.bagkurOrani'dadır.
+           isteğe bağlı  %33 = MYÖ %21 + GSS %12 (7566 s.K. ile %32'den)
+           GSS (60/g)    %6  (1 Ocak 2026'dan; önce %3) — asgari ücret üzerinden
+           borçlanma     %45 (7566 s.K. ile %32'den; doğum borçlanması hariç)
+           doğum borç.   %32 */
+      sigortalilik: {
+        istegeBagliOrani: 0.33,
+        gssOrani: 0.06,
+        gssGelirTestiKati: 1 / 3,       // kişi başı gelir asgari ücretin 1/3'ünden azsa prim devletçe ödenir
+        borclanmaOrani: 0.45,
+        dogumBorclanmaOrani: 0.32,
+        dayanak: "5510 m.41, m.51, m.60/1-c-1, m.82; 7566 s.K."
+      },
+      dayanak: "GVK m.103 (2027 tarifesi, 337 Seri No'lu GVGT), GVK m.23/18 asgari ücret istisnası, AÜTK 2026/1 (RG 25.12.2026), 5510/82 + 7566 s.K. (tavan = taban x 9; MYÖ işveren %12, işveren payı %21,75; m.81/ı imalat dışı 2 puan, imalat 5 puan: 12145 s. CB Kararı)"
+    },
+
     2026: {
       yil: 2026,
       guncelleme: "2026-07-16",
