@@ -29,10 +29,7 @@ _cekirdek/
 # CI tanimlari.
 .github/
 
-# Depo belgeleri ve Python artiklari. AGENTS.md ve CLAUDE.md yazim
-# ajanlarinin kilavuzu; okura degil ajana yazilmis.
-README.md
-AGENTS.md
-CLAUDE.md
+# Kok dizindeki gelistirme belgeleri ve Python artiklari.
+/*.md
 __pycache__/
 *.pyc

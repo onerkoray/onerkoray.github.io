@@ -52,10 +52,10 @@ t.gecsin("tablo: teklif sunuldu", "Teklif " + tarih(sunus) + "'da sunuldu");
 t.gecsin("SSS: teklif sunuldu", "Teklif " + tarih(sunus) + "'da sunuldu; Anayasa m.161'e göre son gün 17 Ekim'di");
 t.gecmesin("bayat 'en geç' cümlesi", "teklif en geç 17 Ekim 2026'da gelir");
 t.dogru("Bütçenin TBMM kabul kaydı", t.html.includes("https://www.tbmm.gov.tr/Yasama/Kanun/636D5EB8-96E7-4816-A56C-01A1451BE769") && t.html.includes("21 Aralık 2026’da kabul etti") && !t.html.includes("oylamanın sonucunu bu kayıttan doğrulayamadık"));
-t.dogru("gecerlilik ileri alındı", /name="gecerlilik" content="2026-12-31 \|/.test(t.html));
+t.dogru("gecerlilik ileri alındı", /name="gecerlilik" content="2027-01-04 \|/.test(t.html));
 t.dogru("yayın tarihi korunuyor", /"datePublished": "2026-10-03"/.test(t.html));
 /* Güncelleme satırı üreteçten (git geçmişi); tarih sabitlenmez, satırın varlığı denetlenir. */
-t.dogru("güncelleme satırı", /Güncelleme: <time datetime="2026-\d\d-\d\d">/.test(t.html));
+t.dogru("güncelleme satırı", /Güncelleme: <time datetime="2027-\d\d-\d\d">/.test(t.html));
 var d4 = K.dorduncuYil();
 t.dogru("geçen yılın bütçe teklifi 1/280", d4.butceTeklifi && d4.butceTeklifi.esas === "1/280");
 t.gecsin("geçen yıl bütçe tarihi", "(" + d4.butceTeklifi.esas + ") " + tarih(d4.butceTeklifi.gelis));
@@ -137,4 +137,5 @@ t.gecsin("2/2755", "2/2755 esas numaralı teklif 6 Aralık 2024'ten beri");
 t.dogru("5. yılda kademeli emeklilik teklifi yok",
   K.TEKLIFLER.filter(function (x) { return /kademeli emeklilik|8\/9\/1999/i.test(x.metin); }).length === 0);
 
+t.dogru("kanun ve ücret tarifesi kaynakları", t.html.includes("https://resmigazete.gov.tr/31.12.2026") && t.html.includes("https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-20.pdf"));
 t.bitir("Kalemler " + disi + "/" + n + ", emekli tabanı " + yz(taban) + ", teklif " + o.sayi + ".");

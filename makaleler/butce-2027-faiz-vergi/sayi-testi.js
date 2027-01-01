@@ -126,9 +126,9 @@ if (Bu.teklifVar()) {
 
   /* 12 — Tarihler: yayın korunur, güncelleme ayrı satır, bildirim kanunlaşmaya bağlı. */
   t.dogru("yayın tarihi korunuyor", /"datePublished": "2026-10-02"/.test(t.html));
-  t.dogru("dateModified teklif okuma günü", /"dateModified": "2026-10-17"/.test(t.html));
-  t.gecsin("görünür güncelleme satırı", "Güncelleme: 17 Ekim 2026");
-  t.dogru("gecerlilik bildirimi kanunlaşmaya bağlı", /name="gecerlilik" content="2026-12-31 \|/.test(t.html));
+  t.dogru("dateModified kanun kontrolünü kapsıyor", /"dateModified": "2027-01-01"/.test(t.html));
+  t.gecsin("görünür güncelleme satırı", "Güncelleme: 1 Ocak 2027");
+  t.dogru("cetvel karşılaştırmasının kontrol tarihi", /name="gecerlilik" content="2027-01-08 \|/.test(t.html));
   t.gecmesin("eski güncelleme vaadi", "Bu yazı 17 Ekim 2026'da güncellenecek");
   t.dogru("teklif tarihi kaynakta", Bu.KAYNAK.teklifTarihi === "2026-10-16");
 } else {
@@ -137,4 +137,5 @@ if (Bu.teklifVar()) {
   t.dogru("gecerlilik bildirimi teklif tarihine bağlı", /name="gecerlilik" content="2026-10-17 \|/.test(t.html));
   t.gecsin("okura güncelleme notu", "Bu yazı 17 Ekim 2026'da güncellenecek");
 }
+t.dogru("kanun ve ücret tarifesi kaynakları", t.html.includes("https://resmigazete.gov.tr/31.12.2026") && t.html.includes("https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-20.pdf"));
 t.bitir(Bu.teklifVar() ? "Teklif girildi; 2027 cümleleri tekliften." : "Teklif bekleniyor; rakamlar OVP'den.");

@@ -35,7 +35,7 @@ const put=(f,s)=>{mkdirSync(dirname(join(out,f)),{recursive:true});writeFileSync
 /* Yayına girmeyenler: geliştirme ve depo dosyaları. api/ kaynakta Vercel
    işlevleri içindir; yayındaki api/paneller/ aşağıda derlenir. */
 const DEV_KLASOR=new Set(['.git','.github','tools','scripts','docs','api','node_modules','pagefind','_cekirdek',out]);
-const DEV_DOSYA=/^(?:\.gitignore|\.vercelignore|\.nojekyll|vercel\.json|CNAME|LICENSE|README\.md|AGENTS\.md|CLAUDE\.md|SECURITY\.md|CITATION\.cff|pagefind\.yml)$/;
+const DEV_DOSYA=/^(?:\.gitignore|\.vercelignore|\.nojekyll|vercel\.json|CNAME|LICENSE|[A-Z_]+\.md|CITATION\.cff|pagefind\.yml)$/;
 /* Testler yayında kalır: sayfalar kendi testlerine bağlantı verir. */
 const gelistirme=f=>f.endsWith('.cjs');
 

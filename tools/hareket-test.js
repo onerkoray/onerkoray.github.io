@@ -3,8 +3,8 @@
  * Görsel ve hareket standardı kapısı. Çalıştırma: node tools/hareket-test.js
  *
  * AGENTS.md "5. Görsel ve hareket standardı" bölümünün makinece denetlenebilen
- * kısmı. Kaynak: @claudecode84'ün paylaştığı stüdyo tanımı (CLAUDE.md 01/08,
- * 1 Ekim 2026), bu siteye uyarlandı. Gözle yapılacak gözden geçirme kapısı
+ * kısmı. Kaynak ve uyarlama bilgisi aynı bölümde yer alır.
+ * Gözle yapılacak gözden geçirme kapısı
  * (kontak sayfası, puanlama) tools/kontak-sayfasi.py ile; burası yalnızca
  * geri dönüşü olmayan yasakları tutar:
  *

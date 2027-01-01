@@ -65,6 +65,7 @@
     }
     l.push({ id: "ydo-2026", tarih: "2026-11-24", tur: "yururluk", ad: "2026 yeniden değerleme oranı ilan edildi: %27,83", etki: "599 sıra numaralı VUK Genel Tebliği (RG 24.11.2026, 33440). 2027 vergi dilimleri, maktu harçlar ve MTV tutarları bu orana bağlı.", araclar: [ARAC.ydo], kim: ["calisan", "arac", "beyan"] });
     l.push({ id: "asgari-2027", tarih: "2027-01-01", tur: "yururluk", ad: "2027 asgari ücreti", etki: "2027 aylık asgari ücreti brüt 42.966 TL, net 36.521,10 TL.", araclar: [{ ad: "ÇSGB tutarları ve diğer kalemler", yol: "ocak-2027/" }], kim: ["calisan"] });
+    l.push({ id: "gv-tarife-2027", tarih: "2027-01-01", tur: "yururluk", ad: "2027 gelir vergisi tarifesi", etki: "Ücret gelirleri için yeni tarife uygulanır. Kaynak 31 Aralık 2026 tarihli Gelir Vergisi Genel Tebliği (Seri No. 337).", araclar: [{ ad: "Tarife ve dayanağı", yol: "makaleler/ocak-2027-meclis-mi-belirleyecek/" }], kim: ["calisan"] });
     l.push({ id: "kidem-2027-01", tarih: "2027-01-01", tur: "yururluk", ad: "Kıdem tazminatı tavanı (Ocak)", etki: "Tavan yılda iki kez yenilenir; çıkış tarihi hesabı değiştirebilir.", araclar: [ARAC.kidem], kim: ["calisan"] });
     l.push({ id: "kidem-2027-07", tarih: "2027-07-01", tur: "yururluk", ad: "Kıdem tazminatı tavanı (Temmuz)", etki: "Tavan memur katsayısıyla yenilenir.", araclar: [ARAC.kidem], kim: ["calisan"] });
     l.push({ id: "mtv-2027-1", tarih: sonGun(2027, 1), tur: "vergi", ad: "MTV 1. taksit son günü", etki: "Motorlu taşıtlar vergisi Ocak ve Temmuz'da iki eşit taksitte ödenir (197 s.K. m.10).", araclar: [], kim: ["arac"] });
@@ -80,8 +81,8 @@
 
   /* Tarihi resmen ilan edilmemiş olaylar. */
   var BEKLEYENLER = [
-    { ad: "Gelir vergisi tarifesi ve SGK tavanı", not: "2027 asgari ücreti açıklandı. Tarife ve prim tavanı için ilgili kurumların tabloları izleniyor.", arac: { ad: "Ocak panosu", yol: "ocak-2027/" } },
-    { ad: "Emekliye ilave iyileştirme", not: "Bakanlık çalışmayı 3 Kasım'da duyurdu; 6 Aralık'a kadar oran, tutar ve tarih yok.", arac: { ad: "Bilinenler", yol: "makaleler/emekliye-ilave-iyilestirme-ocak-2027/" } }
+    { ad: "SGK prim tavanı", not: "2027 prim tavanı için SGK tablosu izleniyor.", arac: { ad: "Ocak panosu", yol: "ocak-2027/" } },
+    { ad: "Emekliye ilave iyileştirme", not: "2/4177 sayılı teklif 1 Ocak kontrolünde komisyonda. Teklifteki tutar kesinleşmiş ödeme olarak kullanılamaz.", arac: { ad: "Bilinenler", yol: "makaleler/emekliye-ilave-iyilestirme-ocak-2027/" } }
   ];
 
   function gunFarki(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); }

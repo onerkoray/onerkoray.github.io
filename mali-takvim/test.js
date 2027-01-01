@@ -20,6 +20,8 @@ function ok(ad, kosul, ek) {
 }
 
 console.log("Son gün");
+ok("ücret tarifesi 1 Ocak’ta yürürlükte", M.olaylar().filter(function (o) { return o.id === "gv-tarife-2027" && o.tarih === "2027-01-01" && o.tur === "yururluk"; }).length === 1);
+ok("yayımlanan tarife bekleyenlerden çıktı", !M.BEKLEYENLER.some(function (b) { return /gelir vergisi/i.test(b.ad); }));
 ok("31 Ocak 2027 Pazar → 1 Şubat", M.sonGun(2027, 1) === "2027-02-01", M.sonGun(2027, 1));
 ok("31 Temmuz 2027 Cumartesi → 2 Ağustos", M.sonGun(2027, 7) === "2027-08-02", M.sonGun(2027, 7));
 ok("30 Kasım 2026 Pazartesi kalır", M.sonGun(2026, 11) === "2026-11-30");

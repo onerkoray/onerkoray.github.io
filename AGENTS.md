@@ -198,10 +198,8 @@ kalan maddeleri CI göremez. Onları elle geç.
 
 ## 5. Görsel ve hareket standardı
 
-1 Ekim 2026'da referans alındı: bir Claude hareket stüdyosu tanımı
-(@claudecode84, "CLAUDE.md", 8 dosyanın yalnız ilki yayımlanmış). O metin
-video için yazılmış. Aşağıda yalnızca bu siteye uyan kısmı var; çoğunu site
-zaten tek tek öğrenmişti, burada tek yerde duruyor.
+Bu bölüm, @claudecode84 tarafından paylaşılan video stüdyosu tanımının
+ilk bölümünden siteye uyarlanan ilkeleri içerir (1 Ekim 2026).
 
 **Tek fikir, gerçek veri.** Bir görsel tek bir iddiayı gösterir (bölüm 2):
 bir ana nesne, onu okutan yardımcı bilgi ve bilinçli bırakılmış boşluk.
