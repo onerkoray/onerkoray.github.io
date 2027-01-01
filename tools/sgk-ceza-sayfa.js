@@ -2,7 +2,7 @@
 /*
  * SGK idari para cezası: aracın ve yazının statik bölümleri.
  *   Araç (sgk-idari-para-cezasi-hesaplama/):
- *     SGK-TABLO   2026 tutarları, fiil fiil
+ *     SGK-TABLO   ORNEK ayın tutarları, fiil fiil
  *     data-s alanları ve SSS yapısal verisi (GÖRÜNEN metinden)
  *   Yazı (makaleler/ise-giris-bildirgesi-gecikirse-ceza/):
  *     SGK-YOLLAR  aynı geç bildirgenin beş yolu (tablo; grafik kapak görselinde)
@@ -22,7 +22,9 @@ var KOK = path.dirname(__dirname);
 var C = require(path.join(KOK, "sgk-idari-para-cezasi-hesaplama", "hesap.js"));
 var ARAC = path.join(KOK, "sgk-idari-para-cezasi-hesaplama", "index.html");
 var YAZI = path.join(KOK, "makaleler", "ise-giris-bildirgesi-gecikirse-ceza", "index.html");
-var ORNEK = { yil: 2026, ay: 10 };
+var ORNEK = { yil: 2027, ay: 1 };
+var AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+function ornekAy() { return AYLAR[ORNEK.ay - 1] + " " + ORNEK.yil; }
 
 var nf = new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 });
 function tl(v) { return nf.format(v) + " TL"; }
@@ -40,8 +42,8 @@ function alanlar() {
   var mphb = h({ fiil: "mphbAsil", sigortali: 1 });
   var mphbTavan = h({ fiil: "mphbAsil", sigortali: 10 });
   if (!mphbTavan.tavanUygulandi && mphbTavan.teblig !== 2 * au) throw new Error("Beyanname tavanı 10 sigortalıda değil.");
-  /* SSS örneği: Mart 2026'da işe başlayan, altı ay kayıt dışı, bilanço. */
-  var kd = C.hesapla({ fiil: "kayitDisi", yil: 2026, ay: 3, sigortali: 1, aySayisi: 6, defter: "bilanco" });
+  /* SSS örneği: Mart'ta işe başlayan, altı ay kayıt dışı, bilanço (ORNEK yılı). */
+  var kd = C.hesapla({ fiil: "kayitDisi", yil: ORNEK.yil, ay: 3, sigortali: 1, aySayisi: 6, defter: "bilanco" });
   return {
     au: tl(au),
     iseK30: tl(k30.pesin), iseK: tl(k.pesin),
@@ -81,7 +83,7 @@ function tablo() {
     ["Eksik işçilik, ay başına", { fiil: "eksikIscilik", aySayisi: 1 }, "2 kat", false]
   ];
   var p = ['<div class="table-scroll">', '<table class="data-table data-table--text pc-tablo">',
-    "<caption>SGK idari para cezaları, " + ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"][ORNEK.ay - 1] + " " + ORNEK.yil + " (brüt asgari ücret " + tl(C.asgari(ORNEK.yil, ORNEK.ay)) + ")</caption>",
+    "<caption>SGK idari para cezaları, " + ornekAy() + " (brüt asgari ücret " + tl(C.asgari(ORNEK.yil, ORNEK.ay)) + ")</caption>",
     '<thead><tr><th scope="col">Fiil</th><th scope="col">Kural</th><th scope="col">Tebliğ</th><th scope="col">15 günde ödenirse</th><th scope="col">30 gün içinde kendiliğinden + 15 gün</th></tr></thead>', "<tbody>"];
   satir.forEach(function (s) {
     var a = h(Object.assign({ kendiliginden30: false }, s[1]));
@@ -96,7 +98,7 @@ function tablo() {
 function yollarBlok() {
   var y = yollar();
   var t = ['<div class="table-scroll">', '<table class="data-table">',
-    "<caption>Tek sigortalı, Ekim 2026; tebliğ edilen ve ödenen tutar</caption>",
+    "<caption>Tek sigortalı, " + ornekAy() + "; tebliğ edilen ve ödenen tutar</caption>",
     '<thead><tr><th scope="col">Yol</th><th scope="col">Tebliğ</th><th scope="col">Ödenen</th><th scope="col">Tebliğe oranı</th></tr></thead>', "<tbody>"];
   y.forEach(function (r) {
     t.push('<tr><th scope="row">' + esc(r.ad) + (r.odeme === "gec" ? " (ayrıca gecikme cezası ve zammı)" : "") + "</th><td>" + tl(r.h.teblig) + "</td><td>" + tl(r.tutar) + "</td><td>%" + (r.tutar / r.h.teblig * 100).toFixed(2).replace(".", ",").replace(/,00$/, "") + "</td></tr>");
@@ -108,7 +110,7 @@ function yollarBlok() {
 /* ------------------------------------------------ yazı: kişi sayısı */
 function kisiBlok() {
   var t = ['<div class="table-scroll">', '<table class="data-table">',
-    "<caption>15 gün içinde ödenen ceza, sigortalı sayısına göre (Ekim 2026)</caption>",
+    "<caption>15 gün içinde ödenen ceza, sigortalı sayısına göre (" + ornekAy() + ")</caption>",
     '<thead><tr><th scope="col">Sigortalı</th><th scope="col">İşe giriş, 30 gün içinde kendiliğinden</th><th scope="col">İşe giriş, denetimde tespit</th><th scope="col">Beyanname (asıl) geç</th></tr></thead>', "<tbody>"];
   [1, 3, 10, 25].forEach(function (n) {
     t.push('<tr><th scope="row">' + n + "</th><td>" + tl(h({ fiil: "iseGiris", sigortali: n, kendiliginden30: true }).pesin) + "</td><td>" + tl(h({ fiil: "iseGiris", sigortali: n, iseGiris: "tespit" }).pesin) + "</td><td>" + tl(h({ fiil: "mphbAsil", sigortali: n }).pesin) + "</td></tr>");

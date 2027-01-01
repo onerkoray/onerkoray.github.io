@@ -63,8 +63,9 @@
  *   Temmuz'a düşen 25 Temmuz'a uzar (5604 s.K.). 15 gün tebliği izleyen
  *   günden sayılır. Ceza, fiilden itibaren 10 yıl içinde tebliğ edilmezse
  *   zamanaşımına uğrar (23/11/2017 → 22/11/2027).
- *   Dinî bayramlar Diyanet'in dinî günler takviminden (2024–2026); 2027
- *   takvimi yayımlanmadığı için yok, araç bunu söyler.
+ *   Dinî bayramlar Diyanet'in dinî günler takviminden (2024–2027); tablosu
+ *   olmayan yıl için araç bunu söyler. Arife 13.00'ten sonra tatil olduğu
+ *   için (2429 s.K. m.2/B) yarım gün, iş günü sayılır.
  *
  *   SGK 2026/9 sayılı Genelge (9 Nisan 2026): prim günü ve kazancı sıfır
  *   olan geç beyannamelere ceza uygulanmaması istisnası 2026/Nisan
@@ -82,7 +83,7 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function (B) {
   "use strict";
 
-  var SURUM = "2.0.0";
+  var SURUM = "2.1.0";
   /* 2016–2019 aylık brüt asgari ücret (yıl içinde değişmedi). Genelge
      örnekleri: 1.647,00 (2016/Aralık), 1.777,50, 2.029,50, 2.558,40. */
   var ESKI_ASGARI = { 2016: 1647.00, 2017: 1777.50, 2018: 2029.50, 2019: 2558.40 };
@@ -248,7 +249,7 @@
 
   function asgariVar(yil, ay, verilen) {
     var au = verilen > 0 ? +verilen : asgari(yil, ay);
-    if (au === null) throw new Error(yil + " yılının asgari ücreti tabloda yok" + (yil > 2026 ? "; açıklandığında eklenecek." : "; 2016 öncesi fiiller on yıllık zamanaşımı dışında."));
+    if (au === null) throw new Error(yil + " yılının asgari ücreti tabloda yok" + (yil > B.sonYil() ? "; açıklandığında eklenecek." : "; 2016 öncesi fiiller on yıllık zamanaşımı dışında."));
     return au;
   }
 
@@ -323,12 +324,14 @@
 
   /* ------------------------------------------------ süreler ve takvim */
 
-  /* Diyanet dinî günler takvimi (vakithesaplama.diyanet.gov.tr, 22 Ekim
-     2026'da okundu). Arife yarım gün olduğu için iş günü sayılır. */
+  /* Diyanet dinî günler takvimi (vakithesaplama.diyanet.gov.tr; 2024–2026
+     22 Ekim 2026'da, 2027 1 Ocak 2027'de okundu). Arife yarım gün olduğu
+     için iş günü sayılır: 2027'de 8 Mart ve 15 Mayıs. */
   var BAYRAM = {
     2024: ["2024-04-10", "2024-04-11", "2024-04-12", "2024-06-16", "2024-06-17", "2024-06-18", "2024-06-19"],
     2025: ["2025-03-30", "2025-03-31", "2025-04-01", "2025-06-06", "2025-06-07", "2025-06-08", "2025-06-09"],
-    2026: ["2026-03-20", "2026-03-21", "2026-03-22", "2026-05-27", "2026-05-28", "2026-05-29", "2026-05-30"]
+    2026: ["2026-03-20", "2026-03-21", "2026-03-22", "2026-05-27", "2026-05-28", "2026-05-29", "2026-05-30"],
+    2027: ["2027-03-09", "2027-03-10", "2027-03-11", "2027-05-16", "2027-05-17", "2027-05-18", "2027-05-19"]
   };
   /* 2429 s.K.: sabit tarihli resmî tatiller (15 Temmuz 2017'den). 28 Ekim
      öğleden sonra yarım gün; iş günü sayılır. */

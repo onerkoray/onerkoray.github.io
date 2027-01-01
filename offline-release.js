@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "725736f0f8b94490",
+  "version": "007a74a90baba19f",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -32,9 +32,9 @@ self.offlineRelease = {
     "/images/koray-oner-portre-360.webp",
     "/images/makale/iskur-genclik-hane-geliri-kart.svg",
     "/images/makale/kesin-hesap-2025-sayistay-kart.svg",
+    "/images/makale/ise-giris-bildirgesi-gecikirse-ceza-kart.svg",
     "/images/makale/turkiyede-sosyal-guvenligin-donusumu-kart.svg",
     "/images/makale/ocak-2027-meclis-mi-belirleyecek-kart.svg",
-    "/images/makale/butce-2027-faiz-vergi-kart.svg",
     "/paneller.js?v=44eb5fe0",
     "/images/koray-oner-portre.jpg",
     "/script.js?v=7899f926",

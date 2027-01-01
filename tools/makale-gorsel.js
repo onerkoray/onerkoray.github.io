@@ -2432,15 +2432,15 @@ function pesinTaksitTakvimSvg() {
 /* Geç işe giriş bildirgesinin beş yolu (SGK ceza aracının çekirdeğinden). */
 var SGKC = require(path.join(KOK, "sgk-idari-para-cezasi-hesaplama", "hesap.js"));
 function sgkCezaYollari() {
-  var Y = SGKC.yollar({ fiil: "iseGiris", yil: 2026, ay: 10, sigortali: 1 });
-  if (Y.length !== 5 || Y[0].tutar !== 6193 || Y[4].tutar !== 123862) throw new Error("SGK ceza kapağı yazıyla ayrıştı");
+  var Y = SGKC.yollar({ fiil: "iseGiris", yil: 2027, ay: 1, sigortali: 1 });
+  if (Y.length !== 5 || Y[0].tutar !== 8056 || Y[4].tutar !== 161122) throw new Error("SGK ceza kapağı yazıyla ayrıştı");
   var KISA = { k30: ["30 gün içinde kendiliğinden", "15 günde ödendi"], k: ["30 gün geçti", "15 günde ödendi"],
     kGec: ["30 gün geçti", "ceza 15 günde ödenmedi"], tespit: ["Denetimde bulundu", "15 günde ödendi"],
     tekrar: ["Bir yıl içinde yine bulundu", "15 günde ödendi"] };
   var SOL = 214, SAG = 500, UST = 100, SATIR = 46;
-  function x(v) { return SOL + v / 125000 * (SAG - SOL); }
-  var s = baslikSatirlari("Aynı gecikme, beş fatura", "Geç verilen tek işe giriş bildirgesi için ödenen SGK cezası · Ekim 2026",
-    "Geç işe giriş bildirgesinin cezası: 30 gün içinde kendiliğinden verilip 15 günde ödenirse 6.193 TL, denetimde bulunursa 49.545 TL, bir yıl içinde yine bulunursa 123.862 TL.");
+  function x(v) { return SOL + v / 162500 * (SAG - SOL); }
+  var s = baslikSatirlari("Aynı gecikme, beş fatura", "Geç verilen tek işe giriş bildirgesi için ödenen SGK cezası · Ocak 2027",
+    "Geç işe giriş bildirgesinin cezası: 30 gün içinde kendiliğinden verilip 15 günde ödenirse 8.056 TL, denetimde bulunursa 64.449 TL, bir yıl içinde yine bulunursa 161.122 TL.");
   s += anahtarKutu(24, R.s1, "işveren kendisi verdi") + anahtarKutu(220, R.s2, "SGK tespit etti");
   Y.forEach(function (r, i) {
     var cy = UST + i * SATIR + 14, k = KISA[r.durum];
@@ -2449,7 +2449,7 @@ function sgkCezaYollari() {
     s += '<rect x="' + SOL + '" y="' + (cy - 9) + '" width="' + Math.max(2, x(r.tutar) - SOL).toFixed(1) + '" height="18" rx="3" fill="' + (r.durum === "tespit" || r.durum === "tekrar" ? R.s2 : R.s1) + '"/>';
     s += '<text x="' + (x(r.tutar) + 8).toFixed(1) + '" y="' + (cy + 5) + '" font-size="13" font-weight="800" fill="' + R.murekkep + '">' + nf0.format(r.tutar) + " TL</text>";
   });
-  s += altYazi((SOL + SAG) / 2, 342, "brüt asgari ücret 33.030 TL · 5510 s.K. m.102");
+  s += altYazi((SOL + SAG) / 2, 342, "brüt asgari ücret 42.966 TL · 5510 s.K. m.102");
   return s + "</svg>";
 }
 
@@ -3345,7 +3345,7 @@ var KAPAKLAR = {
   "ise-giris-bildirgesi-gecikirse-ceza": {
     kicker: "Bordro · SGK",
     baslik: "İşe giriş bildirgesi gecikirse SGK cezası ne kadar?",
-    alt: "Aynı eksik: 6.193 TL ile 123.862 TL arası",
+    alt: "Aynı eksik: 8.056 TL ile 161.122 TL arası",
     cizim: sgkCezaYollari
   },
   "yeniden-degerleme-orani-2026": {
