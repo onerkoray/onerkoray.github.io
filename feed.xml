@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 100 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 10:18:02 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 20:51:15 GMT</lastBuildDate>
+    <item>
+      <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
+      <link>https://korayoner.dev/grafikler/emsaller/</link>
+      <guid>https://korayoner.dev/grafikler/emsaller/</guid>
+      <pubDate>Thu, 17 Dec 2026 12:13:27 GMT</pubDate>
+      <dcterms:modified>2027-01-01T20:51:15+00:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Türkiye; enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede Brezilya, Meksika, Polonya, Güney Afrika ve diğer emsallerin arasında nerede? Açık veriyle.</description>
+    </item>
     <item>
       <title>Bordro Motoru — Metodoloji ve Parametreler</title>
       <link>https://korayoner.dev/bordro/</link>
@@ -141,15 +150,6 @@
       <dcterms:modified>2027-01-01T04:31:29+03:00</dcterms:modified>
       <category>Vergi &amp; Belge</category>
       <description>Enflasyon açıklamaları, Ocak ve Temmuz zamları, MTV, emlak ve gelir vergisi son günleri. Hangi tarihin hangi hesabı değiştirdiği, takvime eklenebilir.</description>
-    </item>
-    <item>
-      <title>Türkiye ve Emsalleri: Ekonomi Karşılaştırması</title>
-      <link>https://korayoner.dev/grafikler/emsaller/</link>
-      <guid>https://korayoner.dev/grafikler/emsaller/</guid>
-      <pubDate>Thu, 17 Dec 2026 12:13:27 GMT</pubDate>
-      <dcterms:modified>2026-12-31T20:30:41+00:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Türkiye; enflasyon, faiz, büyüme, işgücü, kredi ve dış dengede Brezilya, Meksika, Polonya, Güney Afrika ve diğer emsallerin arasında nerede? Açık veriyle.</description>
     </item>
     <item>
       <title>Yıllık Gelir Vergisi Beyannamesi Hesaplama 2026</title>
