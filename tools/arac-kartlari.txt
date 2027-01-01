@@ -172,7 +172,7 @@
               <h3><a href="birikim-hesaplama/">BES ve Birikim Hesaplama</a></h3>
               <p>Nominal getiri yanıltır: %45 kazandıran yatırım %40 enflasyonda %5 değil %3,57 kazandırır. Reel getiri, BES devlet katkısı ve tavanı, hak kazanma takvimi, hedefe ulaşmak için aylık katkı ve birikimin kaç yıl yeteceği.</p>
               <p class="project-links"><a href="birikim-hesaplama/">Aracı aç</a> · <a href="birikim-hesaplama/metodoloji/">Metodoloji</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-09-21">21 Eylül 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2027-01-01">1 Ocak 2027</time></p>
             </div>
           </li>
           <li class="project-card reveal" data-cat="vergi" data-tags="yillik gelir vergisi beyannamesi beyan siniri gvk 86 ucret kira menkul sermaye iradi serbest meslek ticari kazanc indirim mahsup taksit 2026">

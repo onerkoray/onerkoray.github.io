@@ -235,6 +235,53 @@ baslik("BES — devlet katkısı, tavan, hak kazanma");
      besBak.toFixed(0) + " vs " + duz.toFixed(0));
 })();
 
+/* ------------------------------------------------------------------ 4b */
+baslik("BES stopaj matrahı — GVK m.75/16 (hak edilen katkı anaparası hariç)");
+(function () {
+  var asgari = require("../bordro/parametreler.js")[2026].donemler[0].asgariBrut;
+  function model(yil, getiri, yas) {
+    return B.bes({ aylikKatki: 1000, yilSayisi: yil, yillikGetiriYuzde: getiri,
+                   fonKesintiYuzde: 0, brutAsgariAylik: asgari, yas: yas,
+                   devletKatkiYuzde: 20, katkiArtisYuzde: 0,
+                   asgariArtisYuzde: 0, yillikEnflasyonYuzde: 0 });
+  }
+  /* Getiri yoksa hak edilen katkı anaparası vergi doğurmaz.
+     36.000 + 7.200 × %15 = 37.080 TL. */
+  var a = model(3, 0, 35), s = a.senaryolar.simdi;
+  ok("üç yıl, sıfır getiri: ana para ve hak edilen katkı ayrı",
+     a.toplamKendiKatki === 36000 && a.toplamDevletKatkisi === 7200 &&
+     s.devletEleGecen === 1080 && s.brut === 37080);
+  ok("üç yıl, sıfır getiri: matrah sıfır", s.vergiyeEsas === 0);
+  ok("üç yıl, sıfır getiri: stopaj sıfır, net 37.080",
+     s.stopaj === 0 && s.net === 37080 && s.reelNet === 37080);
+  var b = model(3, 12, 35), t = b.senaryolar.simdi;
+  /* Her ay kuruşa yuvarlanan hesap: 43.079,28 + 1.292,38 brüt;
+     irat = 44.371,66 - 36.000 - 1.080, stopaj %15. */
+  ok("pozitif getiri: brüt ve hak ediş değişmez",
+     b.kendiBakiye === 43079.28 && b.devletBakiye === 8615.87 &&
+     t.devletEleGecen === 1292.38 && t.brut === 44371.66);
+  ok("pozitif getiri: yalnızca kendi ve hak edilen devlet getirisi",
+     t.vergiyeEsas === 7291.66);
+  ok("pozitif getiri: stopaj 1.093,75, net 43.277,91",
+     t.stopaj === 1093.75 && t.net === 43277.91 && t.reelNet === 43277.91);
+  var c = model(2, 0, 35).senaryolar.simdi;
+  ok("iki yıl, hak ediş yok: 24.000 TL net, stopaj yok",
+     c.devletEleGecen === 0 && c.stopaj === 0 && c.net === 24000);
+  var d = model(3, -5, 35).senaryolar.simdi;
+  ok("nominal zarar: vergi matrahı ve stopaj sıfır",
+     d.vergiyeEsas === 0 && d.stopaj === 0 && d.net === d.brut);
+  var e = model(6, 0, 35).senaryolar.simdi;
+  ok("altı yıl, sıfır getiri: %35 hak, 77.040 TL net",
+     e.hakKazanmaOrani === 0.35 && e.stopaj === 0 && e.net === 77040);
+  var f = model(10, 0, 46).senaryolar;
+  ok("on yıl, sıfır getiri: %60 hak, %10 oran, stopaj sıfır",
+     f.onYil.hakKazanmaOrani === 0.6 && f.onYil.stopajYuzde === 10 &&
+     f.onYil.stopaj === 0 && f.onYil.net === 134400);
+  ok("emeklilik, sıfır getiri: %100 hak, %5 oran, stopaj sıfır",
+     f.emeklilik.hakKazanmaOrani === 1 && f.emeklilik.stopajYuzde === 5 &&
+     f.emeklilik.stopaj === 0 && f.emeklilik.net === 144000);
+})();
+
 /* ------------------------------------------------------------------ 5 */
 baslik("Hedef — tanımıyla sınanıyor");
 (function () {

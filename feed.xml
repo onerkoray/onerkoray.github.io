@@ -6,7 +6,43 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 100 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 01:31:29 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 04:22:00 GMT</lastBuildDate>
+    <item>
+      <title>BES ve Birikim Hesaplama — Reel Getiri</title>
+      <link>https://korayoner.dev/birikim-hesaplama/</link>
+      <guid>https://korayoner.dev/birikim-hesaplama/</guid>
+      <pubDate>Tue, 08 Sep 2026 06:49:22 GMT</pubDate>
+      <dcterms:modified>2027-01-01T07:22:00+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Nominal getiri yanıltır. Enflasyona göre reel getiri, BES devlet katkısı ve hak kazanma, hedef için aylık katkı ve birikimin kaç yıl yeteceği tek ekranda.</description>
+    </item>
+    <item>
+      <title>Birikim Hesabı Metodolojisi</title>
+      <link>https://korayoner.dev/birikim-hesaplama/metodoloji/</link>
+      <guid>https://korayoner.dev/birikim-hesaplama/metodoloji/</guid>
+      <pubDate>Tue, 08 Sep 2026 06:49:22 GMT</pubDate>
+      <dcterms:modified>2027-01-01T07:22:00+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>Reel getiri neden çıkarmayla değil Fisher denklemiyle bulunur? BES devlet katkısı, tavanı, hak kazanma ve stopaj nasıl hesaplanıyor? Formüller ve 83 test.</description>
+    </item>
+    <item>
+      <title>Stopaj Nasıl Hesaplanır? Brütleştirme ve Mahsup</title>
+      <link>https://korayoner.dev/makaleler/stopaj-nasil-hesaplanir/</link>
+      <guid>https://korayoner.dev/makaleler/stopaj-nasil-hesaplanir/</guid>
+      <pubDate>Wed, 09 Sep 2026 04:38:53 GMT</pubDate>
+      <dcterms:modified>2027-01-01T07:22:00+03:00</dcterms:modified>
+      <category>Vergi &amp; Belge</category>
+      <description>Stopaj brütten kesilir, netten eklenmez. Net 10.000 TL için %20 stopajda brüt 12.000 değil 12.500 TL'dir. Formül, tablo ve stopajın ne zaman nihai vergi olduğu.</description>
+    </item>
+    <item>
+      <title>Uzun Vadeli Yatırım Nasıl Yapılır? Reel Getiri</title>
+      <link>https://korayoner.dev/makaleler/uzun-vadeli-yatirim-nasil-yapilir/</link>
+      <guid>https://korayoner.dev/makaleler/uzun-vadeli-yatirim-nasil-yapilir/</guid>
+      <pubDate>Wed, 09 Sep 2026 04:38:53 GMT</pubDate>
+      <dcterms:modified>2027-01-01T07:22:00+03:00</dcterms:modified>
+      <category>Kredi &amp; Finans</category>
+      <description>%45 kazandıran yatırım %40 enflasyonda %5 değil %3,57 kazandırır; %15 stopajdan sonra ise reel olarak kaybettirir. Uzun vadeli yatırımın altı aritmetik kuralı.</description>
+    </item>
     <item>
       <title>2027 Bütçesinde Faiz ve Vergi</title>
       <link>https://korayoner.dev/makaleler/butce-2027-faiz-vergi/</link>
@@ -683,15 +719,6 @@
       <description>EYT, 1999–2008 ya da 2008 sonrası: yaş, prim günü ve sigortalılık süresinden emeklilik tarihinizi, bağlayıcı şartı ve borçlanmanın etkisini hesaplar.</description>
     </item>
     <item>
-      <title>Uzun Vadeli Yatırım Nasıl Yapılır? Reel Getiri</title>
-      <link>https://korayoner.dev/makaleler/uzun-vadeli-yatirim-nasil-yapilir/</link>
-      <guid>https://korayoner.dev/makaleler/uzun-vadeli-yatirim-nasil-yapilir/</guid>
-      <pubDate>Wed, 09 Sep 2026 04:38:53 GMT</pubDate>
-      <dcterms:modified>2026-09-29T21:49:39+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>%45 kazandıran yatırım %40 enflasyonda %5 değil %3,57 kazandırır; %15 stopajdan sonra ise reel olarak kaybettirir. Uzun vadeli yatırımın altı aritmetik kuralı.</description>
-    </item>
-    <item>
       <title>Maaş, Vergi ve Kredi Diyagramları</title>
       <link>https://korayoner.dev/diyagramlar/</link>
       <guid>https://korayoner.dev/diyagramlar/</guid>
@@ -1061,15 +1088,6 @@
       <description>SGK prim tavanı 2026'da 7,5 kattan 9 kata çıktı: 297.270 TL. Kimi etkiliyor, ne kadara mal oluyor ve neden en yüksek ücretliler daha az kaybediyor?</description>
     </item>
     <item>
-      <title>Stopaj Nasıl Hesaplanır? Brütleştirme ve Mahsup</title>
-      <link>https://korayoner.dev/makaleler/stopaj-nasil-hesaplanir/</link>
-      <guid>https://korayoner.dev/makaleler/stopaj-nasil-hesaplanir/</guid>
-      <pubDate>Wed, 09 Sep 2026 04:38:53 GMT</pubDate>
-      <dcterms:modified>2026-09-23T21:30:49+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>Stopaj brütten kesilir, netten eklenmez. Net 10.000 TL için %20 stopajda brüt 12.000 değil 12.500 TL'dir. Formül, tablo ve stopajın ne zaman nihai vergi olduğu.</description>
-    </item>
-    <item>
       <title>Tasarruf Kimde, Finansman İhtiyacı Kimde?</title>
       <link>https://korayoner.dev/makaleler/tasarruf-kimde-finansman-kimde/</link>
       <guid>https://korayoner.dev/makaleler/tasarruf-kimde-finansman-kimde/</guid>
@@ -1131,24 +1149,6 @@
       <dcterms:modified>2026-09-23T17:26:12+03:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>İki iş teklifini yıllık toplam net üzerinden karşılaştırın. Ocakta önde görünen teklif yılda geride kalabilir; araç bunu ölçüp söyler.</description>
-    </item>
-    <item>
-      <title>BES ve Birikim Hesaplama — Reel Getiri</title>
-      <link>https://korayoner.dev/birikim-hesaplama/</link>
-      <guid>https://korayoner.dev/birikim-hesaplama/</guid>
-      <pubDate>Tue, 08 Sep 2026 06:49:22 GMT</pubDate>
-      <dcterms:modified>2026-09-21T09:49:28+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Nominal getiri yanıltır. Enflasyona göre reel getiri, BES devlet katkısı ve hak kazanma, hedef için aylık katkı ve birikimin kaç yıl yeteceği tek ekranda.</description>
-    </item>
-    <item>
-      <title>Birikim Hesabı Metodolojisi</title>
-      <link>https://korayoner.dev/birikim-hesaplama/metodoloji/</link>
-      <guid>https://korayoner.dev/birikim-hesaplama/metodoloji/</guid>
-      <pubDate>Tue, 08 Sep 2026 06:49:22 GMT</pubDate>
-      <dcterms:modified>2026-09-21T09:49:28+03:00</dcterms:modified>
-      <category>Kredi &amp; Finans</category>
-      <description>Reel getiri neden çıkarmayla değil Fisher denklemiyle bulunur? BES devlet katkısı, tavanı, hak kazanma ve stopaj nasıl hesaplanıyor? Formüller ve 72 test.</description>
     </item>
     <item>
       <title>Vergi Kaması Metodolojisi</title>
