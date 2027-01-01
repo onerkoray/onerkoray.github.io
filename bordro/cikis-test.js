@@ -94,7 +94,7 @@ ok("İhbar süresi çalışıldıysa tazminat ödenmez",
 ok("İhbardan hem gelir hem damga vergisi kesilir",
   ih.ihbar.gelirVergisi > 0 && ih.ihbar.damga > 0);
 
-/* 4 — Yıllık izin ücreti: çıplak ücret üzerinden, SGK yok */
+/* 4 — Yıllık izin ücreti: çıplak ücret ve fesih ayının kalan PEK tavanı */
 baslik("Kullanılmayan yıllık izin ücreti");
 var iz = ornek();
 ok("İzin ücreti çıplak brüt üzerinden hesaplanır (giydirilmiş değil)",
@@ -102,6 +102,34 @@ ok("İzin ücreti çıplak brüt üzerinden hesaplanır (giydirilmiş değil)",
 ok("İzin ücretinden gelir ve damga vergisi kesilir",
   iz.izin.gelirVergisi > 0 && iz.izin.damga > 0);
 ok("İzin günü 0 ise tutar 0", ornek({ kullanilmayanIzinGunu: 0 }).izin.net === 0);
+var ocak = { iseGiris: "2025-01-01", cikis: "2026-01-31", ciplakBrut: 60000,
+  giydirmeEkleri: 0, kullanilmayanIzinGunu: 10, ihbarSuresiCalisildi: true,
+  son3YilPrimGunu: 0, son4AyBrutOrtalama: 60000 };
+var izOcak = ornek(ocak);
+ok("Ocak 2026 30 gün, çıplak 60.000, 10 izin: 20.000 brüt, %15 dilim", izOcak.marjinalOran === .15 && izOcak.izin.primGun === 30 && yakin(izOcak.izin.brut, 20000));
+ok("Ocak 2026 SGK 2.800 TL, işsizlik 200 TL, GV 2.550 TL, damga 151,80 TL",
+  yakin(izOcak.izin.sgk, 2800) && yakin(izOcak.izin.issizlik, 200) && yakin(izOcak.izin.gelirVergisi, 2550) && yakin(izOcak.izin.damga, 151.8));
+ok("Ocak 2026 izin neti 14.298,20 TL ve önceki 16.848,20 değil", yakin(izOcak.izin.net, 14298.2));
+ok("Ek menfaatler kendiliğinden izin dışı PEK sayılmaz", yakin(ornek(Object.assign({}, ocak, { giydirmeEkleri: 250000 })).izin.net, izOcak.izin.net));
+ok("Gerçek 30 günlük PEK 290.000, izin 20.000: yalnız 7.270 TL prime tabi", yakin(ornek(Object.assign({}, ocak, { izinPrimGunu: 30, izinHaricPek: 290000 })).izin.primEsas, 7270));
+[297270, 310000].forEach(function (pek) {
+  var r = ornek(Object.assign({}, ocak, { izinPrimGunu: 30, izinHaricPek: pek }));
+  ok(pek + " TL mevcut PEK: prim odası dolu, prim sıfır", r.izin.primEsas === 0 && r.izin.sgk === 0 && r.izin.issizlik === 0);
+});
+var kismi = ornek(Object.assign({}, ocak, { cikis: "2026-01-15", izinPrimGunu: 15, izinHaricPek: 130000 }));
+ok("15 günlük prim tavanı 148.635, kalan PEK 18.635 TL", yakin(kismi.izin.primTavan, 148635) && yakin(kismi.izin.primEsas, 18635));
+var tahminiKismi = ornek(Object.assign({}, ocak, { cikis: "2026-01-15" }));
+ok("15 günlük tahminde 30.000 diğer PEK, 148.635 tavan", tahminiKismi.izin.tahmini && yakin(tahminiKismi.izin.izinHaricPek, 30000) && yakin(tahminiKismi.izin.primTavan, 148635));
+ok("Tam şubat ayı 30 prim günü", ornek(Object.assign({}, ocak, { cikis: "2026-02-28" })).izin.primGun === 30);
+ok("Ay içinde başlayan kesintisiz çalışma: 10–15 Ocak 6 prim günü", ornek(Object.assign({}, ocak, { iseGiris: "2026-01-10", cikis: "2026-01-15" })).izin.primGun === 6);
+ok("2025 tavanı (195.041,40) tarihiyle kullanılır", yakin(ornek(Object.assign({}, ocak, { iseGiris: "2024-01-01", cikis: "2025-01-31", izinPrimGunu: 30, izinHaricPek: 195000 })).izin.primEsas, 41.4));
+[{sonAyCalisilanGun: 0}, {izinPrimGunu: 0, izinHaricPek: 0}, {izinPrimGunu: 30}, {ciplakBrut: 10000}].forEach(function (ek) {
+  var eksik = ornek(Object.assign({}, ocak, ek));
+  ok("Eksik PEK / gün: " + JSON.stringify(ek) + " brüt var, net ve toplam yok", eksik.izin.brut > 0 && eksik.izin.net === null && eksik.toplam.cikisOdemesi === null && eksik.toplam.genelToplam === null && eksik.takvim[0].tutar === null && eksik.uyarilar.some(function (u) { return u.includes("PEK") || u.includes("prime esas"); }));
+});
+ok("İzin yokken bilinmeyen prim günü toplamı etkilemez", ornek(Object.assign({}, ocak, { sonAyCalisilanGun: 0, kullanilmayanIzinGunu: 0 })).izin.net === 0);
+ok("İzin neti ana toplam ve takvimde aynı farkı taşır", yakin(izOcak.toplam.cikisOdemesi - ornek(Object.assign({}, ocak, { kullanilmayanIzinGunu: 0 })).toplam.cikisOdemesi, 14298.2) && yakin(izOcak.takvim[0].tutar, izOcak.toplam.cikisOdemesi));
+
 
 /* 5 — İşsizlik ödeneği (4447 m.50) */
 baslik("İşsizlik ödeneği");

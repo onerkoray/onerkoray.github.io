@@ -221,7 +221,8 @@
                 </div>
                 <div class="dy-alan">
                   <label for="d-izin">Kullanılmayan yıllık izin (gün)</label>
-                  <input type="text" inputmode="numeric" id="d-izin" value="5">
+                  <input type="text" inputmode="numeric" id="d-izin" value="5" aria-describedby="d-izin-not">
+                  <small id="d-izin-not">İzin neti tahmini: normal 4/a çalışma, tarihlerden prim günü, yalnız çıplak ücret PEK. Gerçek prim ve istisna bilgileri farklı olabilir.</small>
                 </div>
               </div>
             </fieldset>
@@ -375,15 +376,15 @@
 <dl>
 <dt>Kıdem tazminatı, net</dt><dd>366.052 TL</dd>
 <dt>İhbar tazminatı, net</dt><dd>121.365 TL</dd>
-<dt>İzin ücreti ve son ay ücreti</dt><dd>12.870 TL</dd>
-<dt>Çıkış günü kasası</dt><dd>750.287 TL</dd>
+<dt>İzin ücreti ve son ay ücreti</dt><dd>12.114 TL</dd>
+<dt>Çıkış günü kasası</dt><dd>749.531 TL</dd>
 <dt>İşsizlik ödeneği</dt><dd>26.223 TL × 10 ay</dd>
 <dt>Ödenekten sonra GSS primi</dt><dd>1.982 TL / ay</dd>
 <dt>Dayanma süresi</dt><dd>14,8 ay (Ocak 2028)</dd>
-<dt>6 ay iş arama</dt><dd>yeterli, kasada en az 537.340 TL kalır</dd>
-<dt>12 ay iş arama</dt><dd>yeterli, kasada en az 220.282 TL kalır</dd>
+<dt>6 ay iş arama</dt><dd>yeterli, kasada en az 536.583 TL kalır</dd>
+<dt>12 ay iş arama</dt><dd>yeterli, kasada en az 219.525 TL kalır</dd>
 </dl>
-<p>Aynı kişi istifa etseydi kıdem, ihbar ve ödenek doğmayacak, dayanma 4,2 ay olacaktı. Kıdem ve ihbar ödenmezse 7,2 ay, fiyatlar hiç artmasaydı 17,4 ay.</p>
+<p>Aynı kişi istifa etseydi kıdem, ihbar ve ödenek doğmayacak, dayanma 4,2 ay olacaktı. Kıdem ve ihbar ödenmezse 7,2 ay, fiyatlar hiç artmasaydı 17,3 ay.</p>
 </div>
 <!-- DY-ORNEK:BITIS -->
 
@@ -462,6 +463,7 @@
         <h2 id="sinirlar">Sınırlar</h2>
         <ul>
           <li><strong>İş bulma süresi tahmin edilmez.</strong> Ortalama bir süreyi herkese uygulamak yanıltır; araç süreyi size bırakır ve 3, 6, 9, 12 ay için sonucu verir.</li>
+          <li><strong>İzin ücreti tahmini.</strong> Çıkış ayının gün oranlı prim tavanından çıplak ücretin kullandığı kısım düşülür; kalan PEK üzerinden işçi primleri hesaplanır. Ek prime tabi ödemeler, eksik prim günleri veya askıda çalışma için fiili bordro bilgisi gerekir. Net vergi hesabı marjinal dilim tahminidir.</li>
           <li><strong>Kıdem gecikebilir.</strong> Yasal olarak fesihle ödenmesi gerekse de pratikte gecikebilir ya da uyuşmazlığa düşebilir; bu yüzden "ödenmezse" satırı ayrıca gösterilir.</li>
           <li><strong>Ödenek başvurusu.</strong> Fesihten sonraki 30 gün içinde yapılmazsa geciken süre ödenekten düşer; araç zamanında başvuru varsayar.</li>
           <li><strong>Kapsam dışı:</strong> ev ve araba gibi birkaç ayda nakde dönmeyen varlıklar, BES birikimi, ek iş ya da serbest çalışma geliri, vergi iadesi, yeni işte alınacak maaş. Tek kişinin bordrosu hesaplanır; hanedeki ikinci ücretli "diğer gelir" olarak girer.</li>
@@ -528,14 +530,14 @@
 
   <script src="../../bordro/parametreler.js?v=79657b7c" defer></script>
   <script src="../../bordro/motor.js?v=2de19617" defer></script>
-  <script src="../../bordro/cikis.js?v=8f58aabf" defer></script>
+  <script src="../../bordro/cikis.js?v=1c559e41" defer></script>
   <script src="../../kredi-hesaplama/hesap.js?v=15e5fae2" defer></script>
   <script src="../../finans/tufe-serisi.js?v=0e179356" defer></script>
-  <script src="hesap.js?v=d672d119" defer></script>
+  <script src="hesap.js?v=b28c3e65" defer></script>
   <script src="../../finans/profil.js?v=6c4b3529" defer></script>
   <script src="../../finans/profil-kopru.js?v=bb21002d" defer></script>
   <script src="../../finans/cikis-aktarim.js?v=8c49c0fd" defer></script>
-  <script src="script.js?v=f40e5205" defer></script>
+  <script src="script.js?v=f9a8a164" defer></script>
   <script src="../../script.js?v=7899f926" defer></script>
 
 

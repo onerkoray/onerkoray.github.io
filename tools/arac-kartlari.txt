@@ -34,7 +34,7 @@
               <h3><a href="isten-ayrilma-hesaplama/">İşten Ayrılma Paketi Hesaplama 2026</a></h3>
               <p>Kıdem, ihbar, yıllık izin, son ay ücreti ve işsizlik maaşı tek hesapta. Fesih türüne göre hangi hakkın doğduğunu ve paranın hangi tarihte eline geçeceğini gösterir.</p>
               <p class="project-links"><a href="isten-ayrilma-hesaplama/">Aracı aç</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-11-29">29 Kasım 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2027-01-01">1 Ocak 2027</time></p>
             </div>
           </li>
           <li class="project-card" data-one data-cat="maas" data-konu="emeklilik-sosyal-guvenlik" data-tags="ne zaman emekli olurum emeklilik yaşı emeklilik tarihi hesaplama eyt 7200 gün 5400 gün 5975 gün kısmi emeklilik kademeli yaş 1999 2008 sigorta girişi askerlik borçlanması doğum borçlanması ssk bağkur">
