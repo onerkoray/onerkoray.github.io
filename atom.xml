@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/atom.xml</id>
-  <updated>2027-01-01T16:51:43+03:00</updated>
+  <updated>2027-01-01T16:36:29+00:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -384,9 +384,9 @@
     <link href="https://korayoner.dev/makaleler/ise-giris-bildirgesi-gecikirse-ceza/"/>
     <id>https://korayoner.dev/makaleler/ise-giris-bildirgesi-gecikirse-ceza/</id>
     <published>2026-10-22T15:40:15+03:00</published>
-    <updated>2026-12-22T23:15:58+03:00</updated>
+    <updated>2027-01-01T16:36:29+00:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
-    <summary>Kanundaki ceza bir asgari ücret, 33.030 TL. Aynı eksik için ödenen 6.193 TL ile 123.862 TL arasında: farkı kimin fark ettiği ve ne zaman ödendiği belirliyor.</summary>
+    <summary>Kanundaki ceza bir asgari ücret: 2027'de 42.966 TL. Aynı eksik için ödenen 8.056 TL ile 161.122 TL arası; farkı kimin fark ettiği ve ne zaman ödendiği belirler.</summary>
   </entry>
 
   <entry>
@@ -400,11 +400,11 @@
   </entry>
 
   <entry>
-    <title>SGK İdari Para Cezası Hesaplama 2026</title>
+    <title>SGK İdari Para Cezası Hesaplama 2027</title>
     <link href="https://korayoner.dev/sgk-idari-para-cezasi-hesaplama/"/>
     <id>https://korayoner.dev/sgk-idari-para-cezasi-hesaplama/</id>
     <published>2026-10-22T15:40:15+03:00</published>
-    <updated>2026-12-19T13:15:56+00:00</updated>
+    <updated>2027-01-01T16:36:29+00:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>İşe giriş, işten ayrılış, işyeri bildirgesi, muhtasar ve denetim cezaları: 5510 m.102'ye göre tebliğ edilecek tutar, 30 ve 15 gün indirimleri, tavanlar.</summary>
   </entry>
