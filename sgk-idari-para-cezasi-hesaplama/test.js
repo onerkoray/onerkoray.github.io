@@ -50,6 +50,9 @@ ok("eksik gün, bir ay geçti, 3 sigortalı: 2.558,40 / 2 × 3 = 3.837 TL", e11.
 
 baslik("Asgari ücret parametrelerden, fiilin işlendiği aya göre");
 ok("2026: bordro parametrelerindeki brüt asgari ücret", C.asgari(2026, 10) === B.donem(B.parametre(2026), 10).asgariBrut);
+ok("2027: bordro parametrelerindeki brüt asgari ücret (42.966 TL)", C.asgari(2027, 1) === B.donem(B.parametre(2027), 1).asgariBrut && C.asgari(2027, 1) === 42966);
+var j27 = h({ fiil: "iseGiris", yil: 2027, ay: 1, sigortali: 1, kendiliginden30: true });
+ok("2027 işe giriş, 30 gün + 15 gün: tebliğ 42.966, tahsil 8.056 TL", j27.teblig === 42966 && j27.pesin === 8056, j27.teblig + " / " + j27.pesin);
 ok("2023 Haziran ile Temmuz farklı (yıl içi artış)", C.asgari(2023, 6) === B.donem(B.parametre(2023), 6).asgariBrut && C.asgari(2023, 7) === B.donem(B.parametre(2023), 7).asgariBrut && C.asgari(2023, 6) < C.asgari(2023, 7), C.asgari(2023, 6) + " / " + C.asgari(2023, 7));
 /* Parametresi olmayan yıl: son parametre yılının bir sonrası (2027 girilince 2028). */
 var YOK = B.sonYil() + 1;
@@ -145,7 +148,12 @@ var s3 = C.sureler({ sonGun: "2026-11-02", verilis: "2026-12-02" });
 ok("işe giriş son günü 2/11/2026, 2/12/2026'da verildi: 30 gün içinde", s3.kendiliginden30 && s3.gecGun === 30 && s3.otuzSon === "2026-12-02");
 ok("bir gün sonra verilse 30 gün geçmiş", !C.sureler({ sonGun: "2026-11-02", verilis: "2026-12-03" }).kendiliginden30);
 ok("süresinde verilen bildirge ceza doğurmaz", C.sureler({ sonGun: "2026-11-02", verilis: "2026-11-02" }).zamaninda);
-ok("2027 bayram takvimi yok: söylenir", C.sureler({ sonGun: "2027-03-09" }).eksikTablo.indexOf(2027) >= 0);
+ok("2027 bayram takvimi var (Diyanet, 1 Ocak 2027)", C.sureler({ sonGun: "2027-03-09" }).eksikTablo.length === 0);
+ok("Ramazan Bayramı 2027: 9–11 Mart; arife 8 Mart iş günü", C.tatilMi("2027-03-09") === "dinî bayram" && C.tatilMi("2027-03-11") === "dinî bayram" && C.tatilMi("2027-03-08") === null && C.tatilMi("2027-03-12") === null);
+ok("Ramazan Bayramı 2027'ye düşen son gün 12 Mart cumaya kayar", C.etkinSonGun("2027-03-09").tarih === "2027-03-12");
+ok("Kurban Bayramı 2027: 16–19 Mayıs (19 Mayıs aynı zamanda resmî tatil)", C.tatilMi("2027-05-17") === "dinî bayram" && C.tatilMi("2027-05-18") === "dinî bayram" && C.tatilMi("2027-05-19") !== null && C.tatilMi("2027-05-20") === null);
+ok("Kurban Bayramı 2027'ye düşen son gün 20 Mayıs perşembeye kayar", C.etkinSonGun("2027-05-17").tarih === "2027-05-20");
+ok("2028 bayram takvimi yok: söylenir", C.sureler({ sonGun: "2028-03-09" }).eksikTablo.indexOf(2028) >= 0);
 ok("fiil tarihi kaymaz: tatile düşen son günün ayı esas", C.sureler({ sonGun: "2026-10-31" }).fiilAy === 10 && C.sureler({ sonGun: "2026-10-31" }).etkin === "2026-11-02");
 
 baslik("Döküm");

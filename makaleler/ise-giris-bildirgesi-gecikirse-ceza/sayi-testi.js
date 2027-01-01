@@ -17,13 +17,18 @@ var B = require("../../bordro/motor.js");
 var t = S.yazi(__dirname);
 
 function tl(v) { return S.tam(v) + " TL"; }
-var O = { yil: 2026, ay: 10 };
+var O = { yil: 2027, ay: 1 };
 function h(g) { return C.hesapla(Object.assign({}, O, g)); }
-var au = C.asgari(2026, 10);
+var au = C.asgari(2027, 1);
 
 /* 1 — Kanundaki tutar: bir brüt asgari ücret. */
-t.yakin("asgari ücret bordro parametresinden", au, B.donem(B.parametre(2026), 10).asgariBrut, 0);
-t.gecsin("33.030 TL", tl(au));
+t.yakin("asgari ücret bordro parametresinden", au, B.donem(B.parametre(2027), 1).asgariBrut, 0);
+t.gecsin("42.966 TL", tl(au));
+/* Önceki yılın tutarı, fiil tarihi örneğinde (Aralık 2026). */
+var au26 = C.asgari(2026, 12);
+t.yakin("2026 asgari ücret", au26, B.donem(B.parametre(2026), 12).asgariBrut, 0);
+t.gecsin("2026 tutarı sayfada", "2026 asgari ücretiyle (" + tl(au26) + ")");
+t.gecsin("2027 tutarı sayfada", "2027 tutarı, " + tl(au) + " geçerli");
 t.gecsin("m.102/1-a", "m.102/1-a");
 
 /* 2 — Beş yol, bağımsız aritmetikle. */
@@ -44,21 +49,26 @@ t.gecsin("20 kat", "Aradaki 20 katı");
 t.gecsin("aralık", tl(k30) + " ile " + tl(tekrar));
 t.gecsin("%18,75", "%18,75");
 t.yakin("3/16 = %18,75", 3 / 16, 0.1875, 0);
-t.gecsin("kuruşlu ara sonuç", "33.030 × 1/4 × 3/4 = 6.193,13");
-t.yakin("6.193,13", Math.round(au * 3 / 16 * 100) / 100, 6193.13, 0.001);
+t.gecsin("kuruşlu ara sonuç", S.tam(au) + " × 1/4 × 3/4 = 8.056,13");
+t.yakin("8.056,13", Math.round(au * 3 / 16 * 100) / 100, 8056.13, 0.001);
 
 /* 3 — Genelgenin 2017 örneği: 1.777 × 1/4 × 3/4 = 333. */
 t.yakin("Genelge örneği", C.hesapla({ fiil: "iseGiris", yil: 2017, ay: 2, asgariUcret: 1777.50, sigortali: 1, kendiliginden30: true }).pesin, 333, 0);
 t.gecsin("Genelge örneği sayfada", "1.777 × 1/4 × 3/4 = 333 TL");
 
-/* 4 — Bir gün farkı ve tarih örneği (3 Kasım 2026 salı). */
-t.yakin("bir gün", k - k30, 18579, 0);
+/* 4 — Bir gün farkı ve tarih örneği (2 Şubat 2027 salı). */
+t.yakin("bir gün", k - k30, 24168, 0);
 t.gecsin("bir gün sayfada", "Bir gün, " + tl(k - k30));
-t.yakin("3 Kasım 2026 salı", new Date(Date.UTC(2026, 10, 3)).getUTCDay(), 2, 0);
-t.gecsin("salı", "3 Kasım 2026 salı");
-/* 30 gün: son günü izleyen günden (3 Kasım) başlar, 30. gün 2 Aralık. */
-t.dogru("30. gün 2 Aralık", new Date(Date.UTC(2026, 10, 3 + 29)).toISOString().slice(0, 10) === "2026-12-02");
-t.gecsin("2 Aralık", "2 Aralık'ta biter");
+t.yakin("2 Şubat 2027 salı", new Date(Date.UTC(2027, 1, 2)).getUTCDay(), 2, 0);
+t.gecsin("salı", "2 Şubat 2027 salı");
+/* Son gün 1 Şubat pazartesi, iş günü: tatil kaydırması yok. */
+t.dogru("1 Şubat 2027 iş günü", C.tatilMi("2027-02-01") === null && C.etkinSonGun("2027-02-01").tarih === "2027-02-01");
+/* 30 gün: son günü izleyen günden (2 Şubat) başlar, 30. gün 3 Mart. */
+t.dogru("30. gün 3 Mart", new Date(Date.UTC(2027, 1, 2 + 29)).toISOString().slice(0, 10) === "2027-03-03");
+t.dogru("araçta da 3 Mart", C.sureler({ sonGun: "2027-02-01" }).otuzSon === "2027-03-03");
+t.dogru("3 Mart'ta verilen 30 gün içinde, 4 Mart'ta verilen değil", C.sureler({ sonGun: "2027-02-01", verilis: "2027-03-03" }).kendiliginden30 && !C.sureler({ sonGun: "2027-02-01", verilis: "2027-03-04" }).kendiliginden30);
+t.gecsin("3 Mart", "3 Mart'ta biter");
+t.gecsin("4 Mart", "4 Mart'ta verilirse");
 
 /* 5 — Kişi sayısı: işe giriş tavansız, beyanname 10'da tavan. */
 [1, 3, 10, 25].forEach(function (n) {
@@ -76,7 +86,9 @@ t.gecsin("10 kişi kendiliğinden", tl(h({ fiil: "iseGiris", sigortali: 10, kend
 t.gecsin("10 kişi tespit", tl(h({ fiil: "iseGiris", sigortali: 10, iseGiris: "tespit" }).pesin));
 
 /* 6 — SSS ve kısa cevaptaki düz metin rakamlar. */
-t.gecsin("SSS 66.060", "iki asgari ücret, 66.060 TL; 15 gün içinde ödenirse 49.545 TL");
-t.gecsin("SSS 6.193", "15 gün içinde ödenirse 6.193 TL tahsil edilir");
+t.gecsin("SSS iki kat", "iki asgari ücret, " + tl(2 * au) + "; 15 gün içinde ödenirse " + tl(tespit));
+t.gecsin("SSS kendiliğinden", "15 gün içinde ödenirse " + tl(k30) + " tahsil edilir");
+/* Kısa cevap ve açıklamadaki aralık düz yazılı: aynı rakamlar. */
+t.gecsin("meta aralık", tl(k30) + " ile " + tl(tekrar) + " arasında");
 
 t.bitir();
