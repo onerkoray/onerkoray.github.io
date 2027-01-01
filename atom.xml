@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/atom.xml</id>
-  <updated>2027-01-01T16:51:43+03:00</updated>
+  <updated>2027-01-01T19:46:30+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -1300,13 +1300,13 @@
   </entry>
 
   <entry>
-    <title>2026 Brüt–Net Maaş Tablosu</title>
+    <title>2027 Brüt–Net Maaş Tablosu</title>
     <link href="https://korayoner.dev/maas-hesaplama/brut-net-tablosu/"/>
     <id>https://korayoner.dev/maas-hesaplama/brut-net-tablosu/</id>
     <published>2026-07-16T13:48:18+03:00</published>
-    <updated>2026-12-20T09:57:00+03:00</updated>
+    <updated>2027-01-01T19:46:30+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
-    <summary>2026 brüt net maaş tablosu: 35.000 TL'den 500.000 TL'ye kadar brüt maaşların net karşılıkları ve her tutar için ay ay bordro dökümü.</summary>
+    <summary>2027 brüt net maaş tablosu: 45.000 TL'den 500.000 TL'ye kadar brüt maaşların net karşılıkları ve her tutar için ay ay bordro dökümü.</summary>
   </entry>
 
   <entry>
@@ -1314,7 +1314,7 @@
     <link href="https://korayoner.dev/maas-hesaplama/"/>
     <id>https://korayoner.dev/maas-hesaplama/</id>
     <published>2026-07-16T13:16:17+03:00</published>
-    <updated>2027-01-01T16:12:41+03:00</updated>
+    <updated>2027-01-01T19:46:30+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>2027 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2027 geçmiş yıllar ve netten brüte dahil.</summary>
   </entry>
