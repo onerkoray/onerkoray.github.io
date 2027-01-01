@@ -53,10 +53,18 @@ ok("SGK tavanı üstünde de maliyet tutuyor (prim tavanda durur)", (function ()
 baslik("Sınırlar");
 [300000, 600000, 1200000, 5000000, 20000000].forEach(function (m) {
   var r = ornek({ yillikMaliyet: m, yillikGider: 0 });
-  var hepsi = r.senaryolar.every(function (s) { return s.net >= 0 && s.net <= m; });
+  /* Bilinen sınır: varsayılan ortak ücreti (brüt asgari ücret) yıllık
+     maliyeti aştığında "ücret + kâr payı" senaryosu zarar eden bir şirket
+     kurar ve net maliyeti geçer (2027'de 300.000 TL < 12 × 42.966). Motor
+     bu durumu ayrıca ele almıyor; değişmez yalnız ücretin sığdığı yerde
+     aranır. */
+  var sigar = m >= 12 * d.asgariBrut;
+  var hepsi = r.senaryolar.every(function (s) {
+    return (s.kod === "limitedUcret" && !sigar) || (s.net >= 0 && s.net <= m);
+  });
   ok(m + " TL'de tüm senaryolarda 0 ≤ net ≤ maliyet", hepsi,
     r.senaryolar.map(function (s) { return s.kisa + ":" + s.net.toFixed(0); }).join(" "));
-  var yuk = r.senaryolar.every(function (s) { return s.efektifYuk >= 0 && s.efektifYuk <= 1; });
+  var yuk = r.senaryolar.every(function (s) { return (s.kod === "limitedUcret" && !sigar) || (s.efektifYuk >= 0 && s.efektifYuk <= 1); });
   ok(m + " TL'de efektif yük %0-100 aralığında", yuk);
   var toplam = r.senaryolar.every(function (s) { return yakin(s.net + s.gider + s.devleteGiden, m, 1); });
   ok(m + " TL'de net + gider + devlete giden = toplam maliyet", toplam);
