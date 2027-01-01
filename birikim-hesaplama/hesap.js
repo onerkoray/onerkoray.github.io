@@ -317,9 +317,11 @@
       var brutK = kendiK + devletEleGecenK;
       var kendiGetiriK = kendiK - toplamKendiKatkiK;
       var devletGetiriK = devletEleGecenK - Math.round(toplamDevletKatkiK * hakOrani);
-      /* Devlet katkısının KENDİSİ de çıkışta getiri sayılır ve stopaja
-         tabidir; anapara sayılan yalnızca kendi ödediğiniz katkı payıdır. */
-      var vergiyeEsasK = Math.max(0, kendiGetiriK + devletGetiriK + Math.round(toplamDevletKatkiK * hakOrani));
+      /* GVK m.75/16: ödemeye konu birikimden kendi katkı payları ve
+         hak edilen devlet katkısının anaparası indirilir. Yalnızca
+         katılımcının ve hak edilen devlet payının toplam getirisi
+         stopaja tabidir; negatif irat için stopaj yoktur. */
+      var vergiyeEsasK = Math.max(0, kendiGetiriK + devletGetiriK);
       var stopajK = Math.round(vergiyeEsasK * (sayi(stopajYuzde) / 100));
       var netK = brutK - stopajK;
       return {

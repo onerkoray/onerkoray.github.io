@@ -401,8 +401,8 @@ SPEC = {
    ["Monte Carlo", "Olasılık"], "finans"),
 
  "birikim-metodoloji": ("birikim-hesaplama/metodoloji", "Birikim Hesabı", "Metodolojisi",
-   "Reel getiri neden çıkarmayla değil Fisher denklemiyle bulunur? BES devlet katkısı ve stopaj. 72 test.",
-   ["72 test", "MIT"], "finans"),
+   "Reel getiri neden çıkarmayla değil Fisher denklemiyle bulunur? BES devlet katkısı ve stopaj. 83 test.",
+   ["83 test", "MIT"], "finans"),
 
  "birikim-hesaplama": ("birikim-hesaplama", "BES ve Birikim", "Hesaplama",
    "%45 getiri, %40 enflasyon: kazancınız %5 değil %3,57. Reel getiri, devlet katkısı ve hak kazanma.",
