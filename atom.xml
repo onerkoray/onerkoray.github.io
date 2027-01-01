@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/atom.xml</id>
-  <updated>2027-01-01T04:31:29+03:00</updated>
+  <updated>2027-01-01T07:22:00+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -1024,7 +1024,7 @@
     <link href="https://korayoner.dev/makaleler/stopaj-nasil-hesaplanir/"/>
     <id>https://korayoner.dev/makaleler/stopaj-nasil-hesaplanir/</id>
     <published>2026-09-09T07:38:53+03:00</published>
-    <updated>2026-09-23T21:30:49+03:00</updated>
+    <updated>2027-01-01T07:22:00+03:00</updated>
     <category term="vergi-belge" label="Vergi &amp; Belge"/>
     <summary>Stopaj brütten kesilir, netten eklenmez. Net 10.000 TL için %20 stopajda brüt 12.000 değil 12.500 TL'dir. Formül, tablo ve stopajın ne zaman nihai vergi olduğu.</summary>
   </entry>
@@ -1034,7 +1034,7 @@
     <link href="https://korayoner.dev/makaleler/uzun-vadeli-yatirim-nasil-yapilir/"/>
     <id>https://korayoner.dev/makaleler/uzun-vadeli-yatirim-nasil-yapilir/</id>
     <published>2026-09-09T07:38:53+03:00</published>
-    <updated>2026-09-29T21:49:39+03:00</updated>
+    <updated>2027-01-01T07:22:00+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>%45 kazandıran yatırım %40 enflasyonda %5 değil %3,57 kazandırır; %15 stopajdan sonra ise reel olarak kaybettirir. Uzun vadeli yatırımın altı aritmetik kuralı.</summary>
   </entry>
@@ -1114,7 +1114,7 @@
     <link href="https://korayoner.dev/birikim-hesaplama/"/>
     <id>https://korayoner.dev/birikim-hesaplama/</id>
     <published>2026-09-08T09:49:22+03:00</published>
-    <updated>2026-09-21T09:49:28+03:00</updated>
+    <updated>2027-01-01T07:22:00+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
     <summary>Nominal getiri yanıltır. Enflasyona göre reel getiri, BES devlet katkısı ve hak kazanma, hedef için aylık katkı ve birikimin kaç yıl yeteceği tek ekranda.</summary>
   </entry>
@@ -1124,9 +1124,9 @@
     <link href="https://korayoner.dev/birikim-hesaplama/metodoloji/"/>
     <id>https://korayoner.dev/birikim-hesaplama/metodoloji/</id>
     <published>2026-09-08T09:49:22+03:00</published>
-    <updated>2026-09-21T09:49:28+03:00</updated>
+    <updated>2027-01-01T07:22:00+03:00</updated>
     <category term="kredi-finans" label="Kredi &amp; Finans"/>
-    <summary>Reel getiri neden çıkarmayla değil Fisher denklemiyle bulunur? BES devlet katkısı, tavanı, hak kazanma ve stopaj nasıl hesaplanıyor? Formüller ve 72 test.</summary>
+    <summary>Reel getiri neden çıkarmayla değil Fisher denklemiyle bulunur? BES devlet katkısı, tavanı, hak kazanma ve stopaj nasıl hesaplanıyor? Formüller ve 83 test.</summary>
   </entry>
 
   <entry>
