@@ -45,7 +45,10 @@ var B = require(path.join(KOK, "bordro", "motor.js"));
 var Y = require(path.join(__dirname, "beyan.js"));
 var HTML = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 
-var YIL = B.sonYil();
+/* Yazının örnekleri (100.000 + 35.000 TL vb.) 2026'nın 400.000 TL'lik
+   ikinci dilimine göre seçildi ve metin 2026'yı anlatıyor. 2027 örnekleri
+   (eşik 500.000 TL) metin yeniden yazılınca buraya geçilir. */
+var YIL = 2026;
 
 var gecen = 0, kalan = 0;
 function gecer(ad, kosul, detay) {
@@ -91,8 +94,8 @@ console.log("İki işten maaş yazısı — sayı doğrulaması\n");
 /* ------------------------------------------------------------------ 0 */
 var YILLAR = Y.kapsananYillar().slice().sort(function (a, b) { return a - b; });
 gecer("kapsanan yıl var", YILLAR.length >= 1, YILLAR.length + " yıl");
-gecer("son yıl motorun son yılı", YILLAR[YILLAR.length - 1] === YIL,
-  YILLAR[YILLAR.length - 1] + " ≠ " + YIL);
+gecer("son yıl motorun son yılı", YILLAR[YILLAR.length - 1] === B.sonYil(),
+  YILLAR[YILLAR.length - 1] + " ≠ " + B.sonYil());
 YILLAR.forEach(function (y) {
   gecer("motor " + y + " parametrelerini tanıyor",
     B.parametre(y).istisnaRejimi === "asgari-ucret");

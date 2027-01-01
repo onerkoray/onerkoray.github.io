@@ -5,7 +5,7 @@
               <h3><a href="maas-hesaplama/">Brüt Net Maaş Hesaplama 2026</a></h3>
               <p>Vergi dilimleri, SGK tavanı, asgari ücret istisnası ve damga vergisiyle ay ay 12 aylık bordro dökümü. Netten brüte çevirir; 2020&#x27;ye kadar geçmiş bordro yıllarını da hesaplar.</p>
               <p class="project-links"><a href="maas-hesaplama/">Aracı aç</a> · <a href="bordro/">Bordro Motoru</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-12-20">20 Aralık 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2027-01-01">1 Ocak 2027</time></p>
             </div>
           </li>
           <li class="project-card" data-one data-cat="maas" data-konu="maas-tazminat" data-tags="memur zammı memur maaş zammı memur emeklisi zammı toplu sözleşme enflasyon farkı 6 aylık enflasyon kamu görevlisi ocak zammı temmuz zammı">
@@ -84,7 +84,7 @@
               <h3><a href="zam-hesaplama/">Zam Hesaplama ve Maaş Pazarlığı</a></h3>
               <p>Brüt zam oranı net zam oranı değildir: %50 zam nete %43,8 yansıyor. Net %30 artış istiyorsanız brütte %34 istemeniz gerekir. Prim, dilim geçişi ve SGK tavanı dahil.</p>
               <p class="project-links"><a href="zam-hesaplama/">Aracı aç</a> · <a href="zam-hesaplama/metodoloji/">Metodoloji</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-12-20">20 Aralık 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2027-01-01">1 Ocak 2027</time></p>
             </div>
           </li>
           <li class="project-card reveal" data-cat="maas" data-tags="sgk idari para cezası hesaplama sgk cezası işe giriş bildirgesi geç verilirse ceza işten çıkış bildirgesi muhtasar ve prim hizmet beyannamesi geç verme cezası eksik işçilik defter ibraz cezası 5510 102 peşin ödeme indirimi mali müşavir">
@@ -115,7 +115,7 @@
               <h3><a href="teklif-karsilastirma/">İki İş Teklifi Karşılaştırma 2026</a></h3>
               <p>İki teklifi yıllık toplam net üzerinden karşılaştırır. Ocakta önde görünen teklif yılda geride kalıyorsa bunu ayrıca söyler.</p>
               <p class="project-links"><a href="teklif-karsilastirma/">Aracı aç</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-09-23">23 Eylül 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2027-01-01">1 Ocak 2027</time></p>
             </div>
           </li>
           <li class="project-card reveal" data-cat="maas" data-tags="bordro denetimi bordro kontrolü maaş bordrosu doğru mu kümülatif matrah kesinti kontrolü sgk gelir vergisi damga">
@@ -124,7 +124,7 @@
               <h3><a href="bordro-denetim/">Bordro Denetimi 2026</a></h3>
               <p>Bordronuzdaki kesinti satırlarını beklenen tutarla karşılaştırır. Fark varsa “yanlış” demez; o rakamı hangi kümülatif matrahın ürettiğini geri çözer.</p>
               <p class="project-links"><a href="bordro-denetim/">Aracı aç</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-09-23">23 Eylül 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2027-01-01">1 Ocak 2027</time></p>
             </div>
           </li>
           <li class="project-card reveal" data-cat="vergi" data-tags="dilim kayması vergi dilimi tarife enflasyon yeniden değerleme oranı tüfe asgari ücret gelir vergisi eşik gizli vergi bracket creep">
@@ -144,7 +144,7 @@
               <p class="card-badges" aria-hidden="true"><span>Yeni</span></p>
               <p>İşverenin ödediği ile elinize geçen arasındaki farkın toplam maliyete oranı — OECD'nin kullandığı ölçü. Marjinal oranı mevzuattan da türetip ölçümle karşılaştırır; SGK tavanından sonra yükün <em>düştüğünü</em> gösterir.</p>
               <p class="project-links"><a href="vergi-kamasi-hesaplama/">Aracı aç</a> · <a href="vergi-kamasi-hesaplama/metodoloji/">Metodoloji</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-09-25">25 Eylül 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2027-01-01">1 Ocak 2027</time></p>
             </div>
           </li>
           <li class="project-card reveal" data-cat="finans" data-tags="ev almak kiralamak kira mı kredi mi konut satın alma peşinat tapu harıcı emlak komisyon başabaş fırsat maliyeti">
@@ -183,7 +183,7 @@
               <p>Beyanname vermeniz gerekiyor mu, gerekiyorsa ne ödeyeceksiniz? Gelir türlerini tek tek değil birlikte değerlendirir — çünkü sınır gelirin
               kendisine değil, vergiye tâbi gelir toplamına bakar.</p>
               <p class="project-links"><a href="beyanname-hesaplama/">Aracı aç</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-12-29">29 Aralık 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2027-01-01">1 Ocak 2027</time></p>
             </div>
           </li>
           <li class="project-card reveal" data-cat="vergi" data-tags="kira geliri vergisi gmsi mesken istisnasi goturu gider gercek gider isyeri stopaj beyanname 2026">
@@ -194,6 +194,6 @@
               <p>Mesken istisnası, işyeri stopaj mahsubu ve ödenecek vergi. Götürü ile
               gerçek gideri yan yana koyar, hangisinin kazandırdığını lira olarak söyler.</p>
               <p class="project-links"><a href="kira-geliri-vergisi-hesaplama/">Aracı aç</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2026-12-29">29 Aralık 2026</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2027-01-01">1 Ocak 2027</time></p>
             </div>
           </li>

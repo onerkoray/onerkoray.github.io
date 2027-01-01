@@ -797,7 +797,10 @@ function sgkTavanEtkisi() {
   var W = 600, H = 360, SOL = 74, SAG = 28, UST = 76, ALT = 58;
   var T = require(path.join(KOK, "makaleler", "sgk-prim-tavani-9-kat",
     "tavan.js"));
-  var yil = B.sonYil();
+  /* Yazının yılı: katsayının en son değiştiği yıl (tools/tavan-tablosu.js). */
+  var yil = B.yillar().filter(function (y) {
+    try { return B.parametre(y).tavanKatsayisi !== B.parametre(y - 1).tavanKatsayisi; } catch (err) { return false; }
+  }).sort(function (a, b) { return b - a; })[0];
   var e = T.esikler(yil);
 
   /* Ornekleme araligi: esigin biraz altindan, doyumun besbucuk katina.
@@ -877,7 +880,9 @@ function ydoBirikmisFark() {
   var W = 600, H = 360, SOL = 74, SAG = 96, UST = 72, ALT = 54;
   var Y = require(path.join(KOK, "makaleler", "yeniden-degerleme-orani-nedir",
     "ydo.js"));
-  var son = B.sonYil();
+  /* Yazıyla aynı son yıl: oran serisinin de tanımlı olduğu son yıl
+     (tools/ydo-tablosu.js). */
+  var son = Math.min(B.sonYil(), Y.denetlenebilirYillar().slice(-1)[0]);
   var liste = Y.birikmisFark(2021, son);
 
   var enCok = liste.reduce(function (e, x) { return Math.max(e, x.eksikOran); }, 0);
@@ -2101,7 +2106,7 @@ function butceFaizVergi() {
 
 /* 7 — Dilimler geride kaldıkça kayıp, iki maaş. */
 function dilimGeriKalma() {
-  function k(b, fark) { return ASN.hesapla({ asgariArtis: 0.25, tarifeArtis: 0.25 - fark, brut: b }).ucret.endeksFarki / 1000; }
+  function k(b, fark) { return ASN.hesapla({ asgariArtis: 0.25, tarifeArtis: 0.25 - fark, brut: b, baz: 2026 }).ucret.endeksFarki / 1000; }
   if (Math.round(k(60000, 0.10) * 1000) !== 2800 || Math.round(k(200000, 0.10) * 1000) !== 14800) throw new Error("dilim kapağı yazıyla ayrıştı");
   var FARK = [0, 0.05, 0.10, 0.15], SOL = 58, SAG = 540, UST = 100, ALT = 280, UV = 24;
   function x(f) { return SOL + (SAG - SOL) * f / 0.15; }

@@ -5,7 +5,7 @@
   <link href="https://korayoner.dev/araclar/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="https://korayoner.dev/araclar/" rel="alternate" type="text/html"/>
   <id>https://korayoner.dev/araclar/atom.xml</id>
-  <updated>2027-01-01T13:18:02+03:00</updated>
+  <updated>2027-01-01T16:16:20+03:00</updated>
   <author><name>Koray Öner</name><uri>https://korayoner.dev/hakkimda/</uri></author>
   <icon>https://korayoner.dev/favicon.svg</icon>
 
@@ -80,21 +80,21 @@
   </entry>
 
   <entry>
-    <title>İki İş Teklifi Karşılaştırma 2026</title>
+    <title>İki İş Teklifi Karşılaştırma 2027</title>
     <link href="https://korayoner.dev/teklif-karsilastirma/"/>
     <id>https://korayoner.dev/teklif-karsilastirma/</id>
     <published>2026-09-22T11:16:14+03:00</published>
-    <updated>2026-09-23T17:26:12+03:00</updated>
+    <updated>2027-01-01T16:12:41+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>İki iş teklifini yıllık toplam net üzerinden karşılaştırın. Ocakta önde görünen teklif yılda geride kalabilir; araç bunu ölçüp söyler.</summary>
   </entry>
 
   <entry>
-    <title>Bordro Denetimi 2026 — Maaş Bordronuz Doğru mu?</title>
+    <title>Bordro Denetimi 2027 — Maaş Bordronuz Doğru mu?</title>
     <link href="https://korayoner.dev/bordro-denetim/"/>
     <id>https://korayoner.dev/bordro-denetim/</id>
     <published>2026-09-22T10:40:14+03:00</published>
-    <updated>2026-09-23T17:26:12+03:00</updated>
+    <updated>2027-01-01T16:12:41+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>Bordronuzdaki kesinti satırlarını beklenen tutarla karşılaştırın. Fark varsa o rakamı hangi kümülatif matrahın ürettiğini gösterir.</summary>
   </entry>
@@ -104,7 +104,7 @@
     <link href="https://korayoner.dev/beyanname-hesaplama/"/>
     <id>https://korayoner.dev/beyanname-hesaplama/</id>
     <published>2026-09-19T05:19:49+03:00</published>
-    <updated>2026-12-29T22:06:15+03:00</updated>
+    <updated>2027-01-01T16:12:41+03:00</updated>
     <category term="vergi-belge" label="Vergi &amp; Belge"/>
     <summary>Beyanname vermem gerekir mi? Ücret, kira, menkul sermaye iradı ve serbest meslek gelirini birlikte değerlendirir, GVK m.86 sınırını uygular.</summary>
   </entry>
@@ -114,17 +114,17 @@
     <link href="https://korayoner.dev/kira-geliri-vergisi-hesaplama/"/>
     <id>https://korayoner.dev/kira-geliri-vergisi-hesaplama/</id>
     <published>2026-09-12T15:28:16+03:00</published>
-    <updated>2026-12-29T21:27:45+03:00</updated>
+    <updated>2027-01-01T16:12:41+03:00</updated>
     <category term="vergi-belge" label="Vergi &amp; Belge"/>
     <summary>Kira geliri vergisi hesaplama: mesken istisnası, götürü ve gerçek gider karşılaştırması, işyeri stopaj mahsubu ve ödenecek vergi tek ekranda.</summary>
   </entry>
 
   <entry>
-    <title>Vergi Kaması Hesaplama 2026</title>
+    <title>Vergi Kaması Hesaplama 2027</title>
     <link href="https://korayoner.dev/vergi-kamasi-hesaplama/"/>
     <id>https://korayoner.dev/vergi-kamasi-hesaplama/</id>
     <published>2026-09-09T18:39:58+03:00</published>
-    <updated>2026-09-25T20:50:06+03:00</updated>
+    <updated>2027-01-01T16:16:20+03:00</updated>
     <category term="vergi-belge" label="Vergi &amp; Belge"/>
     <summary>İşveren maliyetinin ne kadarı vergi ve prim? Ortalama ve marjinal kamayı ücret ekseni boyunca hesaplar, zirveyi bulur ve kapalı formla doğrular.</summary>
   </entry>
@@ -144,7 +144,7 @@
     <link href="https://korayoner.dev/zam-hesaplama/"/>
     <id>https://korayoner.dev/zam-hesaplama/</id>
     <published>2026-09-08T10:48:06+03:00</published>
-    <updated>2026-12-20T09:57:00+03:00</updated>
+    <updated>2027-01-01T16:12:41+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
     <summary>Brüt zam oranı net zam oranı değildir. Zammın elinize ne geçeceğini, hedeflediğiniz net için brütte ne istemeniz gerektiğini hesaplayın.</summary>
   </entry>
@@ -210,12 +210,12 @@
   </entry>
 
   <entry>
-    <title>Brüt Net Maaş Hesaplama 2026 — 12 Aylık Bordro</title>
+    <title>Brüt Net Maaş Hesaplama 2027 — 12 Aylık Bordro</title>
     <link href="https://korayoner.dev/maas-hesaplama/"/>
     <id>https://korayoner.dev/maas-hesaplama/</id>
     <published>2026-07-16T13:16:17+03:00</published>
-    <updated>2026-12-20T09:57:00+03:00</updated>
+    <updated>2027-01-01T16:12:41+03:00</updated>
     <category term="maas-tazminat" label="Maaş &amp; Tazminat"/>
-    <summary>2026 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2026 geçmiş yıllar ve netten brüte dahil.</summary>
+    <summary>2027 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2027 geçmiş yıllar ve netten brüte dahil.</summary>
   </entry>
 </feed>

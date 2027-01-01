@@ -33,7 +33,12 @@ var SAYFA = path.join(KLASOR, "index.html");
 var B = require(path.join(KOK, "bordro", "motor.js"));
 var T = require(path.join(KLASOR, "tavan.js"));
 
-var YIL = B.sonYil();
+/* Yazının konusu katsayının 7,5'ten 9'a çıktığı yıl (2026). Son yılı
+   almak 2027 girilince etkiyi sıfırlıyordu (iki yıl da 9 kat); bu yüzden
+   katsayının en son değiştiği yıl seçilir. */
+var YIL = B.yillar().filter(function (y) {
+  try { return B.parametre(y).tavanKatsayisi !== B.parametre(y - 1).tavanKatsayisi; } catch (e) { return false; }
+}).sort(function (a, b) { return b - a; })[0];
 
 /* Etki tablosundaki brütler: eşiğin altı, bandın içi, doyum ve üstü.
    Sabit sayı yazmamak için eşiklerden türetiliyor. */

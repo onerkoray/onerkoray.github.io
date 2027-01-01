@@ -191,7 +191,16 @@ var GENEL_CSS = fs.readFileSync(path.join(KOK, "style.css"), "utf8");
     var ctx = { console: { log: function () {}, error: function () {} } };
     ctx.self = ctx; ctx.window = ctx; ctx.globalThis = ctx;
     ctx.document = s.document;
-    ctx.Intl = Intl; ctx.Date = Date; ctx.Math = Math;
+    /* Beklenen tutarlar 2026 gelir yılına göre ölçüldü. Araç takvim
+       yılını kullandığı için test saati 2026'ya sabitlenir; aksi hâlde yeni
+       yılın parametreleri girildiği gün bütün beklenenler kayar. */
+    var SabitTarih = function (a) {
+      return arguments.length ? new (Function.prototype.bind.apply(Date, [null].concat([].slice.call(arguments))))()
+        : new Date(2026, 5, 15);
+    };
+    SabitTarih.now = function () { return new Date(2026, 5, 15).getTime(); };
+    SabitTarih.UTC = Date.UTC; SabitTarih.parse = Date.parse; SabitTarih.prototype = Date.prototype;
+    ctx.Intl = Intl; ctx.Date = SabitTarih; ctx.Math = Math;
     vm.createContext(ctx);
     ["bordro/parametreler.js", "bordro/motor.js", "bordro/gmsi-motor.js",
      "bordro/beyanname-motoru.js"].forEach(function (f) {
