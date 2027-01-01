@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "e0a4287e5853ee08",
+  "version": "5058c664ef6752be",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -39,12 +39,12 @@ self.offlineRelease = {
     "/images/koray-oner-portre.jpg",
     "/script.js?v=7899f926",
     "/live.js?v=5740cf9e",
-    "/bordro/parametreler.js?v=79657b7c",
+    "/bordro/parametreler.js?v=c65ed265",
     "/bordro/motor.js?v=2de19617",
     "/offline.js?v=f19a7333",
     "/home.js?v=e2dacfaa",
     "/maas-hesaplama/",
-    "/maas-hesaplama/favicon.svg?v=2ee0a090",
+    "/maas-hesaplama/favicon.svg?v=3a70d32f",
     "/arac-bilesenleri.css?v=77c62c38",
     "/senaryo.css?v=54d3cf50",
     "/modlar.js?v=0264a079",
