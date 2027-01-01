@@ -17,7 +17,11 @@ function add(value, base) {
   if (urls.has(key)) return;
   const file = join(root, decodeURIComponent(url.pathname) + (url.pathname.endsWith("/") ? "index.html" : ""));
   if (!existsSync(file)) throw new Error("Çevrimdışı dosya bulunamadı: " + key);
-  const data = readFileSync(file);
+  // Metin dosyalarında Git'in Windows satır sonları sürümü değiştirmesin.
+  // Görsel ve yazı tipi gibi ikili dosyalar özgün baytlarıyla işlenir.
+  const data = /\.(?:html|css|js|json|webmanifest|svg)$/i.test(file)
+    ? readFileSync(file, "utf8").replace(/\r\n/g, "\n")
+    : readFileSync(file);
   urls.add(key);
   digest.update(key + "\0").update(data);
   if (url.pathname.endsWith(".css")) {
@@ -41,7 +45,7 @@ for (const resource of ["/alim-gucu-pdf.js","/yazi/rapor.json"]) add(resource,or
 const release = { version: digest.digest("hex").slice(0, 16), pages, assets: [...urls] };
 const output = join(root, "offline-release.js");
 const content = "/* scripts/build-offline.mjs */\nself.offlineRelease = " + JSON.stringify(release, null, 2) + ";\n";
-const same = existsSync(output) && readFileSync(output, "utf8") === content;
+const same = existsSync(output) && readFileSync(output, "utf8").replace(/\r\n/g, "\n") === content;
 if (!same && process.argv.includes("--check")) {
   console.error("Çevrimdışı dosya listesi bayat. node scripts/build-offline.mjs çalıştırın.");
   process.exitCode = 1;
