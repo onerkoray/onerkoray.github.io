@@ -199,6 +199,18 @@ async function main() {
     /* Alt hesaplar (modlar) modul/<kimlik>/ altında; ana aracın sekmesinde açılır. */
     for (const yol of ["maas-hesaplama","modul/maliyet","modul/mesai","kidem-tazminati-hesaplama","modul/sgdp","kredi-hesaplama","modul/limit","modul/vade","modul/yatirimci"]) {
       await ac(yol + "/");
+      if (yol === "kidem-tazminati-hesaplama") {
+        /* Yıl değişince eksik parametreyi sessizce önceki yılla doldurma.
+           Ardından karşılaştırmayı aynı üç yıllık örnekle sına. */
+        ok("kıdem · desteklenmeyen yıl sonuç üretmez", await js(`(() => {
+          const yil = document.getElementById("end-year").value;
+          if (window.Bordro.parametreler[yil]) return !document.getElementById("results").hidden;
+          const mesaj = document.getElementById("msg");
+          return document.getElementById("results").hidden && !mesaj.hidden &&
+            mesaj.textContent.includes(yil + " yılı için bordro parametreleri tanımlı değil");
+        })()`));
+        await js("__y('start-year','2023');__y('end-year','2026');__y('start-month','6');__y('end-month','6');__y('start-day','15');__y('end-day','15')");
+      }
       ok(yol + " · iki ölçüt, üç oran ve üç senaryo", await js(`(() => {
         const k = document.querySelector(".sk-kiyas");
         if (!k || k.hidden) return false;

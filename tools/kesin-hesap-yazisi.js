@@ -40,7 +40,7 @@ function govde() {
     "<p><strong>Sayıştay tutarları değiştirmedi, bulguları yazdı.</strong> Bildirim, ödenek ve gider tutarlarını değiştiren bir tespit olmadığını söylüyor. Aynı raporlar Meclis'e sunulan idarelerde " + K.V.bulgu.tbmm.toplam.toLocaleString("tr-TR") + " bulgu sayıyor.</p>\n</div>");
 
   out.push('<h2 id="nedir">Kesin hesap nedir, neden şimdi konuşuluyor?</h2>\n' +
-    "<p>Bütçe kanunu bir yetkidir: Meclis yılbaşından önce ne kadar harcanabileceğini onaylar. Kesin hesap ise o yılın sonucudur ve yine Meclis'ten geçer (Anayasa m.161). Sayıştay arada bağımsız karşılaştırmayı yapar ve Genel Uygunluk Bildirimi'ni sunar. TBMM Plan ve Bütçe Komisyonu 2027 bütçe teklifini ve 2025 kesin hesap teklifini bu yüzden Sayıştay raporlarıyla birlikte görüşüyor: gelecek yılın yetkisi istenirken iki yıl önceki yetkinin nasıl kullanıldığı önde durur.</p>\n" +
+    "<p>Bütçe kanunu bir yetkidir: Meclis yılbaşından önce ne kadar harcanabileceğini onaylar. Kesin hesap ise o yılın sonucudur ve yine Meclis'ten geçer (Anayasa m.161). Sayıştay arada bağımsız karşılaştırmayı yapar ve Genel Uygunluk Bildirimi'ni sunar. TBMM Plan ve Bütçe Komisyonu 2027 bütçe teklifini ve 2025 kesin hesap teklifini bu yüzden Sayıştay raporlarıyla birlikte görüştü: gelecek yılın yetkisi istenirken iki yıl önceki yetkinin nasıl kullanıldığı önde durur.</p>\n" +
     "<p>Bu yazı 2025'in rakamlarını Sayıştay'ın kendi tablolarından okur. <a href=\"../butce-2027-faiz-vergi/\">2027 bütçesinde faiz ve vergi</a> yazısı ise teklifin ileriye dönük tarafını anlatıyor.</p>");
 
   out.push('<h2 id="toplam">Toplamlar kanundaki rakama yakın</h2>\n' +
@@ -73,7 +73,7 @@ function govde() {
     "<p>Bulgu sayısı tek başına usulsüzlük tutarı değildir; bir bulgu kayıt hatası da olabilir. Rapor sayısı ve idare büyüklüğü değişirken yıllar arası kıyas da yanıltır.</p>\n" +
     "<p><strong>Çalışanı ilgilendiren başlık SGK alacakları.</strong> Rapor, SGK'nın bilgi sistemleri arasında entegrasyon sağlanmadığını ve alacaklara ilişkin işlemlerin tahakkuk esasına göre yapılmaması nedeniyle mali tabloların kurum alacağını tam yansıtmadığını yazıyor. Tahsilatların bir kısmı önce emanet hesabına alınıyor. Bu, sizin primlerinizin kaybolduğu anlamına gelmez; kurumun tablolarının eksik olduğu anlamına gelir. Kendi kaydınızı e-Devlet hizmet dökümünden <a href=\"../../bordro-denetim/\">bordronuzla karşılaştırabilirsiniz</a>.</p>");
 
-  out.push('<h2 id="yirmiyedi">2027 teklifini okurken</h2>\n' +
+  out.push('<h2 id="yirmiyedi">Ekim 2026’daki teklif üzerinden bir senaryo</h2>\n' +
     "<p>2027 teklifindeki açık " + mly(s.acik) + " milyar TL. Aynı %5 + %5 yetki kullanılırsa sınır yaklaşık " + mly(s.yuzdeli) + " milyar TL olur. Hesap yaklaşıktır: yasal limit genel bütçe ödenek ve gelirinden, buradaki açık merkezî yönetim tablosundan.</p>\n<ul>" +
     "<li>Kanundaki rakam bir yetki ve tahmindir. 2025, toplamların tutabildiğini ama idareler arası dağılımın ve borçlanma sınırının yıl içinde değişebildiğini gösteriyor.</li>" +
     "<li>Kesin sonuç sonradan okunur. Takvim aynı giderse 2027'nin kesin hesabı 2028'de Meclis'e gelir ve 2029 bütçesiyle görüşülür.</li>" +
