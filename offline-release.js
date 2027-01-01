@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "a0fd5ec0f735d11e",
+  "version": "ed22467cddc76e3b",
   "pages": [
     "/",
     "/maas-hesaplama/",
@@ -59,7 +59,7 @@ self.offlineRelease = {
     "/hesap-paneli.css?v=8c9a66d7",
     "/kidem-tazminati-hesaplama/style.css?v=2c74fcfc",
     "/kidem-tazminati-hesaplama/favicon.svg",
-    "/bordro/cikis.js?v=8f58aabf",
+    "/bordro/cikis.js?v=1c559e41",
     "/kidem-tazminati-hesaplama/script.js?v=5ffffa51",
     "/kredi-hesaplama/",
     "/kredi-hesaplama/favicon.svg?v=3c6ddef0",
@@ -71,7 +71,7 @@ self.offlineRelease = {
     "/maas-hesaplama/style.css?v=4f7b1c90",
     "/isten-ayrilma-hesaplama/style.css?v=45fc0fc0",
     "/finans/cikis-aktarim.js?v=8c49c0fd",
-    "/isten-ayrilma-hesaplama/script.js?v=16999366",
+    "/isten-ayrilma-hesaplama/script.js?v=51222745",
     "/ne-zaman-emekli-olurum/",
     "/ne-zaman-emekli-olurum/favicon.svg?v=ac32b3ef",
     "/ne-zaman-emekli-olurum/style.css?v=390b8e22",

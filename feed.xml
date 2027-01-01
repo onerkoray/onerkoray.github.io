@@ -6,7 +6,25 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 100 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 04:22:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 10:18:02 GMT</lastBuildDate>
+    <item>
+      <title>Bordro Motoru — Metodoloji ve Parametreler</title>
+      <link>https://korayoner.dev/bordro/</link>
+      <guid>https://korayoner.dev/bordro/</guid>
+      <pubDate>Sun, 06 Sep 2026 21:00:00 GMT</pubDate>
+      <dcterms:modified>2027-01-01T13:18:02+03:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>Koray Öner'in maaş araçlarını çalıştıran açık bordro motoru: 2020-2026 vergi dilimleri, asgari ücret, SGK tavanı, istisnalar, hesap adımları ve değişiklikler.</description>
+    </item>
+    <item>
+      <title>İşten Ayrılma Hesaplama 2026 — Çıkış Paketi</title>
+      <link>https://korayoner.dev/isten-ayrilma-hesaplama/</link>
+      <guid>https://korayoner.dev/isten-ayrilma-hesaplama/</guid>
+      <pubDate>Sat, 05 Sep 2026 06:08:33 GMT</pubDate>
+      <dcterms:modified>2027-01-01T13:18:02+03:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>İşten ayrılınca eline ne zaman ne geçer? Fesih türüne göre kıdem, ihbar, yıllık izin, son ay ücreti ve işsizlik maaşı — tek ekranda, ödeme takvimiyle.</description>
+    </item>
     <item>
       <title>BES ve Birikim Hesaplama — Reel Getiri</title>
       <link>https://korayoner.dev/birikim-hesaplama/</link>
@@ -521,15 +539,6 @@
       <description>Basında dolaşan kademeli emeklilik yaş tablosu TBMM'deki hiçbir teklifte yok. Üç teklif metnini okudum, giriş yılına göre yaşları aynı kariyerde hesapladım.</description>
     </item>
     <item>
-      <title>Bordro Motoru — Metodoloji ve Parametreler</title>
-      <link>https://korayoner.dev/bordro/</link>
-      <guid>https://korayoner.dev/bordro/</guid>
-      <pubDate>Sun, 06 Sep 2026 21:00:00 GMT</pubDate>
-      <dcterms:modified>2026-12-07T07:05:30+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>Koray Öner'in maaş araçlarını çalıştıran açık bordro motoru: 2020-2026 vergi dilimleri, asgari ücret, SGK tavanı, istisnalar, hesap adımları ve değişiklikler.</description>
-    </item>
-    <item>
       <title>2026'da SGK Primlerinde Ne Değişti?</title>
       <link>https://korayoner.dev/makaleler/sgk-primleri-2026-ne-degisti/</link>
       <guid>https://korayoner.dev/makaleler/sgk-primleri-2026-ne-degisti/</guid>
@@ -645,15 +654,6 @@
       <dcterms:modified>2026-11-30T08:35:44+03:00</dcterms:modified>
       <category>Vergi &amp; Belge</category>
       <description>2026 yeniden değerleme oranı %27,83: Ekim verisiyle hesap ve 24 Kasım tebliği aynı. 2027 vergi dilimleri ve MTV'ye etkisi, Ekim gelmeden kurulan aralık.</description>
-    </item>
-    <item>
-      <title>İşten Ayrılma Hesaplama 2026 — Çıkış Paketi</title>
-      <link>https://korayoner.dev/isten-ayrilma-hesaplama/</link>
-      <guid>https://korayoner.dev/isten-ayrilma-hesaplama/</guid>
-      <pubDate>Sat, 05 Sep 2026 06:08:33 GMT</pubDate>
-      <dcterms:modified>2026-11-29T14:33:32+03:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>İşten ayrılınca eline ne zaman ne geçer? Fesih türüne göre kıdem, ihbar, yıllık izin, son ay ücreti ve işsizlik maaşı — tek ekranda, ödeme takvimiyle.</description>
     </item>
     <item>
       <title>Yaşa Göre Emekli Artışı Kime Gider?</title>

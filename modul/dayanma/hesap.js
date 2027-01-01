@@ -117,6 +117,7 @@
     if (hata.length) throw new Error("Dayanma: " + hata.join(" "));
     var P = B.parametre(+String(g.cikis).slice(0, 4));
     var paket = ek.paket || cikisPaketi(g);
+    if (paket.izin.net === null) throw new Error("Dayanma: İzin neti için prim günü ve izin dışı PEK gerekiyor; başlangıç kasası hesaplanamadı.");
     var tazminatYok = !!ek.tazminatYok;
 
     var kidem = tazminatYok ? 0 : paket.kidem.net;

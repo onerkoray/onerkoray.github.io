@@ -91,6 +91,7 @@
       son4AyBrutOrtalama: g.son4AyBrutOrtalama || g.ciplakBrut,
       son3YilPrimGunu: g.son3YilPrimGunu || 0
     });
+    if (r.izin.net === null) throw new Error("İzin neti için prim günü ve izin dışı PEK gerekiyor; çıkış toplamı hesaplanamadı.");
     return {
       tarih: cikis,
       deger: araMaaslar(g.bas, cikis, g.ciplakBrut) + r.toplam.genelToplam,

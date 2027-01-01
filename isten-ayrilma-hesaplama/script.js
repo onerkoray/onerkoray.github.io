@@ -7,7 +7,7 @@
   if (!C) return;
 
   var nf = new Intl.NumberFormat("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  function fmt(n) { return isFinite(n) ? nf.format(Math.round(n * 100) / 100) : "—"; }
+  function fmt(n) { return n != null && isFinite(n) ? nf.format(Math.round(n * 100) / 100) : "—"; }
   function el(id) { return document.getElementById(id); }
 
   /* Türkçe sayı girişi: "60.000" binlik, "60000,50" ondalık. */
@@ -63,11 +63,11 @@
 
   function ozetCiz(r) {
     el("summary").innerHTML = '<div class="sum-grid">' +
-      ozetKart("Çıkışta eline geçen", fmt(r.toplam.cikisOdemesi) + " TL",
-        "Kıdem + ihbar + izin + son ay", "ana") +
+      ozetKart(r.izin.tahmini ? "Tahmini çıkış ödemesi" : "Çıkışta eline geçen", r.toplam.cikisOdemesi === null ? "Hesaplanamadı" : fmt(r.toplam.cikisOdemesi) + " TL",
+        r.izin.net === null ? "İzin ücreti neti eksik" : "Kıdem + ihbar + izin + son ay", "ana") +
       ozetKart("İşsizlik ödeneği toplamı", r.issizlik.hak ? fmt(r.toplam.issizlikToplam) + " TL" : "Yok",
         r.issizlik.hak ? Math.round(r.issizlik.ay) + " ay boyunca aylık " + fmt(r.issizlik.aylikNet) + " TL" : "Bu fesih türünde bağlanmaz") +
-      ozetKart("Genel toplam", fmt(r.toplam.genelToplam) + " TL", "Çıkış ödemesi + ödenek", "ana") +
+      ozetKart(r.izin.tahmini ? "Tahmini genel toplam" : "Genel toplam", r.toplam.genelToplam === null ? "Hesaplanamadı" : fmt(r.toplam.genelToplam) + " TL", r.izin.net === null ? "İzin ücreti neti eksik" : "Çıkış ödemesi + ödenek", "ana") +
       ozetKart("Hizmet süresi", r.hizmet.yil + " yıl " + r.hizmet.ay + " ay " + r.hizmet.gun + " gün",
         r.hizmet.toplamGun + " gün") +
       "</div>";
@@ -79,7 +79,7 @@
       '<span class="right-badge" aria-hidden="true">' + (hak ? "✓" : "✕") + "</span>" +
       '<div class="right-body"><h3>' + baslik + "</h3>" +
       (hak
-        ? '<p class="right-amount">' + fmt(tutar) + " TL</p><p class=\"right-note\">" + alt + "</p>"
+        ? '<p class="right-amount">' + (tutar === null ? "Net hesaplanamadı" : fmt(tutar) + " TL") + "</p><p class=\"right-note\">" + alt + "</p>"
         : '<p class="right-none">Doğmuyor</p><p class="right-note">' + gerekce + "</p>") +
       "</div></li>";
   }
@@ -93,7 +93,7 @@
       hakKarti("İhbar tazminatı", r.ihbar.hak, r.ihbar.net,
         r.ihbar.hafta + " haftalık ücret · gelir + damga vergisi kesildi", r.ihbar.gerekce) +
       hakKarti("Yıllık izin ücreti", r.izin.gun > 0, r.izin.net,
-        r.izin.gun + " gün · çıplak ücret üzerinden", "Kullanılmayan izin günü girilmedi.") +
+        r.izin.gun + " gün · brüt " + fmt(r.izin.brut) + " TL" + (r.izin.tahmini ? " · tahmini net" : ""), "Kullanılmayan izin günü girilmedi.") +
       hakKarti("Son ay ücreti", r.sonAy.gun > 0, r.sonAy.net,
         r.sonAy.gun + " günlük çalışma karşılığı", "Çıkış ayında çalışılan gün yok.") +
       hakKarti("İşsizlik ödeneği", r.issizlik.hak, r.issizlik.toplam,
@@ -131,9 +131,18 @@
       s.push(satir("<em>Kullanılmayan yıllık izin</em>", "", "row-head"));
       s.push(satir("İzin günü", r.izin.gun + " gün"));
       s.push(satir("Brüt izin ücreti", fmt(r.izin.brut) + " TL"));
-      s.push(satir("Gelir vergisi", "− " + fmt(r.izin.gelirVergisi) + " TL"));
-      s.push(satir("Damga vergisi", "− " + fmt(r.izin.damga) + " TL"));
-      s.push(satir("<strong>Net izin ücreti</strong>", "<strong>" + fmt(r.izin.net) + " TL</strong>"));
+      if (r.izin.net === null) {
+        s.push(satir("<strong>Net izin ücreti</strong>", "<strong>Hesaplanamadı</strong>"));
+      } else {
+        s.push(satir("Tahmini prim günü / tavan", r.izin.primGun + " gün / " + fmt(r.izin.primTavan) + " TL"));
+        s.push(satir("İzin hariç varsayılan PEK", fmt(r.izin.izinHaricPek) + " TL"));
+        s.push(satir("İzin ücretinin prime tabi kısmı", fmt(r.izin.primEsas) + " TL"));
+        s.push(satir("SGK işçi primi", "− " + fmt(r.izin.sgk) + " TL"));
+        s.push(satir("İşsizlik sigortası işçi primi", "− " + fmt(r.izin.issizlik) + " TL"));
+        s.push(satir("Gelir vergisi", "− " + fmt(r.izin.gelirVergisi) + " TL"));
+        s.push(satir("Damga vergisi", "− " + fmt(r.izin.damga) + " TL"));
+        s.push(satir("<strong>Tahmini net izin ücreti</strong>", "<strong>" + fmt(r.izin.net) + " TL</strong>"));
+      }
     }
     if (r.issizlik.hak) {
       s.push(satir("<em>İşsizlik ödeneği</em>", "", "row-head"));

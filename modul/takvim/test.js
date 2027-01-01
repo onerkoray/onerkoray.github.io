@@ -178,6 +178,13 @@ baslik("Girdi dayanıklılığı");
   ok("prim günü sıfırken tarama çalışıyor", Array.isArray(sifirPrim.esikler));
   ok("prim günü sıfırken ödenek eşiği yok",
      sifirPrim.esikler.every(function (e) { return e.kod !== "odenek"; }));
+  var izinli = T.nokta(girdi({ ciplakBrut: 60000, kullanilmayanIzinGunu: 10, ihbarSuresiCalisildi: true, son3YilPrimGunu: 0 }), "2026-01-31");
+  var izinsiz = T.nokta(girdi({ ciplakBrut: 60000, kullanilmayanIzinGunu: 0, ihbarSuresiCalisildi: true, son3YilPrimGunu: 0 }), "2026-01-31");
+  ok("İzinli motor çağrısı, düzeltilen net tutarı paket ve ölçüte yansıtır", Math.abs(izinli.paket - izinsiz.paket - 14298.2) < 0.01 && Math.abs(izinli.deger - izinsiz.deger - 14298.2) < 0.01);
+  var eksik = false;
+  try { T.nokta(girdi({ ciplakBrut: 10000, kullanilmayanIzinGunu: 10 }), "2026-01-31"); } catch (e) { eksik = e.message.includes("İzin neti"); }
+  ok("İzin neti eksikse tarih ölçütü sahte tam tutar üretmez", eksik);
+
 })();
 
 console.log("\n" + gecen + " geçti, " + kalan + " kaldı.");
