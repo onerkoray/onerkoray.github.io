@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 100 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 16:36:29 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:54:04 GMT</lastBuildDate>
+    <item>
+      <title>SGK İdari Para Cezası Hesaplama 2027</title>
+      <link>https://korayoner.dev/sgk-idari-para-cezasi-hesaplama/</link>
+      <guid>https://korayoner.dev/sgk-idari-para-cezasi-hesaplama/</guid>
+      <pubDate>Thu, 22 Oct 2026 12:40:15 GMT</pubDate>
+      <dcterms:modified>2027-01-01T16:54:04+00:00</dcterms:modified>
+      <category>Maaş &amp; Tazminat</category>
+      <description>İşe giriş, işten ayrılış, işyeri bildirgesi, muhtasar ve denetim cezaları: 5510 m.102'ye göre tebliğ edilecek tutar, 30 ve 15 gün indirimleri, tavanlar.</description>
+    </item>
     <item>
       <title>İşe Giriş Bildirgesi Gecikirse SGK Cezası</title>
       <link>https://korayoner.dev/makaleler/ise-giris-bildirgesi-gecikirse-ceza/</link>
@@ -15,15 +24,6 @@
       <dcterms:modified>2027-01-01T16:36:29+00:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>Kanundaki ceza bir asgari ücret: 2027'de 42.966 TL. Aynı eksik için ödenen 8.056 TL ile 161.122 TL arası; farkı kimin fark ettiği ve ne zaman ödendiği belirler.</description>
-    </item>
-    <item>
-      <title>SGK İdari Para Cezası Hesaplama 2027</title>
-      <link>https://korayoner.dev/sgk-idari-para-cezasi-hesaplama/</link>
-      <guid>https://korayoner.dev/sgk-idari-para-cezasi-hesaplama/</guid>
-      <pubDate>Thu, 22 Oct 2026 12:40:15 GMT</pubDate>
-      <dcterms:modified>2027-01-01T16:36:29+00:00</dcterms:modified>
-      <category>Maaş &amp; Tazminat</category>
-      <description>İşe giriş, işten ayrılış, işyeri bildirgesi, muhtasar ve denetim cezaları: 5510 m.102'ye göre tebliğ edilecek tutar, 30 ve 15 gün indirimleri, tavanlar.</description>
     </item>
     <item>
       <title>Bordro Motoru — Metodoloji ve Parametreler</title>
