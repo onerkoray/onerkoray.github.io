@@ -6,7 +6,16 @@
     <description>Türkiye'de maaş, vergi, SGK, emeklilik ve kredi için 20 hesaplama aracı ve arkalarındaki mevzuatı anlatan 100 yazı.</description>
     <language>tr</language>
     <atom:link href="https://korayoner.dev/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 13:16:20 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 13:28:52 GMT</lastBuildDate>
+    <item>
+      <title>Şahıs mı, Limited mi? Gerçek Karşılaştırma</title>
+      <link>https://korayoner.dev/makaleler/sahis-mi-limited-mi/</link>
+      <guid>https://korayoner.dev/makaleler/sahis-mi-limited-mi/</guid>
+      <pubDate>Sun, 06 Sep 2026 04:55:54 GMT</pubDate>
+      <dcterms:modified>2027-01-01T16:28:52+03:00</dcterms:modified>
+      <category>Vergi &amp; Belge</category>
+      <description>Tek bir eşik yok: kazanan gelir aralığı boyunca beş kez el değiştiriyor. Şahıs, limited ve maaşlı çalışmanın 2026 rakamlarıyla karşılaştırması.</description>
+    </item>
     <item>
       <title>Vergi Kaması Hesaplama 2027</title>
       <link>https://korayoner.dev/vergi-kamasi-hesaplama/</link>
@@ -96,15 +105,6 @@
       <dcterms:modified>2027-01-01T16:12:41+03:00</dcterms:modified>
       <category>Maaş &amp; Tazminat</category>
       <description>Net maaşınız yıl içinde neden azalıyor, hangi ayda hangi dilime geçiyorsunuz ve neden bazı aylarda tam tersine yükseliyor? 2026 rakamlarıyla ay ay anlatım.</description>
-    </item>
-    <item>
-      <title>Şahıs mı, Limited mi? Gerçek Karşılaştırma</title>
-      <link>https://korayoner.dev/makaleler/sahis-mi-limited-mi/</link>
-      <guid>https://korayoner.dev/makaleler/sahis-mi-limited-mi/</guid>
-      <pubDate>Sun, 06 Sep 2026 04:55:54 GMT</pubDate>
-      <dcterms:modified>2027-01-01T16:12:41+03:00</dcterms:modified>
-      <category>Vergi &amp; Belge</category>
-      <description>Tek bir eşik yok: kazanan gelir aralığı boyunca beş kez el değiştiriyor. Şahıs, limited ve maaşlı çalışmanın 2026 rakamlarıyla karşılaştırması.</description>
     </item>
     <item>
       <title>SGK Prim Tavanı Neden 9 Kata Çıktı? 2026</title>
