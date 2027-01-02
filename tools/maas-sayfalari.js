@@ -34,12 +34,17 @@
  * 2027 parametreleri girildiginde elle tasinmalari gerekiyordu. Artik
  * rakam tasiyan her bolge motordan yaziliyor. Yil tools/maas-yili.js'ten
  * gelir (parametrelerdeki en yeni yil); yeni yil girildiginde tek komut
- * sayfalari tasir, --check tasinmamis sayfayi yakalar. Asgari ucretin
- * altinda kalan tutarin sayfasi, tutarin asgari ucretin ustunde kaldigi son
- * yilda birakilir ve tablodan cikar (ayrinti maas-yili.js'te).
+ * sayfalari tasir, --check tasinmamis sayfayi yakalar.
+ *
+ * 2 OCAK 2027 -- ASGARI UCRETIN ALTINA DUSEN TUTAR (site sahibinin karari):
+ * sayfasi silinir ve vercel.json'da brut-net-tablosu'na kalici olarak
+ * yonlendirilir. 35.000 ve 40.000 TL 2027'de boyle kaldirildi (KALDIRILAN).
+ * Yeni yilin asgari ucreti bir tutari daha asarsa betik yazmayi reddeder ve
+ * ayni iki adimi ister; eski yilin rakamiyla duran ya da yanlis "net"
+ * gosteren sayfa birakilmaz.
  *
  * Uretecin dogrulugu: `--yil 2026` ile calistirildiginda 28 sayfanin 20'sini
- * ve tabloyu bayt bayt ayni uretti (1 Ocak 2027). Kalan sekizde fark yalnizca
+ * ve tabloyu bayt bayt ayni uretti (1 Ocak 2027, iki sayfa kaldirilmadan once). Kalan sekizde fark yalnizca
  * iki duzeltmeydi: alti sayfada gelir vergisi hucresi bir kurus (eski metin
  * 8.538,675'i asagi yuvarlamisti, satir toplami nete uymuyordu), iki sayfada
  * "Aralik'ta -203,09 TL net getirir" cumlesi (asagida, marjinal).
@@ -71,7 +76,13 @@ var YIL = MY.enYeniYil();
 /* Ayrintili blok alan tutarlar. Secim iki olcute dayaniyor: yuvarlak ve
    aranan rakamlar olmalari, ve her birinin farkli bir hikayesi olmasi -
    dilim yolculuklari, kirilma aylari ve tavan durumlari ayri. */
-var DETAYLI = [40000, 50000, 60000, 75000, 100000, 150000, 200000, 300000];
+var DETAYLI = [50000, 60000, 75000, 100000, 150000, 200000, 300000];
+
+/* Asgari ucretin altina dustugu icin silinip tabloya yonlendirilen tutarlar
+   (yil: altina dustugu yil). Klasorun olmadigini ve vercel.json'daki
+   yonlendirmeyi --check denetler. */
+var KALDIRILAN = { 35000: 2027, 40000: 2027 };
+var TABLO_YOLU = "/maas-hesaplama/brut-net-tablosu/";
 
 /* Dizine acik tutar sayfalari. Bos: yukaridaki 28 Eylul kararina bakin.
    Buraya tutar eklemek yeni bir programatik sayfa ailesi acmaktir
@@ -202,8 +213,7 @@ var YORUM = {
       "artış emeklilik hakkınıza yansımaz, yalnızca vergi matrahını büyütür."
   },
 
-  /* 40.000 TL 2027'de asgari ucretin altinda; sayfasi 2026'da kaliyor ve
-     2026 metnini kullaniyor. */
+  /* 40.000 TL 2027'de asgari ucretin altinda kaldi, sayfasi kaldirildi. */
   2027: {
     50000: {
       dogrula: function (a) {
@@ -785,7 +795,6 @@ function jsonLd(p, a, sss) {
 
 function govde(p, a, sekil, sss, komsular, tabloYili) {
   var t = fm0(a.tutar), O = a.oranlar, ay0 = a.aylar[0];
-  var dondu = a.yil !== tabloYili;
   var s = [];
   s.push('    <section class="hero" aria-labelledby="hero-title">');
   s.push('      <div class="wrap hero-inner">');
@@ -793,12 +802,7 @@ function govde(p, a, sekil, sss, komsular, tabloYili) {
   s.push('        <h1 id="hero-title">' + t + " TL Brüt Maaş Ne Kadar Net? (" + a.yil + ")</h1>");
   s.push('        <p class="lede">' + a.yil + " yılında aylık <strong>" + t + " TL brüt</strong> maaşın neti Ocak ayında");
   s.push("        <strong>" + fm(a.ocakNet) + " TL</strong>, Aralık ayında <strong>" + fm(a.aralikNet) + " TL</strong>, on iki aylık");
-  s.push("        ortalaması <strong>" + fm(a.ortalamaNet) + " TL</strong>'dir. Aşağıda ay ay tam bordro dökümünü bulabilirsiniz." +
-    (dondu
-      ? " " + MY.yilDa(tabloYili) + " bu tutar " + fm0(MY.asgariBrut(tabloYili)) +
-        " TL brüt asgari ücretin altında kalıyor; tam süreli çalışana asgari ücretten az brüt " +
-        "ödenemediği için sayfa " + a.yil + " hesabıyla duruyor."
-      : "") + "</p>");
+  s.push("        ortalaması <strong>" + fm(a.ortalamaNet) + " TL</strong>'dir. Aşağıda ay ay tam bordro dökümünü bulabilirsiniz.</p>");
   s.push("      </div>");
   s.push("    </section>");
   s.push('    <section class="calc">');
@@ -920,8 +924,7 @@ function robots(icerik, indexlensin) {
 /* ------------------------------------------------------------ tablo sayfasi */
 
 function tabloSayfasi(icerik, liste, analizler, tabloYili) {
-  var satirlar = liste.filter(function (p) { return p.yil === tabloYili; });
-  var disarida = liste.filter(function (p) { return p.yil !== tabloYili; });
+  var satirlar = liste;
   var ilk = fm0(satirlar[0].tutar), son = fm0(satirlar[satirlar.length - 1].tutar);
   var a0 = analizler[satirlar[0].tutar];
   var Y = tabloYili, dosya = "brut-net-tablosu";
@@ -973,12 +976,7 @@ function tabloSayfasi(icerik, liste, analizler, tabloYili) {
   });
   g.push("          </tbody>");
   g.push("        </table></div>");
-  g.push('        <p class="muted-note table-note">' +
-    (disarida.length
-      ? disarida.map(function (p) { return fm0(p.tutar); }).join(" ve ") + " TL, " + Y +
-        " brüt asgari ücretin (" + fm0(MY.asgariBrut(Y)) + " TL) altında kaldığı için tabloda yok. "
-      : "") +
-    'Listede olmayan bir tutar için <a href="../">Brüt Net Maaş Hesaplama aracını</a> kullanın; netten brüte de hesaplar.</p>');
+  g.push('        <p class="muted-note table-note">Listede olmayan bir tutar için <a href="../">Brüt Net Maaş Hesaplama aracını</a> kullanın; netten brüte de hesaplar.</p>');
   g.push("      </div>");
   g.push("    </section>");
   g.push('    <article class="content">');
@@ -1003,6 +1001,32 @@ function main() {
   var listele = process.argv.indexOf("--list") > -1;
   var liste = sayfalar();
   var degisen = [];
+
+  /* Asgari ucretin altina dusen tutar: sayfa silinir ve tabloya yonlendirilir
+     (2 Ocak 2027 karari). Betik bunu kendisi yapmiyor -- URL kaldirmak site
+     sahibinin kararidir -- ama sayfayi eski yilin rakamiyla da birakmiyor. */
+  var altinda = liste.filter(function (p) { return p.yil !== YIL; });
+  var vercel = JSON.parse(fs.readFileSync(path.join(KOK, "vercel.json"), "utf8"));
+  var kaldirmaSorun = [];
+  Object.keys(KALDIRILAN).forEach(function (t) {
+    var ad = t + "-tl-brut-ne-kadar-net";
+    var kaynak = "/maas-hesaplama/" + ad + "/";
+    if (fs.existsSync(path.join(KOK, "maas-hesaplama", ad))) kaldirmaSorun.push(ad + " klasörü hâlâ duruyor");
+    var yon = (vercel.redirects || []).some(function (r) {
+      return r.source === kaynak && r.destination === TABLO_YOLU && r.permanent === true && !r.has;
+    });
+    if (!yon) kaldirmaSorun.push(kaynak + " için vercel.json'da tabloya kalıcı yönlendirme yok");
+  });
+  if (altinda.length || kaldirmaSorun.length) {
+    altinda.forEach(function (p) {
+      console.error("HATA: " + fm0(p.tutar) + " TL, " + YIL + " brüt asgari ücretin (" +
+        fm0(MY.asgariBrut(YIL)) + " TL) altında. Karar (2 Ocak 2027): klasörü sil, " +
+        "vercel.json'da " + TABLO_YOLU + " adresine kalıcı yönlendir, KALDIRILAN'a ekle.");
+    });
+    kaldirmaSorun.forEach(function (x) { console.error("HATA: " + x); });
+    return 2;
+  }
+
   var analizler = {};
   liste.forEach(function (p) { analizler[p.tutar] = analiz(p.tutar, p.yil); });
 

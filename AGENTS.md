@@ -44,6 +44,10 @@ Brüt–Net Maaş Tablosu ile ana maaş aracı karşılıyor. Kural:
   hangi bilgiyi taşıdığını yaz. Yazamıyorsan açma.
 - Maaş şablonuna ortak paragraf ekleme. Ortak metin benzerliği artırır.
 - Tutar sayfalarını dizine geri açma. [CI: Maaş sayfaları birbirine fazla benziyor mu]
+- Brüt tutarı yeni yılın asgari ücretinin altına düşen tutar sayfası silinir
+  ve `vercel.json`'da brüt–net tablosuna kalıcı olarak yönlendirilir (site
+  sahibinin kararı, 2 Ocak 2027; 35.000 ve 40.000 TL 2027'de böyle kaldırıldı).
+  Eski yılın rakamıyla bırakılmaz. [CI: Maaş sayfaları güncel mi]
 
 **Sayfa tarihini taze göstermek.** Google, arama motoru için yazılmış
 içeriğin uyarı işaretleri arasında şunu sayıyor: "İçerik esaslı değişmediği

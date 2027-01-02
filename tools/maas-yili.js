@@ -9,9 +9,11 @@
  *
  * Asgari ücretin altında kalan tutar: tam süreli çalışana asgari ücretten
  * az brüt ödenemez ve motor prime esas kazancı asgari ücrete tamamlar. Bu
- * tutarın o yıl için hesaplanmış bir "neti" okuru yanıltır. Sayfası, tutarın
- * asgari ücrete eşit ya da üstünde kaldığı son yılda bırakılır ve tablodan
- * çıkar. Sayfayı silmek ya da yönlendirmek site sahibinin kararıdır.
+ * tutarın o yıl için hesaplanmış bir "neti" okuru yanıltır. sayfaYili böyle
+ * bir tutar için en yeni yılı değil, tutarın asgari ücretin üstünde kaldığı
+ * son yılı döndürür; tools/maas-sayfalari.js bunu görünce yazmayı reddeder.
+ * Site sahibinin kararı (2 Ocak 2027): o sayfa silinir ve brüt–net tablosuna
+ * kalıcı olarak yönlendirilir.
  *
  *   --yil YYYY   en yeni yıl yerine bu yıl (eski sayfaları yeniden üretip
  *                üretecin çıktısını karşılaştırmak için)
