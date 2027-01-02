@@ -21,7 +21,7 @@ Kaynaklar birincildir (Resmî Gazete, GİB, SGK, TÜİK, TCMB). Mevzuat değişt
 
 ## Öne çıkan araçlar
 
-- [Maaş Hesaplama](https://korayoner.dev/maas-hesaplama/): 2026 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2026 geçmiş yıllar ve netten brüte dahil.
+- [Maaş Hesaplama](https://korayoner.dev/maas-hesaplama/): 2027 brüt net maaş hesaplama: vergi dilimleri, SGK tavanı ve asgari ücret istisnasıyla ay ay bordro. 2020-2027 geçmiş yıllar ve netten brüte dahil.
 - [Zam Hesaplama](https://korayoner.dev/zam-hesaplama/): Brüt zam oranı net zam oranı değildir. Zammın elinize ne geçeceğini, hedeflediğiniz net için brütte ne istemeniz gerektiğini hesaplayın.
 - [Teklif Karşılaştırma](https://korayoner.dev/teklif-karsilastirma/): İki iş teklifini yıllık toplam net üzerinden karşılaştırın. Ocakta önde görünen teklif yılda geride kalabilir; araç bunu ölçüp söyler.
 - [Bordro Denetimi](https://korayoner.dev/bordro-denetim/): Bordronuzdaki kesinti satırlarını beklenen tutarla karşılaştırın. Fark varsa o rakamı hangi kümülatif matrahın ürettiğini gösterir.

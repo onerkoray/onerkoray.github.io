@@ -32,7 +32,10 @@ var SAYFA = path.join(KLASOR, "index.html");
 var B = require(path.join(KOK, "bordro", "motor.js"));
 var Y = require(path.join(KLASOR, "beyan.js"));
 
-var YIL = B.sonYil();
+/* Yazının örnekleri (100.000 + 35.000 TL vb.) 2026'nın 400.000 TL'lik
+   ikinci dilimine göre seçildi ve metin 2026'yı anlatıyor. 2027 örnekleri
+   (eşik 500.000 TL) metin yeniden yazılınca buraya geçilir. */
+var YIL = 2026;
 
 /* Uçurum tablosundaki örnek birinci işler. Tek amaçları BİRLEŞİK MARJİNAL
    ORANI değiştirmek; tutarların kendisi anlatının parçası değil, o yüzden

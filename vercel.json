@@ -28,6 +28,16 @@
       "permanent": true
     },
     {
+      "source": "/maas-hesaplama/35000-tl-brut-ne-kadar-net/",
+      "destination": "/maas-hesaplama/brut-net-tablosu/",
+      "permanent": true
+    },
+    {
+      "source": "/maas-hesaplama/40000-tl-brut-ne-kadar-net/",
+      "destination": "/maas-hesaplama/brut-net-tablosu/",
+      "permanent": true
+    },
+    {
       "source": "/index.html",
       "destination": "/",
       "permanent": true

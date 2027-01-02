@@ -31,7 +31,11 @@ var SAYFA = path.join(KLASOR, "index.html");
 var B = require(path.join(KOK, "bordro", "motor.js"));
 var Y = require(path.join(KLASOR, "ydo.js"));
 
-var SON = B.sonYil();
+/* Son yıl: bordro parametrelerinin VE endeksleme serisinin ortak son yılı.
+   Yeni yılın tarifesi TÜFE'den önce açıklanır (2027: tarife 31.12.2026,
+   Aralık TÜFE'si 5.1.2027); seri o satırı alana kadar yazı bir önceki
+   yılda kalır. */
+var SON = Math.min(B.sonYil(), Y.denetlenebilirYillar().slice(-1)[0]);
 var BAS = 2021;   /* birikmiş farkın başlangıç yılı: oran serisinin bir öncesi */
 
 /* Bedel tablosundaki ücret düzeyleri, asgari ücretin katı olarak. */

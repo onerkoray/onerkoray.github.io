@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://korayoner.dev/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/koray-oner-kapak.png</image:loc>
       <image:title>Koray Öner — Bordro, Sosyal Güvenlik ve Ekonomik Analiz</image:title>
@@ -55,7 +55,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/en/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/en-koray-oner.png</image:loc>
       <image:title>Koray Öner — Turkish Payroll, Open Source and Research</image:title>
@@ -71,7 +71,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/hakkimda/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/hakkimda-koray-oner.png</image:loc>
       <image:title>Koray Öner Kimdir? — Yazılım Geliştirici | Hakkımda</image:title>
@@ -111,7 +111,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/makaleler/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/makaleler-koray-oner.png</image:loc>
       <image:title>Makaleler — Emeklilik, Bordro ve Vergi — Koray Öner</image:title>
@@ -119,7 +119,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/ocak-2027/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/emekli-zammi-hesaplama-koray-oner.png</image:loc>
       <image:title>Ocak 2027 Zam ve Vergi Panosu — Koray Öner</image:title>
@@ -151,7 +151,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/beyanname-hesaplama/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/beyanname-hesaplama-koray-oner.png</image:loc>
       <image:title>Yıllık Gelir Vergisi Beyannamesi Hesaplama 2026 — Koray Öner</image:title>
@@ -167,10 +167,10 @@
   </url>
   <url>
     <loc>https://korayoner.dev/bordro-denetim/</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/bordro-denetim-koray-oner.png</image:loc>
-      <image:title>Bordro Denetimi 2026 — Maaş Bordronuz Doğru mu? — Koray Öner</image:title>
+      <image:title>Bordro Denetimi 2027 — Maaş Bordronuz Doğru mu? — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
@@ -231,7 +231,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/kira-geliri-vergisi-hesaplama/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/kira-geliri-vergisi-hesaplama-koray-oner.png</image:loc>
       <image:title>Kira Geliri Vergisi Hesaplama 2026 — Koray Öner</image:title>
@@ -247,18 +247,18 @@
   </url>
   <url>
     <loc>https://korayoner.dev/maas-hesaplama/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/maas-hesaplama-koray-oner.png</image:loc>
-      <image:title>Brüt Net Maaş Hesaplama 2026 — 12 Aylık Bordro — Koray Öner</image:title>
+      <image:title>Brüt Net Maaş Hesaplama 2027 — 12 Aylık Bordro — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://korayoner.dev/maas-hesaplama/brut-net-tablosu/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/maas-brut-net-tablosu-koray-oner.png</image:loc>
-      <image:title>2026 Brüt–Net Maaş Tablosu — Koray Öner</image:title>
+      <image:title>2027 Brüt–Net Maaş Tablosu — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
@@ -295,23 +295,23 @@
   </url>
   <url>
     <loc>https://korayoner.dev/teklif-karsilastirma/</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/teklif-karsilastirma-koray-oner.png</image:loc>
-      <image:title>İki İş Teklifi Karşılaştırma 2026 — Koray Öner</image:title>
+      <image:title>İki İş Teklifi Karşılaştırma 2027 — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://korayoner.dev/vergi-kamasi-hesaplama/</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/vergi-kamasi-hesaplama-koray-oner.png</image:loc>
-      <image:title>Vergi Kaması Hesaplama 2026 — Koray Öner</image:title>
+      <image:title>Vergi Kaması Hesaplama 2027 — Koray Öner</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://korayoner.dev/zam-hesaplama/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/zam-hesaplama-koray-oner.png</image:loc>
       <image:title>Zam Hesaplama ve Maaş Pazarlığı — Koray Öner</image:title>
@@ -407,7 +407,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/makaleler/asgari-ucret-nasil-belirlenir/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/makale/asgari-ucret-nasil-belirlenir.png</image:loc>
       <image:title>Asgari Ücret Nasıl Belirlenir? 2027 Takvimi — Koray Öner</image:title>
@@ -647,7 +647,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/makaleler/iki-isten-maas-beyanname-siniri/</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/makale/iki-isten-maas-beyanname-siniri.png</image:loc>
       <image:title>İki İşten Maaş Alan Beyanname Verir mi? — Koray Öner</image:title>
@@ -655,7 +655,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/makaleler/ikramiye-hangi-ay-odenmeli/</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/makale/ikramiye-hangi-ay-odenmeli.png</image:loc>
       <image:title>İkramiye Hangi Ay Ödenirse Daha Az Kesilir? — Koray Öner</image:title>
@@ -863,7 +863,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/makaleler/maasim-neden-dustu/</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/makale/maasim-neden-dustu.png</image:loc>
       <image:title>Maaşım Neden Düştü? Vergi Dilimi Etkisi — Koray Öner</image:title>
@@ -983,7 +983,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/makaleler/sahis-mi-limited-mi/</loc>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/makale/sahis-mi-limited-mi.png</image:loc>
       <image:title>Şahıs mı, Limited mi? Gerçek Karşılaştırma — Koray Öner</image:title>
@@ -1023,7 +1023,7 @@
   </url>
   <url>
     <loc>https://korayoner.dev/makaleler/sgk-prim-tavani-9-kat/</loc>
-    <lastmod>2026-09-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <image:image>
       <image:loc>https://korayoner.dev/images/makale/sgk-prim-tavani-9-kat.png</image:loc>
       <image:title>SGK Prim Tavanı Neden 9 Kata Çıktı? 2026 — Koray Öner</image:title>

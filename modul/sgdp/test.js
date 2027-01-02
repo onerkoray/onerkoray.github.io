@@ -48,7 +48,7 @@ t.gecsin("SSS 60.000", "yıllık maliyet emeklide " + S.tl(ne.toplam.isverenMali
 t.gecsin("emekli asgari net", "Emekli asgari ücretlinin neti " + S.tl(ae.net) + " TL, emekli olmayanınki " + S.tl(an.net) + " TL");
 t.gecsin("eşikler", "imalat dışı indirimle karşılaştırıldığında " + S.tl(G.esikNet({ yil: YIL, tesvik: "genel" })) +
   " TL net; indirimsiz " + S.tl(G.esikNet({ yil: YIL, tesvik: "" })) + " TL, imalatta " + S.tl(G.esikNet({ yil: YIL, tesvik: "imalat" })) + " TL");
-t.dogru("başlangıç yılı aralığı 2020–2026", t.metin.indexOf("2020–2026") !== -1 && B.yillar().slice(-1)[0] === 2020 && B.sonYil() === 2026);
+t.dogru("başlangıç yılı aralığı 2020–" + B.sonYil(), t.metin.indexOf("2020–" + B.sonYil()) !== -1 && B.yillar().slice(-1)[0] === 2020);
 t.dogru("sayfa sgdp.js'i yüklüyor", /<script src="\.\.\/\.\.\/bordro\/sgdp\.js(\?v=[0-9a-f]+)?" defer><\/script>/.test(t.html));
 
 /* Yapısal veri görünür SSS ile aynı rakamları söylüyor */

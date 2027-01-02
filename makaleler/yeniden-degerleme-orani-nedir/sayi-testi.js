@@ -39,7 +39,11 @@ var Y = require(path.join(__dirname, "ydo.js"));
 var MTV = require(path.join(KOK, "finans", "tasit-tarife.js"));
 var HTML = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 
-var SON = B.sonYil();
+/* Son yıl: bordro parametrelerinin VE endeksleme serisinin ortak son yılı.
+   Yeni yılın tarifesi TÜFE'den önce açıklanır (2027: tarife 31.12.2026,
+   Aralık TÜFE'si 5.1.2027); seri o satırı alana kadar yazı bir önceki
+   yılda kalır. */
+var SON = Math.min(B.sonYil(), Y.denetlenebilirYillar().slice(-1)[0]);
 var BAS = 2021;
 
 var gecen = 0, kalan = 0;

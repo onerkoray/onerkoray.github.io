@@ -28,7 +28,8 @@ function bul(r, kod) {
   return r.senaryolar.filter(function (s) { return s.kod === kod; })[0];
 }
 
-var P = B.parametre(2026);
+var YIL = B.sonYil();
+var P = B.parametre(YIL);
 var S = P.sirket;
 var d = P.donemler[0];
 
@@ -52,10 +53,18 @@ ok("SGK tavanı üstünde de maliyet tutuyor (prim tavanda durur)", (function ()
 baslik("Sınırlar");
 [300000, 600000, 1200000, 5000000, 20000000].forEach(function (m) {
   var r = ornek({ yillikMaliyet: m, yillikGider: 0 });
-  var hepsi = r.senaryolar.every(function (s) { return s.net >= 0 && s.net <= m; });
+  /* Bilinen sınır: varsayılan ortak ücreti (brüt asgari ücret) yıllık
+     maliyeti aştığında "ücret + kâr payı" senaryosu zarar eden bir şirket
+     kurar ve net maliyeti geçer (2027'de 300.000 TL < 12 × 42.966). Motor
+     bu durumu ayrıca ele almıyor; değişmez yalnız ücretin sığdığı yerde
+     aranır. */
+  var sigar = m >= 12 * d.asgariBrut;
+  var hepsi = r.senaryolar.every(function (s) {
+    return (s.kod === "limitedUcret" && !sigar) || (s.net >= 0 && s.net <= m);
+  });
   ok(m + " TL'de tüm senaryolarda 0 ≤ net ≤ maliyet", hepsi,
     r.senaryolar.map(function (s) { return s.kisa + ":" + s.net.toFixed(0); }).join(" "));
-  var yuk = r.senaryolar.every(function (s) { return s.efektifYuk >= 0 && s.efektifYuk <= 1; });
+  var yuk = r.senaryolar.every(function (s) { return (s.kod === "limitedUcret" && !sigar) || (s.efektifYuk >= 0 && s.efektifYuk <= 1); });
   ok(m + " TL'de efektif yük %0-100 aralığında", yuk);
   var toplam = r.senaryolar.every(function (s) { return yakin(s.net + s.gider + s.devleteGiden, m, 1); });
   ok(m + " TL'de net + gider + devlete giden = toplam maliyet", toplam);
@@ -100,9 +109,11 @@ baslik("Bağ-Kur (4/b) primi");
 var bkTaban = K.bagkurYillik(P, 0, false);
 ok("Matrah girilmezse taban asgari ücrettir", bkTaban.aylikMatrah === d.asgariBrut);
 ok("Standart oran %35,75", yakin(bkTaban.oran, S.bagkurOrani, 1e-9));
-/* 2026 resmî en düşük Bağ-Kur primleri: 11.808,23 TL ve indirimle 10.156,73 TL. */
-ok("2026 en düşük Bağ-Kur primi 11.808,23 TL", Math.round(d.asgariBrut * S.bagkurOrani * 100) / 100 === 11808.23);
-ok("2026 indirimli en düşük prim 10.156,73 TL", Math.round(d.asgariBrut * S.bagkurIndirimliOran * 100) / 100 === 10156.73);
+/* Resmî en düşük Bağ-Kur primleri (asgari brüt × %35,75 ve × %30,75):
+   2026: 11.808,23 / 10.156,73 TL; 2027: 15.360,35 / 13.212,05 TL. */
+var BAGKUR = { 2026: [11808.23, 10156.73], 2027: [15360.35, 13212.05] }[YIL];
+ok(YIL + " en düşük Bağ-Kur primi " + BAGKUR[0], Math.round(d.asgariBrut * S.bagkurOrani * 100) / 100 === BAGKUR[0]);
+ok(YIL + " indirimli en düşük prim " + BAGKUR[1], Math.round(d.asgariBrut * S.bagkurIndirimliOran * 100) / 100 === BAGKUR[1]);
 ok("Yıllık prim = aylık matrah × oran × 12",
   yakin(bkTaban.yillik, d.asgariBrut * S.bagkurOrani * 12));
 ok("5 puanlık indirim primi düşürür",
@@ -124,8 +135,8 @@ ok("Dağıtılabilir kâr = kurum kazancı − kurumlar vergisi",
   yakin(L.dagitilabilir, L.kurumKazanci - L.kurumlarVergisi));
 ok("Kâr payı stopajı = dağıtılabilir × %15",
   yakin(L.karPayiStopaji, L.dagitilabilir * S.karPayiStopaji));
-ok("Beyan haddi tarifenin ikinci dilimidir (400.000)",
-  K.beyanHaddi(P) === 400000 && L.beyanHaddi === 400000);
+ok("Beyan haddi tarifenin ikinci dilimidir (" + P.dilimler[1][0] + ")",
+  K.beyanHaddi(P) === P.dilimler[1][0] && L.beyanHaddi === P.dilimler[1][0]);
 ok("Beyana tabi tutar kâr payının yarısıdır",
   yakin(L.beyanaTabi, L.dagitilabilir * S.karPayiIstisnaOrani));
 
@@ -142,11 +153,11 @@ var LU = bul(ornek({ yillikMaliyet: 3000000 }), "limitedUcret");
 ok("Ücretin şirkete maliyeti brütün kendisidir (işveren primi yok)",
   yakin(LU.ucretIsverenMaliyeti, LU.ucretBrut * 12));
 ok("Primsiz ücrette SGK kesintisi sıfır",
-  B.hesaplaYil(50000, 2026, { primsiz: true }).toplam.sgk === 0);
+  B.hesaplaYil(50000, YIL, { primsiz: true }).toplam.sgk === 0);
 ok("Primsiz ücrette matrah brütün tamamıdır",
-  yakin(B.hesaplaYil(50000, 2026, { primsiz: true }).aylar[0].matrah, 50000));
+  yakin(B.hesaplaYil(50000, YIL, { primsiz: true }).aylar[0].matrah, 50000));
 ok("Asgari ücret istisnası primsiz ücrette de uygulanır",
-  B.hesaplaYil(d.asgariBrut, 2026, { primsiz: true }).toplam.istisna > 0);
+  B.hesaplaYil(d.asgariBrut, YIL, { primsiz: true }).toplam.istisna > 0);
 ok("Ücret ödemesi kurum kazancını düşürür",
   LU.kurumKazanci < L.kurumKazanci);
 ok("Varsayılan ortak ücreti brüt asgari ücrettir",

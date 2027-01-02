@@ -7,6 +7,15 @@
 (function () {
   "use strict";
 
+  /* Yılın bulunma eki: 2026'da, 2027'de, 2028'de, 2029'da. Son basamağın
+     okunuşuna göre (on, yirmi ... dokuz); yalnız 2020–2099 için. */
+  function bulunma(y) {
+    var b = y % 10, o = Math.floor(y / 10) % 10;
+    var ek = b ? ["", "'de", "'de", "'te", "'te", "'te", "'da", "'de", "'de", "'da"][b]
+               : ["", "'da", "'de", "'da", "'ta", "'de", "'ta", "'de", "'de", "'da"][o];
+    return ek;
+  }
+
   /* Dar ekranda tablo satırları etiketli kartlara döner (CSS). Etiket,
      sütun başlığından kopyalanır; başlık tek kaynak kalır. */
   function etiketle(kok) {
@@ -59,7 +68,7 @@
       var r = A.hesapla(g), h = [], E = r.asgari.eski, Y = r.asgari.yeni;
 
       h.push('<div class="as-manset"><p>' + r.hedef + " net asgari ücreti: <strong>" + tl(Y.net) + "</strong></p>" +
-        "<p>Brüt " + tl(Y.brut) + " · " + r.baz + "'da net " + tl(E.net) + " · senaryo: zam " + oran(r.girdi.asgariArtis) +
+        "<p>Brüt " + tl(Y.brut) + " · " + r.baz + bulunma(r.baz) + " net " + tl(E.net) + " · senaryo: zam " + oran(r.girdi.asgariArtis) +
         ", dilimler " + oran(r.girdi.tarifeArtis) + "</p></div>");
 
       h.push('<h3 class="as-ara">Asgari ücret ve vergi dilimleri</h3>');
@@ -129,7 +138,7 @@
 
       }
       cikti.innerHTML = h.join(""); etiketle(cikti);
-      mesaj.textContent = "Senaryo hesabıdır; resmî 2027 parametreleri açıklandığında sonuç değişir.";
+      mesaj.textContent = "Senaryo hesabıdır; resmî " + r.hedef + " parametreleri açıklandığında sonuç değişir.";
     } catch (err) {
       mesaj.textContent = err.message;
     }

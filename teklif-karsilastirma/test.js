@@ -33,6 +33,12 @@ function esit(ad, a, b, tol) {
 }
 
 var YIL = B.sonYil();
+/* Ölçümle bulunmuş, yıla bağlı sabitler. Yeni yıl eklenince yeniden ölçülür:
+   NET_CIFT  brüt 90.000 ile tersinme yaratan net teklif (ocak netinin altında,
+             yıllık ortalamanın üstünde);
+   DIP_BRUT  en düşük netin birden çok ayda eşit olduğu ilk brüt. */
+var NET_CIFT = { 2026: 63988, 2027: 66300 }[YIL];
+var DIP_BRUT = { 2026: 47500, 2027: 59000 }[YIL];
 console.log("Teklif karşılaştırma — " + YIL + "\n");
 
 /* --- 1. Net sözleşmede net sabit kalmalı --------------------------- */
@@ -67,11 +73,11 @@ console.log("Teklif karşılaştırma — " + YIL + "\n");
 
 /* --- 4. TERSİNME gerçekten var mı ---------------------------------- */
 (function () {
-  /* Ölçümle bulunmuş bir çift: brüt 90.000 vs net 63.988. */
+  /* Ölçümle bulunmuş bir çift: brüt 90.000 vs net NET_CIFT (2026: 63.988). */
   var r = T.karsilastir({
     yil: YIL,
     a: { ad: "Brüt teklif", tur: "brut", tutar: 90000 },
-    b: { ad: "Net teklif", tur: "net", tutar: 63988 }
+    b: { ad: "Net teklif", tur: "net", tutar: NET_CIFT }
   });
   dogru("ocakta brüt teklif önde", r.fark.ocakNet > 0, String(r.fark.ocakNet));
   dogru("yılda net teklif önde", r.fark.yilNet < 0, String(r.fark.yilNet));
@@ -136,7 +142,7 @@ dogru("negatif tutar hata veriyor",
 (function () {
   var r = T.karsilastir({
     yil: YIL,
-    a: { ad: "Net teklif", tur: "net", tutar: 63988 },
+    a: { ad: "Net teklif", tur: "net", tutar: NET_CIFT },
     b: { ad: "Brut teklif", tur: "brut", tutar: 90000 }
   });
   dogru("ters sirada da ocakta ikinci teklif onde", r.fark.ocakNet < 0,
@@ -148,19 +154,19 @@ dogru("negatif tutar hata veriyor",
 })();
 
 /* (b) DIP AYI EN ERKEN olmali. 348 brut degerinde en dusuk neti
-       birden cok ay paylasiyor; 47.500 TL'de Kasim ve Aralik esit.
+       birden cok ay paylasiyor; 2026'da 47.500 TL'de Kasim ve Aralik esit.
        Sorulan sey netin NE ZAMAN dibe vurdugu, en son ne zaman esit
        kaldigi degil. Dip secimini son aya kaydiran mutasyon, esitlik
        sinanmadigi icin kacmisti. */
 (function () {
-  var o = T.ozet({ ad: "x", tur: "brut", tutar: 47500 }, YIL);
+  var o = T.ozet({ ad: "x", tur: "brut", tutar: DIP_BRUT }, YIL);
   var net = o.aylar.map(function (a) { return a.net; });
   var enKucuk = Math.min.apply(null, net);
   var esitAylar = [];
   net.forEach(function (v, i) {
     if (Math.abs(v - enKucuk) < 0.005) esitAylar.push(i);
   });
-  dogru("KONTROL: 47.500 TL'de dip birden cok ayda esit",
+  dogru("KONTROL: " + DIP_BRUT + " TL'de dip birden cok ayda esit",
     esitAylar.length > 1, JSON.stringify(esitAylar));
   dogru("dip ayi, esit aylarin EN ERKENI",
     o.dipAy === esitAylar[0],
