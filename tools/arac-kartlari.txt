@@ -5,7 +5,7 @@
               <h3><a href="maas-hesaplama/">Brüt Net Maaş Hesaplama 2026</a></h3>
               <p>Vergi dilimleri, SGK tavanı, asgari ücret istisnası ve damga vergisiyle ay ay 12 aylık bordro dökümü. Netten brüte çevirir; 2020&#x27;ye kadar geçmiş bordro yıllarını da hesaplar.</p>
               <p class="project-links"><a href="maas-hesaplama/">Aracı aç</a> · <a href="bordro/">Bordro Motoru</a></p>
-              <p class="card-updated">Güncellendi: <time datetime="2027-01-01">1 Ocak 2027</time></p>
+              <p class="card-updated">Güncellendi: <time datetime="2027-01-02">2 Ocak 2027</time></p>
             </div>
           </li>
           <li class="project-card" data-one data-cat="maas" data-konu="maas-tazminat" data-tags="memur zammı memur maaş zammı memur emeklisi zammı toplu sözleşme enflasyon farkı 6 aylık enflasyon kamu görevlisi ocak zammı temmuz zammı">
