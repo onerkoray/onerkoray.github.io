@@ -1,6 +1,6 @@
 /* scripts/build-offline.mjs */
 self.offlineRelease = {
-  "version": "ea8c54f3defaea32",
+  "version": "725736f0f8b94490",
   "pages": [
     "/",
     "/maas-hesaplama/",
